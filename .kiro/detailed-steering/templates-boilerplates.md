@@ -53,10 +53,10 @@ Always use appropriate boilerplates for new projects. Templates enable consisten
 
 ## See Also
 
-**Boilerplates**: [Rust](../../boilerplates/rust-*) | [TypeScript](../../boilerplates/typescript-*) | [Python](../../boilerplates/python-*) | [Go](../../boilerplates/go-*) | [Java](../../boilerplates/java-*) | [Kotlin](../../boilerplates/kotlin-*) | [Flutter](../../boilerplates/flutter-*) | [PHP](../../boilerplates/php-*)
+**Boilerplates**: [Rust](../../learning/boilerplates/rust-*) | [TypeScript](../../learning/boilerplates/typescript-*) | [Python](../../learning/boilerplates/python-*) | [Go](../../learning/boilerplates/go-*) | [Java](../../learning/boilerplates/java-*) | [Kotlin](../../learning/boilerplates/kotlin-*) | [Flutter](../../learning/boilerplates/flutter-*) | [PHP](../../learning/boilerplates/php-*)
 
-**Templates**: [Rust](../../templates/rust/) | [Application](../../templates/application/) | [Domain](../../templates/domain/) | [Infrastructure](../../templates/infrastructure/) | [Interface](../../templates/interfaces/) | [Documentation](../../templates/documentation/)
+**Templates**: [Rust](../../learning/templates/rust/) | [Application](../../learning/templates/application/) | [Domain](../../learning/templates/domain/) | [Infrastructure](../../learning/templates/infrastructure/) | [Interface](../../learning/templates/interfaces/) | [Documentation](../../learning/templates/documentation/)
 
-**Best Practices**: [Project Structures](../../best-practices/project-structures/) | [Code Generation](../../best-practices/code-quality/code-generation.md)
+**Best Practices**: [Project Structures](../../learning/best-practices/project-structures/) | [Code Generation](../../learning/best-practices/code-quality/code-generation.md)
 
 **Related Standards**: [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)

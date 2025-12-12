@@ -162,5 +162,5 @@ pub fn load_config(path: &str) -> Result<Config, ConfigError> { }
 
 ## See Also
 
-**Best Practices**: [Rust Code Quality Guide](../../best-practices/rust/) | [Memory Safety Steering](./rust-memory-safety.md) | [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)
+**Best Practices**: [Rust Code Quality Guide](../../learning/best-practices/rust/) | [Memory Safety Steering](./rust-memory-safety.md) | [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)
 

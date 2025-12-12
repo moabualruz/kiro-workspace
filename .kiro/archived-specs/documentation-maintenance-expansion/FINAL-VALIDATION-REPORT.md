@@ -181,7 +181,7 @@ The guide at `.kiro/steering/UPDATE-GUIDE.md` includes:
 - ✅ `operations.md` - All links verified
 
 **Link Types Verified**:
-- ✅ Relative paths to comprehensive guides (e.g., `../../best-practices/code-quality/`)
+- ✅ Relative paths to comprehensive guides (e.g., `../../learning/best-practices/code-quality/`)
 - ✅ Relative paths to other steering files (e.g., `./architecture-standards.md`)
 - ✅ Anchor links within documents (e.g., `#core-principles`)
 - ✅ External URLs (e.g., `https://docs.rust-lang.org/`)

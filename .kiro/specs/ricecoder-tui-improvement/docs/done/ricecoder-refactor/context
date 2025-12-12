@@ -1,0 +1,325 @@
+# Context Findings and System Hierarchy
+
+## Overview
+
+This document captures the findings from analyzing the RiceCoder codebase under `projects/ricecoder/` in read-only mode. The analysis identifies architectural violations, dependency issues, and organizational problems that need to be addressed through the TUI isolation refactoring.
+
+## Current Crate Structure
+
+### Workspace Members (from Cargo.toml)
+
+The RiceCoder workspace contains 42 crates with the following structure:
+
+#### Core Infrastructure Crates
+- `ricecoder-storage` - Data persistence and configuration
+- `ricecoder-cli` - Command-line interface
+- `ricecoder-providers` - AI provider integration
+- `ricecoder-permissions` - Permission management
+- `ricecoder-commands` - Command system
+- `ricecoder-tui` - Terminal User Interface
+
+#### Domain-Specific Crates
+- `ricecoder-sessions` - Session management
+- `ricecoder-files` - File operations
+- `ricecoder-tools` - Tool execution
+- `ricecoder-lsp` - Language Server Protocol
+- `ricecoder-external-lsp` - External LSP integration
+- `ricecoder-github` - GitHub integration
+- `ricecoder-vcs` - Version control system
+- `ricecoder-agents` - Agent system
+- `ricecoder-workflows` - Workflow orchestration
+- `ricecoder-execution` - Command execution
+- `ricecoder-modes` - Mode management
+- `ricecoder-completion` - Code completion
+- `ricecoder-hooks` - Event hooks
+- `ricecoder-refactoring` - Code refactoring
+- `ricecoder-keybinds` - Keyboard shortcuts
+- `ricecoder-orchestration` - Workflow orchestration
+- `ricecoder-domain-agents` - Domain-specific agents
+- `ricecoder-learning` - Learning system
+- `ricecoder-mcp` - Model Context Protocol
+- `ricecoder-teams` - Team collaboration
+- `ricecoder-ide` - IDE integration
+- `ricecoder-images` - Image handling
+- `ricecoder-local-models` - Local model support
+- `ricecoder-specs` - Specification handling
+- `ricecoder-research` - Research functionality
+
+## Architectural Violations
+
+### 1. Single Responsibility Principle Violations
+
+#### ricecoder-tui Crate (Major Violation)
+
+**Current State**: The `ricecoder-tui` crate contains 70+ modules and violates SRP by handling multiple unrelated responsibilities.
+
+**Violations Identified**:
+
+1. **Configuration Management** (`config.rs`, `ConfigManager`)
+   - **Issue**: TUI crate contains business logic for configuration loading, validation, and persistence
+   - **SRP Violation**: Configuration management is not a UI concern
+   - **Should Be**: Moved to `ricecoder-storage` crate
+
+2. **Session Management** (`session_manager.rs`, `sessions.rs`, `session_integration.rs`)
+   - **Issue**: TUI crate contains session lifecycle management, persistence, and state
+   - **SRP Violation**: Session management is business logic, not UI rendering
+   - **Should Be**: Moved to `ricecoder-sessions` crate
+
+3. **Provider Integration** (`provider_integration.rs`)
+   - **Issue**: TUI crate contains AI provider connection logic and status monitoring
+   - **SRP Violation**: Provider integration is infrastructure, not UI
+   - **Should Be**: Moved to `ricecoder-providers` crate
+
+4. **LSP Integration** (`lsp_integration.rs`, `diagnostics_widget.rs`)
+   - **Issue**: TUI crate contains LSP client logic and diagnostic processing
+   - **SRP Violation**: LSP integration is a separate service layer
+   - **Should Be**: Moved to `ricecoder-lsp` and `ricecoder-external-lsp` crates
+
+5. **VCS Integration** (`vcs_integration.rs`)
+   - **Issue**: TUI crate contains Git repository status and branch tracking
+   - **SRP Violation**: VCS operations are infrastructure services
+   - **Should Be**: Moved to `ricecoder-vcs` crate
+
+6. **Command System** (`executor.rs`, `command_blocks.rs`, `command_palette.rs`)
+   - **Issue**: TUI crate contains command execution, validation, and parameter handling
+   - **SRP Violation**: Command processing is application logic
+   - **Should Be**: Moved to `ricecoder-commands` crate
+
+7. **Theme Management** (`theme.rs`, `theme_loader.rs`, `theme_registry.rs`, `theme_reset.rs`)
+   - **Issue**: TUI crate contains theme loading, validation, and persistence
+   - **SRP Violation**: Theme management is configuration/business logic
+   - **Should Be**: Moved to dedicated `ricecoder-themes` crate
+
+8. **Help System** (`help.rs`)
+   - **Issue**: TUI crate contains help content management and display logic
+   - **SRP Violation**: Help system is documentation/application feature
+   - **Should Be**: Moved to `ricecoder-help` crate
+
+9. **Keybinding System** (`keybinds.rs`)
+   - **Issue**: TUI crate contains keybinding management and context handling
+   - **SRP Violation**: Keybindings are user preferences/configuration
+   - **Should Be**: Moved to `ricecoder-keybinds` crate
+
+#### File-Level SRP Violations
+
+**Multiple Unrelated Classes in Single Files**:
+
+1. `lib.rs` (191 lines) - Contains 90+ re-exports from different domains
+   - **Issue**: Single file exports classes from 9 different responsibility domains
+   - **Classes**: TUI widgets, business logic, configuration, sessions, providers, LSP, VCS, commands, themes
+
+2. `app.rs` - Contains both UI state management and business logic initialization
+   - **Issue**: Mixes TEA pattern implementation with dependency injection
+
+3. `reactive_ui_updates.rs` - Contains UI updates and file system watching
+   - **Issue**: UI reactivity mixed with infrastructure file watching
+
+### 2. Dependency Direction Violations
+
+**Current Invalid Dependencies**:
+
+1. **ricecoder-tui → ricecoder-storage** (valid for UI config access)
+2. **ricecoder-tui → ricecoder-images** (valid for banner rendering)
+3. **ricecoder-tui → ricecoder-files** (valid for file picker)
+4. **ricecoder-tui → ricecoder-help** (valid for help display)
+5. **ricecoder-tui → ricecoder-keybinds** (valid for keybinding handling)
+
+**Invalid Dependencies (Business Logic in TUI)**:
+- **ricecoder-tui** should NOT depend on business logic crates
+- **ricecoder-tui** should only depend on infrastructure and UI-specific crates
+- **Business logic crates** should NOT depend on `ricecoder-tui`
+
+**Detected Invalid Dependencies**:
+- `ricecoder-tui` contains modules that belong in `ricecoder-sessions`, `ricecoder-providers`, etc.
+- This creates circular dependency potential and violates layered architecture
+
+### 3. Mixed Concerns in Files
+
+#### config.rs (802 lines)
+**Concerns Mixed**:
+- Configuration file I/O (infrastructure)
+- Configuration validation (business logic)
+- Hot-reload watching (infrastructure)
+- Runtime config changes (application logic)
+- Theme integration (UI logic)
+
+#### session_manager.rs (433 lines)
+**Concerns Mixed**:
+- Session lifecycle management (business logic)
+- UI widget integration (UI logic)
+- Data persistence (infrastructure)
+- Session state synchronization (application logic)
+
+#### executor.rs (550 lines)
+**Concerns Mixed**:
+- Command execution (application logic)
+- Parameter validation (business logic)
+- UI prompting (UI logic)
+- Error handling (cross-cutting)
+
+### 4. Incorrect Crate Placement
+
+#### Modules in Wrong Crates
+
+1. **Configuration in TUI**
+   - `TuiConfig` struct belongs in `ricecoder-storage`
+   - Configuration loading logic belongs in `ricecoder-storage`
+   - Hot-reload functionality belongs in `ricecoder-storage`
+
+2. **Session Logic in TUI**
+   - `SessionManager` belongs in `ricecoder-sessions`
+   - Session persistence belongs in `ricecoder-sessions`
+   - Session state management belongs in `ricecoder-sessions`
+
+3. **Provider Logic in TUI**
+   - Provider integration belongs in `ricecoder-providers`
+   - Connection status monitoring belongs in `ricecoder-providers`
+
+4. **LSP Logic in TUI**
+   - LSP client integration belongs in `ricecoder-lsp`
+   - Diagnostic processing belongs in `ricecoder-lsp`
+
+5. **VCS Logic in TUI**
+   - Git operations belong in `ricecoder-vcs`
+   - Repository status belongs in `ricecoder-vcs`
+
+6. **Command Logic in TUI**
+   - Command execution belongs in `ricecoder-commands`
+   - Parameter handling belongs in `ricecoder-commands`
+
+7. **Theme Logic in TUI**
+   - Theme management belongs in `ricecoder-themes`
+   - Theme persistence belongs in `ricecoder-themes`
+
+8. **Help Logic in TUI**
+   - Help content belongs in `ricecoder-help`
+   - Help display logic belongs in `ricecoder-help`
+
+9. **Keybinding Logic in TUI**
+   - Keybinding management belongs in `ricecoder-keybinds`
+   - Context handling belongs in `ricecoder-keybinds`
+
+## Crate Responsibility Analysis
+
+### Current Responsibilities (Violated)
+
+| Crate | Current Responsibilities | Issues |
+|-------|--------------------------|--------|
+| `ricecoder-tui` | UI rendering + 9 business domains | Major SRP violation |
+| `ricecoder-storage` | Data persistence | Missing TUI config logic |
+| `ricecoder-sessions` | Session models | Missing session management logic |
+| `ricecoder-providers` | Provider models | Missing provider integration logic |
+| `ricecoder-commands` | Command models | Missing command execution logic |
+| `ricecoder-keybinds` | Keybind models | Missing keybinding management logic |
+| `ricecoder-themes` | (crate doesn't exist) | Theme logic scattered in TUI |
+| `ricecoder-help` | Help models | Missing help display logic |
+| `ricecoder-vcs` | VCS models | Missing VCS integration logic |
+| `ricecoder-lsp` | LSP models | Missing LSP integration logic |
+
+### Target Responsibilities (After Refactoring)
+
+| Crate | Responsibilities |
+|-------|------------------|
+| `ricecoder-tui` | Pure UI: widgets, layout, rendering, terminal interaction |
+| `ricecoder-storage` | Configuration management, data persistence, hot-reload |
+| `ricecoder-sessions` | Session lifecycle, persistence, state management |
+| `ricecoder-providers` | Provider integration, connection management, status monitoring |
+| `ricecoder-commands` | Command execution, validation, parameter handling |
+| `ricecoder-keybinds` | Keybinding management, context handling, shortcuts |
+| `ricecoder-themes` | Theme loading, validation, persistence, switching |
+| `ricecoder-help` | Help content, display logic, search functionality |
+| `ricecoder-vcs` | Git operations, repository status, branch tracking |
+| `ricecoder-lsp` | LSP client integration, diagnostic processing |
+
+## Dependency Graph Analysis
+
+### Current Dependencies (Invalid)
+
+```
+ricecoder-tui
+├── ricecoder-storage (valid)
+├── ricecoder-images (valid)
+├── ricecoder-files (valid)
+├── ricecoder-help (valid)
+├── ricecoder-keybinds (valid)
+└── CONTAINS: sessions, providers, lsp, vcs, commands, themes (INVALID)
+```
+
+### Target Dependencies (Valid)
+
+```
+ricecoder-tui
+├── ricecoder-storage (config access)
+├── ricecoder-images (banner rendering)
+├── ricecoder-files (file picker)
+├── ricecoder-help (help display)
+├── ricecoder-keybinds (keybinding handling)
+├── ricecoder-themes (theme switching)
+├── ricecoder-sessions (session display)
+├── ricecoder-providers (provider status)
+├── ricecoder-commands (command palette)
+├── ricecoder-lsp (diagnostics display)
+└── ricecoder-vcs (status bar VCS info)
+```
+
+## Impact Assessment
+
+### Files to Move
+
+**From ricecoder-tui to ricecoder-storage**:
+- `config.rs` (TuiConfig, ConfigManager)
+- Configuration loading/validation logic
+
+**From ricecoder-tui to ricecoder-sessions**:
+- `session_manager.rs` (SessionManager)
+- `session_integration.rs`
+- `sessions.rs`
+
+**From ricecoder-tui to ricecoder-providers**:
+- `provider_integration.rs`
+
+**From ricecoder-tui to ricecoder-lsp**:
+- `lsp_integration.rs`
+- `diagnostics_widget.rs`
+
+**From ricecoder-tui to ricecoder-vcs**:
+- `vcs_integration.rs`
+
+**From ricecoder-tui to ricecoder-commands**:
+- `executor.rs`
+- `command_blocks.rs`
+- `command_palette.rs`
+
+**From ricecoder-tui to ricecoder-themes** (new crate):
+- `theme.rs`
+- `theme_loader.rs`
+- `theme_registry.rs`
+- `theme_reset.rs`
+
+**From ricecoder-tui to ricecoder-help**:
+- `help.rs`
+
+**From ricecoder-tui to ricecoder-keybinds**:
+- `keybinds.rs`
+
+### Estimated Effort
+
+- **Files to move**: 15+ files
+- **Lines of code**: 3000+ lines
+- **Dependencies to update**: 20+ crate dependencies
+- **Tests to migrate**: 50+ test functions
+- **Integration points**: 30+ interface changes
+
+## Next Steps
+
+1. Create missing crates (`ricecoder-themes`)
+2. Move modules to appropriate crates
+3. Update Cargo.toml dependencies
+4. Update import statements
+5. Migrate tests
+6. Update documentation
+7. Verify no functionality regression
+
+## Conclusion
+
+The current `ricecoder-tui` crate is a monolithic violation of architectural principles, containing business logic from 9 different domains. The refactoring will restore proper separation of concerns, enable independent testing and development of components, and establish a clean layered architecture.

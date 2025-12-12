@@ -108,4 +108,4 @@ use automation::utils::fs::read_file_safe;  // Creates dependency
 
 ## See Also
 
-**Best Practices**: [Code Reuse Guide](../../best-practices/code-reuse/) | [Architecture Standards](./architecture-standards.md) | [Rust Code Quality](./rust-code-quality.md) | [Agent Architecture](./agent-architecture.md) | [Workspace Governance](./workspace-governance.md)
+**Best Practices**: [Code Reuse Guide](../../learning/best-practices/code-reuse/) | [Architecture Standards](./architecture-standards.md) | [Rust Code Quality](./rust-code-quality.md) | [Agent Architecture](./agent-architecture.md) | [Workspace Governance](./workspace-governance.md)

@@ -251,6 +251,6 @@ The modernization should follow this sequence to minimize conflicts and ensure s
 
 ## Related Context Files
 
-- [style-guides/rust.md](../../../../style-guides/rust.md) - Rust naming conventions and style guidelines
-- [knowledge-base/rust/](../../../../knowledge-base/rust/) - Rust language patterns and best practices
+- [style-guides/rust.md](../../../../learning/style-guides/rust.md) - Rust naming conventions and style guidelines
+- [knowledge-base/rust/](../../../../learning/knowledge-base/rust/) - Rust language patterns and best practices
 - [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md) - Rust code quality standards

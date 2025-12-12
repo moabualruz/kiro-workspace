@@ -20,7 +20,7 @@ Feature F2 tasks for reorganizing the project directory structure to follow Rust
 - [x] 1. Research and Plan Directory Structure
   - Analyze current directory structure and module organization
   - Review Rust best practices from [architecture-patterns/rust/modular-composition.md](../../../../../../architecture-patterns/rust/modular-composition.md)
-  - Review project structure best practices from [best-practices/project-structures/rust-axum.md](../../../../../../best-practices/project-structures/rust-axum.md)
+  - Review project structure best practices from [best-practices/project-structures/rust-axum.md](../../../../../../learning/best-practices/project-structures/rust-axum.md)
   - Document target structure following Rust conventions
   - Identify configuration files that need organization
   - Identify resource files that need organization

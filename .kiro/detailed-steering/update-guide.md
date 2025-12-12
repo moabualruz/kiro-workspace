@@ -51,11 +51,11 @@ Mapping first (create explicit old → new path mapping before changes). Search 
 
 ## See Also
 
-**Best Practices**: [Documentation Update Guide](../../best-practices/documentation/update-guide.md) | [File Reorganization Patterns](../../best-practices/documentation/reorganization.md) | [Cross-Reference Management](../../best-practices/documentation/cross-references.md)
+**Best Practices**: [Documentation Update Guide](../../learning/best-practices/documentation/update-guide.md) | [File Reorganization Patterns](../../learning/best-practices/documentation/reorganization.md) | [Cross-Reference Management](../../learning/best-practices/documentation/cross-references.md)
 
-**Scripts**: [Documentation Update Scripts](../../scripts/documentation-update/) | [Link Update Utilities](../../scripts/link-management/)
+**Scripts**: [Documentation Update Scripts](../../learning/scripts/documentation-update/) | [Link Update Utilities](../../learning/scripts/link-management/)
 
-**Templates**: [Update Log Templates](../../templates/documentation/update-logs/) | [Change Documentation Templates](../../templates/documentation/change-logs/)
+**Templates**: [Update Log Templates](../../learning/templates/documentation/update-logs/) | [Change Documentation Templates](../../learning/templates/documentation/change-logs/)
 
 **Related Standards**: [Validation Guide](./validation-guide.md) | [Operations](./operations.md) | [Workspace Governance](./workspace-governance.md) | [Quality Standards](./quality-standards.md)
 

@@ -112,10 +112,10 @@ class UserServiceTest {
 
 ## See Also
 
-**Language Resources**: [Java Style Guide](../../style-guides/java.md) | [Java Knowledge Base](../../knowledge-base/java/) | [Java Boilerplates](../../boilerplates/java-*)
+**Language Resources**: [Java Style Guide](../../learning/style-guides/java.md) | [Java Knowledge Base](../../learning/knowledge-base/java/) | [Java Boilerplates](../../learning/boilerplates/java-*)
 
-**Best Practices**: [Java Patterns](../../best-practices/java/) | [Spring Boot Patterns](../../best-practices/java/spring-boot-patterns.md) | [Enterprise Patterns](../../best-practices/java/enterprise-patterns.md)
+**Best Practices**: [Java Patterns](../../learning/best-practices/java/) | [Spring Boot Patterns](../../learning/best-practices/java/spring-boot-patterns.md) | [Enterprise Patterns](../../learning/best-practices/java/enterprise-patterns.md)
 
-**Checklists**: [Java Code Review](../../checklists/java-code-review.md) | [Spring Boot Deployment](../../checklists/java-deployment.md)
+**Checklists**: [Java Code Review](../../learning/checklists/java-code-review.md) | [Spring Boot Deployment](../../learning/checklists/java-deployment.md)
 
 **Related Standards**: [Language Steering](./language-steering.md) | [Quality Standards](./quality-standards.md) | [Security Compliance](./security-compliance.md) | [Architecture Standards](./architecture-standards.md)

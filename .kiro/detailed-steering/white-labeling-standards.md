@@ -52,12 +52,12 @@ Design tokens as source of truth (JSON/YAML, never hardcode branding). Runtime c
 
 ## See Also
 
-**Best Practices**: [White-Labeling Guide](../../best-practices/white-labeling/) | [Multi-Tenant Architecture](../../best-practices/architecture/multi-tenant-patterns.md) | [Design Token Management](../../best-practices/white-labeling/design-tokens.md) | [Theme System Architecture](../../best-practices/white-labeling/theme-systems.md)
+**Best Practices**: [White-Labeling Guide](../../learning/best-practices/white-labeling/) | [Multi-Tenant Architecture](../../learning/best-practices/architecture/multi-tenant-patterns.md) | [Design Token Management](../../learning/best-practices/white-labeling/design-tokens.md) | [Theme System Architecture](../../learning/best-practices/white-labeling/theme-systems.md)
 
-**Knowledge Base**: [Multi-Tenant Security](../../knowledge-base/architecture/multi-tenant-security.md) | [Branding Consistency](../../knowledge-base/patterns/branding-consistency.md) | [Performance Optimization](../../knowledge-base/performance/multi-tenant-optimization.md)
+**Knowledge Base**: [Multi-Tenant Security](../../learning/knowledge-base/architecture/multi-tenant-security.md) | [Branding Consistency](../../learning/knowledge-base/patterns/branding-consistency.md) | [Performance Optimization](../../learning/knowledge-base/performance/multi-tenant-optimization.md)
 
-**Templates**: [Multi-Tenant Templates](../../templates/application/multi-tenant/) | [Theme Configuration Templates](../../templates/application/theme-config/)
+**Templates**: [Multi-Tenant Templates](../../learning/templates/application/multi-tenant/) | [Theme Configuration Templates](../../learning/templates/application/theme-config/)
 
-**Checklists**: [Multi-Tenant Security](../../checklists/security-review.md) | [White-Label Deployment](../../checklists/deployment-preparation.md)
+**Checklists**: [Multi-Tenant Security](../../learning/checklists/security-review.md) | [White-Label Deployment](../../learning/checklists/deployment-preparation.md)
 
 **Related Standards**: [Architecture Standards](./architecture-standards.md) | [Security Compliance](./security-compliance.md) | [Quality Standards](./quality-standards.md) | [Operations](./operations.md)

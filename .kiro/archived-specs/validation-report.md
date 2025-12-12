@@ -41,17 +41,17 @@
 | .kiro\steering\VALIDATION-GUIDE.md | 479 | Guide | ../../../old/path.md | File not found |
 | .kiro\steering\VALIDATION-GUIDE.md | 500 | Old Guide | ../../old-steering/deprecated.md | File not found |
 | .kiro\steering\VALIDATION-GUIDE.md | 527 | Related Document | ./file-b.md | File not found |
-| .kiro\steering\VALIDATION-GUIDE.md | 545 | Old Pattern | ../../best-practices/old-pattern.md | File not found |
+| .kiro\steering\VALIDATION-GUIDE.md | 545 | Old Pattern | ../../learning/best-practices/old-pattern.md | File not found |
 | .kiro\steering\VALIDATION-GUIDE.md | 562 | Guide | ../../guide.md | File not found |
 | .kiro\steering\VALIDATION-GUIDE.md | 640 | .*\ | .* | File not found |
-| .kiro\steering\language-steering.md | 276 | knowledge-base/dart/ | ../../knowledge-base/dart/ | File not found |
+| .kiro\steering\language-steering.md | 276 | knowledge-base/dart/ | ../../learning/knowledge-base/dart/ | File not found |
 | .kiro\steering\observability.md | 509 | logging-and-observability/rust/structured-logging.md | ../../logging-and-observability/rust/structured-logging.md | File not found |
 | .kiro\steering\observability.md | 532 | logging-and-observability/rust/metrics-collection.md | ../../logging-and-observability/rust/metrics-collection.md | File not found |
 | .kiro\steering\observability.md | 556 | logging-and-observability/rust/tracing.md | ../../logging-and-observability/rust/tracing.md | File not found |
 | .kiro\steering\observability.md | 582 | logging-and-observability/rust/cli-logging.md | ../../logging-and-observability/rust/cli-logging.md | File not found |
 | .kiro\steering\observability.md | 613 | logging-and-observability/rust/debugging-workflows.md | ../../logging-and-observability/rust/debugging-workflows.md | File not found |
 | .kiro\steering\observability.md | 637 | logging-and-observability/rust/profiling.md | ../../logging-and-observability/rust/profiling.md | File not found |
-| .kiro\steering\observability.md | 685 | knowledge-base/dart/ | ../../knowledge-base/dart/ | File not found |
+| .kiro\steering\observability.md | 685 | knowledge-base/dart/ | ../../learning/knowledge-base/dart/ | File not found |
 | .kiro\steering\observability.md | 688 | .kiro/specs/enterprise-workspace-enhancement/requirements.md | .kiro/specs/enterprise-workspace-enhancement/requirements.md | File not found |
 | .kiro\steering\observability.md | 689 | .kiro/specs/rust-cli-guide/requirements.md | .kiro/specs/rust-cli-guide/requirements.md | File not found |
 | .kiro\steering\quality-standards.md | 28 | .kiro/test-quarantine-registry.yaml | .kiro/test-quarantine-registry.yaml | File not found |
@@ -66,41 +66,41 @@
 | .kiro\steering\rust-code-quality.md | 304 | style-guides/rust.md | ../style-guides/rust.md | File not found |
 | .kiro\steering\rust-code-quality.md | 305 | best-practices/rust/ | ../best-practices/rust/ | File not found |
 | .kiro\steering\rust-module-organization.md | 498 | automation/REEXPORT_STRATEGY.md | ../automation/REEXPORT_STRATEGY.md | File not found |
-| .kiro\steering\templates-boilerplates.md | 42 | Express | ../../boilerplates/typescript-express/ | File not found |
+| .kiro\steering\templates-boilerplates.md | 42 | Express | ../../learning/boilerplates/typescript-express/ | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 38 | Architecture Standards | .kiro/steering/architecture-standards.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 39 | REST API Best Practices | ./api-design/rest-api-design.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 40 | GraphQL Best Practices | ./api-design/graphql-design.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 44 | OpenAPI Specification | ../../templates/api-design/openapi.yaml | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 45 | GraphQL Schema | ../../templates/api-design/graphql-schema.graphql | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 44 | OpenAPI Specification | ../../learning/templates/api-design/openapi.yaml | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 45 | GraphQL Schema | ../../learning/templates/api-design/graphql-schema.graphql | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 64 | Architecture Standards | .kiro/steering/architecture-standards.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 71 | DDD Implementation | ../../knowledge-base/architecture/ddd-implementation-guide.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 72 | Microservices Architecture | ../../knowledge-base/architecture/microservices/ | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 73 | Event Sourcing | ../../knowledge-base/architecture/event-sourcing/ | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 76 | Domain Entity | ../../templates/domain/entity/ | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 77 | Repository | ../../templates/domain/repository/ | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 78 | Use Case | ../../templates/application/use-case/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 71 | DDD Implementation | ../../learning/knowledge-base/architecture/ddd-implementation-guide.md | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 72 | Microservices Architecture | ../../learning/knowledge-base/architecture/microservices/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 73 | Event Sourcing | ../../learning/knowledge-base/architecture/event-sourcing/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 76 | Domain Entity | ../../learning/templates/domain/entity/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 77 | Repository | ../../learning/templates/domain/repository/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 78 | Use Case | ../../learning/templates/application/use-case/ | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 97 | Quality Standards | .kiro/steering/quality-standards.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 98 | Testing Checklists | ../../checklists/ | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 101 | Testing Strategies | ../../knowledge-base/testing/ | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 102 | Rust Testing | ../../knowledge-base/rust/testing/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 98 | Testing Checklists | ../../learning/checklists/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 101 | Testing Strategies | ../../learning/knowledge-base/testing/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 102 | Rust Testing | ../../learning/knowledge-base/rust/testing/ | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 122 | Security and Compliance | .kiro/steering/security-compliance.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 125 | HIPAA Compliance | ../../checklists/hipaa-compliance.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 128 | HIPAA Access Control | ../../templates/application/hipaa-access-control/ | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 129 | HIPAA Audit Logger | ../../templates/infrastructure/hipaa-audit-logger/ | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 130 | Security Headers | ../../templates/infrastructure/security/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 125 | HIPAA Compliance | ../../learning/checklists/hipaa-compliance.md | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 128 | HIPAA Access Control | ../../learning/templates/application/hipaa-access-control/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 129 | HIPAA Audit Logger | ../../learning/templates/infrastructure/hipaa-audit-logger/ | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 130 | Security Headers | ../../learning/templates/infrastructure/security/ | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 136 | best-practices/observability/comprehensive-guide.md | ./observability/comprehensive-guide.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 149 | Observability | .kiro/steering/observability.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 151 | Loki Logging | ../../knowledge-base/observability/loki-logging.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 152 | Prometheus Metrics | ../../knowledge-base/observability/prometheus-metrics.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 153 | Tempo Tracing | ../../knowledge-base/observability/tempo-tracing.md | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 151 | Loki Logging | ../../learning/knowledge-base/observability/loki-logging.md | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 152 | Prometheus Metrics | ../../learning/knowledge-base/observability/prometheus-metrics.md | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 153 | Tempo Tracing | ../../learning/knowledge-base/observability/tempo-tracing.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 159 | best-practices/code-quality/comprehensive-guide.md | ./code-quality/comprehensive-guide.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 171 | Quality Standards | .kiro/steering/quality-standards.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 177 | best-practices/white-labeling/comprehensive-guide.md | ./white-labeling/comprehensive-guide.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 189 | White-Labeling Standards | .kiro/steering/white-labeling-standards.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 198 | best-practices/databases/comprehensive-guide.md | ./databases/comprehensive-guide.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 216 | best-practices/event-driven/comprehensive-guide.md | ./event-driven/comprehensive-guide.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 228 | Event-Driven Patterns | ../../knowledge-base/patterns/event-driven-patterns.md | File not found |
-| best-practices\TOPIC_GUIDES_INDEX.md | 229 | CQRS Patterns | ../../knowledge-base/patterns/cqrs-patterns.md | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 228 | Event-Driven Patterns | ../../learning/knowledge-base/patterns/event-driven-patterns.md | File not found |
+| best-practices\TOPIC_GUIDES_INDEX.md | 229 | CQRS Patterns | ../../learning/knowledge-base/patterns/cqrs-patterns.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 242 | Observability | ./observability/comprehensive-guide.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 247 | White-Labeling | ./white-labeling/comprehensive-guide.md | File not found |
 | best-practices\TOPIC_GUIDES_INDEX.md | 251 | Observability | ./observability/comprehensive-guide.md | File not found |
@@ -109,8 +109,8 @@
 | best-practices\api-design\comprehensive-guide.md | 466 | Architecture Standards | .kiro/steering/architecture-standards.md | File not found |
 | best-practices\api-design\comprehensive-guide.md | 469 | REST API Design | ./rest-api-design.md | File not found |
 | best-practices\api-design\comprehensive-guide.md | 470 | GraphQL Design | ./graphql-design.md | File not found |
-| best-practices\api-design\comprehensive-guide.md | 475 | OpenAPI Template | ../../templates/api-design/openapi.yaml | File not found |
-| best-practices\api-design\comprehensive-guide.md | 476 | GraphQL Schema Template | ../../templates/api-design/graphql-schema.graphql | File not found |
+| best-practices\api-design\comprehensive-guide.md | 475 | OpenAPI Template | ../../learning/templates/api-design/openapi.yaml | File not found |
+| best-practices\api-design\comprehensive-guide.md | 476 | GraphQL Schema Template | ../../learning/templates/api-design/graphql-schema.graphql | File not found |
 | best-practices\api-design\deprecation-templates\blog-post-deprecation.md | 1 | api-support@example.com | mailto:api-support@example.com | File not found |
 | best-practices\api-design\deprecation-templates\blog-post-deprecation.md | 1 | api-support@example.com | mailto:api-support@example.com | File not found |
 | best-practices\api-design\deprecation-templates\blog-post-deprecation.md | 1 | api-support@example.com | mailto:api-support@example.com | File not found |
@@ -144,33 +144,33 @@
 | best-practices\observability\comprehensive-observability-framework.md | 633 | architecture-standards.md | .kiro/steering/architecture-standards.md | File not found |
 | best-practices\observability\comprehensive-observability-framework.md | 636 | enterprise-workspace-enhancement | .kiro/specs/enterprise-workspace-enhancement/requirements.md | File not found |
 | best-practices\observability\comprehensive-observability-framework.md | 637 | rust-cli-guide | .kiro/specs/rust-cli-guide/requirements.md | File not found |
-| best-practices\project-structures\rust\README.md | 95 | best-practices/rust/modular-design.md | ../../best-practices/rust/modular-design.md | File not found |
+| best-practices\project-structures\rust\README.md | 95 | best-practices/rust/modular-design.md | ../../learning/best-practices/rust/modular-design.md | File not found |
 | best-practices\project-structures\rust\README.md | 96 | architecture-patterns/rust/modular-composition.md | ../../architecture-patterns/rust/modular-composition.md | File not found |
-| best-practices\project-structures\rust\README.md | 98 | style-guides/rust.md | ../../style-guides/rust.md | File not found |
-| best-practices\project-structures\rust\cli-project-layout.md | 623 | best-practices/rust/cli-design.md | ../../best-practices/rust/cli-design.md | File not found |
-| best-practices\project-structures\rust\cli-project-layout.md | 624 | best-practices/rust/cli-argument-parsing.md | ../../best-practices/rust/cli-argument-parsing.md | File not found |
-| best-practices\project-structures\rust\cli-project-layout.md | 625 | best-practices/rust/cli-output-formatting.md | ../../best-practices/rust/cli-output-formatting.md | File not found |
-| best-practices\project-structures\rust\cli-project-layout.md | 626 | best-practices/rust/cli-error-messages.md | ../../best-practices/rust/cli-error-messages.md | File not found |
-| best-practices\project-structures\rust\feature-flags.md | 512 | best-practices/rust/modular-design.md | ../../best-practices/rust/modular-design.md | File not found |
-| best-practices\project-structures\rust\feature-flags.md | 513 | operations/rust/build-configuration.md | ../../operations/rust/build-configuration.md | File not found |
-| best-practices\project-structures\rust\internal-vs-external.md | 576 | best-practices/rust/modular-design.md | ../../best-practices/rust/modular-design.md | File not found |
-| best-practices\project-structures\rust\internal-vs-external.md | 577 | style-guides/rust.md | ../../style-guides/rust.md | File not found |
+| best-practices\project-structures\rust\README.md | 98 | style-guides/rust.md | ../../learning/style-guides/rust.md | File not found |
+| best-practices\project-structures\rust\cli-project-layout.md | 623 | best-practices/rust/cli-design.md | ../../learning/best-practices/rust/cli-design.md | File not found |
+| best-practices\project-structures\rust\cli-project-layout.md | 624 | best-practices/rust/cli-argument-parsing.md | ../../learning/best-practices/rust/cli-argument-parsing.md | File not found |
+| best-practices\project-structures\rust\cli-project-layout.md | 625 | best-practices/rust/cli-output-formatting.md | ../../learning/best-practices/rust/cli-output-formatting.md | File not found |
+| best-practices\project-structures\rust\cli-project-layout.md | 626 | best-practices/rust/cli-error-messages.md | ../../learning/best-practices/rust/cli-error-messages.md | File not found |
+| best-practices\project-structures\rust\feature-flags.md | 512 | best-practices/rust/modular-design.md | ../../learning/best-practices/rust/modular-design.md | File not found |
+| best-practices\project-structures\rust\feature-flags.md | 513 | operations/rust/build-configuration.md | ../../learning/operations/rust/build-configuration.md | File not found |
+| best-practices\project-structures\rust\internal-vs-external.md | 576 | best-practices/rust/modular-design.md | ../../learning/best-practices/rust/modular-design.md | File not found |
+| best-practices\project-structures\rust\internal-vs-external.md | 577 | style-guides/rust.md | ../../learning/style-guides/rust.md | File not found |
 | best-practices\project-structures\rust\internal-vs-external.md | 578 | architecture-patterns/rust/modular-composition.md | ../../architecture-patterns/rust/modular-composition.md | File not found |
-| best-practices\project-structures\rust\large-project-layout.md | 484 | best-practices/rust/modular-design.md | ../../best-practices/rust/modular-design.md | File not found |
+| best-practices\project-structures\rust\large-project-layout.md | 484 | best-practices/rust/modular-design.md | ../../learning/best-practices/rust/modular-design.md | File not found |
 | best-practices\project-structures\rust\large-project-layout.md | 485 | architecture-patterns/rust/modular-composition.md | ../../architecture-patterns/rust/modular-composition.md | File not found |
-| best-practices\project-structures\rust\monorepo-layout.md | 566 | best-practices/rust/modular-design.md | ../../best-practices/rust/modular-design.md | File not found |
+| best-practices\project-structures\rust\monorepo-layout.md | 566 | best-practices/rust/modular-design.md | ../../learning/best-practices/rust/modular-design.md | File not found |
 | best-practices\project-structures\rust\monorepo-layout.md | 567 | architecture-patterns/rust/modular-composition.md | ../../architecture-patterns/rust/modular-composition.md | File not found |
-| best-practices\project-structures\rust\monorepo-layout.md | 569 | operations/rust/build-configuration.md | ../../operations/rust/build-configuration.md | File not found |
-| best-practices\project-structures\rust\small-project-layout.md | 349 | best-practices/rust/modular-design.md | ../../best-practices/rust/modular-design.md | File not found |
-| best-practices\project-structures\rust\small-project-layout.md | 351 | style-guides/rust.md | ../../style-guides/rust.md | File not found |
-| best-practices\project-structures\rust\test-organization.md | 537 | best-practices/rust/modular-design.md | ../../best-practices/rust/modular-design.md | File not found |
+| best-practices\project-structures\rust\monorepo-layout.md | 569 | operations/rust/build-configuration.md | ../../learning/operations/rust/build-configuration.md | File not found |
+| best-practices\project-structures\rust\small-project-layout.md | 349 | best-practices/rust/modular-design.md | ../../learning/best-practices/rust/modular-design.md | File not found |
+| best-practices\project-structures\rust\small-project-layout.md | 351 | style-guides/rust.md | ../../learning/style-guides/rust.md | File not found |
+| best-practices\project-structures\rust\test-organization.md | 537 | best-practices/rust/modular-design.md | ../../learning/best-practices/rust/modular-design.md | File not found |
 | best-practices\rust\trait-based-design.md | 548 | Architecture Patterns | ../architecture-patterns/rust/trait-based-polymorphism.md | File not found |
 | best-practices\security\comprehensive-guide.md | 453 | Security and Compliance | .kiro/steering/security-compliance.md | File not found |
 | best-practices\security\comprehensive-guide.md | 458 | Input Validation | ./input-validation.md | File not found |
 | best-practices\security\encryption-standard.md | 104 | Data Protection | ./data-protection-standard.md | File not found |
 | best-practices\testing\comprehensive-guide.md | 417 | Quality Standards | .kiro/steering/quality-standards.md | File not found |
 | best-practices\testing\comprehensive-guide.md | 422 | Contract Testing | ./contract-testing.md | File not found |
-| best-practices\testing\comprehensive-guide.md | 430 | Rust Testing | ../../knowledge-base/rust/testing/ | File not found |
+| best-practices\testing\comprehensive-guide.md | 430 | Rust Testing | ../../learning/knowledge-base/rust/testing/ | File not found |
 | best-practices\testing\comprehensive-testing-framework.md | 542 | quality-standards.md | .kiro/steering/quality-standards.md | File not found |
 | best-practices\testing\comprehensive-testing-framework.md | 545 | automation-refactor/F1 | .kiro/specs/automation-refactor/milestones/m1-restructuring/features/f1-test-extraction/tasks.md | File not found |
 | best-practices\testing\comprehensive-testing-framework.md | 546 | regression-testing-system | .kiro/specs/regression-testing-system/requirements.md | File not found |
@@ -184,20 +184,20 @@
 | best-practices\testing\test-frameworks\README.md | 312 | .kiro/steering/quality-standards.md | ../../steering/quality-standards.md | File not found |
 | best-practices\testing\test-frameworks\README.md | 313 | .kiro/steering/quality-standards.md | ../../steering/quality-standards.md | File not found |
 | best-practices\testing\testing-strategy.md | 1105 | testing/rust/ | ../../testing/rust/ | File not found |
-| checklists\rust-cli-checklist.md | 377 | best-practices/rust/cli-design.md | ../../best-practices/rust/cli-design.md | File not found |
-| checklists\rust-cli-checklist.md | 378 | best-practices/rust/cli-argument-parsing.md | ../../best-practices/rust/cli-argument-parsing.md | File not found |
-| checklists\rust-cli-checklist.md | 379 | best-practices/rust/cli-output-formatting.md | ../../best-practices/rust/cli-output-formatting.md | File not found |
-| checklists\rust-cli-checklist.md | 380 | best-practices/rust/cli-error-messages.md | ../../best-practices/rust/cli-error-messages.md | File not found |
-| checklists\rust-cli-checklist.md | 381 | best-practices/rust/cli-interactive.md | ../../best-practices/rust/cli-interactive.md | File not found |
-| checklists\rust-cli-checklist.md | 382 | best-practices/rust/cli-configuration.md | ../../best-practices/rust/cli-configuration.md | File not found |
-| checklists\rust-performance-checklist.md | 310 | best-practices/rust/performance-optimization.md | ../../best-practices/rust/performance-optimization.md | File not found |
-| checklists\rust-pre-publish-checklist.md | 330 | operations/rust/README.md | ../../operations/rust/README.md | File not found |
-| checklists\rust-release-checklist.md | 219 | best-practices/rust/README.md | ../../best-practices/rust/README.md | File not found |
-| checklists\rust-release-checklist.md | 220 | operations/rust/release-automation.md | ../../operations/rust/release-automation.md | File not found |
-| checklists\rust-release-checklist.md | 221 | operations/rust/versioning-strategies.md | ../../operations/rust/versioning-strategies.md | File not found |
-| checklists\rust-security-checklist.md | 282 | best-practices/rust/security.md | ../../best-practices/rust/security.md | File not found |
+| checklists\rust-cli-checklist.md | 377 | best-practices/rust/cli-design.md | ../../learning/best-practices/rust/cli-design.md | File not found |
+| checklists\rust-cli-checklist.md | 378 | best-practices/rust/cli-argument-parsing.md | ../../learning/best-practices/rust/cli-argument-parsing.md | File not found |
+| checklists\rust-cli-checklist.md | 379 | best-practices/rust/cli-output-formatting.md | ../../learning/best-practices/rust/cli-output-formatting.md | File not found |
+| checklists\rust-cli-checklist.md | 380 | best-practices/rust/cli-error-messages.md | ../../learning/best-practices/rust/cli-error-messages.md | File not found |
+| checklists\rust-cli-checklist.md | 381 | best-practices/rust/cli-interactive.md | ../../learning/best-practices/rust/cli-interactive.md | File not found |
+| checklists\rust-cli-checklist.md | 382 | best-practices/rust/cli-configuration.md | ../../learning/best-practices/rust/cli-configuration.md | File not found |
+| checklists\rust-performance-checklist.md | 310 | best-practices/rust/performance-optimization.md | ../../learning/best-practices/rust/performance-optimization.md | File not found |
+| checklists\rust-pre-publish-checklist.md | 330 | operations/rust/README.md | ../../learning/operations/rust/README.md | File not found |
+| checklists\rust-release-checklist.md | 219 | best-practices/rust/README.md | ../../learning/best-practices/rust/README.md | File not found |
+| checklists\rust-release-checklist.md | 220 | operations/rust/release-automation.md | ../../learning/operations/rust/release-automation.md | File not found |
+| checklists\rust-release-checklist.md | 221 | operations/rust/versioning-strategies.md | ../../learning/operations/rust/versioning-strategies.md | File not found |
+| checklists\rust-security-checklist.md | 282 | best-practices/rust/security.md | ../../learning/best-practices/rust/security.md | File not found |
 | checklists\rust-security-checklist.md | 283 | .kiro/steering/security-compliance.md | ../../.kiro/steering/security-compliance.md | File not found |
-| checklists\rust-static-analysis-checklist.md | 303 | best-practices/rust/README.md | ../../best-practices/rust/README.md | File not found |
+| checklists\rust-static-analysis-checklist.md | 303 | best-practices/rust/README.md | ../../learning/best-practices/rust/README.md | File not found |
 | knowledge-base\LANGUAGE_GUIDES_INDEX.md | 41 | Language Steering Guide | ../../.kiro/steering/language-steering.md | File not found |
 | knowledge-base\LANGUAGE_GUIDES_INDEX.md | 42 | Rust Code Quality | ../../.kiro/steering/rust-code-quality.md | File not found |
 | knowledge-base\LANGUAGE_GUIDES_INDEX.md | 43 | Rust Module Organization | ../../.kiro/steering/rust-module-organization.md | File not found |
@@ -215,31 +215,31 @@
 | knowledge-base\architecture\event-driven-architecture.md | 173 | Microservices Architecture | ./microservices-architecture.md | File not found |
 | knowledge-base\architecture\multi-tenancy-comprehensive.md | 868 | enterprise-workspace-enhancement | .kiro/specs/enterprise-workspace-enhancement/requirements.md | File not found |
 | knowledge-base\architecture\multi-tenancy-comprehensive.md | 869 | workspace-automation-workflows | .kiro/specs/workspace-automation-workflows/requirements.md | File not found |
-| knowledge-base\architecture\rust\README.md | 218 | best-practices/rust/ | ../../best-practices/rust/ | File not found |
-| knowledge-base\architecture\rust\README.md | 219 | knowledge-base/rust/ | ../../knowledge-base/rust/ | File not found |
+| knowledge-base\architecture\rust\README.md | 218 | best-practices/rust/ | ../../learning/best-practices/rust/ | File not found |
+| knowledge-base\architecture\rust\README.md | 219 | knowledge-base/rust/ | ../../learning/knowledge-base/rust/ | File not found |
 | knowledge-base\architecture\rust\README.md | 220 | testing/rust/ | ../../testing/rust/ | File not found |
 | knowledge-base\architecture\rust\README.md | 221 | .kiro/steering/architecture-standards.md | ../../.kiro/steering/architecture-standards.md | File not found |
 | knowledge-base\architecture\rust\cli-architecture-patterns.md | 544 | CLI Argument Parsing | ../best-practices/cli-argument-parsing.md | File not found |
 | knowledge-base\architecture\rust\cli-architecture-patterns.md | 545 | CLI Output Formatting | ../best-practices/cli-output-formatting.md | File not found |
 | knowledge-base\architecture\rust\cli-architecture-patterns.md | 546 | CLI Error Messages | ../best-practices/cli-error-messages.md | File not found |
 | knowledge-base\architecture\rust\cli-architecture-patterns.md | 547 | CLI Configuration | ../best-practices/cli-configuration.md | File not found |
-| knowledge-base\architecture\rust\ecs-patterns.md | 640 | Data-Oriented Design | ../../knowledge-base/rust/memory-model/ | File not found |
-| knowledge-base\architecture\rust\ecs-patterns.md | 641 | Performance Optimization | ../../best-practices/rust/performance-optimization.md | File not found |
-| knowledge-base\architecture\rust\event-driven-architecture.md | 638 | Async/Await and Concurrency | ../../best-practices/rust/async-concurrency.md | File not found |
-| knowledge-base\architecture\rust\event-driven-architecture.md | 639 | Async Rust Knowledge Base | ../../knowledge-base/rust/async-rust/ | File not found |
+| knowledge-base\architecture\rust\ecs-patterns.md | 640 | Data-Oriented Design | ../../learning/knowledge-base/rust/memory-model/ | File not found |
+| knowledge-base\architecture\rust\ecs-patterns.md | 641 | Performance Optimization | ../../learning/best-practices/rust/performance-optimization.md | File not found |
+| knowledge-base\architecture\rust\event-driven-architecture.md | 638 | Async/Await and Concurrency | ../../learning/best-practices/rust/async-concurrency.md | File not found |
+| knowledge-base\architecture\rust\event-driven-architecture.md | 639 | Async Rust Knowledge Base | ../../learning/knowledge-base/rust/async-rust/ | File not found |
 | knowledge-base\architecture\rust\microservice-patterns.md | 555 | Async Concurrency | ../best-practices/async-concurrency.md | File not found |
-| knowledge-base\architecture\rust\plugin-architecture.md | 666 | Unsafe Rust Knowledge Base | ../../knowledge-base/rust/unsafe-rust/ | File not found |
-| knowledge-base\architecture\rust\plugin-architecture.md | 667 | FFI and Bindings | ../../knowledge-base/rust/unsafe-rust/ffi-and-bindings.md | File not found |
+| knowledge-base\architecture\rust\plugin-architecture.md | 666 | Unsafe Rust Knowledge Base | ../../learning/knowledge-base/rust/unsafe-rust/ | File not found |
+| knowledge-base\architecture\rust\plugin-architecture.md | 667 | FFI and Bindings | ../../learning/knowledge-base/rust/unsafe-rust/ffi-and-bindings.md | File not found |
 | knowledge-base\architecture\rust\state-machines.md | 517 | Async Concurrency | ../best-practices/async-concurrency.md | File not found |
-| knowledge-base\architecture\rust\trait-based-polymorphism.md | 472 | Trait-Based Design Best Practices | ../../best-practices/rust/trait-based-design.md | File not found |
-| knowledge-base\architecture\rust\trait-based-polymorphism.md | 473 | Generics and Traits | ../../best-practices/rust/generics-and-traits.md | File not found |
-| knowledge-base\architecture\rust\trait-based-polymorphism.md | 474 | Trait System Knowledge Base | ../../knowledge-base/rust/traits/trait-system.md | File not found |
-| knowledge-base\architecture\rust\trait-based-polymorphism.md | 475 | Trait Objects Knowledge Base | ../../knowledge-base/rust/traits/trait-objects.md | File not found |
+| knowledge-base\architecture\rust\trait-based-polymorphism.md | 472 | Trait-Based Design Best Practices | ../../learning/best-practices/rust/trait-based-design.md | File not found |
+| knowledge-base\architecture\rust\trait-based-polymorphism.md | 473 | Generics and Traits | ../../learning/best-practices/rust/generics-and-traits.md | File not found |
+| knowledge-base\architecture\rust\trait-based-polymorphism.md | 474 | Trait System Knowledge Base | ../../learning/knowledge-base/rust/traits/trait-system.md | File not found |
+| knowledge-base\architecture\rust\trait-based-polymorphism.md | 475 | Trait Objects Knowledge Base | ../../learning/knowledge-base/rust/traits/trait-objects.md | File not found |
 | knowledge-base\observability\rust\README.md | 189 | Specification Process | ../../.kiro/steering/specification-process.md | File not found |
 | knowledge-base\observability\rust\README.md | 190 | Quality Standards | ../../.kiro/steering/quality-standards.md | File not found |
 | knowledge-base\observability\rust\README.md | 191 | Security & Compliance | ../../.kiro/steering/security-compliance.md | File not found |
 | knowledge-base\observability\rust\README.md | 192 | Observability Steering | ../../.kiro/steering/observability.md | File not found |
-| knowledge-base\observability\rust\cli-logging.md | 527 | CLI Design | ../../best-practices/rust/cli-design.md | File not found |
+| knowledge-base\observability\rust\cli-logging.md | 527 | CLI Design | ../../learning/best-practices/rust/cli-design.md | File not found |
 | knowledge-base\real-time-communication\protocol-comparison.md | 474 | Protocol Selection Guide | ./protocol-selection-guide.md | File not found |
 | knowledge-base\rust\INDEX.md | 10 | CLI Design Best Practices | ../best-practices/rust/cli-design.md | File not found |
 | knowledge-base\rust\INDEX.md | 11 | CLI Argument Parsing | ../best-practices/rust/cli-argument-parsing.md | File not found |
@@ -465,20 +465,20 @@
 | knowledge-base\rust\INDEX.md | 340 | CI/CD Pipelines | ../operations/rust/ci-cd-pipelines.md | File not found |
 | knowledge-base\rust\INDEX.md | 340 | Release Automation | ../operations/rust/release-automation.md | File not found |
 | knowledge-base\rust\INDEX.md | 340 | Release Checklist | ../checklists/rust-release-checklist.md | File not found |
-| knowledge-base\rust\async-rust\async-patterns.md | 457 | Async/Await Best Practices | ../../best-practices/rust/async-concurrency.md | File not found |
-| knowledge-base\rust\async-rust\concurrency-primitives.md | 488 | Async/Await Best Practices | ../../best-practices/rust/async-concurrency.md | File not found |
-| knowledge-base\rust\async-rust\executors-and-runtimes.md | 391 | Async/Await Best Practices | ../../best-practices/rust/async-concurrency.md | File not found |
-| knowledge-base\rust\async-rust\futures-and-async.md | 296 | Async/Await Best Practices | ../../best-practices/rust/async-concurrency.md | File not found |
+| knowledge-base\rust\async-rust\async-patterns.md | 457 | Async/Await Best Practices | ../../learning/best-practices/rust/async-concurrency.md | File not found |
+| knowledge-base\rust\async-rust\concurrency-primitives.md | 488 | Async/Await Best Practices | ../../learning/best-practices/rust/async-concurrency.md | File not found |
+| knowledge-base\rust\async-rust\executors-and-runtimes.md | 391 | Async/Await Best Practices | ../../learning/best-practices/rust/async-concurrency.md | File not found |
+| knowledge-base\rust\async-rust\futures-and-async.md | 296 | Async/Await Best Practices | ../../learning/best-practices/rust/async-concurrency.md | File not found |
 | knowledge-base\rust\comprehensive-guide.md | 638 | Rust Troubleshooting | ./troubleshooting/ | File not found |
-| knowledge-base\rust\inheritance-patterns\mixin-patterns.md | 350 | Trait-Based Design Best Practices | ../../best-practices/rust/trait-based-design.md | File not found |
-| knowledge-base\rust\inheritance-patterns\trait-composition.md | 377 | Trait-Based Design Best Practices | ../../best-practices/rust/trait-based-design.md | File not found |
-| knowledge-base\rust\memory-model\borrowing-rules.md | 332 | Ownership and Borrowing Best Practices | ../../best-practices/rust/ownership-and-borrowing.md | File not found |
-| knowledge-base\rust\memory-model\drop-and-cleanup.md | 385 | Ownership and Borrowing Best Practices | ../../best-practices/rust/ownership-and-borrowing.md | File not found |
-| knowledge-base\rust\memory-model\lifetime-system.md | 357 | Lifetimes Best Practices | ../../best-practices/rust/lifetimes.md | File not found |
-| knowledge-base\rust\memory-model\ownership-system.md | 336 | Ownership and Borrowing Best Practices | ../../best-practices/rust/ownership-and-borrowing.md | File not found |
-| knowledge-base\rust\oop-vs-traits\oop-patterns-in-rust.md | 384 | Trait-Based Design Best Practices | ../../best-practices/rust/trait-based-design.md | File not found |
-| knowledge-base\rust\oop-vs-traits\trait-based-polymorphism.md | 376 | Trait-Based Design Best Practices | ../../best-practices/rust/trait-based-design.md | File not found |
-| knowledge-base\rust\oop-vs-traits\when-to-use-each.md | 341 | Trait-Based Design Best Practices | ../../best-practices/rust/trait-based-design.md | File not found |
+| knowledge-base\rust\inheritance-patterns\mixin-patterns.md | 350 | Trait-Based Design Best Practices | ../../learning/best-practices/rust/trait-based-design.md | File not found |
+| knowledge-base\rust\inheritance-patterns\trait-composition.md | 377 | Trait-Based Design Best Practices | ../../learning/best-practices/rust/trait-based-design.md | File not found |
+| knowledge-base\rust\memory-model\borrowing-rules.md | 332 | Ownership and Borrowing Best Practices | ../../learning/best-practices/rust/ownership-and-borrowing.md | File not found |
+| knowledge-base\rust\memory-model\drop-and-cleanup.md | 385 | Ownership and Borrowing Best Practices | ../../learning/best-practices/rust/ownership-and-borrowing.md | File not found |
+| knowledge-base\rust\memory-model\lifetime-system.md | 357 | Lifetimes Best Practices | ../../learning/best-practices/rust/lifetimes.md | File not found |
+| knowledge-base\rust\memory-model\ownership-system.md | 336 | Ownership and Borrowing Best Practices | ../../learning/best-practices/rust/ownership-and-borrowing.md | File not found |
+| knowledge-base\rust\oop-vs-traits\oop-patterns-in-rust.md | 384 | Trait-Based Design Best Practices | ../../learning/best-practices/rust/trait-based-design.md | File not found |
+| knowledge-base\rust\oop-vs-traits\trait-based-polymorphism.md | 376 | Trait-Based Design Best Practices | ../../learning/best-practices/rust/trait-based-design.md | File not found |
+| knowledge-base\rust\oop-vs-traits\when-to-use-each.md | 341 | Trait-Based Design Best Practices | ../../learning/best-practices/rust/trait-based-design.md | File not found |
 | knowledge-base\rust\pattern-matching\exhaustiveness-checking.md | 353 | Pattern Matching Best Practices | ../best-practices/pattern-matching.md | File not found |
 | knowledge-base\rust\pattern-matching\guards-and-conditions.md | 303 | Pattern Matching Best Practices | ../best-practices/pattern-matching.md | File not found |
 | knowledge-base\rust\pattern-matching\pattern-syntax.md | 349 | Pattern Matching Best Practices | ../best-practices/pattern-matching.md | File not found |
@@ -495,29 +495,29 @@
 | knowledge-base\specification-driven-development\quick-reference.md | 265 | specification-driven-development.md | specification-driven-development.md | File not found |
 | knowledge-base\workflows\bpmn-patterns\json-workflow-schema.md | 700 | Expression Language Reference | ./expression-language.md | File not found |
 | knowledge-base\workflows\bpmn-patterns\json-workflow-schema.md | 701 | Workflow Validation Guide | ./workflow-validation.md | File not found |
-| operations\governance\workspace-governance.md | 63 | API Design Standards | ../../best-practices/api-design/unified-standards.md | File not found |
-| operations\observability\grafana-dashboards\tenant-usage\README.md | 371 | Multi-Tenant Observability Patterns | ../../../knowledge-base/observability/ | File not found |
+| operations\governance\workspace-governance.md | 63 | API Design Standards | ../../learning/best-practices/api-design/unified-standards.md | File not found |
+| operations\observability\grafana-dashboards\tenant-usage\README.md | 371 | Multi-Tenant Observability Patterns | ../../../learning/knowledge-base/observability/ | File not found |
 | operations\rust\README.md | 129 | Testing Strategies | ../../testing/rust/ | File not found |
 | operations\rust\README.md | 130 | Architecture Patterns | ../../architecture-patterns/rust/ | File not found |
 | operations\technology-selection\selection-guide.md | 441 | Workspace Governance | ./workspace-governance.md | File not found |
 | operations\troubleshooting\workspace-troubleshooting.md | 909 | Workspace Governance | ./workspace-governance.md | File not found |
-| templates\application\cqrs\README.md | 692 | CQRS and Event-Driven Architecture | ../../best-practices/architecture/cqrs-event-driven.md | File not found |
-| templates\application\cqrs\README.md | 693 | Hexagonal Architecture | ../../best-practices/architecture/hexagonal-architecture.md | File not found |
-| templates\application\cqrs\README.md | 694 | DDD Tactical Patterns | ../../best-practices/architecture/ddd-tactical-patterns.md | File not found |
-| templates\application\cqrs\README.md | 695 | Testing Strategy | ../../best-practices/testing/testing-strategy.md | File not found |
-| templates\domain\entity\README.md | 426 | Hexagonal Architecture | ../../best-practices/architecture/hexagonal-architecture.md | File not found |
-| templates\domain\entity\README.md | 427 | DDD Tactical Patterns | ../../best-practices/architecture/ddd-tactical-patterns.md | File not found |
-| templates\domain\event\README.md | 540 | Event-Driven Architecture | ../../best-practices/architecture/cqrs-event-driven.md | File not found |
-| templates\domain\event\README.md | 541 | Hexagonal Architecture | ../../best-practices/architecture/hexagonal-architecture.md | File not found |
-| templates\domain\repository\README.md | 425 | Hexagonal Architecture | ../../best-practices/architecture/hexagonal-architecture.md | File not found |
-| templates\domain\repository\README.md | 426 | DDD Tactical Patterns | ../../best-practices/architecture/ddd-tactical-patterns.md | File not found |
-| templates\domain\service\README.md | 520 | Hexagonal Architecture | ../../best-practices/architecture/hexagonal-architecture.md | File not found |
-| templates\domain\service\README.md | 521 | DDD Tactical Patterns | ../../best-practices/architecture/ddd-tactical-patterns.md | File not found |
-| templates\domain\value-object\README.md | 535 | Hexagonal Architecture | ../../best-practices/architecture/hexagonal-architecture.md | File not found |
-| templates\domain\value-object\README.md | 536 | DDD Tactical Patterns | ../../best-practices/architecture/ddd-tactical-patterns.md | File not found |
-| templates\infrastructure\api-client\README.md | 570 | Hexagonal Architecture | ../../best-practices/architecture/hexagonal-architecture.md | File not found |
-| templates\infrastructure\api-client\README.md | 573 | API Security Best Practices | ../../best-practices/security/authentication-authorization.md | File not found |
-| templates\infrastructure\api-client\README.md | 574 | Testing Strategy | ../../best-practices/testing/testing-strategy.md | File not found |
+| templates\application\cqrs\README.md | 692 | CQRS and Event-Driven Architecture | ../../learning/best-practices/architecture/cqrs-event-driven.md | File not found |
+| templates\application\cqrs\README.md | 693 | Hexagonal Architecture | ../../learning/best-practices/architecture/hexagonal-architecture.md | File not found |
+| templates\application\cqrs\README.md | 694 | DDD Tactical Patterns | ../../learning/best-practices/architecture/ddd-tactical-patterns.md | File not found |
+| templates\application\cqrs\README.md | 695 | Testing Strategy | ../../learning/best-practices/testing/testing-strategy.md | File not found |
+| templates\domain\entity\README.md | 426 | Hexagonal Architecture | ../../learning/best-practices/architecture/hexagonal-architecture.md | File not found |
+| templates\domain\entity\README.md | 427 | DDD Tactical Patterns | ../../learning/best-practices/architecture/ddd-tactical-patterns.md | File not found |
+| templates\domain\event\README.md | 540 | Event-Driven Architecture | ../../learning/best-practices/architecture/cqrs-event-driven.md | File not found |
+| templates\domain\event\README.md | 541 | Hexagonal Architecture | ../../learning/best-practices/architecture/hexagonal-architecture.md | File not found |
+| templates\domain\repository\README.md | 425 | Hexagonal Architecture | ../../learning/best-practices/architecture/hexagonal-architecture.md | File not found |
+| templates\domain\repository\README.md | 426 | DDD Tactical Patterns | ../../learning/best-practices/architecture/ddd-tactical-patterns.md | File not found |
+| templates\domain\service\README.md | 520 | Hexagonal Architecture | ../../learning/best-practices/architecture/hexagonal-architecture.md | File not found |
+| templates\domain\service\README.md | 521 | DDD Tactical Patterns | ../../learning/best-practices/architecture/ddd-tactical-patterns.md | File not found |
+| templates\domain\value-object\README.md | 535 | Hexagonal Architecture | ../../learning/best-practices/architecture/hexagonal-architecture.md | File not found |
+| templates\domain\value-object\README.md | 536 | DDD Tactical Patterns | ../../learning/best-practices/architecture/ddd-tactical-patterns.md | File not found |
+| templates\infrastructure\api-client\README.md | 570 | Hexagonal Architecture | ../../learning/best-practices/architecture/hexagonal-architecture.md | File not found |
+| templates\infrastructure\api-client\README.md | 573 | API Security Best Practices | ../../learning/best-practices/security/authentication-authorization.md | File not found |
+| templates\infrastructure\api-client\README.md | 574 | Testing Strategy | ../../learning/best-practices/testing/testing-strategy.md | File not found |
 | templates\steering\TEMPLATE.md | 3 | Comprehensive Guide Link | link | File not found |
 | templates\steering\TEMPLATE.md | 36 | Comprehensive Guide Title | link | File not found |
 

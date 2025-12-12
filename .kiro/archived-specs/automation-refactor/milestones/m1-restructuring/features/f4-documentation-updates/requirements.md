@@ -74,4 +74,4 @@ Feature F4 focuses on updating documentation to reflect the new project structur
 
 ## Related Context Files
 
-- [knowledge-base/rust/](../../../../../../knowledge-base/rust/)
+- [knowledge-base/rust/](../../../../../../learning/knowledge-base/rust/)

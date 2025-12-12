@@ -94,6 +94,6 @@ Feature F23 focuses on automating test execution including unit tests, integrati
 
 ## Related Context Files
 
-- [best-practices/testing/](../../../../../best-practices/testing/) - Comprehensive testing strategies and patterns
-- [best-practices/code-quality/](../../../../../best-practices/code-quality/) - Code quality standards and metrics
+- [best-practices/testing/](../../../../../learning/best-practices/testing/) - Comprehensive testing strategies and patterns
+- [best-practices/code-quality/](../../../../../learning/best-practices/code-quality/) - Code quality standards and metrics
 - [.kiro/steering/quality-standards.md](../../../../../.kiro/steering/quality-standards.md) - Workspace quality enforcement standards

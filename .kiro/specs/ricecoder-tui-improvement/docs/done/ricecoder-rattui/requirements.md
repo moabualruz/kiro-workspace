@@ -826,5 +826,4 @@ The TUI implementation will be considered successful when:
 - [TUI Design Patterns](https://ratatui.rs/concepts/)
 - [Accessibility Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
 - [Performance Best Practices](https://web.dev/performance/)
-- [OpenCode Competitor Analysis](https://github.com/sst/opencode)</content>
-<parameter name="filePath">D:\work\kiro-workspace\.kiro\specs\ricecoder-tui-improvement\requirements.md
+- [OpenCode Competitor Analysis](https://github.com/sst/opencode)

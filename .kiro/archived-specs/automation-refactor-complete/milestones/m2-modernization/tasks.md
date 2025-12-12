@@ -43,7 +43,7 @@ Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50
 ## Tasks
 
 - [x] 1. Fix Compilation Errors (COMPLETED)
-  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+  - **Adheres to**: [style-guides/rust.md](../../../../learning/style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 1.1 Fix char_indices_as_byte_indices error in validator.rs
     - File: `src/infrastructure/standards/validator.rs:75`
@@ -68,7 +68,7 @@ Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50
     - _Requirements: M2-1_
 
 - [x] 2. Fix Test Failure and Apply High-Priority Patterns
-  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+  - **Adheres to**: [style-guides/rust.md](../../../../learning/style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 2.1 Fix failing test in cli_e2e_error_handling_tests
     - File: `tests/cli_e2e_error_handling_tests.rs:166`
@@ -109,7 +109,7 @@ Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50
     - _Requirements: M2-1, M2-3_
 
 - [x] 3. Apply Medium-Priority Patterns (Collections & Strings)
-  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+  - **Adheres to**: [style-guides/rust.md](../../../../learning/style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 3.1 Apply collection operation patterns (M2-3)
     - Use `.or_default()` instead of `.or_insert_with(Vec::new)` or `.or_insert_with(HashMap::new)`
@@ -145,7 +145,7 @@ Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50
 
 - [x] 3.6 Fix failing shell completion test
 
-  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+  - **Adheres to**: [style-guides/rust.md](../../../../learning/style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 3.6.1 Fix test_completion_distinguishes_required_vs_optional_options
 
@@ -158,7 +158,7 @@ Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50
 
 - [x] 4. Apply Remaining Low-Priority Patterns (Defaults, Types, Numerics)
 
-  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+  - **Adheres to**: [style-guides/rust.md](../../../../learning/style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 4.1 Apply Default trait patterns (M2-2)
 
@@ -198,7 +198,7 @@ Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50
 
 - [x] 5. Final Validation and Reporting
 
-  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+  - **Adheres to**: [style-guides/rust.md](../../../../learning/style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 5.1 Run final Clippy scan and verify 50% reduction achieved
 
@@ -233,7 +233,7 @@ Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50
 
 - [x] 6. Create Final Modernization Report
 
-  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+  - **Adheres to**: [style-guides/rust.md](../../../../learning/style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 6.1 Document all patterns applied
 
@@ -264,7 +264,7 @@ Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50
     - _Requirements: M2-1, M2-2, M2-3_
 
 - [x] 7. Final Checkpoint - Verify All Tests Pass
-  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+  - **Adheres to**: [style-guides/rust.md](../../../../learning/style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 7.1 Ensure all tests pass, ask the user if questions arise.
     - All tests passing with 100% success rate

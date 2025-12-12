@@ -88,5 +88,5 @@ Performance profiling is a standard practice in production systems. Industry too
 
 ## Related Context Files
 
-- Rust profiling best practices: [knowledge-base/rust/profiling.md](../../../../../../knowledge-base/rust/profiling.md)
-- Observability patterns: [knowledge-base/observability/](../../../../../../knowledge-base/observability/)
+- Rust profiling best practices: [knowledge-base/rust/profiling.md](../../../../../../learning/knowledge-base/rust/profiling.md)
+- Observability patterns: [knowledge-base/observability/](../../../../../../learning/knowledge-base/observability/)

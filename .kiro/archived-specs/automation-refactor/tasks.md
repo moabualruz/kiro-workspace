@@ -103,7 +103,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - **Duration**: Week 2
   - **Dependencies**: M1 COMPLETE
   - **Status**: COMPLETE
-  - **Context Files**: [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md), [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
+  - **Context Files**: [best-practices/rust/error-handling.md](../../learning/best-practices/rust/error-handling.md), [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 
   ### Exit Criteria
 
@@ -118,7 +118,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - [x] No behavior changes verified
 
   - [x] **2.1 Modernize Error Handling (8 hours)**
-    - [x] **Adheres to**: [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md)
+    - [x] **Adheres to**: [best-practices/rust/error-handling.md](../../learning/best-practices/rust/error-handling.md)
     - [x] Replace custom error types with thiserror for libraries
     - [x] Replace error handling in applications with anyhow
     - [x] Add error context using `.context()` and `.with_context()`
@@ -153,7 +153,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - [x] **2.4 Address Code Quality Issues (8 hours)**
 
     - **Status**: COMPLETE - Fixed 23+ code quality issues including needless borrows and logic bugs
-    - [x] **Adheres to**: [style-guides/rust.md](../../style-guides/rust.md)
+    - [x] **Adheres to**: [style-guides/rust.md](../../learning/style-guides/rust.md)
     - [x] Run `cargo clippy` and address all warnings - **COMPLETE: Fixed 12 needless_borrows warnings, 1 logic bug**
     - [x] Apply consistent naming conventions across codebase - **VERIFIED: Module structure follows conventions**
     - [x] Ensure proper documentation comments on public APIs - **VERIFIED: lib.rs has comprehensive docs**
@@ -284,7 +284,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - **Duration**: Week 4
   - **Dependencies**: M3 COMPLETE
   - **Status**: COMPLETE
-  - **Context Files**: [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md), [testing/rust/](../../testing/rust/)
+  - **Context Files**: [best-practices/rust/performance-optimization.md](../../learning/best-practices/rust/performance-optimization.md), [testing/rust/](../../testing/rust/)
 
   ### Exit Criteria
 
@@ -296,7 +296,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - [x] Performance baselines established
 
   - [x] **4.1 Profile Current Performance (10 hours)**
-    - [x] **Adheres to**: [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md)
+    - [x] **Adheres to**: [best-practices/rust/performance-optimization.md](../../learning/best-practices/rust/performance-optimization.md)
     - [x] Set up profiling with flamegraph and perf
     - [x] Profile major execution paths
     - [x] Identify performance bottlenecks
@@ -306,7 +306,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
     - _Requirements: 4.1_
 
   - [x] **4.2 Optimize Memory Allocations (10 hours)**
-    - [x] **Adheres to**: [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md)
+    - [x] **Adheres to**: [best-practices/rust/performance-optimization.md](../../learning/best-practices/rust/performance-optimization.md)
     - [x] Replace unnecessary cloning with borrowing
     - [x] Use `&str` instead of `String` where possible
     - [x] Apply `Cow<str>` for conditional cloning
@@ -344,7 +344,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - **Duration**: Week 5
   - **Dependencies**: M4 COMPLETE ✓
   - **Status**: COMPLETE ✓
-  - **Context Files**: [best-practices/rust/security.md](../../best-practices/rust/security.md), [security-compliance.md](../../.kiro/steering/security-compliance.md)
+  - **Context Files**: [best-practices/rust/security.md](../../learning/best-practices/rust/security.md), [security-compliance.md](../../.kiro/steering/security-compliance.md)
 
   ### Exit Criteria
 
@@ -356,7 +356,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - [x] Security review complete
 
   - [x] **5.1 Audit Input Handling (10 hours)**
-    - [x] **Adheres to**: [best-practices/rust/security.md](../../best-practices/rust/security.md)
+    - [x] **Adheres to**: [best-practices/rust/security.md](../../learning/best-practices/rust/security.md)
     - [x] Review all user input validation
     - [x] Implement proper input sanitization
     - [x] Validate file path inputs for directory traversal
@@ -376,7 +376,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
     - _Requirements: 5.2_
 
   - [x] **5.3 Audit Logging and Data Exposure (10 hours)**
-    - [x] **Adheres to**: [best-practices/rust/security.md](../../best-practices/rust/security.md)
+    - [x] **Adheres to**: [best-practices/rust/security.md](../../learning/best-practices/rust/security.md)
     - [x] Review logging for sensitive information leaks
     - [x] Implement secure string handling with zeroize
     - [x] Audit error messages for information disclosure
@@ -404,7 +404,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - **Duration**: Week 6
   - **Dependencies**: M5 COMPLETE ✓
   - **Status**: COMPLETE ✓
-  - **Context Files**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md), [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md)
+  - **Context Files**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md), [operations/rust/ci-cd-pipelines.md](../../learning/operations/rust/ci-cd-pipelines.md)
 
   ### Exit Criteria
 
@@ -417,7 +417,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - [x] Summary of enforced rules provided
 
   - [x] **6.1 Configure CI Pipeline (10 hours)**
-    - [ ] **Adheres to**: [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md)
+    - [ ] **Adheres to**: [operations/rust/ci-cd-pipelines.md](../../learning/operations/rust/ci-cd-pipelines.md)
     - [ ] Create GitHub Actions workflow configuration
     - [ ] Configure multi-platform builds (Linux, macOS, Windows)
     - [ ] Set up Rust toolchain installation
@@ -465,7 +465,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - **Duration**: Week 7
   - **Dependencies**: M6 COMPLETE
   - **Status**: COMPLETE
-  - **Context Files**: [operations/rust/cross-compilation.md](../../operations/rust/cross-compilation.md), [operations/rust/packaging-distribution.md](../../operations/rust/packaging-distribution.md)
+  - **Context Files**: [operations/rust/cross-compilation.md](../../learning/operations/rust/cross-compilation.md), [operations/rust/packaging-distribution.md](../../learning/operations/rust/packaging-distribution.md)
 
   ### Exit Criteria
 
@@ -480,7 +480,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 
   - [x] **7.1 Configure Cross-Platform Builds (10 hours)**
 
-    - [x] **Adheres to**: [operations/rust/cross-compilation.md](../../operations/rust/cross-compilation.md)
+    - [x] **Adheres to**: [operations/rust/cross-compilation.md](../../learning/operations/rust/cross-compilation.md)
     - [x] Set up cross-compilation targets
     - [x] Configure build for Linux (x86_64, aarch64)
     - [x] Configure build for macOS (x86_64, aarch64)
@@ -491,7 +491,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 
   - [x] **7.2 Create Distribution Packages (10 hours)**
 
-    - [x] **Adheres to**: [operations/rust/packaging-distribution.md](../../operations/rust/packaging-distribution.md)
+    - [x] **Adheres to**: [operations/rust/packaging-distribution.md](../../learning/operations/rust/packaging-distribution.md)
     - [x] Create `dist/` directory structure
     - [x] Generate binary packages (.tar.gz, .zip)
     - [x] Create checksums and signatures
@@ -502,7 +502,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 
   - [x] **7.3 Generate Complete Documentation (10 hours)**
 
-    - [x] **Adheres to**: [knowledge-base/rust/](../../knowledge-base/rust/)
+    - [x] **Adheres to**: [knowledge-base/rust/](../../learning/knowledge-base/rust/)
     - [x] Create comprehensive README.md
     - [x] Generate CLI command reference
     - [x] Create architecture overview documentation
@@ -513,7 +513,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 
   - [x] **7.4 Create Installation and Usage Guides (10 hours)**
 
-    - [x] **Adheres to**: [operations/rust/cli-distribution.md](../../operations/rust/cli-distribution.md)
+    - [x] **Adheres to**: [operations/rust/cli-distribution.md](../../learning/operations/rust/cli-distribution.md)
     - [x] Create installation guide for each platform
     - [x] Generate getting started guide
     - [x] Create usage examples and tutorials
@@ -531,7 +531,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - **Duration**: Week 8
   - **Dependencies**: M7 COMPLETE
   - **Status**: COMPLETE
-  - **Context Files**: [operations/rust/release-automation.md](../../operations/rust/release-automation.md), [operations/rust/versioning-strategies.md](../../operations/rust/versioning-strategies.md)
+  - **Context Files**: [operations/rust/release-automation.md](../../learning/operations/rust/release-automation.md), [operations/rust/versioning-strategies.md](../../learning/operations/rust/versioning-strategies.md)
 
   ### Exit Criteria
 
@@ -545,7 +545,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
   - [x] Project ready for public release
 
   - [x] **8.1 Ensure Legal and License Compliance (10 hours)**
-    - [x] **Adheres to**: [operations/rust/release-automation.md](../../operations/rust/release-automation.md)
+    - [x] **Adheres to**: [operations/rust/release-automation.md](../../learning/operations/rust/release-automation.md)
     - [x] Verify LICENSE file is present and appropriate
     - [x] Check copyright headers in source files
     - [x] Verify third-party license compliance
@@ -555,7 +555,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
     - _Requirements: 8.1_
 
   - [x] **8.2 Create Public Documentation (10 hours)**
-    - [x] **Adheres to**: [operations/rust/](../../operations/rust/)
+    - [x] **Adheres to**: [operations/rust/](../../learning/operations/rust/)
     - [x] Generate CONTRIBUTING.md following documented workflow
     - [x] Create CODE_OF_CONDUCT.md
     - [x] Generate CHANGELOG.md with version history
@@ -565,7 +565,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
     - _Requirements: 8.2_
 
   - [x] **8.3 Generate Project Website (10 hours)**
-    - [x] **Adheres to**: [knowledge-base/rust/](../../knowledge-base/rust/)
+    - [x] **Adheres to**: [knowledge-base/rust/](../../learning/knowledge-base/rust/)
     - [x] Create `website/` directory structure
     - [x] Generate static website with project information
     - [x] Include installation instructions
@@ -575,7 +575,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
     - _Requirements: 8.5_
 
   - [x] **8.4 Prepare Release Artifacts (10 hours)**
-    - [x] **Adheres to**: [operations/rust/versioning-strategies.md](../../operations/rust/versioning-strategies.md)
+    - [x] **Adheres to**: [operations/rust/versioning-strategies.md](../../learning/operations/rust/versioning-strategies.md)
     - [x] Create release tag and version metadata
     - [x] Generate release notes
     - [x] Prepare final binary distribution

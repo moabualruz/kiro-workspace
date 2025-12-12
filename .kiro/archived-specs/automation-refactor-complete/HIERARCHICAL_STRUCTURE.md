@@ -362,6 +362,6 @@ Project % = Weighted average of milestone percentages
 
 ## Related Documentation
 
-- [knowledge-base/specification-driven-development/hierarchical-specs.md](../../../../knowledge-base/specification-driven-development/hierarchical-specs.md)
-- [knowledge-base/specification-driven-development/requirements-discovery.md](../../../../knowledge-base/specification-driven-development/requirements-discovery.md)
+- [knowledge-base/specification-driven-development/hierarchical-specs.md](../../../../learning/knowledge-base/specification-driven-development/hierarchical-specs.md)
+- [knowledge-base/specification-driven-development/requirements-discovery.md](../../../../learning/knowledge-base/specification-driven-development/requirements-discovery.md)
 - [context/discovery-and-hierarchy.md](./context/discovery-and-hierarchy.md)

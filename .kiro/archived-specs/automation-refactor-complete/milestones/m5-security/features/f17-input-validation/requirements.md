@@ -87,6 +87,6 @@ Feature F17 focuses on auditing and improving input validation across the automa
 
 ## Related Context Files
 
-- [best-practices/rust/security.md](../../../../../../best-practices/rust/security.md)
-- [style-guides/rust.md](../../../../../../style-guides/rust.md)
+- [best-practices/rust/security.md](../../../../../../learning/best-practices/rust/security.md)
+- [style-guides/rust.md](../../../../../../learning/style-guides/rust.md)
 - [.kiro/steering/security-compliance.md](../../../../../../.kiro/steering/security-compliance.md)

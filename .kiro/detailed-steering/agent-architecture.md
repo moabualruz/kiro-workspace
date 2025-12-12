@@ -80,8 +80,8 @@ pub trait Agent: Send + Sync {
 
 **Project Resources**: [RiceCoder TUI Spec](../../.kiro/specs/ricecoder-tui-improvement/) | [RiceCoder Architecture](../../projects/ricecoder/docs/architecture.md) | [Agent Examples](../../projects/ricecoder/src/agents/)
 
-**Best Practices**: [Rust Async Patterns](../../best-practices/rust/async-patterns.md) | [Error Handling Patterns](../../best-practices/rust/error-handling.md) | [TUI Development Guide](../../best-practices/rust/tui-development.md)
+**Best Practices**: [Rust Async Patterns](../../learning/best-practices/rust/async-patterns.md) | [Error Handling Patterns](../../learning/best-practices/rust/error-handling.md) | [TUI Development Guide](../../learning/best-practices/rust/tui-development.md)
 
-**Templates**: [Agent Templates](../../templates/rust/agent-templates/) | [TUI Widget Templates](../../templates/ui-compositions/tui-widgets/)
+**Templates**: [Agent Templates](../../learning/templates/rust/agent-templates/) | [TUI Widget Templates](../../learning/templates/ui-compositions/tui-widgets/)
 
 **Related Standards**: [Architecture Standards](./architecture-standards.md) | [Rust Code Quality](./rust-code-quality.md) | [Quality Standards](./quality-standards.md)

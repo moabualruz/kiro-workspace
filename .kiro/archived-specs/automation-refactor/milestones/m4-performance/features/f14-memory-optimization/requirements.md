@@ -88,4 +88,4 @@ Feature F14 focuses on optimizing memory allocations and reducing heap usage thr
 
 ## Related Context Files
 
-- [best-practices/rust/performance-optimization.md](../../../../../../best-practices/rust/performance-optimization.md)
+- [best-practices/rust/performance-optimization.md](../../../../../../learning/best-practices/rust/performance-optimization.md)

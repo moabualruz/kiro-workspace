@@ -58,5 +58,5 @@ User-friendly with helpful error messages (never raw stack traces). Composable w
 
 ## See Also
 
-**Best Practices**: [Rust CLI Guide](../../best-practices/rust/cli-design.md) | [Rust Code Quality](./rust-code-quality.md) | [Architecture Standards](./architecture-standards.md)
+**Best Practices**: [Rust CLI Guide](../../learning/best-practices/rust/cli-design.md) | [Rust Code Quality](./rust-code-quality.md) | [Architecture Standards](./architecture-standards.md)
 

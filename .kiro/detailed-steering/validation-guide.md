@@ -53,11 +53,11 @@ Broken links must be fixed (all links point to existing files). Circular referen
 
 ## See Also
 
-**Best Practices**: [Documentation Validation Guide](../../best-practices/documentation/validation.md) | [Documentation Quality Standards](../../best-practices/documentation/quality-standards.md) | [Link Management Patterns](../../best-practices/documentation/link-management.md)
+**Best Practices**: [Documentation Validation Guide](../../learning/best-practices/documentation/validation.md) | [Documentation Quality Standards](../../learning/best-practices/documentation/quality-standards.md) | [Link Management Patterns](../../learning/best-practices/documentation/link-management.md)
 
-**Scripts**: [Link Validation Script](../../scripts/validate-documentation-links.ts) | [Documentation Maintenance Scripts](../../scripts/documentation-maintenance/)
+**Scripts**: [Link Validation Script](../../learning/scripts/validate-documentation-links.ts) | [Documentation Maintenance Scripts](../../learning/scripts/documentation-maintenance/)
 
-**Checklists**: [Documentation Review Checklist](../../checklists/documentation-review.md) | [Publication Readiness Checklist](../../checklists/publication-readiness.md)
+**Checklists**: [Documentation Review Checklist](../../learning/checklists/documentation-review.md) | [Publication Readiness Checklist](../../learning/checklists/publication-readiness.md)
 
 **Related Standards**: [Update Guide](./update-guide.md) | [Operations](./operations.md) | [Workspace Governance](./workspace-governance.md) | [Quality Standards](./quality-standards.md)
 

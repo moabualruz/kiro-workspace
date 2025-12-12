@@ -17,7 +17,7 @@ All work must proceed in a strict order. Do not skip steps. Do not merge steps. 
    - Record findings only. Do not propose solutions or changes yet.
 
    Output:
-   - Context findings and system hierarchy suitable for `context/discovery-and-hierarchy.md`.
+   - Context findings and system hierarchy suitable for `.kiro\specs\ricecoder-tui-improvement\context\discovery-and-hierarchy.md`.
 
 2. Define clear requirements for the refactor.
    - Specify user, functional, and technical requirements.
@@ -72,3 +72,5 @@ When finished, clearly state:
 - which step has been completed,
 - which files were created or updated,
 - and that you are waiting for approval to proceed.
+
+

@@ -57,10 +57,10 @@ Load domain definitions from YAML/JSON → Validate against schema → Register 
 
 ## See Also
 
-**Knowledge Base**: [Configuration-Driven Patterns](../../knowledge-base/architecture/configuration-driven-patterns.md) | [Multi-Language Patterns](../../knowledge-base/multi-language/configuration-patterns.md) | [Plugin Architecture](../../knowledge-base/patterns/plugin-architecture.md)
+**Knowledge Base**: [Configuration-Driven Patterns](../../learning/knowledge-base/architecture/configuration-driven-patterns.md) | [Multi-Language Patterns](../../learning/knowledge-base/multi-language/configuration-patterns.md) | [Plugin Architecture](../../learning/knowledge-base/patterns/plugin-architecture.md)
 
-**Best Practices**: [Configuration Management](../../best-practices/architecture/configuration-management.md) | [Provider Patterns](../../best-practices/architecture/provider-patterns.md) | [Hot-Reload Implementation](../../best-practices/architecture/hot-reload-patterns.md)
+**Best Practices**: [Configuration Management](../../learning/best-practices/architecture/configuration-management.md) | [Provider Patterns](../../learning/best-practices/architecture/provider-patterns.md) | [Hot-Reload Implementation](../../learning/best-practices/architecture/hot-reload-patterns.md)
 
-**Templates**: [Provider Templates](../../templates/rust/provider-templates/) | [Configuration Templates](../../templates/application/configuration-templates/)
+**Templates**: [Provider Templates](../../learning/templates/rust/provider-templates/) | [Configuration Templates](../../learning/templates/application/configuration-templates/)
 
 **Related Standards**: [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)

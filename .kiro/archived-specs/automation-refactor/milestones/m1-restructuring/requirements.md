@@ -81,7 +81,7 @@ Milestone 1 focuses on reorganizing the automation project filesystem and extrac
 **Related Context Files**:
 
 - [rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
-- [style-guides/rust.md](../../../../style-guides/rust.md)
+- [style-guides/rust.md](../../../../learning/style-guides/rust.md)
 
 ---
 

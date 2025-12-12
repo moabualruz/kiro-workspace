@@ -154,9 +154,9 @@ Apply idiomatic Rust patterns and modernize code style while preserving all beha
 
 ### Context Files
 
-- [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md)
+- [best-practices/rust/error-handling.md](../../learning/best-practices/rust/error-handling.md)
 - [architecture-patterns/rust/trait-based-polymorphism.md](../../architecture-patterns/rust/trait-based-polymorphism.md)
-- [style-guides/rust.md](../../style-guides/rust.md)
+- [style-guides/rust.md](../../learning/style-guides/rust.md)
 - [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 
 ---
@@ -260,7 +260,7 @@ Optimize execution paths, reduce memory allocations, and establish performance b
 
 ### Context Files
 
-- [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md)
+- [best-practices/rust/performance-optimization.md](../../learning/best-practices/rust/performance-optimization.md)
 - [testing/rust/](../../testing/rust/)
 - [logging-and-observability/rust/profiling.md](../../logging-and-observability/rust/profiling.md)
 
@@ -309,7 +309,7 @@ Audit and improve security practices, validate input handling, and ensure compli
 
 ### Context Files
 
-- [best-practices/rust/security.md](../../best-practices/rust/security.md)
+- [best-practices/rust/security.md](../../learning/best-practices/rust/security.md)
 - [security-compliance.md](../../.kiro/steering/security-compliance.md)
 - [logging-and-observability/rust/cli-logging.md](../../logging-and-observability/rust/cli-logging.md)
 
@@ -361,7 +361,7 @@ Implement automated quality checks and standards enforcement through CI/CD pipel
 
 - [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [quality-standards.md](../../.kiro/steering/quality-standards.md)
-- [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md)
+- [operations/rust/ci-cd-pipelines.md](../../learning/operations/rust/ci-cd-pipelines.md)
 
 ---
 
@@ -414,10 +414,10 @@ Build distributable binaries for all platforms and generate comprehensive docume
 
 ### Context Files
 
-- [operations/rust/cross-compilation.md](../../operations/rust/cross-compilation.md)
-- [operations/rust/packaging-distribution.md](../../operations/rust/packaging-distribution.md)
-- [operations/rust/cli-distribution.md](../../operations/rust/cli-distribution.md)
-- [knowledge-base/rust/](../../knowledge-base/rust/)
+- [operations/rust/cross-compilation.md](../../learning/operations/rust/cross-compilation.md)
+- [operations/rust/packaging-distribution.md](../../learning/operations/rust/packaging-distribution.md)
+- [operations/rust/cli-distribution.md](../../learning/operations/rust/cli-distribution.md)
+- [knowledge-base/rust/](../../learning/knowledge-base/rust/)
 
 ---
 
@@ -471,9 +471,9 @@ Prepare the project for public open-source release with professional presentatio
 
 ### Context Files
 
-- [operations/rust/release-automation.md](../../operations/rust/release-automation.md)
-- [operations/rust/versioning-strategies.md](../../operations/rust/versioning-strategies.md)
-- [knowledge-base/rust/](../../knowledge-base/rust/)
+- [operations/rust/release-automation.md](../../learning/operations/rust/release-automation.md)
+- [operations/rust/versioning-strategies.md](../../learning/operations/rust/versioning-strategies.md)
+- [knowledge-base/rust/](../../learning/knowledge-base/rust/)
 
 ---
 
@@ -606,9 +606,9 @@ cargo bench
 - **Rust Standards**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - **CLI Patterns**: [rust-cli-patterns.md](../../.kiro/steering/rust-cli-patterns.md)
 - **Architecture Patterns**: [architecture-patterns/rust/](../../architecture-patterns/rust/)
-- **Best Practices**: [best-practices/rust/](../../best-practices/rust/)
+- **Best Practices**: [best-practices/rust/](../../learning/best-practices/rust/)
 - **Testing Guidelines**: [testing/rust/](../../testing/rust/)
-- **Style Guide**: [style-guides/rust.md](../../style-guides/rust.md)
-- **Operations**: [operations/rust/](../../operations/rust/)
-- **Knowledge Base**: [knowledge-base/rust/](../../knowledge-base/rust/)
+- **Style Guide**: [style-guides/rust.md](../../learning/style-guides/rust.md)
+- **Operations**: [operations/rust/](../../learning/operations/rust/)
+- **Knowledge Base**: [knowledge-base/rust/](../../learning/knowledge-base/rust/)
 - **Test Extraction**: [automation/TEST_EXTRACTION_SPEC.md](../../automation/TEST_EXTRACTION_SPEC.md)

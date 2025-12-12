@@ -76,6 +76,6 @@ Milestone 2 focuses on applying idiomatic Rust patterns and modernizing code sty
 
 ## Related Context Files
 
-- [style-guides/rust.md](../../../../style-guides/rust.md) - Rust naming conventions and style guidelines
-- [knowledge-base/rust/](../../../../knowledge-base/rust/) - Rust language patterns and best practices
-- [best-practices/code-quality/](../../../../best-practices/code-quality/) - Code quality standards and linting
+- [style-guides/rust.md](../../../../learning/style-guides/rust.md) - Rust naming conventions and style guidelines
+- [knowledge-base/rust/](../../../../learning/knowledge-base/rust/) - Rust language patterns and best practices
+- [best-practices/code-quality/](../../../../learning/best-practices/code-quality/) - Code quality standards and linting

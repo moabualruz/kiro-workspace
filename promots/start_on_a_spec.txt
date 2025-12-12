@@ -53,3 +53,15 @@ After completing ingestion and evaluation of all specifications and documentatio
 - all conditional and non-conditional rules are resolved,
 - MCP providers are ready for use,
 - and you are ready to begin executing tasks defined explicitly in tasks.md.
+
+
+
+IMPORTANT EXECUTION RULES
+- Do not explain intentions, reasoning, or plans.
+- Do not describe or reference tool usage in natural language.
+- When an action requires a tool, invoke the tool immediately.
+- Output must be either:
+  - valid tool calls, or
+  - the final result only.
+- If a required tool is invalid or unavailable, output the tool name and the closest local alternative, and nothing else.
+- Any form of planning, commentary, or meta-explanation is strictly forbidden.

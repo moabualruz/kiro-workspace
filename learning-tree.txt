@@ -1,0 +1,1345 @@
+Folder PATH listing for volume nvme1
+Volume serial number is 42BE-CB27
+D:\WORK\KIRO-WORKSPACE\LEARNING
++---best-practices
+¦   +---api-design
+¦   ¦   +---deprecation-templates
+¦   ¦   +---graphql
+¦   ¦       +---query-registration-templates
+¦   +---architecture
+¦   +---code-quality
+¦   +---compliance
+¦   +---databases
+¦   +---documentation
+¦   +---event-driven-architecture
+¦   +---observability
+¦   +---performance
+¦   +---project-structures
+¦   ¦   +---rust
+¦   +---rust
+¦   +---security
+¦   +---testing
+¦   ¦   +---rust
+¦   ¦   +---test-frameworks
+¦   +---white-labeling
+¦       +---branding-schemas
+¦       +---theme-api-examples
++---boilerplates
+¦   +---flutter-dart
+¦   ¦   +---lib
+¦   ¦   ¦   +---application
+¦   ¦   ¦   ¦   +---providers
+¦   ¦   ¦   ¦   +---use_cases
+¦   ¦   ¦   +---domain
+¦   ¦   ¦   ¦   +---entities
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   +---infrastructure
+¦   ¦   ¦   ¦   +---database
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   ¦   +---sync
+¦   ¦   ¦   +---presentation
+¦   ¦   ¦       +---screens
+¦   ¦   ¦       +---widgets
+¦   ¦   +---test
+¦   ¦       +---domain
+¦   ¦           +---entities
+¦   +---flutter-melos-monorepo
+¦   ¦   +---apps
+¦   ¦   ¦   +---admin_app
+¦   ¦   ¦   +---mobile_app
+¦   ¦   ¦   ¦   +---lib
+¦   ¦   ¦   ¦       +---l10n
+¦   ¦   ¦   +---web_app
+¦   ¦   +---packages
+¦   ¦       +---core
+¦   ¦       ¦   +---api_client
+¦   ¦       ¦   ¦   +---lib
+¦   ¦       ¦   ¦       +---src
+¦   ¦       ¦   ¦           +---graphql
+¦   ¦       ¦   ¦           +---interceptors
+¦   ¦       ¦   ¦           +---models
+¦   ¦       ¦   ¦           +---rest
+¦   ¦       ¦   +---auth
+¦   ¦       ¦   ¦   +---lib
+¦   ¦       ¦   ¦       +---src
+¦   ¦       ¦   ¦           +---models
+¦   ¦       ¦   +---models
+¦   ¦       ¦   ¦   +---lib
+¦   ¦       ¦   ¦       +---src
+¦   ¦       ¦   +---real_time
+¦   ¦       ¦   ¦   +---lib
+¦   ¦       ¦   ¦       +---src
+¦   ¦       ¦   ¦           +---services
+¦   ¦       ¦   +---storage
+¦   ¦       ¦   ¦   +---lib
+¦   ¦       ¦   ¦       +---src
+¦   ¦       ¦   ¦           +---models
+¦   ¦       ¦   +---ui_kit
+¦   ¦       ¦   ¦   +---lib
+¦   ¦       ¦   ¦   ¦   +---src
+¦   ¦       ¦   ¦   ¦       +---theme
+¦   ¦       ¦   ¦   ¦       +---widgets
+¦   ¦       ¦   ¦   ¦           +---buttons
+¦   ¦       ¦   ¦   ¦           +---cards
+¦   ¦       ¦   ¦   ¦           +---inputs
+¦   ¦       ¦   ¦   +---test
+¦   ¦       ¦   ¦       +---widgets
+¦   ¦       ¦   ¦           +---buttons
+¦   ¦       ¦   +---web3
+¦   ¦       ¦       +---lib
+¦   ¦       ¦           +---src
+¦   ¦       ¦               +---adapters
+¦   ¦       ¦               +---providers
+¦   ¦       ¦               +---services
+¦   ¦       ¦               +---widgets
+¦   ¦       +---features
+¦   ¦           +---real_time_chat
+¦   ¦           ¦   +---lib
+¦   ¦           ¦   ¦   +---src
+¦   ¦           ¦   ¦       +---widgets
+¦   ¦           ¦   +---test
+¦   ¦           +---real_time_feed
+¦   ¦           ¦   +---lib
+¦   ¦           ¦       +---src
+¦   ¦           ¦           +---widgets
+¦   ¦           +---real_time_video
+¦   ¦               +---lib
+¦   ¦                   +---src
+¦   ¦                       +---widgets
+¦   +---go-echo
+¦   ¦   +---cmd
+¦   ¦   ¦   +---api
+¦   ¦   +---internal
+¦   ¦       +---application
+¦   ¦       ¦   +---dto
+¦   ¦       ¦   +---usecases
+¦   ¦       +---domain
+¦   ¦       ¦   +---entities
+¦   ¦       ¦   +---repositories
+¦   ¦       ¦   +---valueobjects
+¦   ¦       +---infrastructure
+¦   ¦       ¦   +---persistence
+¦   ¦       +---interfaces
+¦   ¦           +---http
+¦   +---go-fiber
+¦   ¦   +---cmd
+¦   ¦   ¦   +---api
+¦   ¦   +---internal
+¦   ¦       +---application
+¦   ¦       ¦   +---dto
+¦   ¦       ¦   +---usecases
+¦   ¦       +---domain
+¦   ¦       ¦   +---entities
+¦   ¦       ¦   +---repositories
+¦   ¦       ¦   +---valueobjects
+¦   ¦       +---infrastructure
+¦   ¦       ¦   +---persistence
+¦   ¦       +---interfaces
+¦   ¦           +---http
+¦   +---go-gin
+¦   ¦   +---cmd
+¦   ¦   ¦   +---api
+¦   ¦   +---internal
+¦   ¦       +---application
+¦   ¦       ¦   +---dto
+¦   ¦       ¦   +---usecases
+¦   ¦       +---domain
+¦   ¦       ¦   +---entities
+¦   ¦       ¦   +---repositories
+¦   ¦       ¦   +---valueobjects
+¦   ¦       +---infrastructure
+¦   ¦       ¦   +---persistence
+¦   ¦       +---interfaces
+¦   ¦           +---http
+¦   +---java-micronaut
+¦   ¦   +---.gradle
+¦   ¦   ¦   +---8.9
+¦   ¦   ¦   ¦   +---checksums
+¦   ¦   ¦   ¦   +---dependencies-accessors
+¦   ¦   ¦   ¦   +---expanded
+¦   ¦   ¦   ¦   +---fileChanges
+¦   ¦   ¦   ¦   +---fileHashes
+¦   ¦   ¦   ¦   +---vcsMetadata
+¦   ¦   ¦   +---9.2.1
+¦   ¦   ¦   ¦   +---checksums
+¦   ¦   ¦   ¦   +---expanded
+¦   ¦   ¦   ¦   +---fileChanges
+¦   ¦   ¦   ¦   +---fileHashes
+¦   ¦   ¦   ¦   +---vcsMetadata
+¦   ¦   ¦   +---buildOutputCleanup
+¦   ¦   ¦   +---vcs-1
+¦   ¦   +---src
+¦   ¦       +---main
+¦   ¦       ¦   +---java
+¦   ¦       ¦   ¦   +---com
+¦   ¦       ¦   ¦       +---example
+¦   ¦       ¦   ¦           +---application
+¦   ¦       ¦   ¦           ¦   +---command
+¦   ¦       ¦   ¦           ¦   +---dto
+¦   ¦       ¦   ¦           ¦   +---usecase
+¦   ¦       ¦   ¦           +---domain
+¦   ¦       ¦   ¦           ¦   +---model
+¦   ¦       ¦   ¦           ¦   ¦   +---entity
+¦   ¦       ¦   ¦           ¦   ¦   +---valueobject
+¦   ¦       ¦   ¦           ¦   +---port
+¦   ¦       ¦   ¦           +---infrastructure
+¦   ¦       ¦   ¦           ¦   +---persistence
+¦   ¦       ¦   ¦           ¦       +---entity
+¦   ¦       ¦   ¦           ¦       +---mapper
+¦   ¦       ¦   ¦           ¦       +---repository
+¦   ¦       ¦   ¦           +---interfaces
+¦   ¦       ¦   ¦               +---rest
+¦   ¦       ¦   +---resources
+¦   ¦       ¦       +---db
+¦   ¦       ¦           +---migration
+¦   ¦       +---test
+¦   ¦           +---java
+¦   ¦           ¦   +---com
+¦   ¦           ¦       +---example
+¦   ¦           ¦           +---domain
+¦   ¦           ¦               +---model
+¦   ¦           ¦                   +---entity
+¦   ¦           +---resources
+¦   +---java-quarkus
+¦   ¦   +---.mvn
+¦   ¦   ¦   +---wrapper
+¦   ¦   +---src
+¦   ¦   ¦   +---main
+¦   ¦   ¦   ¦   +---java
+¦   ¦   ¦   ¦   ¦   +---com
+¦   ¦   ¦   ¦   ¦       +---example
+¦   ¦   ¦   ¦   ¦           +---demo
+¦   ¦   ¦   ¦   ¦               +---application
+¦   ¦   ¦   ¦   ¦               ¦   +---command
+¦   ¦   ¦   ¦   ¦               ¦   +---dto
+¦   ¦   ¦   ¦   ¦               ¦   +---usecase
+¦   ¦   ¦   ¦   ¦               +---domain
+¦   ¦   ¦   ¦   ¦               ¦   +---model
+¦   ¦   ¦   ¦   ¦               ¦   ¦   +---entity
+¦   ¦   ¦   ¦   ¦               ¦   ¦   +---valueobject
+¦   ¦   ¦   ¦   ¦               ¦   +---port
+¦   ¦   ¦   ¦   ¦               +---infrastructure
+¦   ¦   ¦   ¦   ¦               ¦   +---persistence
+¦   ¦   ¦   ¦   ¦               ¦       +---entity
+¦   ¦   ¦   ¦   ¦               ¦       +---mapper
+¦   ¦   ¦   ¦   ¦               ¦       +---repository
+¦   ¦   ¦   ¦   ¦               +---interfaces
+¦   ¦   ¦   ¦   ¦                   +---rest
+¦   ¦   ¦   ¦   +---resources
+¦   ¦   ¦   +---test
+¦   ¦   ¦       +---java
+¦   ¦   ¦       ¦   +---com
+¦   ¦   ¦       ¦       +---example
+¦   ¦   ¦       ¦           +---demo
+¦   ¦   ¦       ¦               +---domain
+¦   ¦   ¦       ¦               ¦   +---model
+¦   ¦   ¦       ¦               ¦       +---entity
+¦   ¦   ¦       ¦               +---interfaces
+¦   ¦   ¦       ¦                   +---rest
+¦   ¦   ¦       +---resources
+¦   ¦   +---target
+¦   ¦       +---classes
+¦   ¦       ¦   +---com
+¦   ¦       ¦   ¦   +---example
+¦   ¦       ¦   ¦       +---demo
+¦   ¦       ¦   ¦           +---application
+¦   ¦       ¦   ¦           ¦   +---command
+¦   ¦       ¦   ¦           ¦   +---dto
+¦   ¦       ¦   ¦           ¦   +---usecase
+¦   ¦       ¦   ¦           +---domain
+¦   ¦       ¦   ¦           ¦   +---model
+¦   ¦       ¦   ¦           ¦   ¦   +---entity
+¦   ¦       ¦   ¦           ¦   ¦   +---valueobject
+¦   ¦       ¦   ¦           ¦   +---port
+¦   ¦       ¦   ¦           +---infrastructure
+¦   ¦       ¦   ¦           ¦   +---persistence
+¦   ¦       ¦   ¦           ¦       +---entity
+¦   ¦       ¦   ¦           ¦       +---mapper
+¦   ¦       ¦   ¦           ¦       +---repository
+¦   ¦       ¦   ¦           +---interfaces
+¦   ¦       ¦   ¦               +---rest
+¦   ¦       ¦   +---META-INF
+¦   ¦       +---generated-sources
+¦   ¦       ¦   +---annotations
+¦   ¦       +---generated-test-sources
+¦   ¦       ¦   +---test-annotations
+¦   ¦       +---test-classes
+¦   ¦           +---com
+¦   ¦           ¦   +---example
+¦   ¦           ¦       +---demo
+¦   ¦           ¦           +---domain
+¦   ¦           ¦           ¦   +---model
+¦   ¦           ¦           ¦       +---entity
+¦   ¦           ¦           +---interfaces
+¦   ¦           ¦               +---rest
+¦   ¦           +---META-INF
+¦   +---java-spring-boot
+¦   ¦   +---.mvn
+¦   ¦   ¦   +---wrapper
+¦   ¦   +---src
+¦   ¦   ¦   +---main
+¦   ¦   ¦   ¦   +---java
+¦   ¦   ¦   ¦   ¦   +---com
+¦   ¦   ¦   ¦   ¦       +---example
+¦   ¦   ¦   ¦   ¦           +---demo
+¦   ¦   ¦   ¦   ¦               +---application
+¦   ¦   ¦   ¦   ¦               ¦   +---command
+¦   ¦   ¦   ¦   ¦               ¦   +---dto
+¦   ¦   ¦   ¦   ¦               ¦   +---usecase
+¦   ¦   ¦   ¦   ¦               +---domain
+¦   ¦   ¦   ¦   ¦               ¦   +---model
+¦   ¦   ¦   ¦   ¦               ¦   ¦   +---entity
+¦   ¦   ¦   ¦   ¦               ¦   ¦   +---valueobject
+¦   ¦   ¦   ¦   ¦               ¦   +---port
+¦   ¦   ¦   ¦   ¦               +---infrastructure
+¦   ¦   ¦   ¦   ¦               ¦   +---persistence
+¦   ¦   ¦   ¦   ¦               ¦       +---entity
+¦   ¦   ¦   ¦   ¦               ¦       +---mapper
+¦   ¦   ¦   ¦   ¦               ¦       +---repository
+¦   ¦   ¦   ¦   ¦               +---interfaces
+¦   ¦   ¦   ¦   ¦                   +---rest
+¦   ¦   ¦   ¦   +---resources
+¦   ¦   ¦   +---test
+¦   ¦   ¦       +---java
+¦   ¦   ¦       ¦   +---com
+¦   ¦   ¦       ¦       +---example
+¦   ¦   ¦       ¦           +---demo
+¦   ¦   ¦       ¦               +---domain
+¦   ¦   ¦       ¦               ¦   +---model
+¦   ¦   ¦       ¦               ¦       +---entity
+¦   ¦   ¦       ¦               ¦       +---valueobject
+¦   ¦   ¦       ¦               +---infrastructure
+¦   ¦   ¦       ¦                   +---persistence
+¦   ¦   ¦       ¦                       +---repository
+¦   ¦   ¦       +---resources
+¦   ¦   +---target
+¦   ¦       +---classes
+¦   ¦       ¦   +---com
+¦   ¦       ¦       +---example
+¦   ¦       ¦           +---demo
+¦   ¦       ¦               +---application
+¦   ¦       ¦               ¦   +---command
+¦   ¦       ¦               ¦   +---dto
+¦   ¦       ¦               ¦   +---usecase
+¦   ¦       ¦               +---domain
+¦   ¦       ¦               ¦   +---model
+¦   ¦       ¦               ¦   ¦   +---entity
+¦   ¦       ¦               ¦   ¦   +---valueobject
+¦   ¦       ¦               ¦   +---port
+¦   ¦       ¦               +---infrastructure
+¦   ¦       ¦               ¦   +---persistence
+¦   ¦       ¦               ¦       +---entity
+¦   ¦       ¦               ¦       +---mapper
+¦   ¦       ¦               ¦       +---repository
+¦   ¦       ¦               +---interfaces
+¦   ¦       ¦                   +---rest
+¦   ¦       +---test-classes
+¦   ¦           +---com
+¦   ¦               +---example
+¦   ¦                   +---demo
+¦   ¦                       +---domain
+¦   ¦                       ¦   +---model
+¦   ¦                       ¦       +---entity
+¦   ¦                       ¦       +---valueobject
+¦   ¦                       +---infrastructure
+¦   ¦                           +---persistence
+¦   ¦                               +---repository
+¦   +---java-spring-boot-enterprise
+¦   ¦   +---src
+¦   ¦   ¦   +---main
+¦   ¦   ¦       +---resources
+¦   ¦   +---target
+¦   ¦       +---classes
+¦   ¦       +---generated-sources
+¦   ¦       ¦   +---annotations
+¦   ¦       +---generated-test-sources
+¦   ¦       ¦   +---test-annotations
+¦   ¦       +---test-classes
+¦   +---kotlin-ktor
+¦   ¦   +---.gradle
+¦   ¦   ¦   +---8.9
+¦   ¦   ¦   ¦   +---checksums
+¦   ¦   ¦   ¦   +---dependencies-accessors
+¦   ¦   ¦   ¦   +---executionHistory
+¦   ¦   ¦   ¦   +---expanded
+¦   ¦   ¦   ¦   +---fileChanges
+¦   ¦   ¦   ¦   +---fileHashes
+¦   ¦   ¦   ¦   +---vcsMetadata
+¦   ¦   ¦   +---9.2.1
+¦   ¦   ¦   ¦   +---checksums
+¦   ¦   ¦   ¦   +---executionHistory
+¦   ¦   ¦   ¦   +---expanded
+¦   ¦   ¦   ¦   +---fileChanges
+¦   ¦   ¦   ¦   +---fileHashes
+¦   ¦   ¦   ¦   +---vcsMetadata
+¦   ¦   ¦   +---buildOutputCleanup
+¦   ¦   ¦   +---vcs-1
+¦   ¦   +---bin
+¦   ¦   ¦   +---main
+¦   ¦   ¦   ¦   +---com
+¦   ¦   ¦   ¦       +---example
+¦   ¦   ¦   ¦           +---application
+¦   ¦   ¦   ¦           ¦   +---dto
+¦   ¦   ¦   ¦           ¦   +---usecases
+¦   ¦   ¦   ¦           +---domain
+¦   ¦   ¦   ¦           ¦   +---entities
+¦   ¦   ¦   ¦           ¦   +---repositories
+¦   ¦   ¦   ¦           ¦   +---valueobjects
+¦   ¦   ¦   ¦           +---infrastructure
+¦   ¦   ¦   ¦           ¦   +---config
+¦   ¦   ¦   ¦           ¦   +---di
+¦   ¦   ¦   ¦           ¦   +---persistence
+¦   ¦   ¦   ¦           +---interfaces
+¦   ¦   ¦   ¦               +---http
+¦   ¦   ¦   +---test
+¦   ¦   ¦       +---com
+¦   ¦   ¦           +---example
+¦   ¦   ¦               +---domain
+¦   ¦   ¦                   +---entities
+¦   ¦   +---logs
+¦   ¦   +---src
+¦   ¦       +---main
+¦   ¦       ¦   +---kotlin
+¦   ¦       ¦   ¦   +---com
+¦   ¦       ¦   ¦       +---example
+¦   ¦       ¦   ¦           +---application
+¦   ¦       ¦   ¦           ¦   +---dto
+¦   ¦       ¦   ¦           ¦   +---usecases
+¦   ¦       ¦   ¦           +---domain
+¦   ¦       ¦   ¦           ¦   +---entities
+¦   ¦       ¦   ¦           ¦   +---repositories
+¦   ¦       ¦   ¦           ¦   +---valueobjects
+¦   ¦       ¦   ¦           +---infrastructure
+¦   ¦       ¦   ¦           ¦   +---config
+¦   ¦       ¦   ¦           ¦   +---di
+¦   ¦       ¦   ¦           ¦   +---persistence
+¦   ¦       ¦   ¦           +---interfaces
+¦   ¦       ¦   ¦               +---http
+¦   ¦       ¦   +---resources
+¦   ¦       +---test
+¦   ¦           +---kotlin
+¦   ¦               +---com
+¦   ¦                   +---example
+¦   ¦                       +---domain
+¦   ¦                           +---entities
+¦   +---kotlin-spring-boot
+¦   ¦   +---.gradle
+¦   ¦   ¦   +---8.5
+¦   ¦   ¦   ¦   +---checksums
+¦   ¦   ¦   ¦   +---dependencies-accessors
+¦   ¦   ¦   ¦   +---executionHistory
+¦   ¦   ¦   ¦   +---fileChanges
+¦   ¦   ¦   ¦   +---fileHashes
+¦   ¦   ¦   ¦   +---vcsMetadata
+¦   ¦   ¦   +---buildOutputCleanup
+¦   ¦   ¦   +---kotlin
+¦   ¦   ¦   ¦   +---errors
+¦   ¦   ¦   +---vcs-1
+¦   ¦   +---bin
+¦   ¦   ¦   +---main
+¦   ¦   ¦       +---com
+¦   ¦   ¦           +---example
+¦   ¦   ¦               +---demo
+¦   ¦   ¦                   +---application
+¦   ¦   ¦                   ¦   +---command
+¦   ¦   ¦                   ¦   +---dto
+¦   ¦   ¦                   ¦   +---query
+¦   ¦   ¦                   ¦   +---usecase
+¦   ¦   ¦                   +---domain
+¦   ¦   ¦                   ¦   +---model
+¦   ¦   ¦                   ¦   ¦   +---entity
+¦   ¦   ¦                   ¦   ¦   +---valueobject
+¦   ¦   ¦                   ¦   +---port
+¦   ¦   ¦                   +---infrastructure
+¦   ¦   ¦                   ¦   +---exception
+¦   ¦   ¦                   ¦   +---persistence
+¦   ¦   ¦                   ¦       +---entity
+¦   ¦   ¦                   ¦       +---mapper
+¦   ¦   ¦                   ¦       +---repository
+¦   ¦   ¦                   +---interfaces
+¦   ¦   ¦                       +---rest
+¦   ¦   ¦                           +---request
+¦   ¦   +---gradle
+¦   ¦   ¦   +---wrapper
+¦   ¦   +---src
+¦   ¦       +---main
+¦   ¦           +---kotlin
+¦   ¦           ¦   +---com
+¦   ¦           ¦       +---example
+¦   ¦           ¦           +---demo
+¦   ¦           ¦               +---application
+¦   ¦           ¦               ¦   +---command
+¦   ¦           ¦               ¦   +---dto
+¦   ¦           ¦               ¦   +---query
+¦   ¦           ¦               ¦   +---usecase
+¦   ¦           ¦               +---domain
+¦   ¦           ¦               ¦   +---model
+¦   ¦           ¦               ¦   ¦   +---entity
+¦   ¦           ¦               ¦   ¦   +---valueobject
+¦   ¦           ¦               ¦   +---port
+¦   ¦           ¦               +---infrastructure
+¦   ¦           ¦               ¦   +---exception
+¦   ¦           ¦               ¦   +---persistence
+¦   ¦           ¦               ¦       +---entity
+¦   ¦           ¦               ¦       +---mapper
+¦   ¦           ¦               ¦       +---repository
+¦   ¦           ¦               +---interfaces
+¦   ¦           ¦                   +---rest
+¦   ¦           ¦                       +---request
+¦   ¦           +---resources
+¦   +---kotlin-spring-boot-enterprise
+¦   ¦   +---.gradle
+¦   ¦   ¦   +---8.9
+¦   ¦   ¦   ¦   +---checksums
+¦   ¦   ¦   ¦   +---dependencies-accessors
+¦   ¦   ¦   ¦   +---expanded
+¦   ¦   ¦   ¦   +---fileChanges
+¦   ¦   ¦   ¦   +---fileHashes
+¦   ¦   ¦   ¦   +---vcsMetadata
+¦   ¦   ¦   +---9.2.1
+¦   ¦   ¦   ¦   +---checksums
+¦   ¦   ¦   ¦   +---expanded
+¦   ¦   ¦   ¦   +---fileChanges
+¦   ¦   ¦   ¦   +---fileHashes
+¦   ¦   ¦   ¦   +---vcsMetadata
+¦   ¦   ¦   +---buildOutputCleanup
+¦   ¦   ¦   +---vcs-1
+¦   ¦   +---app
+¦   ¦   ¦   +---src
+¦   ¦   ¦       +---main
+¦   ¦   ¦       ¦   +---kotlin
+¦   ¦   ¦       ¦   ¦   +---com
+¦   ¦   ¦       ¦   ¦       +---example
+¦   ¦   ¦       ¦   ¦           +---config
+¦   ¦   ¦       ¦   +---resources
+¦   ¦   ¦       ¦       +---db
+¦   ¦   ¦       ¦       ¦   +---migration
+¦   ¦   ¦       ¦       +---graphql
+¦   ¦   ¦       +---test
+¦   ¦   ¦           +---kotlin
+¦   ¦   ¦               +---com
+¦   ¦   ¦                   +---example
+¦   ¦   ¦                       +---integration
+¦   ¦   +---contracts
+¦   ¦   +---modules
+¦   ¦       +---identity
+¦   ¦       ¦   +---src
+¦   ¦       ¦       +---main
+¦   ¦       ¦           +---kotlin
+¦   ¦       ¦               +---com
+¦   ¦       ¦                   +---example
+¦   ¦       ¦                       +---identity
+¦   ¦       ¦                           +---application
+¦   ¦       ¦                           +---domain
+¦   ¦       ¦                           +---infrastructure
+¦   ¦       ¦                           +---interfaces
+¦   ¦       ¦                               +---graphql
+¦   ¦       ¦                               +---rest
+¦   ¦       +---orders
+¦   ¦       ¦   +---src
+¦   ¦       ¦       +---main
+¦   ¦       ¦           +---kotlin
+¦   ¦       ¦               +---com
+¦   ¦       ¦                   +---example
+¦   ¦       ¦                       +---orders
+¦   ¦       ¦                           +---application
+¦   ¦       ¦                           +---domain
+¦   ¦       +---real-time
+¦   ¦       ¦   +---src
+¦   ¦       ¦       +---main
+¦   ¦       ¦       ¦   +---kotlin
+¦   ¦       ¦       ¦   ¦   +---com
+¦   ¦       ¦       ¦   ¦       +---example
+¦   ¦       ¦       ¦   ¦           +---realtime
+¦   ¦       ¦       ¦   ¦               +---infrastructure
+¦   ¦       ¦       ¦   ¦               ¦   +---grpc
+¦   ¦       ¦       ¦   ¦               ¦   +---observability
+¦   ¦       ¦       ¦   ¦               ¦   +---ratelimit
+¦   ¦       ¦       ¦   ¦               ¦   +---sse
+¦   ¦       ¦       ¦   ¦               ¦   +---websocket
+¦   ¦       ¦       ¦   ¦               +---interfaces
+¦   ¦       ¦       ¦   +---proto
+¦   ¦       ¦       ¦   +---resources
+¦   ¦       ¦       +---test
+¦   ¦       ¦           +---kotlin
+¦   ¦       ¦               +---com
+¦   ¦       ¦                   +---example
+¦   ¦       ¦                       +---realtime
+¦   ¦       +---shared
+¦   ¦       ¦   +---src
+¦   ¦       ¦       +---main
+¦   ¦       ¦           +---kotlin
+¦   ¦       ¦               +---com
+¦   ¦       ¦                   +---example
+¦   ¦       ¦                       +---shared
+¦   ¦       ¦                           +---events
+¦   ¦       ¦                           +---tenant
+¦   ¦       ¦                           +---types
+¦   ¦       +---tenant-management
+¦   ¦       ¦   +---src
+¦   ¦       ¦       +---main
+¦   ¦       ¦           +---kotlin
+¦   ¦       ¦               +---com
+¦   ¦       ¦                   +---example
+¦   ¦       ¦                       +---tenantmanagement
+¦   ¦       ¦                           +---application
+¦   ¦       ¦                           +---domain
+¦   ¦       ¦                           +---infrastructure
+¦   ¦       ¦                           +---interfaces
+¦   ¦       +---web3
+¦   ¦           +---src
+¦   ¦               +---main
+¦   ¦                   +---kotlin
+¦   ¦                       +---com
+¦   ¦                           +---example
+¦   ¦                               +---web3
+¦   ¦                                   +---config
+¦   ¦                                   +---interfaces
+¦   ¦                                   +---service
+¦   +---php-symfony
+¦   ¦   +---bin
+¦   ¦   +---config
+¦   ¦   ¦   +---packages
+¦   ¦   +---public
+¦   ¦   +---src
+¦   ¦   ¦   +---Application
+¦   ¦   ¦   ¦   +---DTO
+¦   ¦   ¦   ¦   +---UseCase
+¦   ¦   ¦   +---Domain
+¦   ¦   ¦   ¦   +---Entity
+¦   ¦   ¦   ¦   +---Repository
+¦   ¦   ¦   ¦   +---ValueObject
+¦   ¦   ¦   +---Infrastructure
+¦   ¦   ¦   ¦   +---Persistence
+¦   ¦   ¦   ¦       +---Doctrine
+¦   ¦   ¦   +---UserInterface
+¦   ¦   ¦       +---Controller
+¦   ¦   +---tests
+¦   ¦       +---Domain
+¦   ¦           +---Entity
+¦   +---python-django
+¦   ¦   +---apps
+¦   ¦   ¦   +---tasks
+¦   ¦   ¦       +---application
+¦   ¦   ¦       ¦   +---dtos
+¦   ¦   ¦       ¦   +---use_cases
+¦   ¦   ¦       +---domain
+¦   ¦   ¦       ¦   +---entities
+¦   ¦   ¦       ¦   +---repositories
+¦   ¦   ¦       ¦   +---value_objects
+¦   ¦   ¦       +---infrastructure
+¦   ¦   ¦       ¦   +---persistence
+¦   ¦   ¦       +---interfaces
+¦   ¦   ¦       +---migrations
+¦   ¦   ¦       +---tests
+¦   ¦   +---config
+¦   ¦   ¦   +---settings
+¦   ¦   +---media
+¦   ¦   +---static
+¦   ¦   +---templates
+¦   ¦   +---tests
+¦   +---python-fastapi
+¦   ¦   +---alembic
+¦   ¦   ¦   +---versions
+¦   ¦   +---src
+¦   ¦   ¦   +---application
+¦   ¦   ¦   ¦   +---dtos
+¦   ¦   ¦   ¦   +---use_cases
+¦   ¦   ¦   +---domain
+¦   ¦   ¦   ¦   +---entities
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   ¦   +---value_objects
+¦   ¦   ¦   +---infrastructure
+¦   ¦   ¦   ¦   +---config
+¦   ¦   ¦   ¦   +---persistence
+¦   ¦   ¦   +---interfaces
+¦   ¦   ¦       +---http
+¦   ¦   +---tests
+¦   ¦       +---integration
+¦   ¦       +---unit
+¦   ¦           +---domain
+¦   +---python-fastapi-enterprise
+¦   ¦   +---src
+¦   ¦       +---config
+¦   +---python-flask
+¦   ¦   +---src
+¦   ¦   ¦   +---application
+¦   ¦   ¦   ¦   +---dto
+¦   ¦   ¦   ¦   +---use_cases
+¦   ¦   ¦   +---domain
+¦   ¦   ¦   ¦   +---entities
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   ¦   +---value_objects
+¦   ¦   ¦   +---infrastructure
+¦   ¦   ¦   ¦   +---persistence
+¦   ¦   ¦   +---interfaces
+¦   ¦   ¦       +---http
+¦   ¦   +---tests
+¦   ¦       +---integration
+¦   ¦       +---unit
+¦   ¦           +---domain
+¦   +---rust-actix
+¦   ¦   +---migrations
+¦   ¦   ¦   +---00000000000000_diesel_initial_setup
+¦   ¦   ¦   +---2024-01-01-000001_create_tasks
+¦   ¦   +---src
+¦   ¦   ¦   +---application
+¦   ¦   ¦   +---domain
+¦   ¦   ¦   ¦   +---entities
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   ¦   +---value_objects
+¦   ¦   ¦   +---infrastructure
+¦   ¦   ¦   +---interfaces
+¦   ¦   +---tests
+¦   +---rust-async-cli
+¦   ¦   +---src
+¦   +---rust-axum
+¦   ¦   +---logs
+¦   ¦   +---migrations
+¦   ¦   +---src
+¦   ¦   ¦   +---application
+¦   ¦   ¦   +---domain
+¦   ¦   ¦   ¦   +---entities
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   ¦   +---value_objects
+¦   ¦   ¦   +---infrastructure
+¦   ¦   ¦   +---interfaces
+¦   ¦   +---target
+¦   ¦   ¦   +---debug
+¦   ¦   ¦       +---.fingerprint
+¦   ¦   ¦       ¦   +---allocator-api2-b7a9205e01c13211
+¦   ¦   ¦       ¦   +---allocator-api2-fc09415f56cc74c9
+¦   ¦   ¦       ¦   +---anyhow-179ef09675d98c99
+¦   ¦   ¦       ¦   +---anyhow-9669cd3fef5892f3
+¦   ¦   ¦       ¦   +---anyhow-a5c5d23410902bd9
+¦   ¦   ¦       ¦   +---async-trait-bccbe040ee14fe74
+¦   ¦   ¦       ¦   +---atoi-777df64e980bba31
+¦   ¦   ¦       ¦   +---atoi-aae158e09c2ca426
+¦   ¦   ¦       ¦   +---atomic-waker-ca01a5a8e68c26e1
+¦   ¦   ¦       ¦   +---autocfg-d00f33f8ba8ba37e
+¦   ¦   ¦       ¦   +---axum-b2fc2b2590165a08
+¦   ¦   ¦       ¦   +---axum-core-42c4d9b112024b60
+¦   ¦   ¦       ¦   +---base64-2f8754ea913d6b1e
+¦   ¦   ¦       ¦   +---base64-8386690cea23e321
+¦   ¦   ¦       ¦   +---bitflags-9a7e15f272572db4
+¦   ¦   ¦       ¦   +---bitflags-c549e7fa9c806de8
+¦   ¦   ¦       ¦   +---block-buffer-74e1b09ab2453534
+¦   ¦   ¦       ¦   +---block-buffer-91e18eb0fc3fcf9f
+¦   ¦   ¦       ¦   +---byteorder-244142fb7bb2081e
+¦   ¦   ¦       ¦   +---byteorder-a09d9c0cfdcefaa6
+¦   ¦   ¦       ¦   +---bytes-09b062969e04ed06
+¦   ¦   ¦       ¦   +---bytes-808ee7c7857c3149
+¦   ¦   ¦       ¦   +---cfg-if-3b6324bea8bcc9ad
+¦   ¦   ¦       ¦   +---cfg-if-8939ed5496b95b3d
+¦   ¦   ¦       ¦   +---chrono-591c3c98a9035707
+¦   ¦   ¦       ¦   +---chrono-5dfb3c04c91d77f2
+¦   ¦   ¦       ¦   +---concurrent-queue-65f005272e93d68f
+¦   ¦   ¦       ¦   +---concurrent-queue-c5454cbaaedda06c
+¦   ¦   ¦       ¦   +---cpufeatures-2d06f808ab84972d
+¦   ¦   ¦       ¦   +---cpufeatures-3d1810cb2f199362
+¦   ¦   ¦       ¦   +---crc-2a3272e372f524c9
+¦   ¦   ¦       ¦   +---crc-bb1dc8d53df99d9b
+¦   ¦   ¦       ¦   +---crc-catalog-6413557f82842570
+¦   ¦   ¦       ¦   +---crc-catalog-afb28ae0a5940c03
+¦   ¦   ¦       ¦   +---crossbeam-queue-b470ef70d3f11bf3
+¦   ¦   ¦       ¦   +---crossbeam-queue-dd51189ecf11be3e
+¦   ¦   ¦       ¦   +---crossbeam-utils-53863d33a38fb7a6
+¦   ¦   ¦       ¦   +---crossbeam-utils-7eefd7c2198ae052
+¦   ¦   ¦       ¦   +---crossbeam-utils-c7d1648cc8c700f5
+¦   ¦   ¦       ¦   +---crossbeam-utils-fc6189e1737c44ba
+¦   ¦   ¦       ¦   +---crypto-common-9c9f53725a33d006
+¦   ¦   ¦       ¦   +---crypto-common-faeb9d692d480327
+¦   ¦   ¦       ¦   +---digest-74431a87a30c81b0
+¦   ¦   ¦       ¦   +---digest-b6a1d8f6369cc584
+¦   ¦   ¦       ¦   +---displaydoc-8730a1504f56df39
+¦   ¦   ¦       ¦   +---dotenvy-198b02b3ddd1c3f1
+¦   ¦   ¦       ¦   +---dotenvy-ad84053577836160
+¦   ¦   ¦       ¦   +---either-2ce5f9eb80a6a7fe
+¦   ¦   ¦       ¦   +---either-b3a6d2fad051f672
+¦   ¦   ¦       ¦   +---equivalent-7faaa76c7cf9477b
+¦   ¦   ¦       ¦   +---equivalent-c6963059e3e72201
+¦   ¦   ¦       ¦   +---etcetera-08318312d69671c4
+¦   ¦   ¦       ¦   +---etcetera-e36cabfc23013013
+¦   ¦   ¦       ¦   +---event-listener-746e32d300c773e7
+¦   ¦   ¦       ¦   +---event-listener-e0c57fe2dd291e7b
+¦   ¦   ¦       ¦   +---fnv-6c4e884b315406de
+¦   ¦   ¦       ¦   +---foldhash-2b0bc34ae7ad4a2a
+¦   ¦   ¦       ¦   +---foldhash-de7d0417a12a5997
+¦   ¦   ¦       ¦   +---form_urlencoded-3294ae00a0d8a705
+¦   ¦   ¦       ¦   +---form_urlencoded-a00b0e26db0899b6
+¦   ¦   ¦       ¦   +---futures-channel-0322806507feebd3
+¦   ¦   ¦       ¦   +---futures-channel-5ffc37139da5e577
+¦   ¦   ¦       ¦   +---futures-core-1294ad13c257e254
+¦   ¦   ¦       ¦   +---futures-core-d0b936c8abb75cb2
+¦   ¦   ¦       ¦   +---futures-intrusive-a0f042a2aee5191f
+¦   ¦   ¦       ¦   +---futures-intrusive-d7890a894bce2096
+¦   ¦   ¦       ¦   +---futures-io-c098e4475eaf1c69
+¦   ¦   ¦       ¦   +---futures-io-d56777c8e55a4cfe
+¦   ¦   ¦       ¦   +---futures-sink-3ed461bb42f36c6b
+¦   ¦   ¦       ¦   +---futures-sink-55af7033347b40e7
+¦   ¦   ¦       ¦   +---futures-task-1cc1f606de847b07
+¦   ¦   ¦       ¦   +---futures-task-7bb947062be4daf1
+¦   ¦   ¦       ¦   +---futures-util-1303486d3b080ce1
+¦   ¦   ¦       ¦   +---futures-util-555b6efa1f04c6cf
+¦   ¦   ¦       ¦   +---generic-array-1715b8b35bd6fd93
+¦   ¦   ¦       ¦   +---generic-array-26e11cedd96322b2
+¦   ¦   ¦       ¦   +---generic-array-5a59744292a8b15a
+¦   ¦   ¦       ¦   +---generic-array-e94fa900e6c21246
+¦   ¦   ¦       ¦   +---getrandom-2d9a6086dc3f8d3f
+¦   ¦   ¦       ¦   +---getrandom-350d9c6f7ca183d3
+¦   ¦   ¦       ¦   +---getrandom-a858e7b943f1db34
+¦   ¦   ¦       ¦   +---getrandom-bc5fa649bb73212d
+¦   ¦   ¦       ¦   +---getrandom-c1966e9a7d7010be
+¦   ¦   ¦       ¦   +---hashbrown-32370a0d9971e4cb
+¦   ¦   ¦       ¦   +---hashbrown-35bdc9e7cc16ac13
+¦   ¦   ¦       ¦   +---hashbrown-bacc6900d108c7eb
+¦   ¦   ¦       ¦   +---hashbrown-d7dda3cf78ee4a5d
+¦   ¦   ¦       ¦   +---hashlink-2fedf2d81be49fa7
+¦   ¦   ¦       ¦   +---hashlink-89502a8471d2a707
+¦   ¦   ¦       ¦   +---heck-982ab7e758efd4fb
+¦   ¦   ¦       ¦   +---hex-95350f40c91884b8
+¦   ¦   ¦       ¦   +---hex-b76324b844c80ed7
+¦   ¦   ¦       ¦   +---hkdf-1d9e37f56a39a9ad
+¦   ¦   ¦       ¦   +---hkdf-d7909e02434dc87b
+¦   ¦   ¦       ¦   +---hmac-1ef758d14a41026e
+¦   ¦   ¦       ¦   +---hmac-ec641cf14e981937
+¦   ¦   ¦       ¦   +---home-4c546ca6b9910783
+¦   ¦   ¦       ¦   +---home-c6f738ee2fdc1358
+¦   ¦   ¦       ¦   +---http-body-d9ac5466f39739f5
+¦   ¦   ¦       ¦   +---http-body-util-a69bd06ebc7575f4
+¦   ¦   ¦       ¦   +---http-f88f126b3c989ee4
+¦   ¦   ¦       ¦   +---httparse-8336d38a5006e434
+¦   ¦   ¦       ¦   +---httparse-90f8e120f2162fe1
+¦   ¦   ¦       ¦   +---httparse-ffd6faf3d2813154
+¦   ¦   ¦       ¦   +---httpdate-14f6bcb11789fc29
+¦   ¦   ¦       ¦   +---hyper-ff45fb75eadb4adc
+¦   ¦   ¦       ¦   +---hyper-util-d9781539e3cc187d
+¦   ¦   ¦       ¦   +---icu_collections-3663348494fdbefc
+¦   ¦   ¦       ¦   +---icu_collections-b84fc2929db2808f
+¦   ¦   ¦       ¦   +---icu_locale_core-b5ae79809aa408c3
+¦   ¦   ¦       ¦   +---icu_locale_core-c6f24bd92c061364
+¦   ¦   ¦       ¦   +---icu_normalizer-505f6b9f0a9193a4
+¦   ¦   ¦       ¦   +---icu_normalizer-e68909f5e031a134
+¦   ¦   ¦       ¦   +---icu_normalizer_data-21a48c32a8ffeac0
+¦   ¦   ¦       ¦   +---icu_normalizer_data-483501fab36089c0
+¦   ¦   ¦       ¦   +---icu_normalizer_data-9b89e8779cd627e3
+¦   ¦   ¦       ¦   +---icu_normalizer_data-fe271a83a4cbf60a
+¦   ¦   ¦       ¦   +---icu_properties-506d05f7753a6ef1
+¦   ¦   ¦       ¦   +---icu_properties-e337f852cb49f910
+¦   ¦   ¦       ¦   +---icu_properties_data-60d6860385252a90
+¦   ¦   ¦       ¦   +---icu_properties_data-6f11637aaf3960fe
+¦   ¦   ¦       ¦   +---icu_properties_data-af3d645bea0a27b1
+¦   ¦   ¦       ¦   +---icu_properties_data-dfe1ba5be6884a67
+¦   ¦   ¦       ¦   +---icu_provider-4cf6d1e5e1a17c21
+¦   ¦   ¦       ¦   +---icu_provider-a5e1ea77d63020e2
+¦   ¦   ¦       ¦   +---idna-24d6134de8b5219a
+¦   ¦   ¦       ¦   +---idna-3fb09ad3bb90ceb7
+¦   ¦   ¦       ¦   +---idna_adapter-58cf9d819d98dfee
+¦   ¦   ¦       ¦   +---idna_adapter-6b89bbc4ba82f4bd
+¦   ¦   ¦       ¦   +---indexmap-b295a6f5b674b730
+¦   ¦   ¦       ¦   +---indexmap-e3fc6d87a4b8f82c
+¦   ¦   ¦       ¦   +---itoa-000beeb51a0107f6
+¦   ¦   ¦       ¦   +---itoa-b6df85aee92ac7c9
+¦   ¦   ¦       ¦   +---lazy_static-db317b0120fd6d92
+¦   ¦   ¦       ¦   +---litemap-7107215b273bb045
+¦   ¦   ¦       ¦   +---litemap-f8d28239a2f8ad93
+¦   ¦   ¦       ¦   +---lock_api-77bf4280b5c37154
+¦   ¦   ¦       ¦   +---lock_api-de24e43089ab73ad
+¦   ¦   ¦       ¦   +---log-23e6e745293fc94a
+¦   ¦   ¦       ¦   +---log-a2fc2f47d652d3a1
+¦   ¦   ¦       ¦   +---matchers-b993d21ddefb9cc7
+¦   ¦   ¦       ¦   +---matchit-d705f76f0be3a943
+¦   ¦   ¦       ¦   +---md-5-a59029dbbec10201
+¦   ¦   ¦       ¦   +---md-5-cc3fcfdc08b38e2c
+¦   ¦   ¦       ¦   +---memchr-d23951d9ead5ba20
+¦   ¦   ¦       ¦   +---memchr-f828766599c5d02a
+¦   ¦   ¦       ¦   +---mime-552df2c2b76803c1
+¦   ¦   ¦       ¦   +---mio-4ae5322b6fc5f79c
+¦   ¦   ¦       ¦   +---mio-b49e01aa44d3bee8
+¦   ¦   ¦       ¦   +---nu-ansi-term-aff193c320dd60f0
+¦   ¦   ¦       ¦   +---num-traits-18abe20cff607597
+¦   ¦   ¦       ¦   +---num-traits-3e3a6c0f633f80fa
+¦   ¦   ¦       ¦   +---num-traits-8328bfb679901541
+¦   ¦   ¦       ¦   +---num-traits-b668d206680f6f84
+¦   ¦   ¦       ¦   +---once_cell-4e43ebcce6251f40
+¦   ¦   ¦       ¦   +---once_cell-cb2bec540ac0b2ba
+¦   ¦   ¦       ¦   +---parking-620bc246ace7f28d
+¦   ¦   ¦       ¦   +---parking-d123936dcc3be1e0
+¦   ¦   ¦       ¦   +---parking_lot-07e0235bc174b2ca
+¦   ¦   ¦       ¦   +---parking_lot-fa6928fc6e318b5f
+¦   ¦   ¦       ¦   +---parking_lot_core-28b8d60963489442
+¦   ¦   ¦       ¦   +---parking_lot_core-4d1a1fc4f09b356d
+¦   ¦   ¦       ¦   +---parking_lot_core-ae5eb7cd066c91d0
+¦   ¦   ¦       ¦   +---parking_lot_core-b85bc55d26ff4b5c
+¦   ¦   ¦       ¦   +---percent-encoding-119ab1dd6897316b
+¦   ¦   ¦       ¦   +---percent-encoding-99c7871c74a62bc2
+¦   ¦   ¦       ¦   +---pin-project-lite-6c512b14edabb8f0
+¦   ¦   ¦       ¦   +---pin-project-lite-90a3dc1fa3fd4f36
+¦   ¦   ¦       ¦   +---pin-utils-57d7f5b5d7d432a4
+¦   ¦   ¦       ¦   +---pin-utils-8268c307d0452bbb
+¦   ¦   ¦       ¦   +---potential_utf-a907a3a88c054a8a
+¦   ¦   ¦       ¦   +---potential_utf-c6863b0bb08dd251
+¦   ¦   ¦       ¦   +---ppv-lite86-756f0cf7f1c6e4ae
+¦   ¦   ¦       ¦   +---ppv-lite86-d19a29e9e252162f
+¦   ¦   ¦       ¦   +---proc-macro2-3dd8df4566541d40
+¦   ¦   ¦       ¦   +---proc-macro2-8c6f04521555d3d2
+¦   ¦   ¦       ¦   +---proc-macro2-d397f9928fbd58b2
+¦   ¦   ¦       ¦   +---quote-529f8dbcd0aede73
+¦   ¦   ¦       ¦   +---quote-776391909d1f9746
+¦   ¦   ¦       ¦   +---quote-a5fc88b8c47084ed
+¦   ¦   ¦       ¦   +---rand-1a02e8e1886660cf
+¦   ¦   ¦       ¦   +---rand-8736cb1e839e159f
+¦   ¦   ¦       ¦   +---rand_chacha-9c8c71a07e9fa18f
+¦   ¦   ¦       ¦   +---rand_chacha-c5f20ffc59b47422
+¦   ¦   ¦       ¦   +---rand_core-9fe05fba5dee203a
+¦   ¦   ¦       ¦   +---rand_core-d32e0e2f8a2ad243
+¦   ¦   ¦       ¦   +---regex-automata-e79d83e9c79c72ec
+¦   ¦   ¦       ¦   +---regex-syntax-83c369344f5aedc1
+¦   ¦   ¦       ¦   +---rust-axum-884f9961dd5ed519
+¦   ¦   ¦       ¦   +---rustversion-4053eb73f92a74fd
+¦   ¦   ¦       ¦   +---rustversion-b09cfdb28da04a7e
+¦   ¦   ¦       ¦   +---rustversion-d6f0cf3bb8606323
+¦   ¦   ¦       ¦   +---ryu-5df5b4ca36c2fae8
+¦   ¦   ¦       ¦   +---ryu-be27fe031c37bf61
+¦   ¦   ¦       ¦   +---scopeguard-632db067c6654fca
+¦   ¦   ¦       ¦   +---scopeguard-f758a5278f224d59
+¦   ¦   ¦       ¦   +---serde-02c0837d123a506c
+¦   ¦   ¦       ¦   +---serde-67fe26e88cfbd9a0
+¦   ¦   ¦       ¦   +---serde-6ced5e328dd60d4c
+¦   ¦   ¦       ¦   +---serde-9c63e35f7a098b13
+¦   ¦   ¦       ¦   +---serde_core-3bef8e0f38f4821e
+¦   ¦   ¦       ¦   +---serde_core-578e16f6a2ce4a8f
+¦   ¦   ¦       ¦   +---serde_core-e3afd8c8bf5c9858
+¦   ¦   ¦       ¦   +---serde_core-e99995d6b2513b08
+¦   ¦   ¦       ¦   +---serde_derive-c7964e4c6e24b115
+¦   ¦   ¦       ¦   +---serde_json-2e6100d3c865a926
+¦   ¦   ¦       ¦   +---serde_json-3587d1b70d6caed0
+¦   ¦   ¦       ¦   +---serde_json-ac9ed055e1472446
+¦   ¦   ¦       ¦   +---serde_json-fdb6dde3854b1006
+¦   ¦   ¦       ¦   +---serde_path_to_error-bd47e1271e8b9e81
+¦   ¦   ¦       ¦   +---serde_urlencoded-d6f7cd776394a3dc
+¦   ¦   ¦       ¦   +---sha2-12f47352245a91bd
+¦   ¦   ¦       ¦   +---sha2-bf29eff4a8569aec
+¦   ¦   ¦       ¦   +---sharded-slab-fd5f38a614e18517
+¦   ¦   ¦       ¦   +---slab-0f9f7ff82454fdda
+¦   ¦   ¦       ¦   +---slab-99cda839e121caa0
+¦   ¦   ¦       ¦   +---smallvec-129fcc81fe901607
+¦   ¦   ¦       ¦   +---smallvec-e8326a844f975282
+¦   ¦   ¦       ¦   +---socket2-2a896f3e4fa3cb22
+¦   ¦   ¦       ¦   +---socket2-e3a89a5d7fb9330d
+¦   ¦   ¦       ¦   +---sqlx-62becd911dde821d
+¦   ¦   ¦       ¦   +---sqlx-core-7b1f5eff69bcbd3a
+¦   ¦   ¦       ¦   +---sqlx-core-f132e93b92cb9eaa
+¦   ¦   ¦       ¦   +---sqlx-macros-853cb3885c6c013b
+¦   ¦   ¦       ¦   +---sqlx-macros-core-7fae56dd1e98f3ad
+¦   ¦   ¦       ¦   +---sqlx-postgres-07c178d853cf7772
+¦   ¦   ¦       ¦   +---sqlx-postgres-7f63ed20b856295b
+¦   ¦   ¦       ¦   +---stable_deref_trait-72cb5046590d32c3
+¦   ¦   ¦       ¦   +---stable_deref_trait-8fa9341d2eaecd82
+¦   ¦   ¦       ¦   +---stringprep-2439db672bd64620
+¦   ¦   ¦       ¦   +---stringprep-4a0ed83b5be9186a
+¦   ¦   ¦       ¦   +---subtle-52d9b0c4b4e61f75
+¦   ¦   ¦       ¦   +---subtle-927515f1fbc2d050
+¦   ¦   ¦       ¦   +---syn-615262795d002d0d
+¦   ¦   ¦       ¦   +---sync_wrapper-49d157e3374d60f2
+¦   ¦   ¦       ¦   +---synstructure-8a907a68f88c4331
+¦   ¦   ¦       ¦   +---thiserror-019ee6a2cba8a830
+¦   ¦   ¦       ¦   +---thiserror-12c56654edb871d9
+¦   ¦   ¦       ¦   +---thiserror-3ff03edb59da257b
+¦   ¦   ¦       ¦   +---thiserror-5c61810bac18d27a
+¦   ¦   ¦       ¦   +---thiserror-637f0ad34ab847ca
+¦   ¦   ¦       ¦   +---thiserror-a3926a9395592ec1
+¦   ¦   ¦       ¦   +---thiserror-ba476b0c7fbe02f3
+¦   ¦   ¦       ¦   +---thiserror-impl-c214ca90f6669c3b
+¦   ¦   ¦       ¦   +---thiserror-impl-cc3296c3e4cf67f3
+¦   ¦   ¦       ¦   +---thread_local-e8d13b4bb41d2da1
+¦   ¦   ¦       ¦   +---tinystr-03bdede4330c0f0d
+¦   ¦   ¦       ¦   +---tinystr-a333319d525a661a
+¦   ¦   ¦       ¦   +---tinyvec-5b6cb26ee07914c6
+¦   ¦   ¦       ¦   +---tinyvec-6d49122211a707a0
+¦   ¦   ¦       ¦   +---tinyvec_macros-624776f352f274f9
+¦   ¦   ¦       ¦   +---tinyvec_macros-87e5d3fa7149f2d6
+¦   ¦   ¦       ¦   +---tokio-0d3282b5c1af4420
+¦   ¦   ¦       ¦   +---tokio-6c13b05833a463ef
+¦   ¦   ¦       ¦   +---tokio-macros-69dce431b8fc8e8b
+¦   ¦   ¦       ¦   +---tokio-stream-258f6fc0c07ad19d
+¦   ¦   ¦       ¦   +---tokio-stream-bbb2aeabc43a4a94
+¦   ¦   ¦       ¦   +---tower-291d372ae04c01d1
+¦   ¦   ¦       ¦   +---tower-94b2c976e158e37d
+¦   ¦   ¦       ¦   +---tower-http-9c060651b726cf9f
+¦   ¦   ¦       ¦   +---tower-layer-c8b7dc2122c5137c
+¦   ¦   ¦       ¦   +---tower-service-e77dc664d37a4f78
+¦   ¦   ¦       ¦   +---tracing-12832708b297da02
+¦   ¦   ¦       ¦   +---tracing-244999402769094b
+¦   ¦   ¦       ¦   +---tracing-attributes-54fba27c430d3f9a
+¦   ¦   ¦       ¦   +---tracing-core-5fe202c38fff4ec6
+¦   ¦   ¦       ¦   +---tracing-core-6fd6a428dfd8f1a0
+¦   ¦   ¦       ¦   +---tracing-log-1540252c955cd5c0
+¦   ¦   ¦       ¦   +---tracing-subscriber-450da2318b831835
+¦   ¦   ¦       ¦   +---typenum-44322a450af4c870
+¦   ¦   ¦       ¦   +---typenum-a29e1c3bbbd97c79
+¦   ¦   ¦       ¦   +---typenum-bfdb310abef061d5
+¦   ¦   ¦       ¦   +---typenum-da4a3b18b91e4bcd
+¦   ¦   ¦       ¦   +---unicode-bidi-e73ddcc890a0b37a
+¦   ¦   ¦       ¦   +---unicode-bidi-ef0cc6d09339d486
+¦   ¦   ¦       ¦   +---unicode-ident-6b815efef1c41094
+¦   ¦   ¦       ¦   +---unicode-normalization-b0b03551cacaec97
+¦   ¦   ¦       ¦   +---unicode-normalization-deffef15758a529b
+¦   ¦   ¦       ¦   +---unicode-properties-74a2c363d9e13a71
+¦   ¦   ¦       ¦   +---unicode-properties-d505230bf33c0bb9
+¦   ¦   ¦       ¦   +---url-17ee62a216614d00
+¦   ¦   ¦       ¦   +---url-9abe20c292626d1d
+¦   ¦   ¦       ¦   +---utf8_iter-23091bcee8b3b613
+¦   ¦   ¦       ¦   +---utf8_iter-4768a5684d91a6f4
+¦   ¦   ¦       ¦   +---uuid-3aae2fd6f860987a
+¦   ¦   ¦       ¦   +---uuid-4fa544c0fb56d829
+¦   ¦   ¦       ¦   +---version_check-52a364007e1b6164
+¦   ¦   ¦       ¦   +---whoami-8a185e4756501c94
+¦   ¦   ¦       ¦   +---whoami-ed91d181b17bfc70
+¦   ¦   ¦       ¦   +---windows-link-c7614644250d7e18
+¦   ¦   ¦       ¦   +---windows-link-e3d097d717e5ed8a
+¦   ¦   ¦       ¦   +---windows-sys-855029f0a8606954
+¦   ¦   ¦       ¦   +---windows-sys-98ed2824ca4230d6
+¦   ¦   ¦       ¦   +---windows-sys-b2f2f43aa4a904c5
+¦   ¦   ¦       ¦   +---windows-sys-c7a7cefdc0ceaed4
+¦   ¦   ¦       ¦   +---windows-sys-d080ef5e02f98a67
+¦   ¦   ¦       ¦   +---windows-sys-ec59f7b2e529a346
+¦   ¦   ¦       ¦   +---windows-targets-162b39041391df0e
+¦   ¦   ¦       ¦   +---windows-targets-2c40d199a3f7cf5d
+¦   ¦   ¦       ¦   +---windows-targets-2e2f47af0eedd0d0
+¦   ¦   ¦       ¦   +---windows-targets-49f4081cb23f0d18
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-0864289754573314
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-2ace87c4d010f1aa
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-38d5574b12143a8b
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-4bd8fbe3f4a35b70
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-9b7be962915628f9
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-ae19e469b15fdc2e
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-c693321847acd403
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-d49736c0e9d8e378
+¦   ¦   ¦       ¦   +---writeable-984064c344b0204a
+¦   ¦   ¦       ¦   +---writeable-d976860c4ec7a952
+¦   ¦   ¦       ¦   +---yoke-4598eae278d99e73
+¦   ¦   ¦       ¦   +---yoke-ce7b2083f423cbb7
+¦   ¦   ¦       ¦   +---yoke-derive-84460681536a7f90
+¦   ¦   ¦       ¦   +---zerocopy-19ca712ccecbf5ff
+¦   ¦   ¦       ¦   +---zerocopy-2a72e4b3a46623c1
+¦   ¦   ¦       ¦   +---zerocopy-341a4fb2b32154c1
+¦   ¦   ¦       ¦   +---zerocopy-4e510df57c69ed0f
+¦   ¦   ¦       ¦   +---zerofrom-33364f579fa7650a
+¦   ¦   ¦       ¦   +---zerofrom-45e74acf22ae3def
+¦   ¦   ¦       ¦   +---zerofrom-derive-46c164524c4df5be
+¦   ¦   ¦       ¦   +---zerotrie-1a287e4410b896bd
+¦   ¦   ¦       ¦   +---zerotrie-c7a6ab27c0f2f3e0
+¦   ¦   ¦       ¦   +---zerovec-085d1dfc618146e7
+¦   ¦   ¦       ¦   +---zerovec-d402fabfc04dc188
+¦   ¦   ¦       ¦   +---zerovec-derive-7653ec9fa2226cd4
+¦   ¦   ¦       +---build
+¦   ¦   ¦       ¦   +---anyhow-179ef09675d98c99
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---anyhow-9669cd3fef5892f3
+¦   ¦   ¦       ¦   +---crossbeam-utils-7eefd7c2198ae052
+¦   ¦   ¦       ¦   +---crossbeam-utils-c7d1648cc8c700f5
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---generic-array-1715b8b35bd6fd93
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---generic-array-26e11cedd96322b2
+¦   ¦   ¦       ¦   +---getrandom-2d9a6086dc3f8d3f
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---getrandom-c1966e9a7d7010be
+¦   ¦   ¦       ¦   +---httparse-90f8e120f2162fe1
+¦   ¦   ¦       ¦   +---httparse-ffd6faf3d2813154
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---icu_normalizer_data-9b89e8779cd627e3
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---icu_normalizer_data-fe271a83a4cbf60a
+¦   ¦   ¦       ¦   +---icu_properties_data-6f11637aaf3960fe
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---icu_properties_data-af3d645bea0a27b1
+¦   ¦   ¦       ¦   +---num-traits-18abe20cff607597
+¦   ¦   ¦       ¦   +---num-traits-3e3a6c0f633f80fa
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---parking_lot_core-4d1a1fc4f09b356d
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---parking_lot_core-ae5eb7cd066c91d0
+¦   ¦   ¦       ¦   +---proc-macro2-8c6f04521555d3d2
+¦   ¦   ¦       ¦   +---proc-macro2-d397f9928fbd58b2
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---quote-529f8dbcd0aede73
+¦   ¦   ¦       ¦   +---quote-776391909d1f9746
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---rustversion-b09cfdb28da04a7e
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---rustversion-d6f0cf3bb8606323
+¦   ¦   ¦       ¦   +---serde-02c0837d123a506c
+¦   ¦   ¦       ¦   +---serde-67fe26e88cfbd9a0
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---serde_core-e3afd8c8bf5c9858
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---serde_core-e99995d6b2513b08
+¦   ¦   ¦       ¦   +---serde_json-3587d1b70d6caed0
+¦   ¦   ¦       ¦   +---serde_json-ac9ed055e1472446
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---thiserror-3ff03edb59da257b
+¦   ¦   ¦       ¦   +---thiserror-637f0ad34ab847ca
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---thiserror-a3926a9395592ec1
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---thiserror-ba476b0c7fbe02f3
+¦   ¦   ¦       ¦   +---typenum-44322a450af4c870
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---typenum-bfdb310abef061d5
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-0864289754573314
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-38d5574b12143a8b
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-9b7be962915628f9
+¦   ¦   ¦       ¦   +---windows_x86_64_msvc-c693321847acd403
+¦   ¦   ¦       ¦   ¦   +---out
+¦   ¦   ¦       ¦   +---zerocopy-19ca712ccecbf5ff
+¦   ¦   ¦       ¦   +---zerocopy-341a4fb2b32154c1
+¦   ¦   ¦       ¦       +---out
+¦   ¦   ¦       +---deps
+¦   ¦   ¦       +---examples
+¦   ¦   ¦       +---incremental
+¦   ¦   +---tests
+¦   +---rust-cli-with-config
+¦   ¦   +---src
+¦   +---rust-complex-cli
+¦   ¦   +---src
+¦   ¦       +---commands
+¦   +---rust-ecs-application
+¦   ¦   +---src
+¦   +---rust-event-driven
+¦   ¦   +---src
+¦   +---rust-gpui
+¦   ¦   +---src
+¦   ¦   ¦   +---application
+¦   ¦   ¦   ¦   +---use_cases
+¦   ¦   ¦   +---domain
+¦   ¦   ¦   ¦   +---entities
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   +---infrastructure
+¦   ¦   ¦   ¦   +---storage
+¦   ¦   ¦   ¦   +---sync
+¦   ¦   ¦   +---presentation
+¦   ¦   +---tests
+¦   +---rust-library
+¦   ¦   +---examples
+¦   ¦   +---src
+¦   +---rust-plugin-system
+¦   ¦   +---src
+¦   +---rust-simple-cli
+¦   ¦   +---src
+¦   +---rust-workspace
+¦   ¦   +---crates
+¦   ¦       +---cli
+¦   ¦       ¦   +---src
+¦   ¦       +---lib
+¦   ¦           +---src
+¦   +---sveltekit-typescript
+¦   ¦   +---src
+¦   ¦   ¦   +---application
+¦   ¦   ¦   ¦   +---state
+¦   ¦   ¦   ¦   +---use-cases
+¦   ¦   ¦   +---domain
+¦   ¦   ¦   ¦   +---entities
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   ¦   +---value-objects
+¦   ¦   ¦   +---infrastructure
+¦   ¦   ¦   ¦   +---repositories
+¦   ¦   ¦   ¦   +---storage
+¦   ¦   ¦   ¦   +---sync
+¦   ¦   ¦   +---presentation
+¦   ¦   ¦   ¦   +---components
+¦   ¦   ¦   ¦   +---styles
+¦   ¦   ¦   +---routes
+¦   ¦   +---static
+¦   +---typescript-nestjs
+¦   ¦   +---src
+¦   ¦       +---application
+¦   ¦       ¦   +---command
+¦   ¦       ¦   +---dto
+¦   ¦       ¦   +---query
+¦   ¦       +---domain
+¦   ¦       ¦   +---model
+¦   ¦       ¦   ¦   +---entity
+¦   ¦       ¦   ¦   +---value-object
+¦   ¦       ¦   +---port
+¦   ¦       +---infrastructure
+¦   ¦       ¦   +---config
+¦   ¦       ¦   +---persistence
+¦   ¦       ¦       +---entity
+¦   ¦       ¦       +---mapper
+¦   ¦       ¦       +---repository
+¦   ¦       +---interfaces
+¦   ¦           +---http
+¦   ¦               +---request
+¦   +---typescript-nestjs-enterprise
+¦       +---src
+¦           +---config
++---checklists
+¦   +---compliance
++---knowledge-base
+¦   +---architecture
+¦   ¦   +---event-sourcing
+¦   ¦   ¦   +---event-store-templates
+¦   ¦   +---microservices
+¦   ¦   +---modular-monolith
+¦   ¦   +---rust
+¦   ¦   +---web3
+¦   ¦       +---deployment-examples
+¦   +---databases
+¦   ¦   +---migrations
+¦   ¦   ¦   +---migration-templates
+¦   ¦   +---postgresql-multi-tenant
+¦   ¦       +---migration-examples
+¦   +---go
+¦   +---healthcare
+¦   ¦   +---fhir
+¦   ¦       +---fhir-templates
+¦   +---java
+¦   +---kotlin
+¦   +---messaging
+¦   ¦   +---kafka
+¦   ¦       +---schema-templates
+¦   +---multi-language
+¦   +---observability
+¦   ¦   +---grafana-examples
+¦   ¦   +---rust
+¦   +---offline-first
+¦   +---patterns
+¦   +---php
+¦   +---python
+¦   +---real-time-communication
+¦   ¦   +---use-case-examples
+¦   +---rust
+¦   ¦   +---async-rust
+¦   ¦   +---cli-specific
+¦   ¦   +---generics
+¦   ¦   +---inheritance-patterns
+¦   ¦   +---macros
+¦   ¦   +---memory-model
+¦   ¦   +---oop-vs-traits
+¦   ¦   +---pattern-matching
+¦   ¦   +---traits
+¦   ¦   +---unsafe-rust
+¦   +---specification-driven-development
+¦   +---storage
+¦   ¦   +---minio
+¦   ¦       +---bucket-policy-templates
+¦   ¦       +---lifecycle-examples
+¦   +---testing
+¦   +---troubleshooting
+¦   +---typescript
+¦   +---workflows
+¦       +---bpmn-patterns
+¦           +---workflow-examples
++---operations
+¦   +---ansible
+¦   ¦   +---group_vars
+¦   ¦   ¦   +---dev
+¦   ¦   ¦   +---prod
+¦   ¦   +---inventories
+¦   ¦   ¦   +---dev
+¦   ¦   ¦   +---prod
+¦   ¦   ¦   +---staging
+¦   ¦   +---playbooks
+¦   ¦   +---roles
+¦   ¦       +---grafana
+¦   ¦       ¦   +---handlers
+¦   ¦       ¦   +---tasks
+¦   ¦       ¦   +---templates
+¦   ¦       +---kafka-topics
+¦   ¦       ¦   +---tasks
+¦   ¦       +---loki
+¦   ¦       ¦   +---handlers
+¦   ¦       ¦   +---tasks
+¦   ¦       ¦   +---templates
+¦   ¦       +---minio-buckets
+¦   ¦       ¦   +---tasks
+¦   ¦       +---pgbouncer
+¦   ¦       ¦   +---handlers
+¦   ¦       ¦   +---tasks
+¦   ¦       ¦   +---templates
+¦   ¦       +---postgresql
+¦   ¦       ¦   +---handlers
+¦   ¦       ¦   +---tasks
+¦   ¦       +---prometheus
+¦   ¦       ¦   +---handlers
+¦   ¦       ¦   +---tasks
+¦   ¦       ¦   +---templates
+¦   ¦       +---redis
+¦   ¦       ¦   +---handlers
+¦   ¦       ¦   +---tasks
+¦   ¦       ¦   +---templates
+¦   ¦       +---tempo
+¦   ¦           +---handlers
+¦   ¦           +---tasks
+¦   ¦           +---templates
+¦   +---ci-examples
+¦   ¦   +---github-actions
+¦   +---governance
+¦   +---kubernetes
+¦   ¦   +---helm-charts
+¦   ¦       +---microservice
+¦   ¦           +---templates
+¦   +---observability
+¦   ¦   +---grafana-dashboards
+¦   ¦   ¦   +---tenant-usage
+¦   ¦   ¦       +---alerting-rules
+¦   ¦   +---prometheus-alerting-rules
+¦   +---rust
+¦   +---technology-selection
+¦   +---troubleshooting
++---shared
++---style-guides
++---templates
+    +---application
+    ¦   +---cqrs
+    ¦   +---dto
+    ¦   +---hipaa-access-control
+    ¦   +---use-case
+    ¦   +---validation
+    +---documentation
+    +---domain
+    ¦   +---entity
+    ¦   +---event
+    ¦   +---events
+    ¦   ¦   +---examples
+    ¦   ¦   +---handlers
+    ¦   ¦   +---publishers
+    ¦   ¦   +---versioning
+    ¦   +---repository
+    ¦   +---service
+    ¦   +---value-object
+    +---infrastructure
+    ¦   +---api-client
+    ¦   +---contract-testing
+    ¦   ¦   +---examples
+    ¦   ¦   +---fhir
+    ¦   ¦   +---graphql
+    ¦   ¦   +---kafka
+    ¦   ¦   +---pact
+    ¦   ¦   +---spring-cloud-contract
+    ¦   +---exception-handler
+    ¦   +---feature-flags
+    ¦   +---graphql
+    ¦   +---hipaa-audit-logger
+    ¦   +---hipaa-database-schema
+    ¦   +---metering
+    ¦   +---repository
+    ¦   +---security
+    +---interfaces
+    ¦   +---rest-controller
+    +---legal
+    +---rust
+    +---steering
+    +---ui-compositions
+    ¦   +---codegen
+    ¦   ¦   +---ui-to-flutter
+    ¦   +---examples
+    ¦   +---validation
+    +---workflows
+        +---codegen
+        ¦   +---workflow-to-kotlin
+        +---examples
+        +---validation

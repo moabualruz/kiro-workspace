@@ -63,4 +63,4 @@ Feature F2 focuses on reorganizing the project directory structure to follow Rus
 ## Related Context Files
 
 - [architecture-patterns/rust/modular-composition.md](../../../../../../architecture-patterns/rust/modular-composition.md)
-- [best-practices/project-structures/rust-axum.md](../../../../../../best-practices/project-structures/rust-axum.md)
+- [best-practices/project-structures/rust-axum.md](../../../../../../learning/best-practices/project-structures/rust-axum.md)

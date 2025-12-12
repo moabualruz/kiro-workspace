@@ -182,7 +182,7 @@
       "file": ".kiro\\steering\\VALIDATION-GUIDE.md",
       "line": 545,
       "text": "Old Pattern",
-      "target": "../../best-practices/old-pattern.md",
+      "target": "../../learning/best-practices/old-pattern.md",
       "issue": "File not found"
     },
     {
@@ -203,7 +203,7 @@
       "file": ".kiro\\steering\\language-steering.md",
       "line": 276,
       "text": "knowledge-base/dart/",
-      "target": "../../knowledge-base/dart/",
+      "target": "../../learning/knowledge-base/dart/",
       "issue": "File not found"
     },
     {
@@ -252,7 +252,7 @@
       "file": ".kiro\\steering\\observability.md",
       "line": 685,
       "text": "knowledge-base/dart/",
-      "target": "../../knowledge-base/dart/",
+      "target": "../../learning/knowledge-base/dart/",
       "issue": "File not found"
     },
     {
@@ -357,7 +357,7 @@
       "file": ".kiro\\steering\\templates-boilerplates.md",
       "line": 42,
       "text": "Express",
-      "target": "../../boilerplates/typescript-express/",
+      "target": "../../learning/boilerplates/typescript-express/",
       "issue": "File not found"
     },
     {
@@ -385,14 +385,14 @@
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 44,
       "text": "OpenAPI Specification",
-      "target": "../../templates/api-design/openapi.yaml",
+      "target": "../../learning/templates/api-design/openapi.yaml",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 45,
       "text": "GraphQL Schema",
-      "target": "../../templates/api-design/graphql-schema.graphql",
+      "target": "../../learning/templates/api-design/graphql-schema.graphql",
       "issue": "File not found"
     },
     {
@@ -406,42 +406,42 @@
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 71,
       "text": "DDD Implementation",
-      "target": "../../knowledge-base/architecture/ddd-implementation-guide.md",
+      "target": "../../learning/knowledge-base/architecture/ddd-implementation-guide.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 72,
       "text": "Microservices Architecture",
-      "target": "../../knowledge-base/architecture/microservices/",
+      "target": "../../learning/knowledge-base/architecture/microservices/",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 73,
       "text": "Event Sourcing",
-      "target": "../../knowledge-base/architecture/event-sourcing/",
+      "target": "../../learning/knowledge-base/architecture/event-sourcing/",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 76,
       "text": "Domain Entity",
-      "target": "../../templates/domain/entity/",
+      "target": "../../learning/templates/domain/entity/",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 77,
       "text": "Repository",
-      "target": "../../templates/domain/repository/",
+      "target": "../../learning/templates/domain/repository/",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 78,
       "text": "Use Case",
-      "target": "../../templates/application/use-case/",
+      "target": "../../learning/templates/application/use-case/",
       "issue": "File not found"
     },
     {
@@ -455,21 +455,21 @@
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 98,
       "text": "Testing Checklists",
-      "target": "../../checklists/",
+      "target": "../../learning/checklists/",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 101,
       "text": "Testing Strategies",
-      "target": "../../knowledge-base/testing/",
+      "target": "../../learning/knowledge-base/testing/",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 102,
       "text": "Rust Testing",
-      "target": "../../knowledge-base/rust/testing/",
+      "target": "../../learning/knowledge-base/rust/testing/",
       "issue": "File not found"
     },
     {
@@ -483,28 +483,28 @@
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 125,
       "text": "HIPAA Compliance",
-      "target": "../../checklists/hipaa-compliance.md",
+      "target": "../../learning/checklists/hipaa-compliance.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 128,
       "text": "HIPAA Access Control",
-      "target": "../../templates/application/hipaa-access-control/",
+      "target": "../../learning/templates/application/hipaa-access-control/",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 129,
       "text": "HIPAA Audit Logger",
-      "target": "../../templates/infrastructure/hipaa-audit-logger/",
+      "target": "../../learning/templates/infrastructure/hipaa-audit-logger/",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 130,
       "text": "Security Headers",
-      "target": "../../templates/infrastructure/security/",
+      "target": "../../learning/templates/infrastructure/security/",
       "issue": "File not found"
     },
     {
@@ -525,21 +525,21 @@
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 151,
       "text": "Loki Logging",
-      "target": "../../knowledge-base/observability/loki-logging.md",
+      "target": "../../learning/knowledge-base/observability/loki-logging.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 152,
       "text": "Prometheus Metrics",
-      "target": "../../knowledge-base/observability/prometheus-metrics.md",
+      "target": "../../learning/knowledge-base/observability/prometheus-metrics.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 153,
       "text": "Tempo Tracing",
-      "target": "../../knowledge-base/observability/tempo-tracing.md",
+      "target": "../../learning/knowledge-base/observability/tempo-tracing.md",
       "issue": "File not found"
     },
     {
@@ -588,14 +588,14 @@
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 228,
       "text": "Event-Driven Patterns",
-      "target": "../../knowledge-base/patterns/event-driven-patterns.md",
+      "target": "../../learning/knowledge-base/patterns/event-driven-patterns.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\TOPIC_GUIDES_INDEX.md",
       "line": 229,
       "text": "CQRS Patterns",
-      "target": "../../knowledge-base/patterns/cqrs-patterns.md",
+      "target": "../../learning/knowledge-base/patterns/cqrs-patterns.md",
       "issue": "File not found"
     },
     {
@@ -658,14 +658,14 @@
       "file": "best-practices\\api-design\\comprehensive-guide.md",
       "line": 475,
       "text": "OpenAPI Template",
-      "target": "../../templates/api-design/openapi.yaml",
+      "target": "../../learning/templates/api-design/openapi.yaml",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\api-design\\comprehensive-guide.md",
       "line": 476,
       "text": "GraphQL Schema Template",
-      "target": "../../templates/api-design/graphql-schema.graphql",
+      "target": "../../learning/templates/api-design/graphql-schema.graphql",
       "issue": "File not found"
     },
     {
@@ -903,7 +903,7 @@
       "file": "best-practices\\project-structures\\rust\\README.md",
       "line": 95,
       "text": "best-practices/rust/modular-design.md",
-      "target": "../../best-practices/rust/modular-design.md",
+      "target": "../../learning/best-practices/rust/modular-design.md",
       "issue": "File not found"
     },
     {
@@ -917,63 +917,63 @@
       "file": "best-practices\\project-structures\\rust\\README.md",
       "line": 98,
       "text": "style-guides/rust.md",
-      "target": "../../style-guides/rust.md",
+      "target": "../../learning/style-guides/rust.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\cli-project-layout.md",
       "line": 623,
       "text": "best-practices/rust/cli-design.md",
-      "target": "../../best-practices/rust/cli-design.md",
+      "target": "../../learning/best-practices/rust/cli-design.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\cli-project-layout.md",
       "line": 624,
       "text": "best-practices/rust/cli-argument-parsing.md",
-      "target": "../../best-practices/rust/cli-argument-parsing.md",
+      "target": "../../learning/best-practices/rust/cli-argument-parsing.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\cli-project-layout.md",
       "line": 625,
       "text": "best-practices/rust/cli-output-formatting.md",
-      "target": "../../best-practices/rust/cli-output-formatting.md",
+      "target": "../../learning/best-practices/rust/cli-output-formatting.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\cli-project-layout.md",
       "line": 626,
       "text": "best-practices/rust/cli-error-messages.md",
-      "target": "../../best-practices/rust/cli-error-messages.md",
+      "target": "../../learning/best-practices/rust/cli-error-messages.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\feature-flags.md",
       "line": 512,
       "text": "best-practices/rust/modular-design.md",
-      "target": "../../best-practices/rust/modular-design.md",
+      "target": "../../learning/best-practices/rust/modular-design.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\feature-flags.md",
       "line": 513,
       "text": "operations/rust/build-configuration.md",
-      "target": "../../operations/rust/build-configuration.md",
+      "target": "../../learning/operations/rust/build-configuration.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\internal-vs-external.md",
       "line": 576,
       "text": "best-practices/rust/modular-design.md",
-      "target": "../../best-practices/rust/modular-design.md",
+      "target": "../../learning/best-practices/rust/modular-design.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\internal-vs-external.md",
       "line": 577,
       "text": "style-guides/rust.md",
-      "target": "../../style-guides/rust.md",
+      "target": "../../learning/style-guides/rust.md",
       "issue": "File not found"
     },
     {
@@ -987,7 +987,7 @@
       "file": "best-practices\\project-structures\\rust\\large-project-layout.md",
       "line": 484,
       "text": "best-practices/rust/modular-design.md",
-      "target": "../../best-practices/rust/modular-design.md",
+      "target": "../../learning/best-practices/rust/modular-design.md",
       "issue": "File not found"
     },
     {
@@ -1001,7 +1001,7 @@
       "file": "best-practices\\project-structures\\rust\\monorepo-layout.md",
       "line": 566,
       "text": "best-practices/rust/modular-design.md",
-      "target": "../../best-practices/rust/modular-design.md",
+      "target": "../../learning/best-practices/rust/modular-design.md",
       "issue": "File not found"
     },
     {
@@ -1015,28 +1015,28 @@
       "file": "best-practices\\project-structures\\rust\\monorepo-layout.md",
       "line": 569,
       "text": "operations/rust/build-configuration.md",
-      "target": "../../operations/rust/build-configuration.md",
+      "target": "../../learning/operations/rust/build-configuration.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\small-project-layout.md",
       "line": 349,
       "text": "best-practices/rust/modular-design.md",
-      "target": "../../best-practices/rust/modular-design.md",
+      "target": "../../learning/best-practices/rust/modular-design.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\small-project-layout.md",
       "line": 351,
       "text": "style-guides/rust.md",
-      "target": "../../style-guides/rust.md",
+      "target": "../../learning/style-guides/rust.md",
       "issue": "File not found"
     },
     {
       "file": "best-practices\\project-structures\\rust\\test-organization.md",
       "line": 537,
       "text": "best-practices/rust/modular-design.md",
-      "target": "../../best-practices/rust/modular-design.md",
+      "target": "../../learning/best-practices/rust/modular-design.md",
       "issue": "File not found"
     },
     {
@@ -1085,7 +1085,7 @@
       "file": "best-practices\\testing\\comprehensive-guide.md",
       "line": 430,
       "text": "Rust Testing",
-      "target": "../../knowledge-base/rust/testing/",
+      "target": "../../learning/knowledge-base/rust/testing/",
       "issue": "File not found"
     },
     {
@@ -1183,84 +1183,84 @@
       "file": "checklists\\rust-cli-checklist.md",
       "line": 377,
       "text": "best-practices/rust/cli-design.md",
-      "target": "../../best-practices/rust/cli-design.md",
+      "target": "../../learning/best-practices/rust/cli-design.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-cli-checklist.md",
       "line": 378,
       "text": "best-practices/rust/cli-argument-parsing.md",
-      "target": "../../best-practices/rust/cli-argument-parsing.md",
+      "target": "../../learning/best-practices/rust/cli-argument-parsing.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-cli-checklist.md",
       "line": 379,
       "text": "best-practices/rust/cli-output-formatting.md",
-      "target": "../../best-practices/rust/cli-output-formatting.md",
+      "target": "../../learning/best-practices/rust/cli-output-formatting.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-cli-checklist.md",
       "line": 380,
       "text": "best-practices/rust/cli-error-messages.md",
-      "target": "../../best-practices/rust/cli-error-messages.md",
+      "target": "../../learning/best-practices/rust/cli-error-messages.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-cli-checklist.md",
       "line": 381,
       "text": "best-practices/rust/cli-interactive.md",
-      "target": "../../best-practices/rust/cli-interactive.md",
+      "target": "../../learning/best-practices/rust/cli-interactive.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-cli-checklist.md",
       "line": 382,
       "text": "best-practices/rust/cli-configuration.md",
-      "target": "../../best-practices/rust/cli-configuration.md",
+      "target": "../../learning/best-practices/rust/cli-configuration.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-performance-checklist.md",
       "line": 310,
       "text": "best-practices/rust/performance-optimization.md",
-      "target": "../../best-practices/rust/performance-optimization.md",
+      "target": "../../learning/best-practices/rust/performance-optimization.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-pre-publish-checklist.md",
       "line": 330,
       "text": "operations/rust/README.md",
-      "target": "../../operations/rust/README.md",
+      "target": "../../learning/operations/rust/README.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-release-checklist.md",
       "line": 219,
       "text": "best-practices/rust/README.md",
-      "target": "../../best-practices/rust/README.md",
+      "target": "../../learning/best-practices/rust/README.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-release-checklist.md",
       "line": 220,
       "text": "operations/rust/release-automation.md",
-      "target": "../../operations/rust/release-automation.md",
+      "target": "../../learning/operations/rust/release-automation.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-release-checklist.md",
       "line": 221,
       "text": "operations/rust/versioning-strategies.md",
-      "target": "../../operations/rust/versioning-strategies.md",
+      "target": "../../learning/operations/rust/versioning-strategies.md",
       "issue": "File not found"
     },
     {
       "file": "checklists\\rust-security-checklist.md",
       "line": 282,
       "text": "best-practices/rust/security.md",
-      "target": "../../best-practices/rust/security.md",
+      "target": "../../learning/best-practices/rust/security.md",
       "issue": "File not found"
     },
     {
@@ -1274,7 +1274,7 @@
       "file": "checklists\\rust-static-analysis-checklist.md",
       "line": 303,
       "text": "best-practices/rust/README.md",
-      "target": "../../best-practices/rust/README.md",
+      "target": "../../learning/best-practices/rust/README.md",
       "issue": "File not found"
     },
     {
@@ -1400,14 +1400,14 @@
       "file": "knowledge-base\\architecture\\rust\\README.md",
       "line": 218,
       "text": "best-practices/rust/",
-      "target": "../../best-practices/rust/",
+      "target": "../../learning/best-practices/rust/",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\architecture\\rust\\README.md",
       "line": 219,
       "text": "knowledge-base/rust/",
-      "target": "../../knowledge-base/rust/",
+      "target": "../../learning/knowledge-base/rust/",
       "issue": "File not found"
     },
     {
@@ -1456,28 +1456,28 @@
       "file": "knowledge-base\\architecture\\rust\\ecs-patterns.md",
       "line": 640,
       "text": "Data-Oriented Design",
-      "target": "../../knowledge-base/rust/memory-model/",
+      "target": "../../learning/knowledge-base/rust/memory-model/",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\architecture\\rust\\ecs-patterns.md",
       "line": 641,
       "text": "Performance Optimization",
-      "target": "../../best-practices/rust/performance-optimization.md",
+      "target": "../../learning/best-practices/rust/performance-optimization.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\architecture\\rust\\event-driven-architecture.md",
       "line": 638,
       "text": "Async/Await and Concurrency",
-      "target": "../../best-practices/rust/async-concurrency.md",
+      "target": "../../learning/best-practices/rust/async-concurrency.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\architecture\\rust\\event-driven-architecture.md",
       "line": 639,
       "text": "Async Rust Knowledge Base",
-      "target": "../../knowledge-base/rust/async-rust/",
+      "target": "../../learning/knowledge-base/rust/async-rust/",
       "issue": "File not found"
     },
     {
@@ -1491,14 +1491,14 @@
       "file": "knowledge-base\\architecture\\rust\\plugin-architecture.md",
       "line": 666,
       "text": "Unsafe Rust Knowledge Base",
-      "target": "../../knowledge-base/rust/unsafe-rust/",
+      "target": "../../learning/knowledge-base/rust/unsafe-rust/",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\architecture\\rust\\plugin-architecture.md",
       "line": 667,
       "text": "FFI and Bindings",
-      "target": "../../knowledge-base/rust/unsafe-rust/ffi-and-bindings.md",
+      "target": "../../learning/knowledge-base/rust/unsafe-rust/ffi-and-bindings.md",
       "issue": "File not found"
     },
     {
@@ -1512,28 +1512,28 @@
       "file": "knowledge-base\\architecture\\rust\\trait-based-polymorphism.md",
       "line": 472,
       "text": "Trait-Based Design Best Practices",
-      "target": "../../best-practices/rust/trait-based-design.md",
+      "target": "../../learning/best-practices/rust/trait-based-design.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\architecture\\rust\\trait-based-polymorphism.md",
       "line": 473,
       "text": "Generics and Traits",
-      "target": "../../best-practices/rust/generics-and-traits.md",
+      "target": "../../learning/best-practices/rust/generics-and-traits.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\architecture\\rust\\trait-based-polymorphism.md",
       "line": 474,
       "text": "Trait System Knowledge Base",
-      "target": "../../knowledge-base/rust/traits/trait-system.md",
+      "target": "../../learning/knowledge-base/rust/traits/trait-system.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\architecture\\rust\\trait-based-polymorphism.md",
       "line": 475,
       "text": "Trait Objects Knowledge Base",
-      "target": "../../knowledge-base/rust/traits/trait-objects.md",
+      "target": "../../learning/knowledge-base/rust/traits/trait-objects.md",
       "issue": "File not found"
     },
     {
@@ -1568,7 +1568,7 @@
       "file": "knowledge-base\\observability\\rust\\cli-logging.md",
       "line": 527,
       "text": "CLI Design",
-      "target": "../../best-practices/rust/cli-design.md",
+      "target": "../../learning/best-practices/rust/cli-design.md",
       "issue": "File not found"
     },
     {
@@ -3150,28 +3150,28 @@
       "file": "knowledge-base\\rust\\async-rust\\async-patterns.md",
       "line": 457,
       "text": "Async/Await Best Practices",
-      "target": "../../best-practices/rust/async-concurrency.md",
+      "target": "../../learning/best-practices/rust/async-concurrency.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\async-rust\\concurrency-primitives.md",
       "line": 488,
       "text": "Async/Await Best Practices",
-      "target": "../../best-practices/rust/async-concurrency.md",
+      "target": "../../learning/best-practices/rust/async-concurrency.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\async-rust\\executors-and-runtimes.md",
       "line": 391,
       "text": "Async/Await Best Practices",
-      "target": "../../best-practices/rust/async-concurrency.md",
+      "target": "../../learning/best-practices/rust/async-concurrency.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\async-rust\\futures-and-async.md",
       "line": 296,
       "text": "Async/Await Best Practices",
-      "target": "../../best-practices/rust/async-concurrency.md",
+      "target": "../../learning/best-practices/rust/async-concurrency.md",
       "issue": "File not found"
     },
     {
@@ -3185,63 +3185,63 @@
       "file": "knowledge-base\\rust\\inheritance-patterns\\mixin-patterns.md",
       "line": 350,
       "text": "Trait-Based Design Best Practices",
-      "target": "../../best-practices/rust/trait-based-design.md",
+      "target": "../../learning/best-practices/rust/trait-based-design.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\inheritance-patterns\\trait-composition.md",
       "line": 377,
       "text": "Trait-Based Design Best Practices",
-      "target": "../../best-practices/rust/trait-based-design.md",
+      "target": "../../learning/best-practices/rust/trait-based-design.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\memory-model\\borrowing-rules.md",
       "line": 332,
       "text": "Ownership and Borrowing Best Practices",
-      "target": "../../best-practices/rust/ownership-and-borrowing.md",
+      "target": "../../learning/best-practices/rust/ownership-and-borrowing.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\memory-model\\drop-and-cleanup.md",
       "line": 385,
       "text": "Ownership and Borrowing Best Practices",
-      "target": "../../best-practices/rust/ownership-and-borrowing.md",
+      "target": "../../learning/best-practices/rust/ownership-and-borrowing.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\memory-model\\lifetime-system.md",
       "line": 357,
       "text": "Lifetimes Best Practices",
-      "target": "../../best-practices/rust/lifetimes.md",
+      "target": "../../learning/best-practices/rust/lifetimes.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\memory-model\\ownership-system.md",
       "line": 336,
       "text": "Ownership and Borrowing Best Practices",
-      "target": "../../best-practices/rust/ownership-and-borrowing.md",
+      "target": "../../learning/best-practices/rust/ownership-and-borrowing.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\oop-vs-traits\\oop-patterns-in-rust.md",
       "line": 384,
       "text": "Trait-Based Design Best Practices",
-      "target": "../../best-practices/rust/trait-based-design.md",
+      "target": "../../learning/best-practices/rust/trait-based-design.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\oop-vs-traits\\trait-based-polymorphism.md",
       "line": 376,
       "text": "Trait-Based Design Best Practices",
-      "target": "../../best-practices/rust/trait-based-design.md",
+      "target": "../../learning/best-practices/rust/trait-based-design.md",
       "issue": "File not found"
     },
     {
       "file": "knowledge-base\\rust\\oop-vs-traits\\when-to-use-each.md",
       "line": 341,
       "text": "Trait-Based Design Best Practices",
-      "target": "../../best-practices/rust/trait-based-design.md",
+      "target": "../../learning/best-practices/rust/trait-based-design.md",
       "issue": "File not found"
     },
     {
@@ -3360,14 +3360,14 @@
       "file": "operations\\governance\\workspace-governance.md",
       "line": 63,
       "text": "API Design Standards",
-      "target": "../../best-practices/api-design/unified-standards.md",
+      "target": "../../learning/best-practices/api-design/unified-standards.md",
       "issue": "File not found"
     },
     {
       "file": "operations\\observability\\grafana-dashboards\\tenant-usage\\README.md",
       "line": 371,
       "text": "Multi-Tenant Observability Patterns",
-      "target": "../../../knowledge-base/observability/",
+      "target": "../../../learning/knowledge-base/observability/",
       "issue": "File not found"
     },
     {
@@ -3402,119 +3402,119 @@
       "file": "templates\\application\\cqrs\\README.md",
       "line": 692,
       "text": "CQRS and Event-Driven Architecture",
-      "target": "../../best-practices/architecture/cqrs-event-driven.md",
+      "target": "../../learning/best-practices/architecture/cqrs-event-driven.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\application\\cqrs\\README.md",
       "line": 693,
       "text": "Hexagonal Architecture",
-      "target": "../../best-practices/architecture/hexagonal-architecture.md",
+      "target": "../../learning/best-practices/architecture/hexagonal-architecture.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\application\\cqrs\\README.md",
       "line": 694,
       "text": "DDD Tactical Patterns",
-      "target": "../../best-practices/architecture/ddd-tactical-patterns.md",
+      "target": "../../learning/best-practices/architecture/ddd-tactical-patterns.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\application\\cqrs\\README.md",
       "line": 695,
       "text": "Testing Strategy",
-      "target": "../../best-practices/testing/testing-strategy.md",
+      "target": "../../learning/best-practices/testing/testing-strategy.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\entity\\README.md",
       "line": 426,
       "text": "Hexagonal Architecture",
-      "target": "../../best-practices/architecture/hexagonal-architecture.md",
+      "target": "../../learning/best-practices/architecture/hexagonal-architecture.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\entity\\README.md",
       "line": 427,
       "text": "DDD Tactical Patterns",
-      "target": "../../best-practices/architecture/ddd-tactical-patterns.md",
+      "target": "../../learning/best-practices/architecture/ddd-tactical-patterns.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\event\\README.md",
       "line": 540,
       "text": "Event-Driven Architecture",
-      "target": "../../best-practices/architecture/cqrs-event-driven.md",
+      "target": "../../learning/best-practices/architecture/cqrs-event-driven.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\event\\README.md",
       "line": 541,
       "text": "Hexagonal Architecture",
-      "target": "../../best-practices/architecture/hexagonal-architecture.md",
+      "target": "../../learning/best-practices/architecture/hexagonal-architecture.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\repository\\README.md",
       "line": 425,
       "text": "Hexagonal Architecture",
-      "target": "../../best-practices/architecture/hexagonal-architecture.md",
+      "target": "../../learning/best-practices/architecture/hexagonal-architecture.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\repository\\README.md",
       "line": 426,
       "text": "DDD Tactical Patterns",
-      "target": "../../best-practices/architecture/ddd-tactical-patterns.md",
+      "target": "../../learning/best-practices/architecture/ddd-tactical-patterns.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\service\\README.md",
       "line": 520,
       "text": "Hexagonal Architecture",
-      "target": "../../best-practices/architecture/hexagonal-architecture.md",
+      "target": "../../learning/best-practices/architecture/hexagonal-architecture.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\service\\README.md",
       "line": 521,
       "text": "DDD Tactical Patterns",
-      "target": "../../best-practices/architecture/ddd-tactical-patterns.md",
+      "target": "../../learning/best-practices/architecture/ddd-tactical-patterns.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\value-object\\README.md",
       "line": 535,
       "text": "Hexagonal Architecture",
-      "target": "../../best-practices/architecture/hexagonal-architecture.md",
+      "target": "../../learning/best-practices/architecture/hexagonal-architecture.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\domain\\value-object\\README.md",
       "line": 536,
       "text": "DDD Tactical Patterns",
-      "target": "../../best-practices/architecture/ddd-tactical-patterns.md",
+      "target": "../../learning/best-practices/architecture/ddd-tactical-patterns.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\infrastructure\\api-client\\README.md",
       "line": 570,
       "text": "Hexagonal Architecture",
-      "target": "../../best-practices/architecture/hexagonal-architecture.md",
+      "target": "../../learning/best-practices/architecture/hexagonal-architecture.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\infrastructure\\api-client\\README.md",
       "line": 573,
       "text": "API Security Best Practices",
-      "target": "../../best-practices/security/authentication-authorization.md",
+      "target": "../../learning/best-practices/security/authentication-authorization.md",
       "issue": "File not found"
     },
     {
       "file": "templates\\infrastructure\\api-client\\README.md",
       "line": 574,
       "text": "Testing Strategy",
-      "target": "../../best-practices/testing/testing-strategy.md",
+      "target": "../../learning/best-practices/testing/testing-strategy.md",
       "issue": "File not found"
     },
     {

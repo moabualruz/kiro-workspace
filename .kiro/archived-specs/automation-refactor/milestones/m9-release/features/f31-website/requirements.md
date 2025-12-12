@@ -83,5 +83,5 @@ Feature F31 focuses on generating a static project website for discoverability a
 
 ## Related Context Files
 
-- [best-practices/white-labeling/](../../best-practices/white-labeling/) - Branding and customization guidance
-- [best-practices/documentation/](../../best-practices/documentation/) - Documentation best practices
+- [best-practices/white-labeling/](../../learning/best-practices/white-labeling/) - Branding and customization guidance
+- [best-practices/documentation/](../../learning/best-practices/documentation/) - Documentation best practices

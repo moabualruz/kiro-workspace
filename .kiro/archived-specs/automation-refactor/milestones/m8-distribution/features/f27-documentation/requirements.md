@@ -91,4 +91,4 @@ Feature F27 focuses on generating comprehensive documentation for users and deve
 
 - [.kiro/steering/observability.md](.kiro/steering/observability.md)
 - [.kiro/steering/quality-standards.md](.kiro/steering/quality-standards.md)
-- [best-practices/documentation/](../../../best-practices/documentation/)
+- [best-practices/documentation/](../../../learning/best-practices/documentation/)

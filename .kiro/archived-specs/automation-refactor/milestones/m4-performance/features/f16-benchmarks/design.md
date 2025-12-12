@@ -366,5 +366,5 @@ cargo test --test properties
 ## Related Context Files
 
 - [testing/rust/](../../../../../../testing/rust/)
-- [best-practices/performance/](../../../../../../best-practices/performance/)
-- [knowledge-base/testing/property-based-testing.md](../../../../../../knowledge-base/testing/property-based-testing.md)
+- [best-practices/performance/](../../../../../../learning/best-practices/performance/)
+- [knowledge-base/testing/property-based-testing.md](../../../../../../learning/knowledge-base/testing/property-based-testing.md)

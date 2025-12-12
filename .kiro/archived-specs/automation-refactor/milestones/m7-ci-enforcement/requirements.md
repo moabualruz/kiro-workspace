@@ -91,4 +91,4 @@ Milestone 7 focuses on implementing automated quality checks and standards enfor
 
 - [rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 - [testing-strategies.md](../../../../.kiro/steering/testing-strategies.md)
-- [operations/rust/ci-cd-pipelines.md](../../../../operations/rust/ci-cd-pipelines.md)
+- [operations/rust/ci-cd-pipelines.md](../../../../learning/operations/rust/ci-cd-pipelines.md)

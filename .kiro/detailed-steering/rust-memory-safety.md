@@ -84,12 +84,12 @@ Memory safety by default (compile-time guarantees). Ownership over null pointers
 
 ## See Also
 
-**Knowledge Base**: [Memory Safety Guide](../../knowledge-base/rust/memory-model/memory-safety.md) | [Ownership and Borrowing](../../knowledge-base/rust/memory-model/ownership-borrowing.md) | [Concurrency Patterns](../../knowledge-base/rust/concurrency/) | [Unsafe Rust Guide](../../knowledge-base/rust/unsafe/)
+**Knowledge Base**: [Memory Safety Guide](../../learning/knowledge-base/rust/memory-model/memory-safety.md) | [Ownership and Borrowing](../../learning/knowledge-base/rust/memory-model/ownership-borrowing.md) | [Concurrency Patterns](../../learning/knowledge-base/rust/concurrency/) | [Unsafe Rust Guide](../../learning/knowledge-base/rust/unsafe/)
 
-**Best Practices**: [Memory Management](../../best-practices/rust/memory-management.md) | [Error Handling Patterns](../../best-practices/rust/error-handling.md) | [Concurrent Programming](../../best-practices/rust/concurrency.md)
+**Best Practices**: [Memory Management](../../learning/best-practices/rust/memory-management.md) | [Error Handling Patterns](../../learning/best-practices/rust/error-handling.md) | [Concurrent Programming](../../learning/best-practices/rust/concurrency.md)
 
-**Style Guides**: [Rust Style Guide](../../style-guides/rust.md)
+**Style Guides**: [Rust Style Guide](../../learning/style-guides/rust.md)
 
-**Checklists**: [Rust Security](../../checklists/rust-security-checklist.md) | [Rust Performance](../../checklists/rust-performance-checklist.md)
+**Checklists**: [Rust Security](../../learning/checklists/rust-security-checklist.md) | [Rust Performance](../../learning/checklists/rust-performance-checklist.md)
 
 **Related Standards**: [Rust Code Quality](./rust-code-quality.md) | [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)

@@ -94,6 +94,6 @@ Milestone 4 focuses on optimizing execution paths, reducing memory allocations, 
 
 ## Related Context Files
 
-- [best-practices/rust/performance-optimization.md](../../../../best-practices/rust/performance-optimization.md)
+- [best-practices/rust/performance-optimization.md](../../../../learning/best-practices/rust/performance-optimization.md)
 - [testing/rust/](../../../../testing/rust/)
 - [logging-and-observability/rust/profiling.md](../../../../logging-and-observability/rust/profiling.md)

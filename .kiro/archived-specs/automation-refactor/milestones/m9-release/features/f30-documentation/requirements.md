@@ -84,5 +84,5 @@ Feature F30 focuses on creating comprehensive public documentation for the open-
 ## Related Context Files
 
 - [templates/legal/business-associate-agreement.md](templates/legal/business-associate-agreement.md)
-- [best-practices/documentation/](../../best-practices/documentation/)
-- [style-guides/](../../style-guides/)
+- [best-practices/documentation/](../../learning/best-practices/documentation/)
+- [style-guides/](../../learning/style-guides/)

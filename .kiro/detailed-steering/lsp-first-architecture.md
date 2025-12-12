@@ -106,10 +106,10 @@ pub trait LspProvider: Send + Sync {
 
 **Project Resources**: [RiceCoder LSP Spec](../../.kiro/specs/ricecoder-lsp/) | [RiceCoder Refactoring Spec](../../.kiro/specs/ricecoder-refactoring-unified/) | [RiceCoder Architecture](../../projects/ricecoder/docs/architecture.md)
 
-**Knowledge Base**: [LSP-First Patterns](../../knowledge-base/architecture/lsp-first-patterns.md) | [Provider Patterns](../../knowledge-base/patterns/provider-patterns.md) | [Language Server Integration](../../knowledge-base/multi-language/lsp-integration.md)
+**Knowledge Base**: [LSP-First Patterns](../../learning/knowledge-base/architecture/lsp-first-patterns.md) | [Provider Patterns](../../learning/knowledge-base/patterns/provider-patterns.md) | [Language Server Integration](../../learning/knowledge-base/multi-language/lsp-integration.md)
 
-**Best Practices**: [Provider Chain Implementation](../../best-practices/architecture/provider-chains.md) | [Hot-Reload Systems](../../best-practices/architecture/hot-reload-patterns.md) | [Language Detection](../../best-practices/multi-language/language-detection.md)
+**Best Practices**: [Provider Chain Implementation](../../learning/best-practices/architecture/provider-chains.md) | [Hot-Reload Systems](../../learning/best-practices/architecture/hot-reload-patterns.md) | [Language Detection](../../learning/best-practices/multi-language/language-detection.md)
 
-**Templates**: [LSP Provider Templates](../../templates/rust/lsp-providers/) | [Provider Registry Templates](../../templates/application/provider-registry/)
+**Templates**: [LSP Provider Templates](../../learning/templates/rust/lsp-providers/) | [Provider Registry Templates](../../learning/templates/application/provider-registry/)
 
 **Related Standards**: [Architecture Standards](./architecture-standards.md) | [Configuration-Driven Architecture](./configuration-driven-architecture.md) | [Language Steering](./language-steering.md) | [Quality Standards](./quality-standards.md)

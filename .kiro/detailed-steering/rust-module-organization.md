@@ -109,4 +109,4 @@ pub use self::error::{Error, Result};
 
 ## See Also
 
-**Best Practices**: [Module Organization Guide](../../knowledge-base/rust/module-organization.md) | [Rust Code Quality](./rust-code-quality.md) | [Architecture Standards](./architecture-standards.md) | [Rust Memory Safety](./rust-memory-safety.md) | [Quality Standards](./quality-standards.md)
+**Best Practices**: [Module Organization Guide](../../learning/knowledge-base/rust/module-organization.md) | [Rust Code Quality](./rust-code-quality.md) | [Architecture Standards](./architecture-standards.md) | [Rust Memory Safety](./rust-memory-safety.md) | [Quality Standards](./quality-standards.md)

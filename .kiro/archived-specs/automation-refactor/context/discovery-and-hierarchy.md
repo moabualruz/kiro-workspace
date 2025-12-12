@@ -317,10 +317,10 @@ Filesystem Reorganization → Test Code Extraction → Import Path Updates
 
 ### Best Practices (Implementation Guidance)
 
-- **[best-practices/rust/](../../../best-practices/rust/)** - All best practices
-- **[best-practices/rust/error-handling.md](../../../best-practices/rust/error-handling.md)** - M2
-- **[best-practices/rust/performance-optimization.md](../../../best-practices/rust/performance-optimization.md)** - M4
-- **[best-practices/rust/security.md](../../../best-practices/rust/security.md)** - M5
+- **[best-practices/rust/](../../../learning/best-practices/rust/)** - All best practices
+- **[best-practices/rust/error-handling.md](../../../learning/best-practices/rust/error-handling.md)** - M2
+- **[best-practices/rust/performance-optimization.md](../../../learning/best-practices/rust/performance-optimization.md)** - M4
+- **[best-practices/rust/security.md](../../../learning/best-practices/rust/security.md)** - M5
 
 ### Project Structure (Organization Guidance)
 
@@ -329,9 +329,9 @@ Filesystem Reorganization → Test Code Extraction → Import Path Updates
 
 ### Operations (Build/Release Guidance)
 
-- **[operations/rust/ci-cd-pipelines.md](../../../operations/rust/ci-cd-pipelines.md)** - M6
-- **[operations/rust/cross-compilation.md](../../../operations/rust/cross-compilation.md)** - M7
-- **[operations/rust/release-automation.md](../../../operations/rust/release-automation.md)** - M8
+- **[operations/rust/ci-cd-pipelines.md](../../../learning/operations/rust/ci-cd-pipelines.md)** - M6
+- **[operations/rust/cross-compilation.md](../../../learning/operations/rust/cross-compilation.md)** - M7
+- **[operations/rust/release-automation.md](../../../learning/operations/rust/release-automation.md)** - M8
 
 ### Test Extraction Specific
 

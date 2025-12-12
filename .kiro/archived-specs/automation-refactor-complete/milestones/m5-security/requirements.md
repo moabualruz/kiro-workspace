@@ -89,6 +89,6 @@ Milestone 5 focuses on auditing and improving security practices, validating inp
 
 ## Related Context Files
 
-- [best-practices/rust/security.md](../../../../best-practices/rust/security.md)
+- [best-practices/rust/security.md](../../../../learning/best-practices/rust/security.md)
 - [security-compliance.md](../../../../.kiro/steering/security-compliance.md)
 - [logging-and-observability/rust/cli-logging.md](../../../../logging-and-observability/rust/cli-logging.md)

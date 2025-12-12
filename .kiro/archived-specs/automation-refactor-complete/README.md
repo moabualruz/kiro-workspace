@@ -163,7 +163,7 @@ cargo bench                  # M4+
 
 ### Best Practices
 
-- [best-practices/rust/](../../best-practices/rust/)
+- [best-practices/rust/](../../learning/best-practices/rust/)
 
 ### Test Extraction
 

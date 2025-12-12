@@ -53,7 +53,7 @@ The transformation is guided exclusively by previously documented Rust standards
 - [filesystem-structure/rust/large-project-layout.md](../../filesystem-structure/rust/large-project-layout.md)
 - [filesystem-structure/rust/cli-project-layout.md](../../filesystem-structure/rust/cli-project-layout.md)
 - [testing/rust/test-organization.md](../../testing/rust/test-organization.md)
-- [style-guides/rust.md](../../style-guides/rust.md)
+- [style-guides/rust.md](../../learning/style-guides/rust.md)
 - [automation/TEST_EXTRACTION_SPEC.md](../../automation/TEST_EXTRACTION_SPEC.md) - Test extraction specification
 - [automation/TEST_EXTRACTION_ANALYSIS.md](../../automation/TEST_EXTRACTION_ANALYSIS.md) - Detailed analysis of 398 files
 - [automation/TEST_REORGANIZATION_PLAN.md](../../automation/TEST_REORGANIZATION_PLAN.md) - Reorganization strategy
@@ -66,12 +66,12 @@ The transformation is guided exclusively by previously documented Rust standards
 
 #### Acceptance Criteria
 
-1. WHEN error handling is reviewed THEN custom error types SHALL be replaced with thiserror/anyhow patterns per [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md)
+1. WHEN error handling is reviewed THEN custom error types SHALL be replaced with thiserror/anyhow patterns per [best-practices/rust/error-handling.md](../../learning/best-practices/rust/error-handling.md)
 2. WHEN trait-based design is applied THEN OOP-like patterns SHALL be replaced with trait composition per [architecture-patterns/rust/trait-based-polymorphism.md](../../architecture-patterns/rust/trait-based-polymorphism.md)
-3. WHEN Rust 2021 edition is applied THEN obsolete patterns SHALL be modernized per [style-guides/rust.md](../../style-guides/rust.md)
-4. WHEN ownership patterns are reviewed THEN unnecessary lifetimes SHALL be removed per [best-practices/rust/ownership-and-borrowing.md](../../best-practices/rust/ownership-and-borrowing.md)
+3. WHEN Rust 2021 edition is applied THEN obsolete patterns SHALL be modernized per [style-guides/rust.md](../../learning/style-guides/rust.md)
+4. WHEN ownership patterns are reviewed THEN unnecessary lifetimes SHALL be removed per [best-practices/rust/ownership-and-borrowing.md](../../learning/best-practices/rust/ownership-and-borrowing.md)
 5. WHEN imports are reviewed THEN obsolete `extern crate` patterns SHALL be removed
-6. WHEN module visibility is reviewed THEN unnecessary `pub` exposure SHALL be minimized per [style-guides/rust.md](../../style-guides/rust.md)
+6. WHEN module visibility is reviewed THEN unnecessary `pub` exposure SHALL be minimized per [style-guides/rust.md](../../learning/style-guides/rust.md)
 7. WHEN clippy is run THEN `cargo clippy -- -D warnings` SHALL return exit code 0
 8. WHEN formatting is checked THEN `cargo fmt --check` SHALL return exit code 0
 9. WHEN all tests are executed THEN `cargo test --all` SHALL return exit code 0 with no test modifications
@@ -83,12 +83,12 @@ The transformation is guided exclusively by previously documented Rust standards
 
 **Related Context Files**:
 
-- [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md)
-- [best-practices/rust/ownership-and-borrowing.md](../../best-practices/rust/ownership-and-borrowing.md)
-- [best-practices/rust/pattern-matching.md](../../best-practices/rust/pattern-matching.md)
-- [best-practices/rust/generics-and-traits.md](../../best-practices/rust/generics-and-traits.md)
+- [best-practices/rust/error-handling.md](../../learning/best-practices/rust/error-handling.md)
+- [best-practices/rust/ownership-and-borrowing.md](../../learning/best-practices/rust/ownership-and-borrowing.md)
+- [best-practices/rust/pattern-matching.md](../../learning/best-practices/rust/pattern-matching.md)
+- [best-practices/rust/generics-and-traits.md](../../learning/best-practices/rust/generics-and-traits.md)
 - [architecture-patterns/rust/trait-based-polymorphism.md](../../architecture-patterns/rust/trait-based-polymorphism.md)
-- [style-guides/rust.md](../../style-guides/rust.md)
+- [style-guides/rust.md](../../learning/style-guides/rust.md)
 - [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 
 ---
@@ -104,7 +104,7 @@ The transformation is guided exclusively by previously documented Rust standards
 3. WHEN CLI commands are identified THEN command bus patterns SHALL be applied per [architecture-patterns/rust/command-bus.md](../../architecture-patterns/rust/command-bus.md)
 4. WHEN workflows are present THEN event-driven patterns SHALL be implemented per [architecture-patterns/rust/event-driven-architecture.md](../../architecture-patterns/rust/event-driven-architecture.md)
 5. WHEN state management is needed THEN state machine patterns SHALL be applied per [architecture-patterns/rust/state-machines.md](../../architecture-patterns/rust/state-machines.md)
-6. WHEN module boundaries are defined THEN visibility rules SHALL follow [style-guides/rust.md](../../style-guides/rust.md) guidelines
+6. WHEN module boundaries are defined THEN visibility rules SHALL follow [style-guides/rust.md](../../learning/style-guides/rust.md) guidelines
 7. WHEN deprecated code is identified THEN it SHALL be moved to `deprecated/` directory with explanatory comments
 8. WHEN all tests are executed THEN `cargo test --all` SHALL return exit code 0 with no test modifications
 9. WHEN redesign is complete THEN architectural changes SHALL be documented with justifications
@@ -122,7 +122,7 @@ The transformation is guided exclusively by previously documented Rust standards
 - [architecture-patterns/rust/event-driven-architecture.md](../../architecture-patterns/rust/event-driven-architecture.md)
 - [architecture-patterns/rust/state-machines.md](../../architecture-patterns/rust/state-machines.md)
 - [architecture-patterns/rust/domain-driven-design.md](../../architecture-patterns/rust/domain-driven-design.md)
-- [best-practices/rust/modular-design.md](../../best-practices/rust/modular-design.md)
+- [best-practices/rust/modular-design.md](../../learning/best-practices/rust/modular-design.md)
 - [rust-cli-patterns.md](../../.kiro/steering/rust-cli-patterns.md)
 
 ---
@@ -133,10 +133,10 @@ The transformation is guided exclusively by previously documented Rust standards
 
 #### Acceptance Criteria
 
-1. WHEN performance is profiled THEN major execution paths SHALL be identified using documented profiling tools per [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md)
-2. WHEN memory allocations are reviewed THEN unnecessary cloning SHALL be replaced with borrowing per [best-practices/rust/ownership-and-borrowing.md](../../best-practices/rust/ownership-and-borrowing.md)
+1. WHEN performance is profiled THEN major execution paths SHALL be identified using documented profiling tools per [best-practices/rust/performance-optimization.md](../../learning/best-practices/rust/performance-optimization.md)
+2. WHEN memory allocations are reviewed THEN unnecessary cloning SHALL be replaced with borrowing per [best-practices/rust/ownership-and-borrowing.md](../../learning/best-practices/rust/ownership-and-borrowing.md)
 3. WHEN I/O patterns are analyzed THEN startup overhead SHALL be minimized per [rust-cli-patterns.md](../../.kiro/steering/rust-cli-patterns.md)
-4. WHEN iterators are available THEN manual loops SHALL be replaced with iterator chains per [best-practices/rust/functional-programming.md](../../best-practices/rust/functional-programming.md)
+4. WHEN iterators are available THEN manual loops SHALL be replaced with iterator chains per [best-practices/rust/functional-programming.md](../../learning/best-practices/rust/functional-programming.md)
 5. WHEN benchmarks are created THEN they SHALL be placed in `benches/` directory per [testing/rust/](../../testing/rust/)
 6. WHEN benchmarks are created THEN `cargo bench` SHALL execute successfully and establish baseline metrics
 7. WHEN performance improvements are made THEN no functionality SHALL be lost
@@ -150,8 +150,8 @@ The transformation is guided exclusively by previously documented Rust standards
 
 **Related Context Files**:
 
-- [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md)
-- [best-practices/rust/functional-programming.md](../../best-practices/rust/functional-programming.md)
+- [best-practices/rust/performance-optimization.md](../../learning/best-practices/rust/performance-optimization.md)
+- [best-practices/rust/functional-programming.md](../../learning/best-practices/rust/functional-programming.md)
 - [testing/rust/](../../testing/rust/)
 - [logging-and-observability/rust/profiling.md](../../logging-and-observability/rust/profiling.md)
 
@@ -163,7 +163,7 @@ The transformation is guided exclusively by previously documented Rust standards
 
 #### Acceptance Criteria
 
-1. WHEN input handling is audited THEN all user inputs SHALL be validated per [best-practices/rust/security.md](../../best-practices/rust/security.md)
+1. WHEN input handling is audited THEN all user inputs SHALL be validated per [best-practices/rust/security.md](../../learning/best-practices/rust/security.md)
 2. WHEN file access is reviewed THEN path traversal vulnerabilities SHALL be prevented
 3. WHEN environment variables are used THEN secure handling patterns SHALL be applied per [security-compliance.md](../../.kiro/steering/security-compliance.md)
 4. WHEN logging is reviewed THEN sensitive data SHALL NOT be logged per [logging-and-observability/rust/cli-logging.md](../../logging-and-observability/rust/cli-logging.md)
@@ -180,7 +180,7 @@ The transformation is guided exclusively by previously documented Rust standards
 
 **Related Context Files**:
 
-- [best-practices/rust/security.md](../../best-practices/rust/security.md)
+- [best-practices/rust/security.md](../../learning/best-practices/rust/security.md)
 - [security-compliance.md](../../.kiro/steering/security-compliance.md)
 - [logging-and-observability/rust/cli-logging.md](../../logging-and-observability/rust/cli-logging.md)
 - [logging-and-observability/rust/structured-logging.md](../../logging-and-observability/rust/structured-logging.md)
@@ -212,7 +212,7 @@ The transformation is guided exclusively by previously documented Rust standards
 
 - [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [testing-strategies.md](../../.kiro/steering/testing-strategies.md)
-- [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md)
+- [operations/rust/ci-cd-pipelines.md](../../learning/operations/rust/ci-cd-pipelines.md)
 - [command-logging.md](../../.kiro/steering/command-logging.md)
 
 ---
@@ -223,8 +223,8 @@ The transformation is guided exclusively by previously documented Rust standards
 
 #### Acceptance Criteria
 
-1. WHEN binaries are built THEN cross-platform builds SHALL succeed for Linux, macOS, and Windows per [operations/rust/cross-compilation.md](../../operations/rust/cross-compilation.md)
-2. WHEN distribution packages are created THEN checksums and signatures SHALL be generated per [operations/rust/packaging-distribution.md](../../operations/rust/packaging-distribution.md)
+1. WHEN binaries are built THEN cross-platform builds SHALL succeed for Linux, macOS, and Windows per [operations/rust/cross-compilation.md](../../learning/operations/rust/cross-compilation.md)
+2. WHEN distribution packages are created THEN checksums and signatures SHALL be generated per [operations/rust/packaging-distribution.md](../../learning/operations/rust/packaging-distribution.md)
 3. WHEN binaries are created THEN they SHALL be placed in `dist/` directory
 4. WHEN documentation is generated THEN CLI command reference SHALL be complete and accurate
 5. WHEN documentation is generated THEN architecture overview SHALL explain design decisions
@@ -240,10 +240,10 @@ The transformation is guided exclusively by previously documented Rust standards
 
 **Related Context Files**:
 
-- [operations/rust/cross-compilation.md](../../operations/rust/cross-compilation.md)
-- [operations/rust/packaging-distribution.md](../../operations/rust/packaging-distribution.md)
-- [operations/rust/cli-distribution.md](../../operations/rust/cli-distribution.md)
-- [knowledge-base/rust/](../../knowledge-base/rust/)
+- [operations/rust/cross-compilation.md](../../learning/operations/rust/cross-compilation.md)
+- [operations/rust/packaging-distribution.md](../../learning/operations/rust/packaging-distribution.md)
+- [operations/rust/cli-distribution.md](../../learning/operations/rust/cli-distribution.md)
+- [knowledge-base/rust/](../../learning/knowledge-base/rust/)
 
 ---
 
@@ -254,7 +254,7 @@ The transformation is guided exclusively by previously documented Rust standards
 #### Acceptance Criteria
 
 1. WHEN legal compliance is verified THEN LICENSE file SHALL be present and appropriate
-2. WHEN public documentation is created THEN CONTRIBUTING.md SHALL follow documented workflow per [operations/rust/release-automation.md](../../operations/rust/release-automation.md)
+2. WHEN public documentation is created THEN CONTRIBUTING.md SHALL follow documented workflow per [operations/rust/release-automation.md](../../learning/operations/rust/release-automation.md)
 3. WHEN source tree is reviewed THEN no internal or private system references SHALL remain
 4. WHEN project website is generated THEN installation instructions SHALL be clear and complete
 5. WHEN project website is generated THEN CLI reference SHALL be included
@@ -270,9 +270,9 @@ The transformation is guided exclusively by previously documented Rust standards
 
 **Related Context Files**:
 
-- [operations/rust/release-automation.md](../../operations/rust/release-automation.md)
-- [operations/rust/versioning-strategies.md](../../operations/rust/versioning-strategies.md)
-- [knowledge-base/rust/](../../knowledge-base/rust/)
+- [operations/rust/release-automation.md](../../learning/operations/rust/release-automation.md)
+- [operations/rust/versioning-strategies.md](../../learning/operations/rust/versioning-strategies.md)
+- [knowledge-base/rust/](../../learning/knowledge-base/rust/)
 
 ---
 
@@ -344,7 +344,7 @@ All tasks reference and adhere to these workspace standards:
 
 ### Best Practices
 
-- **[best-practices/rust/](../../best-practices/rust/)** - Comprehensive Rust best practices
+- **[best-practices/rust/](../../learning/best-practices/rust/)** - Comprehensive Rust best practices
 
 ### Testing
 
@@ -352,11 +352,11 @@ All tasks reference and adhere to these workspace standards:
 
 ### Style Guides
 
-- **[style-guides/rust.md](../../style-guides/rust.md)** - Naming conventions and code style
+- **[style-guides/rust.md](../../learning/style-guides/rust.md)** - Naming conventions and code style
 
 ### Operations
 
-- **[operations/rust/](../../operations/rust/)** - Build, release, and deployment guidance
+- **[operations/rust/](../../learning/operations/rust/)** - Build, release, and deployment guidance
 
 ### Project Structure
 
@@ -364,7 +364,7 @@ All tasks reference and adhere to these workspace standards:
 
 ### Knowledge Base
 
-- **[knowledge-base/rust/](../../knowledge-base/rust/)** - Deep technical explanations
+- **[knowledge-base/rust/](../../learning/knowledge-base/rust/)** - Deep technical explanations
 
 ### Observability
 

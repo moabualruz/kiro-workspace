@@ -95,6 +95,6 @@ Feature F15 focuses on optimizing I/O operations and CLI startup performance. Th
 
 ## Related Context Files
 
-- [best-practices/rust/performance-optimization.md](../../../../../../best-practices/rust/performance-optimization.md)
-- [best-practices/code-quality/](../../../../../../best-practices/code-quality/) - Code quality and testing standards
-- [knowledge-base/rust/](../../../../../../knowledge-base/rust/) - Rust-specific patterns and best practices
+- [best-practices/rust/performance-optimization.md](../../../../../../learning/best-practices/rust/performance-optimization.md)
+- [best-practices/code-quality/](../../../../../../learning/best-practices/code-quality/) - Code quality and testing standards
+- [knowledge-base/rust/](../../../../../../learning/knowledge-base/rust/) - Rust-specific patterns and best practices
