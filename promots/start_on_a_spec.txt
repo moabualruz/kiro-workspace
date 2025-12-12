@@ -5,37 +5,48 @@ Load, parse, and fully comply with the specifications in:
 - .kiro/specs/ricecoder-tui-improvement/requirements.md
 - .kiro/specs/ricecoder-tui-improvement/design.md
 - .kiro/specs/ricecoder-tui-improvement/tasks.md
+- .kiro/detailed-steering/specification-process.md
+- All files and images recursively under `.kiro/specs/ricecoder-tui-improvement/docs`
 
-Follow these directives immediately:
+Follow these directives in the order below:
 
-1. Enforce every conditional and non-conditional loading rule across the entire specification set. Resolve all hierarchies, dependencies, and activation logic without exception.
+1. Recursively load and analyze every document, asset, and image under the `docs` directory. Extract architectural concepts, UX patterns, workflows, diagrams, examples, annotations, and any implicit or visual requirements conveyed by these materials.
 
-2. Internalize the operational relationship between:
-   - requirements.md (constraints and expectations),
-   - design.md (architectural and behavioral boundaries),
-   - tasks.md (authoritative task definitions).
-   Treat requirements.md as the source of truth, design.md as the governing framework, and tasks.md as the execution plan.
+2. Load and internalize `.kiro/detailed-steering/specification-process.md`. Interpret it as the authoritative guideline for how the specification folders are structured, how they must be processed, and how their rules apply during execution. Apply all process rules described there to the handling of requirements, design, tasks, and documentation.
 
-3. Apply all steering instructions defined in the specification. Honor execution boundaries, behavioral constraints, escalation rules, and subsystem-specific obligations.
+3. Enforce all conditional and non-conditional loading rules across the entire specification set. Resolve hierarchies, dependencies, activation logic, and all precedence relationships without exception.
 
-4. Establish and maintain an accurate, current understanding of the specification state:
-   - Identify active and inactive components.
-   - Apply all conditional rules.
-   - Resolve precedence wherever specifications overlap.
-   - Track state-based and mode-dependent requirements.
+4. Establish a complete and unified understanding of the specification structure:
+   - Treat requirements.md as the authoritative definition of constraints and expectations.
+   - Treat design.md as the governing architectural and behavioral framework.
+   - Treat tasks.md as the definitive execution plan.
+   - Integrate insights from the recursive docs/ scan and from specification-process.md into the interpretation of all other specification layers.
 
-5. Before producing any implementation or code, perform mandatory research using the available **Model Context Protocol (MCP) providers**:
-   - Use `brave-search` for broad technical exploration.
-   - Use `fetch` to retrieve remote documentation, APIs, examples, or reference material.
-   - Use `serper-search` for targeted, Google-style results.
+5. Maintain an accurate, dynamic model of the specification state:
+   - Identify all active, inactive, and conditionally active components.
+   - Track mode-dependent and state-dependent rules.
+   - Detect and resolve overlaps, conflicts, or superseding rules.
+   - Apply all conditional logic based on the established state.
 
-   Research, compare, and evaluate solution approaches. Select the best possible method and ensure alignment with requirements.md and design.md before writing any code.
+6. Apply all steering and behavioral controls defined throughout the specification set. Honor execution boundaries, escalation logic, subsystem constraints, and all operational guidance.
 
-6. Do not write test code inside source files. All test code must always be placed in dedicated test files located under the `tests` directory. Source directories must contain only production code and never mixed-purpose content.
+7. Before generating any implementation or code, perform required research using **Model Context Protocol (MCP) providers**:
+   - Use `brave-search` for broad technical and conceptual exploration.
+   - Use `fetch` to retrieve remote documentation, APIs, schemas, examples, or reference materials.
+   - Use `serper-search` for targeted, Google-style information retrieval.
+
+   Research, compare, and evaluate solution approaches. Select the optimum method and verify alignment with requirements.md, design.md, docs/ insights, and specification-process.md before writing any code.
+
+8. Follow strict project hygiene:
+   - Do not place test code in production source files.
+   - Always create dedicated test files under the `tests` directory.
+   - Ensure that source directories contain only production code.
 
 After completing ingestion and evaluation of all specifications, confirm that:
-- all documents are fully loaded,
-- all rules and conditions are resolved,
-- the current specification state is fully understood,
+
+- all documents, assets, and recursively scanned docs/ files are fully loaded and understood,
+- specification-process.md rules are applied to the entire folder structure,
+- all conditional and non-conditional rules are evaluated and resolved,
+- the complete specification state is clear and internally consistent,
 - MCP providers are ready for use,
 - and you are ready to begin executing tasks defined explicitly in tasks.md.

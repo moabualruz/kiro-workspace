@@ -6,18 +6,18 @@ This design document describes the technical architecture and implementation app
 
 ### Design Principles
 
-1. **Elm Architecture Pattern**: Model-Update-View cycle for predictable state management
-2. **Reactive Design**: Event-driven updates with proper async handling and cancellation
-3. **Progressive Enhancement**: Graceful degradation based on terminal capabilities (colors, unicode, mouse)
-4. **Accessibility First**: WCAG-compliant keyboard navigation and screen reader support
-5. **Performance Optimized**: 60 FPS rendering with efficient state updates and virtualization
-6. **Error Resilient**: Comprehensive error boundaries and recovery mechanisms
-7. **Enhance, Don't Replace**: Add features to existing crates; introduce new crates only when necessary
-8. **TUI-Driven Architecture**: All components designed around TUI user flows
-9. **Async-First**: All I/O operations use async/await with tokio runtime
-10. **Type Safety**: Leverage Rust's type system for compile-time correctness
-11. **Configuration-Driven**: Behavior customizable via YAML/JSONC configuration
-12. **Plugin Architecture**: Extensible system supporting third-party components
+1. **Elm Architecture Pattern (TEA)**: Model-Update-View cycle with immutable state updates and structural sharing
+2. **Component Architecture**: Modular UI components with clear event interfaces and composition patterns
+3. **Async-First with Tokio**: All I/O operations use async/await with proper cancellation and error handling
+4. **Progressive Enhancement**: Feature detection for terminal capabilities (colors, unicode, mouse, screen readers)
+5. **WCAG 2.1 AA Accessibility**: Keyboard navigation, focus management, screen reader announcements, semantic structure
+6. **Performance Optimized**: 60 FPS rendering with virtual scrolling, lazy loading, and efficient state diffing
+7. **Error Resilient**: Comprehensive error boundaries, recovery workflows, and graceful degradation
+8. **TUI Layer Isolation**: Terminal-specific code only; business logic in separate domain crates
+9. **Configuration-Driven**: YAML/JSONC configuration with schema validation and runtime hot-reload
+10. **Plugin Architecture**: Extensible system for themes, components, and third-party integrations
+11. **Type Safety First**: Leverage Rust's type system for compile-time correctness and API safety
+12. **Workspace Organization**: Flat crate layout for large projects with minimal inter-crate dependencies
 
 ### Existing Crates to Enhance
 
@@ -53,7 +53,65 @@ Only introduce new crates when functionality doesn't fit existing crates:
 | `ricecoder-help` | Help system and documentation | Dedicated help dialog, searchable documentation, keyboard shortcut reference |
 | `ricecoder-vcs` | VCS integration | Git branch tracking, status display in status bar (git2 already in deps) |
 
-**Note**: Theme management already exists in `ricecoder-tui` (theme.rs, theme_loader.rs, theme_registry.rs). Observability can be added to existing logging in `ricecoder-storage` or `ricecoder-cli`.
+### Accessibility and Progressive Enhancement
+
+**WCAG 2.1 AA Compliance**:
+
+- **Keyboard Navigation**: All interactive elements accessible via keyboard
+- **Screen Reader Support**: Semantic structure with announcements for state changes
+- **Focus Management**: Clear focus indicators and logical tab order
+- **Color Independence**: Information conveyed without relying solely on color
+- **High Contrast Support**: Themes with sufficient contrast ratios
+
+**Progressive Enhancement**:
+
+- **Capability Detection**: Automatic detection of terminal features (colors, unicode, mouse)
+- **Graceful Degradation**: Fallbacks for limited terminal capabilities
+- **Feature Toggling**: Runtime feature enable/disable based on capabilities
+- **Configuration Overrides**: User preferences override automatic detection
+
+### Async Architecture
+
+**Tokio-Based Event Loop**:
+
+- **Non-blocking Event Polling**: Uses `tokio::time::timeout` for responsive input
+- **Cancellation Tokens**: All operations support graceful cancellation
+- **Background Processing**: Async tasks for long-running operations
+- **Channel Communication**: Typed channels for inter-task communication
+
+**Error Handling**:
+
+- **Result-Based**: All operations return `Result<T, E>` with specific error types
+- **Error Recovery**: Automatic retry with exponential backoff
+- **User Feedback**: Clear error messages with recovery suggestions
+- **Logging Integration**: Structured logging with tracing
+
+**Note**: Theme management will be moved from `ricecoder-tui` to `ricecoder-themes` during structural refactoring. Observability will be added to existing logging infrastructure.
+
+### Workspace Organization
+
+Following Rust workspace best practices for large projects:
+
+**Flat Crate Structure**:
+
+- All crates at workspace root level
+- Clear naming conventions (ricecoder-{domain})
+- Minimal inter-crate dependencies
+- Shared build directory for efficiency
+
+**Dependency Management**:
+
+- Workspace-level dependency specifications
+- Version inheritance for consistent builds
+- Optional dependencies for feature gating
+- Dev-dependencies shared across crates
+
+**Build Optimization**:
+
+- Parallel compilation across crates
+- Incremental builds with proper caching
+- Shared target directory reduces disk usage
+- Profile-specific optimizations
 
 ---
 
@@ -61,27 +119,29 @@ Only introduce new crates when functionality doesn't fit existing crates:
 
 ### High-Level Architecture
 
+Following Domain-Driven Design principles and layered architecture patterns:
+
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                        User Interface Layer                          │
+│                     Terminal User Interface Layer                     │
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐   │
-│  │   Banner    │ │   Layout    │ │   Widgets   │ │   Themes    │   │
-│  │  Component  │ │   Manager   │ │   Library   │ │   Manager   │   │
+│  │     TEA      │ │ Components  │ │   Layout    │ │   Themes    │   │
+│  │  Framework   │ │   System    │ │   Manager   │ │   Manager   │   │
 │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘   │
 ├─────────────────────────────────────────────────────────────────────┤
-│                      Application Logic Layer                         │
+│                        Application Logic Layer                       │
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐   │
 │  │  Commands   │ │  Sessions   │ │    Tools    │ │  Providers  │   │
 │  │   System    │ │   Manager   │ │   Registry  │ │   Manager   │   │
 │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘   │
 ├─────────────────────────────────────────────────────────────────────┤
-│                      Integration Layer                               │
+│                        Integration Layer                             │
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐   │
 │  │     LSP     │ │     MCP     │ │   GitHub    │ │     VCS     │   │
 │  │   Client    │ │   Client    │ │   Client    │ │   Client    │   │
 │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘   │
 ├─────────────────────────────────────────────────────────────────────┤
-│                      Infrastructure Layer                            │
+│                        Infrastructure Layer                          │
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐   │
 │  │   Storage   │ │   Logging   │ │   Config    │ │   Events    │   │
 │  │   Manager   │ │   System    │ │   Loader    │ │     Bus     │   │
@@ -89,13 +149,84 @@ Only introduce new crates when functionality doesn't fit existing crates:
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
+**TEA Framework**: Implements the Elm Architecture pattern with Model-Update-View cycle, immutable state updates, and structural sharing
+**Component System**: Modular UI components with typed event interfaces, clear lifecycle management, and separation of concerns
+**Async Integration**: Tokio-based async event handling with proper cancellation tokens and non-blocking operations
+**Domain Layers**: Clear separation between UI, application logic, integration, and infrastructure following DDD principles
+
 ### Component Interaction Flow
 
+Following Ratatui best practices and TEA pattern with async enhancements:
+
 ```
-User Input → Event Loop → Command Router → Handler → State Update → Render
-     ↑                                                      │
-     └──────────────────────────────────────────────────────┘
+User Input → Event Polling (Async, Non-blocking) → Message Creation → Update (Pure, Immutable) → View (Render)
+      ↑                                           │                              │
+      └───────────────────────────────────────────┼──────────────────────────────┘
+                           Event Loop (Tokio) with Cancellation Support
 ```
+
+**Key Architectural Patterns**:
+
+- **Async Event Handling**: Uses `tokio::time::timeout` for non-blocking event polling with configurable timeouts
+- **Typed Messages**: Strongly-typed Message enum for all state changes with composition support
+- **Pure Updates**: State transitions are pure functions with structural sharing and atomic updates
+- **Component Composition**: Widgets implement `Widget` trait with clear event interfaces and lifecycle management
+- **Cancellation Support**: All async operations support cancellation tokens for graceful shutdown
+- **Error Boundaries**: Comprehensive error handling with recovery workflows and user feedback
+
+### Domain-Driven Design Application
+
+**Bounded Contexts**:
+
+- **TUI Context**: Terminal-specific rendering, input handling, and UI state management
+- **Session Context**: Conversation management, message storage, and session lifecycle
+- **Tool Context**: External tool execution, file operations, and command processing
+- **Provider Context**: AI provider integration, model management, and API communication
+- **Integration Context**: LSP, MCP, GitHub, and VCS integrations
+
+**Aggregates and Entities**:
+
+- **Session Aggregate**: Root entity managing messages, metadata, and session state
+- **Tool Aggregate**: Root entity managing tool execution, parameters, and results
+- **Provider Aggregate**: Root entity managing provider connections and model configurations
+- **UI Component Aggregate**: Root entity managing component state and interactions
+
+**Value Objects**:
+
+- **Message**: Immutable message content with metadata
+- **ToolResult**: Immutable execution results with status
+- **Configuration**: Immutable configuration values with validation
+- **Theme**: Immutable theme definitions with color schemes
+
+### Component Architecture Details
+
+**Component Traits**:
+
+```rust
+pub trait Component {
+    type Message;
+    type Model;
+
+    fn update(&mut self, message: Self::Message) -> Option<Self::Message>;
+    fn view(&self, frame: &mut Frame, area: Rect);
+    fn init(&mut self) -> Result<(), Error>;
+    fn shutdown(&mut self) -> Result<(), Error>;
+}
+```
+
+**Event System**:
+
+- **Typed Events**: Strongly-typed event enums for inter-component communication
+- **Event Bubbling**: Hierarchical event propagation with cancellation support
+- **Event Filtering**: Selective event handling based on component state
+- **Async Event Handling**: Non-blocking event processing with backpressure
+
+**State Management**:
+
+- **Immutable Updates**: Structural sharing for efficient state transitions
+- **State Validation**: Runtime validation of state invariants
+- **State Serialization**: Debug support with state inspection and time-travel
+- **State Synchronization**: Cross-component state consistency
 
 ### Crate Dependency Graph (Existing + Enhanced)
 
@@ -149,6 +280,7 @@ The TUI follows the Elm Architecture pattern for predictable state management:
 ### Reactive State Management
 
 **Core State Structure**:
+
 ```rust
 #[derive(Clone)]
 pub struct AppModel {
@@ -187,6 +319,7 @@ pub enum AppMessage {
 ```
 
 **State Update Pattern**:
+
 ```rust
 impl AppModel {
     pub fn update(self, message: AppMessage) -> (Self, Vec<Command>) {
@@ -203,6 +336,7 @@ impl AppModel {
 ### Performance Optimization Architecture
 
 **60 FPS Rendering Pipeline**:
+
 ```
 Input Events → State Updates → Virtual DOM Diff → Targeted Re-renders → Frame Buffer
      ↓             ↓              ↓                    ↓                ↓
@@ -210,6 +344,7 @@ Input Events → State Updates → Virtual DOM Diff → Targeted Re-renders → 
 ```
 
 **Virtualization System**:
+
 ```rust
 pub struct VirtualList<T> {
     items: Vec<T>,
@@ -232,6 +367,7 @@ impl<T> VirtualList<T> {
 ```
 
 **Memory Management**:
+
 - **Object Pooling**: Reuse frequently allocated objects
 - **Lazy Loading**: Load components on demand
 - **Garbage Collection**: Periodic cleanup of unused resources
@@ -240,6 +376,7 @@ impl<T> VirtualList<T> {
 ### Accessibility Architecture
 
 **WCAG 2.1 AA Compliance**:
+
 ```rust
 pub struct AccessibilityManager {
     screen_reader_enabled: bool,
@@ -263,6 +400,7 @@ pub enum ScreenReaderAnnouncement {
 ```
 
 **Keyboard Navigation**:
+
 - Logical tab order following reading direction
 - Skip links for quick navigation
 - Keyboard shortcuts with customizable keybindings
@@ -271,6 +409,7 @@ pub enum ScreenReaderAnnouncement {
 ### Error Handling and Recovery
 
 **Error Boundary Pattern**:
+
 ```rust
 pub struct ErrorBoundary<T> {
     component: T,
@@ -298,6 +437,7 @@ impl<T: Component> ErrorBoundary<T> {
 ```
 
 **Comprehensive Error Types**:
+
 ```rust
 #[derive(thiserror::Error, Debug)]
 pub enum TuiError {
@@ -318,6 +458,7 @@ pub enum TuiError {
 ### Progressive Enhancement System
 
 **Capability Detection**:
+
 ```rust
 #[derive(Debug, Clone)]
 pub struct TerminalCapabilities {
@@ -353,6 +494,7 @@ impl TerminalCapabilities {
 ```
 
 **Feature Adaptation**:
+
 ```rust
 pub trait ProgressiveEnhancement {
     fn basic_render(&self, state: &AppState) -> RenderResult;
@@ -371,6 +513,7 @@ pub trait ProgressiveEnhancement {
 ### Real-Time Updates and Streaming
 
 **Streaming Architecture**:
+
 ```rust
 pub struct StreamingManager {
     active_streams: HashMap<StreamId, StreamState>,
@@ -395,6 +538,7 @@ pub trait StreamSource {
 ```
 
 **Real-Time UI Updates**:
+
 ```rust
 pub struct ReactiveRenderer {
     last_render: Instant,
@@ -427,6 +571,7 @@ impl ReactiveRenderer {
 ### Plugin Architecture
 
 **Plugin System Design**:
+
 ```rust
 pub trait Plugin: Send + Sync {
     fn id(&self) -> PluginId;
@@ -461,6 +606,7 @@ impl PluginManager {
 ### Memory Management and Optimization
 
 **Memory Pool System**:
+
 ```rust
 pub struct MemoryPool<T> {
     available: Vec<T>,
@@ -482,6 +628,7 @@ impl<T> MemoryPool<T> {
 ```
 
 **Lazy Loading System**:
+
 ```rust
 pub struct LazyLoader<T> {
     factory: Box<dyn Fn() -> Result<T, LoadError>>,
