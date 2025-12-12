@@ -1184,13 +1184,13 @@ The following components need to be **created or enhanced**:
   - [x] 65.1 Implement proper message batching for efficiency
   - [x] 65.2 Add state debugging support with inspection tools
 
- - [x] 66. Component Event System
-   - [x] 66.1 Implement typed event system with event bubbling
-   - [x] 66.2 Add component messaging
-     - Implement inter-component communication
-     - Support component subscriptions
-     - Add event filtering
-     - _Requirements: 75.2, 75.3_
+- [x] 66. Component Event System
+  - [x] 66.1 Implement typed event system with event bubbling
+  - [x] 66.2 Add component messaging
+    - Implement inter-component communication
+    - Support component subscriptions
+    - Add event filtering
+    - _Requirements: 75.2, 75.3_
 
 ### Phase 30: Async and Concurrency Improvements
 
