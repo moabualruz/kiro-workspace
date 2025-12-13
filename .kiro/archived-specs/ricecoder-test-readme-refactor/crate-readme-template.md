@@ -292,5 +292,4 @@ See `ricecoder-tui/README.md` for a complete example of a feature crate README.
 
 **Status**: ✅ Template defined and documented
 **Last Updated**: {Date}
-**Version**: 1.0</content>
-<parameter name="filePath">.kiro/detailed-steering/ricecoder-crate-readme-template.md
+**Version**: 1.0

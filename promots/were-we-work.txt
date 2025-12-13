@@ -1,1 +1,41 @@
-we are working on the project rice coder that resides under projects/ricecoder and it's github documentation lives in projects/ricecoder.wiki
+Objective:
+Set up and execute work on the ricecoder project with correct context and steering.
+
+Project Context:
+- Project source: projects/ricecoder
+- Documentation (GitHub Wiki): projects/ricecoder.wiki
+- Language: Rust
+- Active specification: .kiro/specs/ricecoder-error-resolution
+
+Required Actions (execute in order):
+
+1. Load the Active Specification
+   - Read and analyze .kiro/specs/ricecoder-error-resolution in full.
+   - Treat this specification as the authoritative source for scope, behavior, and constraints.
+
+2. Analyze the Project Codebase
+   - Review the Rust project under projects/ricecoder.
+   - Identify relevant modules, error-handling mechanisms, and existing resolution patterns related to the active specification.
+
+3. Analyze Project Documentation
+   - Review the documentation under projects/ricecoder.wiki.
+   - Extract any rules, conventions, or design decisions that affect error resolution or system behavior.
+
+4. Resolve and Load Required Steering
+   - Identify which steering documents under .kiro/detailed-steering are required to implement or reason about the active specification.
+   - Load only the steering documents that are explicitly relevant.
+   - Do not load unrelated or redundant steering.
+
+5. Establish Execution Context
+   - Align the specification, codebase, documentation, and selected steering into a single, consistent working context.
+   - Resolve conflicts by prioritizing:
+     1. Active specification
+     2. Applicable steering
+     3. Project documentation
+     4. Existing code behavior
+
+Final Output Requirements:
+- The working context must be fully aligned with the active specification.
+- Only necessary steering documents are loaded.
+- All assumptions are derived from the specification, steering, documentation, or code, in that order.
+- The project is ready for implementation or analysis without missing context.
