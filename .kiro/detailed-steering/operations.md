@@ -130,18 +130,18 @@ Load this file when detecting keywords: "deploy", "CI/CD", "ops", "build", "rele
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Monitoring** (monitor, metrics, logs, observability): [observability.md](../detailed-steering/observability.md) + learning/operations/observability/
-- **Security Operations** (security, auth, permissions, vulnerability): [security-compliance.md](../detailed-steering/security-compliance.md) + learning/best-practices/security/
-- **Quality Automation** (quality, lint, test, coverage): [quality-standards.md](../detailed-steering/quality-standards.md) + learning/operations/ci-examples/
-- **Troubleshooting** (debug, error, issue, problem): learning/knowledge-base/troubleshooting/ + learning/operations/troubleshooting/
+- **Monitoring** (monitor, metrics, logs, observability): [observability.md](../detailed-steering/observability.md) + ../../learning/operations/observability/
+- **Security Operations** (security, auth, permissions, vulnerability): [security-compliance.md](../detailed-steering/security-compliance.md) + ../../learning/best-practices/security/
+- **Quality Automation** (quality, lint, test, coverage): [quality-standards.md](../detailed-steering/quality-standards.md) + ../../learning/operations/ci-examples/
+- **Troubleshooting** (debug, error, issue, problem): ../../learning/knowledge-base/troubleshooting/ + ../../learning/operations/troubleshooting/
 
 ## Resources
 
-**Operations Guides**: learning/operations/{ci-cd-setup,deployment,monitoring-logging,database-migrations}.md
+**Operations Guides**: ../../learning/operations/{ci-cd-setup,deployment,monitoring-logging,database-migrations}.md
 
-**CI/CD Examples**: learning/operations/ci-examples/ + .github/workflows/
+**CI/CD Examples**: ../../learning/operations/ci-examples/ + .github/workflows/
 
-**Quality Checklists**: learning/checklists/{deployment-preparation,security-review}.md
+**Quality Checklists**: ../../learning/checklists/{deployment-preparation,security-review}.md
 
 ## See Also
 

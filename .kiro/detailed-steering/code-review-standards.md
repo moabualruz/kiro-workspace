@@ -51,7 +51,7 @@ Every finding includes specific suggestions. Severity-based triage (Critical blo
 
 ## See Also
 
-**Best Practices**: [Code Review Guide](../../learning/best-practices/code-quality/code-review-guide.md) | [Security Review Checklist](../../learning/checklists/security-review.md) | [Code Review Checklist](../../learning/checklists/code-review.md)
+**Best Practices**: [Coding Standards](../../learning/style-guides/CODING-STANDARDS.md) | [File Naming](../../learning/style-guides/file-naming.md) | [Code Review Guide](../../learning/best-practices/code-quality/code-review-guide.md) | [Security Review Checklist](../../learning/checklists/security-review.md) | [Code Review Checklist](../../learning/checklists/code-review.md)
 
 **Related Standards**: [Quality Standards](./quality-standards.md) | [Security Compliance](./security-compliance.md) | [Architecture Standards](./architecture-standards.md) | [Language Steering](./language-steering.md)
 

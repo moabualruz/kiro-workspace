@@ -79,15 +79,15 @@ func TestValidateEmail(t *testing.T) {
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Project Setup** (new project, scaffold, microservice): learning/boilerplates/go-*+ learning/best-practices/project-structures/go-*
-- **Quality** (testing, coverage, race detection): [quality-standards.md](./quality-standards.md) + learning/checklists/go-*
-- **Security** (security, validation): [security-compliance.md](./security-compliance.md) + learning/best-practices/security/
-- **Architecture** (architecture, microservices): [architecture-standards.md](./architecture-standards.md) + learning/best-practices/go/
+- **Project Setup** (new project, scaffold, microservice): Use Go boilerplates from learning/boilerplates/go-echo, learning/boilerplates/go-fiber, learning/boilerplates/go-gin. Follow project structure guide from learning/best-practices/project-structures/go-gin.md
+- **Quality** (testing, coverage, race detection): Always follow [quality-standards.md](./quality-standards.md). For Go-specific quality checks, follow the general quality checklists
+- **Security** (security, validation): Always follow [security-compliance.md](./security-compliance.md). For security best practices, follow the files in learning/best-practices/security/
+- **Architecture** (architecture, microservices): Always follow [architecture-standards.md](./architecture-standards.md). For Go-specific architecture patterns, follow the general architecture guides
 
 ## Resources
 
 **Language**: [language-steering](./language-steering.md) | [quality-standards](./quality-standards.md) | [security-compliance](./security-compliance.md)
 
-**Go-Specific**: learning/style-guides/go.md | learning/knowledge-base/go/ | learning/boilerplates/go-*
+**Go-Specific**: Always follow learning/style-guides/go.md for Go style guide, learning/knowledge-base/go/comprehensive-guide.md for Go knowledge base, and use boilerplates from learning/boilerplates/go-echo, learning/boilerplates/go-fiber, learning/boilerplates/go-gin
 
-**Structure**: learning/best-practices/project-structures/go-gin.md | learning/checklists/go-*
+**Structure**: Always follow learning/best-practices/project-structures/go-gin.md for Go Gin project structure

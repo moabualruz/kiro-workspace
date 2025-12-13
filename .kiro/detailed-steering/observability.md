@@ -65,8 +65,8 @@ let telemetry = OpenTelemetryLayer::new(tracer);
 
 ## Resources
 
-**Knowledge Base**: learning/knowledge-base/observability/
+**Knowledge Base**: Always follow these observability guides: learning/knowledge-base/observability/context-propagation.md, learning/knowledge-base/observability/correlation-ids.md, learning/knowledge-base/observability/grafana-dashboards.md, learning/knowledge-base/observability/loki-logging.md, learning/knowledge-base/observability/opentelemetry-flutter.md, learning/knowledge-base/observability/opentelemetry-spring-boot.md, learning/knowledge-base/observability/prometheus-metrics.md, learning/knowledge-base/observability/tempo-tracing.md, learning/knowledge-base/observability/tenant-aware-observability.md
 
-**Operations**: learning/operations/observability/ | learning/operations/ci-examples/
+**Operations**: Always follow these observability operations guides: learning/operations/observability/grafana-setup.md, learning/operations/observability/log-rotation-retention.md, learning/operations/observability/loki-setup.md, learning/operations/observability/otel-collector-setup.md, learning/operations/observability/prometheus-setup.md, learning/operations/observability/sentry-integration.md, learning/operations/observability/sentry-self-hosted.md, learning/operations/observability/tempo-setup.md. For CI examples, follow learning/operations/ci-examples/README.md
 
 **Process**: [architecture-standards](./architecture-standards.md) | [operations](./operations.md) | [quality-standards](./quality-standards.md)

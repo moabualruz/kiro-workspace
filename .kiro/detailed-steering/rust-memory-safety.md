@@ -81,16 +81,16 @@ Memory safety by default (compile-time guarantees). Ownership over null pointers
 - **Rust Development** (rust, clippy, compiler): [rust-code-quality.md](./rust-code-quality.md)
 - **Architecture Design** (architecture, patterns): [architecture-standards.md](./architecture-standards.md)
 - **Quality Assurance** (quality, testing): [quality-standards.md](./quality-standards.md)
-- **Concurrent Programming** (concurrency, threading, async): learning/best-practices/rust/concurrency.md
+- **Concurrent Programming** (concurrency, threading, async): ../../learning/best-practices/rust/concurrency.md
 
 ## See Also
 
-**Knowledge Base**: [Memory Safety Guide](../../learning/knowledge-base/rust/memory-model/memory-safety.md) | [Ownership and Borrowing](../../learning/knowledge-base/rust/memory-model/ownership-borrowing.md) | [Concurrency Patterns](../../learning/knowledge-base/rust/concurrency/) | [Unsafe Rust Guide](../../learning/knowledge-base/rust/unsafe/)
+**Knowledge Base**: Always follow learning/knowledge-base/rust/memory-model/memory-safety.md for memory safety guide, learning/knowledge-base/rust/memory-model/ownership-borrowing.md for ownership and borrowing. For concurrency patterns, follow the files in learning/knowledge-base/rust/async-rust/. For unsafe Rust guide, follow the files in learning/knowledge-base/rust/unsafe-rust/
 
-**Best Practices**: [Memory Management](../../learning/best-practices/rust/memory-management.md) | [Error Handling Patterns](../../learning/best-practices/rust/error-handling.md) | [Concurrent Programming](../../learning/best-practices/rust/concurrency.md)
+**Best Practices**: Always follow learning/best-practices/rust/memory-management.md for memory management, learning/best-practices/rust/error-handling.md for error handling patterns, learning/best-practices/rust/concurrency.md for concurrent programming
 
-**Style Guides**: [Rust Style Guide](../../learning/style-guides/rust.md)
+**Style Guides**: Always follow learning/style-guides/rust.md for Rust style guide
 
-**Checklists**: [Rust Security](../../learning/checklists/rust-security-checklist.md) | [Rust Performance](../../learning/checklists/rust-performance-checklist.md)
+**Checklists**: Always follow learning/checklists/rust-security-checklist.md for Rust security, learning/checklists/rust-performance-checklist.md for Rust performance
 
 **Related Standards**: [Rust Code Quality](./rust-code-quality.md) | [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)

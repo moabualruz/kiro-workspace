@@ -45,6 +45,6 @@
 
 ## Resources
 
-**Best Practices**: learning/best-practices/security/ (comprehensive patterns)
+**Best Practices**: These concrete security guides: learning/best-practices/security/comprehensive-guide.md, learning/best-practices/security/secrets-management-standard.md, learning/best-practices/security/output-encoding-standard.md, learning/best-practices/security/csrf-protection-standard.md, learning/best-practices/security/rate-limiting-standard.md, learning/best-practices/security/input-validation-standard.md, learning/best-practices/security/encryption-standard.md, learning/best-practices/security/authorization-standard.md, learning/best-practices/security/authentication-standard.md, learning/best-practices/security/data-protection.md, learning/best-practices/security/authentication-authorization.md
 
-**Checklists**: learning/checklists/{security-review,rust-security-checklist}.md
+**Checklists**: ../../learning/checklists/security-review.md, ../../learning/checklists/rust-security-checklist.md

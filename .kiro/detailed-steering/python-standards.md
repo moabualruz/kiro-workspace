@@ -61,15 +61,15 @@ def process_file(filename: str) -> None:
 
 **Load When Needed**:
 
-- **Project Setup**: learning/boilerplates/python-*+ learning/best-practices/project-structures/python-*
-- **Quality**: quality-standards.md + learning/best-practices/testing/
-- **Security**: security-compliance.md + learning/best-practices/security/
-- **API Design**: learning/best-practices/api-design/ for web APIs
+- **Project Setup**: ../../learning/boilerplates/python-*+ ../../learning/best-practices/project-structures/python-*
+- **Quality**: quality-standards.md + ../../learning/best-practices/testing/
+- **Security**: security-compliance.md + ../../learning/best-practices/security/
+- **API Design**: ../../learning/best-practices/api-design/ for web APIs
 
 ## Resources
 
 **Language**: [language-steering](./language-steering.md) | [quality-standards](./quality-standards.md) | [security-compliance](./security-compliance.md)
 
-**Python-Specific**: learning/style-guides/python.md | learning/knowledge-base/python/ | learning/boilerplates/python-*
+**Python-Specific**: ../../learning/style-guides/python.md | ../../learning/knowledge-base/python/ | ../../learning/boilerplates/python-*
 
-**Structure**: learning/best-practices/project-structures/python-fastapi.md
+**Structure**: ../../learning/best-practices/project-structures/python-fastapi.md

@@ -111,10 +111,10 @@ class UserServiceTest {
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Project Setup** (new project, spring boot, maven, gradle): learning/boilerplates/java-*+ learning/best-practices/project-structures/java-*
-- **Quality Assurance** (testing, coverage, quality): [quality-standards.md](./quality-standards.md) + learning/checklists/java-*
-- **Security Implementation** (security, auth, validation): [security-compliance.md](./security-compliance.md) + learning/best-practices/security/
-- **Architecture Design** (architecture, microservices, enterprise): [architecture-standards.md](./architecture-standards.md) + learning/best-practices/java/
+- **Project Setup** (new project, spring boot, maven, gradle): ../../learning/boilerplates/java-*+ ../../learning/best-practices/project-structures/java-*
+- **Quality Assurance** (testing, coverage, quality): [quality-standards.md](./quality-standards.md) + ../../learning/checklists/java-*
+- **Security Implementation** (security, auth, validation): [security-compliance.md](./security-compliance.md) + ../../learning/best-practices/security/
+- **Architecture Design** (architecture, microservices, enterprise): [architecture-standards.md](./architecture-standards.md) + ../../learning/best-practices/java/
 
 ## See Also
 
