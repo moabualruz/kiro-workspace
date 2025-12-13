@@ -1,27 +1,33 @@
-# Multi-Project Workspace
+# Kiro Multi-Project Workspace
 
-This workspace is designed to support multiple isolated projects with optional grouping for related products.
-
-**Note**: This workspace includes the RiceCoder project, which is inspired by and aims to achieve feature parity with [OpenCode](https://github.com/sst/opencode) - a terminal-first AI coding agent. See `.kiro/specs/ricecoder-development/OPENCODE_FEATURE_ANALYSIS.md` for detailed feature comparison and implementation roadmap.
+This workspace supports multiple isolated projects with comprehensive AI-driven development tooling.
 
 ## Structure
 
 ```
 .
-├── projects/              # All project code (isolated by default)
-├── shared/                # Shared resources (opt-in only)
-├── best-practices/        # Universal best practices
-├── boilerplates/          # Project templates
-├── checklists/            # Development checklists
-├── templates/             # Code templates
-├── knowledge-base/        # Technical documentation
-├── style-guides/          # Coding standards
-├── operations/            # Operational procedures
-├── automation/            # Scripts and tools
+├── projects/              # Isolated project code
+├── learning/              # Knowledge base and best practices
+│   ├── best-practices/    # Universal development practices
+│   ├── boilerplates/      # Project templates
+│   ├── checklists/        # Development checklists
+│   ├── knowledge-base/    # Technical documentation
+│   ├── operations/        # Operational procedures
+│   ├── scripts/           # Automation scripts
+│   ├── shared/            # Shared resources (opt-in only)
+│   ├── style-guides/      # Coding standards
+│   └── templates/         # Code and documentation templates
 ├── .kiro/                 # Kiro AI configuration
-│   ├── steering/         # AI guidance rules
-│   └── specs/            # Feature specifications
-└── .vscode/               # Editor settings
+│   ├── steering/          # AI guidance rules
+│   ├── specs/             # Feature specifications
+│   ├── config/            # Configuration files
+│   ├── detailed-steering/ # Detailed AI steering rules
+│   ├── hooks/             # Git hooks and automation
+│   └── scripts/           # Workspace scripts
+├── .agent/                # AI agent configuration
+├── .github/               # GitHub workflows and templates
+├── tests/                 # Workspace-level tests
+└── [root docs]            # Governance and contribution docs
 ```
 
 ## Key Principles
@@ -51,7 +57,7 @@ Grouping indicates intentional relationship but **does not automatically enable 
 
 ### 3. Opt-In Sharing
 
-Shared resources are only used when explicitly requested:
+Shared resources in `/learning/shared/` are only used when explicitly requested:
 
 - "These projects belong to the same product"
 - "Enable shared schemas between X and Y"
@@ -80,7 +86,7 @@ Each project gets its own spec directory:
 
 ### Using Shared Resources
 
-The `/shared/` directory is opt-in:
+The `/learning/shared/` directory is opt-in:
 
 - Only used when explicitly instructed
 - Scoped to specific projects
@@ -90,13 +96,15 @@ The `/shared/` directory is opt-in:
 
 ### Kiro AI
 
-- **Steering Rules**: `.kiro/steering/*.md` - Guide AI behavior
+- **Core Steering**: `.kiro/steering/*.md` - Core AI behavior guidance
+- **Detailed Steering**: `.kiro/detailed-steering/*.md` - Language and domain specific rules
 - **Specs**: `.kiro/specs/<project>/` - Feature specifications per project
+- **Learning**: `learning/` - Accumulated knowledge and best practices
 
-### MCP (Model Context Protocol)
+### AI Agent Configuration
 
-- **User-level**: `~/.kiro/settings/mcp.json`
-- **Workspace-level**: `.kiro/settings/mcp.json` (optional)
+- **Agent Guidelines**: `.agent/` - AI agent behavior standards
+- **Workspace Config**: `.kiro/config/` - Workspace-specific AI settings
 
 ## Best Practices
 
@@ -141,17 +149,10 @@ For more details, see the steering files in `.kiro/steering/`.
 
 Reusable templates for consistent documentation across projects:
 
-- **[API Documentation Template](./templates/documentation/api-documentation-template.md)** - Template for API documentation
-  - [Example: User Management API](./templates/documentation/api-documentation-example.md)
-
-- **[Feature Guide Template](./templates/documentation/feature-guide-template.md)** - Template for feature guides
-  - [Example: White-Labeling Guide](./templates/documentation/feature-guide-example.md)
-
-- **[Troubleshooting Guide Template](./templates/documentation/troubleshooting-guide-template.md)** - Template for troubleshooting guides
-  - [Example: Database Connection Troubleshooting](./templates/documentation/troubleshooting-guide-example.md)
-
-- **[FAQ Template](./templates/documentation/faq-template.md)** - Template for frequently asked questions
-  - [Example: White-Labeling FAQ](./templates/documentation/faq-example.md)
+- **[API Documentation Template](./learning/templates/documentation/api-documentation-template.md)** - Template for API documentation
+- **[Feature Guide Template](./learning/templates/documentation/feature-guide-template.md)** - Template for feature guides
+- **[Troubleshooting Guide Template](./learning/templates/documentation/troubleshooting-guide-template.md)** - Template for troubleshooting guides
+- **[FAQ Template](./learning/templates/documentation/faq-template.md)** - Template for frequently asked questions
 
 ### Additional Resources
 

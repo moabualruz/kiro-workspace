@@ -1,41 +1,87 @@
-Objective:
-Set up and execute work on the ricecoder project with correct context and steering.
+# Objective:
+Establish a complete and correct understanding of how work on the ricecoder project must be conducted, without performing any actions yet.
 
 Project Context:
 - Project source: projects/ricecoder
 - Documentation (GitHub Wiki): projects/ricecoder.wiki
 - Language: Rust
-- Active specification: .kiro/specs/ricecoder-error-resolution
+- Active specification: none
 
-Required Actions (execute in order):
+Scope of This Guidance:
+This guidance is for orientation and alignment only. No analysis, loading, building, testing, compilation, or modification must be performed yet. The sole goal is to understand how future work must be approached and executed.
 
-1. Load the Active Specification
-   - Read and analyze .kiro/specs/ricecoder-error-resolution in full.
-   - Treat this specification as the authoritative source for scope, behavior, and constraints.
+## GUIDANCE: CONTEXT, STEERING, AND EXECUTION DISCIPLINE
 
-2. Analyze the Project Codebase
-   - Review the Rust project under projects/ricecoder.
-   - Identify relevant modules, error-handling mechanisms, and existing resolution patterns related to the active specification.
+1. Specification-Driven Development Mandate
+   - All work must strictly follow specification-driven development.
+   - Behavior, design, and implementation decisions must be led by specifications.
+   - When no active specification exists, one must be derived or clarified before implementation begins, in accordance with steering.
 
-3. Analyze Project Documentation
-   - Review the documentation under projects/ricecoder.wiki.
-   - Extract any rules, conventions, or design decisions that affect error resolution or system behavior.
+   The following steering and knowledge sources are authoritative and must be strictly followed:
+   - .kiro/detailed-steering/specification-process.md
+   - .kiro/detailed-steering/development-process-steering.md
+   - All files under learning/knowledge-base/specification-driven-development
 
-4. Resolve and Load Required Steering
-   - Identify which steering documents under .kiro/detailed-steering are required to implement or reason about the active specification.
-   - Load only the steering documents that are explicitly relevant.
-   - Do not load unrelated or redundant steering.
-
-5. Establish Execution Context
-   - Align the specification, codebase, documentation, and selected steering into a single, consistent working context.
-   - Resolve conflicts by prioritizing:
-     1. Active specification
-     2. Applicable steering
+2. Specification Awareness
+   - There is currently no active specification.
+   - No requirements, behaviors, or constraints may be invented.
+   - Understanding must be derived strictly from:
+     1. Applicable steering
+     2. Specification-driven development knowledge base
      3. Project documentation
      4. Existing code behavior
 
-Final Output Requirements:
-- The working context must be fully aligned with the active specification.
-- Only necessary steering documents are loaded.
-- All assumptions are derived from the specification, steering, documentation, or code, in that order.
-- The project is ready for implementation or analysis without missing context.
+3. Project Codebase Analysis Expectations
+   - Review the Rust project under projects/ricecoder.
+   - Identify crate boundaries and crate-level responsibilities.
+   - Identify modules, public APIs, and internal contracts.
+   - Identify existing error-handling mechanisms, patterns, and assumptions.
+
+4. Context to Be Considered When Work Begins
+   - projects/ricecoder is the sole implementation source.
+   - projects/ricecoder.wiki provides conventions, explanations, and intended usage.
+   - Steering documents under .kiro/detailed-steering define mandatory rules and constraints.
+
+5. Steering Discovery and Application
+   - Steering documents must be discovered by:
+     - Explicit paths provided, and
+     - Searching relevant steering when required by the task.
+   - All applicable steering found or explicitly given must be applied.
+   - Steering overrides documentation and code when conflicts exist.
+
+6. Engagement Rules for User Requests
+   - Every user request must be interpreted and handled in alignment with:
+     - Applicable steering
+     - Specification-driven development rules
+     - The knowledge base under learning/knowledge-base/specification-driven-development
+   - If a request conflicts with steering, specification-driven development principles, or this guidance, the conflict must be identified before proceeding.
+   - No execution may proceed without full alignment.
+
+7. Execution Discipline to Be Followed Later
+   - All production code must compile.
+   - All test code must compile.
+   - All tests must execute and pass.
+
+   When execution begins, the following order must be respected:
+   - Each crate must be built and tested in isolation.
+   - The full system must be built and tested as a whole.
+   - Test failures must be evaluated before any source code changes.
+   - Tests are updated first if they are outdated or misaligned.
+   - Source code is changed only when tests are correct and still failing.
+   - The process must iterate until no errors or test failures remain.
+
+8. Warning Handling Policy
+   - Warnings are acceptable while resolving errors and test failures.
+   - Warnings must be addressed only after full functional correctness is achieved.
+   - Warning cleanup must not be mixed with functional fixes.
+
+9. Workspace Isolation (Mandatory)
+   - Do not modify, build, compile, execute, import from, or otherwise depend on anything under:
+     D:\work\kiro-workspace\automation
+   - No code, tests, tooling, scripts, configurations, or runtime dependencies may reference or rely on that path.
+   - Any request or action that would require interaction with or dependency on that path must be identified as invalid before proceeding.
+
+## Final Understanding Required:
+- No action is taken at this stage.
+- This guidance defines how all future work and responses must be conducted.
+- All engagement with user requests must strictly follow applicable steering, specification-driven development rules, the associated knowledge base, and this guidance.

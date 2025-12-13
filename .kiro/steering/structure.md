@@ -6,27 +6,27 @@
 
 ```text
 kiro-workspace/
-├── projects/                    # Independent implementations
-│   ├── ricecoder/              # AI development assistant
-│   ├── ricecoder.wiki/         # Documentation wiki
-│   ├── opencode/               # Code analysis tools
-│   ├── *-demo/                 # Architecture demonstrations
-│   └── workspace-consolidation/ # Management utilities
+├── projects/                    # Independent implementations (isolated)
+├── learning/                    # Knowledge base and best practices
+│   ├── best-practices/          # Implementation guides by domain
+│   ├── knowledge-base/          # Technical reference by language/topic
+│   ├── style-guides/            # Language coding standards
+│   ├── templates/               # Code generation templates
+│   ├── checklists/              # Quality assurance checklists
+│   ├── operations/              # Deployment & maintenance procedures
+│   ├── boilerplates/            # Project scaffolding by language/framework
+│   ├── scripts/                 # Automation scripts
+│   └── shared/                  # Explicit shared resources only
 ├── .kiro/                      # Governance & configuration
 │   ├── steering/               # Core rules (3 files, always loaded)
 │   ├── detailed-steering/      # Comprehensive guidance (conditional)
 │   ├── specs/                  # Feature specifications
-│   ├── config/hooks/logs/scripts/ # Configuration & automation
-├── shared/                     # Explicit shared resources only
-├── best-practices/             # Implementation guides by domain
-├── knowledge-base/             # Technical reference by language/topic
-├── style-guides/               # Language coding standards
-├── boilerplates/               # Project scaffolding by language/framework
-├── templates/                  # Code generation templates
-├── checklists/                 # Quality assurance checklists
-├── operations/                 # Deployment & maintenance procedures
-├── automation/                 # Workspace automation project (Rust)
-├── scripts/tests/              # Utilities & integration tests
+│   ├── config/                 # Configuration files
+│   ├── hooks/                  # Git hooks and automation
+│   └── scripts/                # Workspace scripts
+├── .agent/                     # AI agent configuration
+├── .github/                    # GitHub workflows and templates
+├── tests/                      # Workspace-level tests
 └── [Root Docs]                 # Governance, standards, guides
 ```
 
@@ -69,8 +69,8 @@ kiro-workspace/
 ## Naming Conventions
 
 **Project-Specific Resources**: Use project name as prefix
-- Specs: `.kiro/specs/ricecoder-*`, `.kiro/specs/opencode-*`
-- Detailed-Steering: `ricecoder-*.md`, `opencode-*.md`
+- Specs: `.kiro/specs/{project}-*`
+- Detailed-Steering: `{project}-*.md`
 
 **Generic Resources**: No prefix for workspace-wide guidance
 - Specs: `.kiro/specs/workspace-*`, `.kiro/specs/steering-*`
@@ -78,12 +78,14 @@ kiro-workspace/
 
 ## Resource Categories
 
-**best-practices/**: Implementation guides (architecture, security, testing, etc.)
-**knowledge-base/**: Technical docs (rust/, typescript/, architecture/, patterns/)
-**boilerplates/**: Project templates (rust-*, typescript-*, python-*, go-*, java-*, etc.)
-**style-guides/**: Language coding standards (rust.md, typescript.md, etc.)
-**operations/**: Deployment procedures (kubernetes/, ansible/, ci-examples/)
-**checklists/**: QA checklists (security-review.md, deployment-preparation.md)
+**learning/best-practices/**: Implementation guides (architecture, security, testing, etc.)
+**learning/knowledge-base/**: Technical docs (rust/, typescript/, architecture/, patterns/)
+**learning/boilerplates/**: Project templates (rust-*, typescript-*, python-*, go-*, java-*, etc.)
+**learning/style-guides/**: Language coding standards (rust.md, typescript.md, etc.)
+**learning/operations/**: Deployment procedures (kubernetes/, ansible/, ci-examples/)
+**learning/checklists/**: QA checklists (security-review.md, deployment-preparation.md)
+**learning/templates/**: Code generation templates
+**learning/scripts/**: Automation scripts
 
 ## Conditional Loading
 
