@@ -28,4 +28,5 @@ check*.txt
 #build artifacts
 target
 **/target
+projects/**
 
