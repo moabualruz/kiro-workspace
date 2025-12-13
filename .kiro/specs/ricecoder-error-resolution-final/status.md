@@ -1,52 +1,74 @@
-# RiceCoder Final Error Resolution - Complete Specification
+# Status: RiceCoder Final Error Resolution
 
-## Executive Summary
+## Current Status
 
-This specification provides the complete analysis and resolution plan for the remaining compilation errors in the RiceCoder workspace. After completing the major structural fixes in the previous spec, this addresses the final set of type mismatches, lifetime issues, and API inconsistencies.
+**Status**: 🔄 **IN PROGRESS** - Phase 4 (Lifetime Fixes) completed, moving to Phase 3
+**Progress**: 67% - 6/9 issues resolved (FileOperation, Theme, JobOutput, Async/Sync, Discriminant, Plugin Lifetimes)
+**Priority**: Critical
+**Blocker**: Remaining ownership and borrowing issues
 
-## Issues Identified & Solutions
+## Issues Status
 
-### 1. FileOperation Type Mismatch
-**Problem**: Code uses `FileOperation` but enum is `FileOperationType`
-**Solution**: Update all references to use `FileOperationType::Read/Write`
-**Risk**: Low - Mechanical change
-**Time**: 15 minutes
+### Critical Issues (Block Compilation)
 
-### 2. Plugin Trait Lifetime Conflicts
-**Problem**: Explicit lifetimes conflict with async_trait macro
-**Solution**: Remove explicit lifetime parameters from trait methods
-**Risk**: High - May affect plugin compatibility
-**Time**: 20 minutes
+| Issue | Status | Priority | Risk | Est. Time |
+|-------|--------|----------|------|-----------|
+| FileOperation Type Mismatch | ✅ Completed | Critical | Low | 15 min |
+| Plugin Trait Lifetime Issues | ✅ Completed | Critical | High | 20 min |
+| Theme Type Ambiguity | ✅ Completed | Critical | Low | 15 min |
+| Incorrect Async Usage | ✅ Completed | Critical | Low | 10 min |
+| JobTask Enum Mismatches | ✅ Completed | Critical | Low | 30 min |
+| Missing JobOutput Type | ✅ Completed | Critical | Low | 15 min |
 
-### 3. Theme Type Ambiguity
-**Problem**: Two Theme types cause import conflicts
-**Solution**: Use `ricecoder_themes::Theme` explicitly
-**Risk**: Low - Local qualification
-**Time**: 15 minutes
+### Secondary Issues
 
-### 4. Incorrect Async Usage
-**Problem**: `.await` used on synchronous methods
-**Solution**: Remove `.await` from `is_loading()` and `is_fully_loaded()` calls
-**Risk**: Low - Correct method usage
-**Time**: 10 minutes
+| Issue | Status | Priority | Risk | Est. Time |
+|-------|--------|----------|------|-----------|
+| Partially Moved Values | ⏳ Pending | High | Medium | 15 min |
+| Mutable Borrow Issues | ⏳ Pending | Medium | Medium | 25 min |
+| Discriminant Operator Error | ✅ Completed | High | Low | 10 min |
 
-### 5. JobTask Enum Mismatches
-**Problem**: Pattern matching uses non-existent variants
-**Solution**: Update to `FileOperation`, `NetworkRequest`, fix field names
-**Risk**: Low - Pattern updates
-**Time**: 30 minutes
+## Implementation Phases
 
-### 6. Missing JobOutput Type
-**Problem**: JobOutput used but not defined
-**Solution**: Define `enum JobOutput { Data(Vec<u8>), None }`
-**Risk**: Low - Type definition
-**Time**: 15 minutes
+### Phase 1: Safe Fixes (45 min) - ✅ 100% Complete
+- [x] FileOperation type corrections
+- [x] Theme type resolution
+- [x] JobOutput type definition
+- [x] Async/sync method fixes
+- [x] Discriminant operator fix
 
-### 7. Partially Moved Values
-**Problem**: job.task moved into closure but job used later
-**Solution**: Clone `job.task` before moving
-**Risk**: Medium - Ownership semantics
-**Time**: 15 minutes
+### Phase 2: Pattern Updates (30 min) - ✅ 100% Complete
+- [x] JobTask pattern matching (completed in Phase 1)
+
+### Phase 3: Ownership & Borrowing (40 min) - 0% Complete
+- [ ] Partially moved values fix
+- [ ] Mutable borrow issues
+
+### Phase 4: Lifetime Fixes (20 min) - ✅ 100% Complete
+- [x] Plugin trait lifetime cleanup
+
+### Phase 5: Validation (60 min) - 0% Complete
+- [ ] Compilation validation
+- [ ] Workspace integration
+- [ ] Quality assurance
+- [ ] Basic functionality test
+
+## Validation Metrics
+
+### Compilation Status
+- **Current**: 4 errors remaining in ricecoder-tui (down from 9)
+- **Target**: 0 errors
+- **Progress**: 6/9 errors resolved
+
+### Quality Status
+- **Current**: Baseline clippy warnings
+- **Target**: ≤ baseline warnings
+- **Progress**: Maintained during fixes
+
+### Integration Status
+- **Current**: ricecoder-tui lifetime errors resolved
+- **Target**: Full workspace compiles
+- **Progress**: 75% complete (lifetime issues resolved)
 
 ### 8. Mutable Borrow Issues
 **Problem**: &self methods trying to mutate fields
