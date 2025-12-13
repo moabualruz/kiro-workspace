@@ -34,7 +34,8 @@ Broken links must be fixed (all links point to existing files). Circular referen
 
 **Automatic Loading**: Load this file when detecting: "validation", "links", "broken links", "documentation quality", "markdown", "orphaned files"
 
-**Validation Enforcement**: 
+**Validation Enforcement**:
+
 - Fix all broken links immediately
 - Validate relative path syntax
 - Handle orphaned files appropriately
@@ -60,4 +61,3 @@ Broken links must be fixed (all links point to existing files). Circular referen
 **Checklists**: [Documentation Review Checklist](../../learning/checklists/documentation-review.md) | [Publication Readiness Checklist](../../learning/checklists/publication-readiness.md)
 
 **Related Standards**: [Update Guide](./update-guide.md) | [Operations](./operations.md) | [Workspace Governance](./workspace-governance.md) | [Quality Standards](./quality-standards.md)
-

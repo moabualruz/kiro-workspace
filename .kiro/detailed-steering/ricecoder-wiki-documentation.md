@@ -25,6 +25,7 @@ projects/ricecoder.wiki/
 **For Each Feature**: Create feature guide page (`{Feature-Name}.md`), update Development Roadmap (mark complete, update timeline), update Project Status (feature table, metrics, success criteria), update main README (development status, feature checklist), create phase completion report (at end of each phase)
 
 **Feature Guide Template**:
+
 ```markdown
 # {Feature Name}
 **Status**: ✅ Complete | 🚀 In Progress | 📋 Planned
@@ -92,6 +93,7 @@ projects/ricecoder.wiki/
 **Regular Updates**: Weekly (check broken links), Monthly (update metrics), Per Feature (update when feature changes), Per Phase (create completion report)
 
 **Link Validation**:
+
 ```bash
 grep -r "\[.*\](.*\.md)" projects/ricecoder.wiki/ | \
   while read line; do
@@ -115,7 +117,8 @@ grep -r "\[.*\](.*\.md)" projects/ricecoder.wiki/ | \
 
 **Automatic Loading**: Load this file when detecting: "ricecoder", "wiki", "documentation", "feature complete", "roadmap", "status", "markdown"
 
-**Documentation Enforcement**: 
+**Documentation Enforcement**:
+
 - Require wiki updates for all completed features
 - Validate documentation completeness checklist
 - Ensure proper linking and navigation

@@ -25,7 +25,8 @@
 
 **Automatic Loading**: Load this file when detecting: "security", "auth", "authentication", "authorization", "vulnerability", "encryption", "secrets", "compliance", "validation", "permissions"
 
-**Security Enforcement**: 
+**Security Enforcement**:
+
 - Validate all input at system boundaries
 - Never log or store secrets in code
 - Recommend appropriate encryption methods
@@ -44,6 +45,6 @@
 
 ## Resources
 
-**Best Practices**: best-practices/security/ (comprehensive patterns)
+**Best Practices**: learning/best-practices/security/ (comprehensive patterns)
 
-**Checklists**: checklists/{security-review,rust-security-checklist}.md
+**Checklists**: learning/checklists/{security-review,rust-security-checklist}.md

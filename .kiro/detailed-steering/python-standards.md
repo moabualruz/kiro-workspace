@@ -48,7 +48,8 @@ def process_file(filename: str) -> None:
 
 **Automatic Loading**: Load this file when detecting: "python", "pip", "pytest", "django", "fastapi", "flask", "pandas", "numpy", "jupyter", ".py", "requirements.txt", "pyproject.toml"
 
-**Python Enforcement**: 
+**Python Enforcement**:
+
 - Enforce PEP 8 compliance and type hints
 - Recommend specific exception types over generic ones
 - Use `getDiagnostics` for Python syntax and type errors
@@ -59,15 +60,16 @@ def process_file(filename: str) -> None:
 **Always Load**: When working with Python projects
 
 **Load When Needed**:
-- **Project Setup**: boilerplates/python-* + best-practices/project-structures/python-*
-- **Quality**: quality-standards.md + best-practices/testing/
-- **Security**: security-compliance.md + best-practices/security/
-- **API Design**: best-practices/api-design/ for web APIs
+
+- **Project Setup**: learning/boilerplates/python-*+ learning/best-practices/project-structures/python-*
+- **Quality**: quality-standards.md + learning/best-practices/testing/
+- **Security**: security-compliance.md + learning/best-practices/security/
+- **API Design**: learning/best-practices/api-design/ for web APIs
 
 ## Resources
 
 **Language**: [language-steering](./language-steering.md) | [quality-standards](./quality-standards.md) | [security-compliance](./security-compliance.md)
 
-**Python-Specific**: style-guides/python.md | knowledge-base/python/ | boilerplates/python-*
+**Python-Specific**: learning/style-guides/python.md | learning/knowledge-base/python/ | learning/boilerplates/python-*
 
-**Structure**: best-practices/project-structures/python-fastapi.md
+**Structure**: learning/best-practices/project-structures/python-fastapi.md

@@ -59,7 +59,8 @@ type UserId = string & { readonly brand: unique symbol };
 
 **Automatic Loading**: Load this file when detecting: "typescript", "javascript", "npm", "node", "jest", "vitest", "eslint", "prettier", "type safety", "async/await"
 
-**TypeScript Enforcement**: 
+**TypeScript Enforcement**:
+
 - Enforce strict type safety (no `any` types)
 - Recommend modern ES features and async/await
 - Use `getDiagnostics` for TypeScript compiler errors
@@ -71,15 +72,15 @@ type UserId = string & { readonly brand: unique symbol };
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Project Setup** (new project, scaffold, setup): boilerplates/typescript-* + best-practices/project-structures/typescript-*
-- **Quality** (testing, coverage, quality): [quality-standards.md](./quality-standards.md) + best-practices/testing/
-- **Security** (security, validation): [security-compliance.md](./security-compliance.md) + best-practices/security/
-- **Architecture** (architecture, patterns): [architecture-standards.md](./architecture-standards.md) + best-practices/architecture/
+- **Project Setup** (new project, scaffold, setup): learning/boilerplates/typescript-*+ learning/best-practices/project-structures/typescript-*
+- **Quality** (testing, coverage, quality): [quality-standards.md](./quality-standards.md) + learning/best-practices/testing/
+- **Security** (security, validation): [security-compliance.md](./security-compliance.md) + learning/best-practices/security/
+- **Architecture** (architecture, patterns): [architecture-standards.md](./architecture-standards.md) + learning/best-practices/architecture/
 
 ## Resources
 
 **Language**: [language-steering](./language-steering.md) | [quality-standards](./quality-standards.md) | [security-compliance](./security-compliance.md)
 
-**TypeScript-Specific**: style-guides/typescript.md | knowledge-base/typescript/ | boilerplates/typescript-*
+**TypeScript-Specific**: learning/style-guides/typescript.md | learning/knowledge-base/typescript/ | learning/boilerplates/typescript-*
 
-**Structure**: best-practices/project-structures/{typescript-nestjs,sveltekit}.md
+**Structure**: learning/best-practices/project-structures/{typescript-nestjs,sveltekit}.md

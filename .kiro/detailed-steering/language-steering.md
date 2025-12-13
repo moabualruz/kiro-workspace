@@ -22,7 +22,8 @@
 
 **Automatic Loading**: Load this file when detecting: "rust", "python", "typescript", "go", "java", "kotlin", "language-specific", "multi-language", "programming language"
 
-**Language Selection**: 
+**Language Selection**:
+
 - Prioritize language idioms over workspace preferences
 - Use language-native error handling patterns
 - Recommend appropriate toolchains for each language
@@ -34,17 +35,16 @@
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Specific Language** (rust, python, typescript, go, java): Load {lang}-standards.md + style-guides/{lang}.md + knowledge-base/{lang}/
-- **New Project** (new project, scaffold, create): Load boilerplates/{lang}-* + best-practices/project-structures/{lang}*
-- **Deep Technical** (advanced, patterns, best practices): Load knowledge-base/{lang}/ + best-practices/{lang}/
+- **Specific Language** (rust, python, typescript, go, java): Load {lang}-standards.md + learning/style-guides/{lang}.md + learning/knowledge-base/{lang}/
+- **New Project** (new project, scaffold, create): Load learning/boilerplates/{lang}-*+ learning/best-practices/project-structures/{lang}*
+- **Deep Technical** (advanced, patterns, best practices): Load learning/knowledge-base/{lang}/ + learning/best-practices/{lang}/
 
 ## Resources
 
 **Language Standards**: [rust-code-quality](./rust-code-quality.md) | [typescript-standards](./typescript-standards.md) | [python-standards](./python-standards.md) | [go-standards](./go-standards.md) | [java-standards](./java-standards.md)
 
-**Style Guides**: style-guides/{rust,typescript,python,go,java,kotlin,dart,php}.md
+**Style Guides**: learning/style-guides/{rust,typescript,python,go,java,kotlin,dart,php}.md
 
-**Boilerplates**: boilerplates/{rust,typescript,python,go,java,kotlin,flutter,php}-*
+**Boilerplates**: learning/boilerplates/{rust,typescript,python,go,java,kotlin,flutter,php}-*
 
-**Knowledge Base**: knowledge-base/{rust,typescript,python,go,java,kotlin,php}/
-
+**Knowledge Base**: learning/knowledge-base/{rust,typescript,python,go,java,kotlin,php}/

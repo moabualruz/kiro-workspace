@@ -27,6 +27,7 @@ Use Java 17+ features (records, sealed classes, pattern matching). Prefer immuta
 ## Patterns
 
 **Records for Data Classes**:
+
 ```java
 public record User(String id, String name, String email, LocalDateTime createdAt) {
     public User {
@@ -39,6 +40,7 @@ public record User(String id, String name, String email, LocalDateTime createdAt
 ```
 
 **Sealed Classes for Controlled Inheritance**:
+
 ```java
 public sealed class Result<T> permits Success, Failure {
     public static final class Success<T> extends Result<T> {
@@ -50,6 +52,7 @@ public sealed class Result<T> permits Success, Failure {
 ```
 
 **Specific Exception Types**:
+
 ```java
 public class UserNotFoundException extends RuntimeException {
     public UserNotFoundException(String userId) {
@@ -59,6 +62,7 @@ public class UserNotFoundException extends RuntimeException {
 ```
 
 **Spring Boot Constructor Injection**:
+
 ```java
 @Service
 public class UserService {
@@ -75,6 +79,7 @@ public class UserService {
 **Framework**: JUnit 5 + Mockito + TestContainers + AssertJ
 
 **Structure**:
+
 ```java
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
@@ -93,7 +98,8 @@ class UserServiceTest {
 
 **Automatic Loading**: Load this file when detecting: "java", "spring", "spring boot", "maven", "gradle", "junit", "enterprise", "microservice", "JVM"
 
-**Java Enforcement**: 
+**Java Enforcement**:
+
 - Enforce Java 17+ features and patterns
 - Recommend immutable objects and final fields
 - Use `getDiagnostics` for Java compiler errors
@@ -105,10 +111,10 @@ class UserServiceTest {
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Project Setup** (new project, spring boot, maven, gradle): boilerplates/java-* + best-practices/project-structures/java-*
-- **Quality Assurance** (testing, coverage, quality): [quality-standards.md](./quality-standards.md) + checklists/java-*
-- **Security Implementation** (security, auth, validation): [security-compliance.md](./security-compliance.md) + best-practices/security/
-- **Architecture Design** (architecture, microservices, enterprise): [architecture-standards.md](./architecture-standards.md) + best-practices/java/
+- **Project Setup** (new project, spring boot, maven, gradle): learning/boilerplates/java-*+ learning/best-practices/project-structures/java-*
+- **Quality Assurance** (testing, coverage, quality): [quality-standards.md](./quality-standards.md) + learning/checklists/java-*
+- **Security Implementation** (security, auth, validation): [security-compliance.md](./security-compliance.md) + learning/best-practices/security/
+- **Architecture Design** (architecture, microservices, enterprise): [architecture-standards.md](./architecture-standards.md) + learning/best-practices/java/
 
 ## See Also
 

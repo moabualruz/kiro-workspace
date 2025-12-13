@@ -33,6 +33,7 @@ Reuse first, write second (search `automation/src/` for equivalent functionality
 ## Adaptation Patterns
 
 **Error Types** (from `automation/src/core/error.rs`):
+
 ```rust
 // ✓ Good: Copy and adapt
 #[derive(Debug, thiserror::Error)]
@@ -50,6 +51,7 @@ use automation::core::error::AutomationError;
 ```
 
 **File Operations** (from `automation/src/utils/fs.rs`):
+
 ```rust
 // ✓ Good: Copy implementation
 pub fn read_file_safe(path: &Path) -> Result<String, RicecoderError> {
@@ -89,7 +91,8 @@ use automation::utils::fs::read_file_safe;  // Creates dependency
 
 **Automatic Loading**: Load this file when detecting: "ricecoder", "reuse", "automation", "copy code", "adapt", "TUI", "CLI tool"
 
-**Reuse Enforcement**: 
+**Reuse Enforcement**:
+
 - Search automation/ before writing new code
 - Validate reuse criteria against decision matrix
 - Ensure proper adaptation patterns

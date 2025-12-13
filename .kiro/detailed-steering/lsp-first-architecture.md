@@ -22,6 +22,7 @@ All ricecoder features MUST implement this priority (highest to lowest):
 ## Implementation Pattern
 
 **Provider Registry**:
+
 ```rust
 pub struct ProviderRegistry {
     lsp_providers: HashMap<String, Arc<dyn LspProvider>>,
@@ -32,6 +33,7 @@ pub struct ProviderRegistry {
 ```
 
 **LSP Provider Trait**:
+
 ```rust
 pub trait LspProvider: Send + Sync {
     fn is_available(&self) -> bool;
@@ -85,7 +87,8 @@ pub trait LspProvider: Send + Sync {
 
 **Automatic Loading**: Load this file when detecting: "LSP", "language server", "provider", "ricecoder", "language-specific", "fallback", "hot reload"
 
-**LSP-First Enforcement**: 
+**LSP-First Enforcement**:
+
 - Prioritize external LSP servers over built-in providers
 - Implement graceful fallback chains
 - Ensure hot reload capabilities

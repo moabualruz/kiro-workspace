@@ -34,7 +34,8 @@ Always use appropriate boilerplates for new projects. Templates enable consisten
 
 **Automatic Loading**: Load this file when detecting: "template", "boilerplate", "scaffold", "generate", "new project", "code generation", "placeholder"
 
-**Template Enforcement**: 
+**Template Enforcement**:
+
 - Use appropriate boilerplates for new projects
 - Ensure deterministic code generation
 - Support all name case variations

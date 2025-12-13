@@ -37,7 +37,8 @@
 
 **Automatic Loading**: Load this file when detecting: "new project", "project isolation", "workspace", "governance", "sharing", "cross-project", "project structure", "organization"
 
-**Governance Enforcement**: 
+**Governance Enforcement**:
+
 - Enforce project isolation by default
 - Validate sharing decisions against criteria
 - Ensure proper naming conventions
@@ -50,9 +51,9 @@
 **Load When Needed** (trigger keywords in parentheses):
 
 - **Specs** (plan, design, spec, requirements): [specification-process.md](./specification-process.md)
-- **Architecture** (architecture, project structure): [architecture-standards.md](./architecture-standards.md) + best-practices/project-structures/
-- **Quality** (quality, testing, setup): [quality-standards.md](./quality-standards.md) + checklists/new-project-setup.md
-- **Onboarding** (onboarding, getting started, setup): ONBOARDING.md + CONTRIBUTING.md + templates/
+- **Architecture** (architecture, project structure): [architecture-standards.md](./architecture-standards.md) + learning/best-practices/project-structures/
+- **Quality** (quality, testing, setup): [quality-standards.md](./quality-standards.md) + learning/checklists/new-project-setup.md
+- **Onboarding** (onboarding, getting started, setup): ONBOARDING.md + CONTRIBUTING.md + learning/templates/
 
 ## Resources
 
@@ -60,5 +61,4 @@
 
 **Workspace**: QUICKSTART.md | ONBOARDING.md | CONTRIBUTING.md | GOVERNANCE.md
 
-**Templates**: boilerplates/ | templates/documentation/ | checklists/new-project-setup.md
-
+**Templates**: learning/boilerplates/ | learning/templates/documentation/ | learning/checklists/new-project-setup.md

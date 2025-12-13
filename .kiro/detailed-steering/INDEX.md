@@ -19,10 +19,12 @@
 ## Naming Conventions
 
 **Project-Specific Resources**: Use project name as prefix for isolation and clarity
+
 - **Specs**: `.kiro/specs/ricecoder-*`, `.kiro/specs/opencode-*` (project-specific features)
 - **Detailed-Steering**: `ricecoder-*.md`, `opencode-*.md` (project-specific guidance)
 
 **Generic Resources**: No prefix for workspace-wide guidance
+
 - **Specs**: `.kiro/specs/workspace-*`, `.kiro/specs/steering-*` (workspace improvements)
 - **Detailed-Steering**: `architecture-standards.md`, `quality-standards.md` (workspace-wide standards)
 

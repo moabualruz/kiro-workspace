@@ -38,7 +38,8 @@ Load domain definitions from YAML/JSON → Validate against schema → Register 
 
 **Automatic Loading**: Load this file when detecting: "configuration-driven", "plugin", "provider", "extensible", "configurable", "multi-domain", "trait objects", "hot-reload"
 
-**Architecture Enforcement**: 
+**Architecture Enforcement**:
+
 - Recommend configuration over code changes
 - Validate provider pattern implementations
 - Ensure graceful degradation for unconfigured domains
@@ -53,7 +54,7 @@ Load domain definitions from YAML/JSON → Validate against schema → Register 
 - **Architecture Design** (architecture, patterns, design): [architecture-standards.md](./architecture-standards.md)
 - **Quality Implementation** (testing, validation): [quality-standards.md](./quality-standards.md)
 - **Language Support** (multi-language, providers): [language-steering.md](./language-steering.md)
-- **Provider Implementation** (templates, scaffolding): templates/boilerplates/
+- **Provider Implementation** (templates, scaffolding): learning/templates/boilerplates/
 
 ## See Also
 

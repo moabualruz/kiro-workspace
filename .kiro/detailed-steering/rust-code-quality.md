@@ -14,6 +14,7 @@ Memory safety first (leverage compile-time guarantees). Type safety over conveni
 ## Configuration
 
 **Cargo.toml Lints**:
+
 ```toml
 [lints.rust]
 unsafe_code = "deny"
@@ -27,6 +28,7 @@ nursery = "warn"
 ```
 
 **Clippy Suppressions**: Only with explicit justification
+
 ```rust
 #[allow(clippy::module_name_repetitions)]
 // Naming convention requires this pattern for clarity
@@ -47,6 +49,7 @@ pub struct ConfigConfig { ... }
 ## Error Handling
 
 **Use `Result<T, E>` with `thiserror`**:
+
 ```rust
 #[derive(Debug, thiserror::Error)]
 pub enum ConfigError {
@@ -60,6 +63,7 @@ pub fn load_config(path: &str) -> Result<Config, ConfigError> { }
 ```
 
 **Never `unwrap()` in Library Code**:
+
 ```rust
 // ✓ Good: Propagate with ?
 pub fn process(input: &str) -> Result<Output, ProcessError> {
@@ -76,6 +80,7 @@ pub fn process(input: &str) -> Output {
 ## Patterns
 
 **Result Propagation**:
+
 ```rust
 pub fn process(input: &str) -> Result<Output, Error> {
     let parsed = parse(input)?;
@@ -85,6 +90,7 @@ pub fn process(input: &str) -> Result<Output, Error> {
 ```
 
 **Pattern Matching**:
+
 ```rust
 match result {
     Ok(value) => println!("Success: {}", value),
@@ -93,6 +99,7 @@ match result {
 ```
 
 **Iterator Chains**:
+
 ```rust
 let results: Vec<_> = items
     .iter()
@@ -110,6 +117,7 @@ let results: Vec<_> = items
 ## Documentation
 
 **Doc Comments for Public Items**:
+
 ```rust
 /// Loads configuration from the specified file.
 ///
@@ -143,7 +151,8 @@ pub fn load_config(path: &str) -> Result<Config, ConfigError> { }
 
 **Automatic Loading**: Load this file when detecting: "rust", "cargo", "clippy", "rustfmt", "memory safety", "Result", "thiserror", "unwrap", "panic"
 
-**Rust Enforcement**: 
+**Rust Enforcement**:
+
 - Enforce zero warnings policy with clippy
 - Recommend `Result<T, E>` over panicking
 - Use `getDiagnostics` for Rust compiler errors
@@ -163,4 +172,3 @@ pub fn load_config(path: &str) -> Result<Config, ConfigError> { }
 ## See Also
 
 **Best Practices**: [Rust Code Quality Guide](../../learning/best-practices/rust/) | [Memory Safety Steering](./rust-memory-safety.md) | [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)
-

@@ -38,6 +38,7 @@
 **Automatic Recognition**: Load this file immediately when detecting: "plan", "design", "architect", "implement", "build", "create", "develop", "add feature", "new functionality", "enhancement", "spec"
 
 **Phase Validation**: Before proceeding to next phase, verify:
+
 - Current phase deliverable exists and is complete
 - All acceptance criteria are defined
 - No unresolved questions or dependencies
@@ -50,12 +51,13 @@
 **Always Load**: When working with feature specifications, following spec-driven development
 
 **Load When Needed**:
-- **Architecture Phase**: architecture-standards.md + best-practices/architecture/
-- **Quality Phase**: quality-standards.md + best-practices/testing/
-- **Governance**: workspace-governance.md + templates/documentation/
+
+- **Architecture Phase**: architecture-standards.md + learning/best-practices/architecture/
+- **Quality Phase**: quality-standards.md + learning/best-practices/testing/
+- **Governance**: workspace-governance.md + learning/templates/documentation/
 
 ## Resources
 
-**Knowledge Base**: knowledge-base/specification-driven-development/
+**Knowledge Base**: learning/knowledge-base/specification-driven-development/
 
 **Process**: [architecture-standards](./architecture-standards.md) | [quality-standards](./quality-standards.md) | [workspace-governance](./workspace-governance.md)

@@ -46,7 +46,8 @@ let telemetry = OpenTelemetryLayer::new(tracer);
 
 **Automatic Loading**: Load this file when detecting: "observability", "logging", "metrics", "tracing", "monitoring", "telemetry", "prometheus", "opentelemetry", "alerts"
 
-**Observability Enforcement**: 
+**Observability Enforcement**:
+
 - Implement structured logging with correlation IDs
 - Recommend appropriate sampling rates
 - Validate three pillars implementation
@@ -64,8 +65,8 @@ let telemetry = OpenTelemetryLayer::new(tracer);
 
 ## Resources
 
-**Knowledge Base**: knowledge-base/observability/
+**Knowledge Base**: learning/knowledge-base/observability/
 
-**Operations**: operations/observability/ | operations/ci-examples/
+**Operations**: learning/operations/observability/ | learning/operations/ci-examples/
 
 **Process**: [architecture-standards](./architecture-standards.md) | [operations](./operations.md) | [quality-standards](./quality-standards.md)

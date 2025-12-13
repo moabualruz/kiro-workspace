@@ -39,7 +39,8 @@ User-friendly with helpful error messages (never raw stack traces). Composable w
 
 **Automatic Loading**: Load this file when detecting: "CLI", "command line", "clap", "subcommands", "arguments", "terminal", "console", "interactive"
 
-**CLI Enforcement**: 
+**CLI Enforcement**:
+
 - Use clap v4 with derive macros
 - Implement proper error handling with exit codes
 - Provide comprehensive help text
@@ -59,4 +60,3 @@ User-friendly with helpful error messages (never raw stack traces). Composable w
 ## See Also
 
 **Best Practices**: [Rust CLI Guide](../../learning/best-practices/rust/cli-design.md) | [Rust Code Quality](./rust-code-quality.md) | [Architecture Standards](./architecture-standards.md)
-

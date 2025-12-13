@@ -25,7 +25,8 @@
 
 **Automatic Loading**: Load this file when detecting: "quality", "warnings", "errors", "lint", "test coverage", "testing", "code review", "CI/CD", "format", "type safety"
 
-**Quality Enforcement**: 
+**Quality Enforcement**:
+
 - Use `getDiagnostics` tool for code quality checks
 - Enforce zero warnings policy
 - Validate test coverage requirements
@@ -37,15 +38,15 @@
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Language Work** (rust, python, typescript, language-specific): {lang}-standards.md + style-guides/{lang}.md
-- **Code Review** (review, PR, merge): [code-review-standards.md](./code-review-standards.md) + checklists/code-review.md
-- **Testing** (test, coverage, unit test, integration): best-practices/testing/ + knowledge-base/testing/
-- **CI/CD** (CI, CD, build, pipeline): [operations.md](./operations.md) + operations/ci-examples/
+- **Language Work** (rust, python, typescript, language-specific): {lang}-standards.md + learning/style-guides/{lang}.md
+- **Code Review** (review, PR, merge): [code-review-standards.md](./code-review-standards.md) + learning/checklists/code-review.md
+- **Testing** (test, coverage, unit test, integration): learning/best-practices/testing/ + learning/knowledge-base/testing/
+- **CI/CD** (CI, CD, build, pipeline): [operations.md](./operations.md) + learning/operations/ci-examples/
 
 ## Resources
 
 **Language Quality**: [rust-code-quality](./rust-code-quality.md) | [typescript-standards](./typescript-standards.md) | [python-standards](./python-standards.md) | [go-standards](./go-standards.md) | [java-standards](./java-standards.md)
 
-**Best Practices**: best-practices/{code-quality,testing,security,performance}/
+**Best Practices**: learning/best-practices/{code-quality,testing,security,performance}/
 
-**Checklists**: checklists/{code-review,security-review,rust-*-checklist}.md
+**Checklists**: learning/checklists/{code-review,security-review,rust-*-checklist}.md

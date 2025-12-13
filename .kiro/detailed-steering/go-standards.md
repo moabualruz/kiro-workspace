@@ -66,7 +66,8 @@ func TestValidateEmail(t *testing.T) {
 
 **Automatic Loading**: Load this file when detecting: "go", "golang", "goroutine", "channel", "go mod", "go test", "go fmt", "microservice", "concurrent"
 
-**Go Enforcement**: 
+**Go Enforcement**:
+
 - Enforce explicit error handling patterns
 - Recommend composition over inheritance
 - Use `getDiagnostics` for Go compiler errors
@@ -78,15 +79,15 @@ func TestValidateEmail(t *testing.T) {
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Project Setup** (new project, scaffold, microservice): boilerplates/go-* + best-practices/project-structures/go-*
-- **Quality** (testing, coverage, race detection): [quality-standards.md](./quality-standards.md) + checklists/go-*
-- **Security** (security, validation): [security-compliance.md](./security-compliance.md) + best-practices/security/
-- **Architecture** (architecture, microservices): [architecture-standards.md](./architecture-standards.md) + best-practices/go/
+- **Project Setup** (new project, scaffold, microservice): learning/boilerplates/go-*+ learning/best-practices/project-structures/go-*
+- **Quality** (testing, coverage, race detection): [quality-standards.md](./quality-standards.md) + learning/checklists/go-*
+- **Security** (security, validation): [security-compliance.md](./security-compliance.md) + learning/best-practices/security/
+- **Architecture** (architecture, microservices): [architecture-standards.md](./architecture-standards.md) + learning/best-practices/go/
 
 ## Resources
 
 **Language**: [language-steering](./language-steering.md) | [quality-standards](./quality-standards.md) | [security-compliance](./security-compliance.md)
 
-**Go-Specific**: style-guides/go.md | knowledge-base/go/ | boilerplates/go-*
+**Go-Specific**: learning/style-guides/go.md | learning/knowledge-base/go/ | learning/boilerplates/go-*
 
-**Structure**: best-practices/project-structures/go-gin.md | checklists/go-*
+**Structure**: learning/best-practices/project-structures/go-gin.md | learning/checklists/go-*

@@ -65,7 +65,8 @@ Memory safety by default (compile-time guarantees). Ownership over null pointers
 
 **Automatic Loading**: Load this file when detecting: "memory safety", "ownership", "borrowing", "unsafe", "Arc", "Mutex", "Option", "Result", "unwrap", "panic"
 
-**Memory Safety Enforcement**: 
+**Memory Safety Enforcement**:
+
 - Prohibit unwrap() in library code
 - Recommend proper ownership patterns
 - Validate thread safety with Send/Sync
@@ -80,7 +81,7 @@ Memory safety by default (compile-time guarantees). Ownership over null pointers
 - **Rust Development** (rust, clippy, compiler): [rust-code-quality.md](./rust-code-quality.md)
 - **Architecture Design** (architecture, patterns): [architecture-standards.md](./architecture-standards.md)
 - **Quality Assurance** (quality, testing): [quality-standards.md](./quality-standards.md)
-- **Concurrent Programming** (concurrency, threading, async): best-practices/rust/concurrency.md
+- **Concurrent Programming** (concurrency, threading, async): learning/best-practices/rust/concurrency.md
 
 ## See Also
 

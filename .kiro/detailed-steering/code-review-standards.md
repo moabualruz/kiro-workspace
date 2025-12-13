@@ -31,7 +31,8 @@ Every finding includes specific suggestions. Severity-based triage (Critical blo
 
 **Automatic Loading**: Load this file when detecting: "code review", "review", "PR", "pull request", "merge", "findings", "critical", "warning", "code quality"
 
-**Review Enforcement**: 
+**Review Enforcement**:
+
 - Classify findings by severity (Critical, Warning, Info)
 - Provide specific, actionable suggestions
 - Enforce workspace standards consistently

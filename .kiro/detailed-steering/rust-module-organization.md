@@ -39,6 +39,7 @@ Re-export public types in `mod.rs` (clean API surface, decouple from internal st
 ## Common Patterns
 
 **Parent Module with Submodules**:
+
 ```rust
 // src/generation/mod.rs
 pub use self::template::Template;
@@ -49,6 +50,7 @@ mod template; mod builder; mod error;
 ```
 
 **Error Module**:
+
 ```rust
 // src/generation/error.rs
 #[derive(Debug, thiserror::Error)]
@@ -90,7 +92,8 @@ pub use self::error::{Error, Result};
 
 **Automatic Loading**: Load this file when detecting: "module", "mod.rs", "re-export", "pub use", "API surface", "prelude", "module organization"
 
-**Module Organization Enforcement**: 
+**Module Organization Enforcement**:
+
 - Require re-exports in mod.rs for public APIs
 - Validate single responsibility per module
 - Ensure clean import patterns

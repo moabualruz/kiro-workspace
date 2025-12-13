@@ -33,7 +33,8 @@ Design tokens as source of truth (JSON/YAML, never hardcode branding). Runtime c
 
 **Automatic Loading**: Load this file when detecting: "white-label", "multi-tenant", "branding", "theme", "design tokens", "customization", "tenant isolation"
 
-**White-Labeling Enforcement**: 
+**White-Labeling Enforcement**:
+
 - Use design tokens instead of hardcoded values
 - Ensure tenant isolation and security
 - Implement runtime theme switching

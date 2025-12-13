@@ -27,7 +27,8 @@
 
 **Automatic Loading**: Load this file when detecting: "architecture", "design patterns", "system design", "project structure", "module organization", "layered", "hexagonal", "DDD"
 
-**Decision Support**: 
+**Decision Support**:
+
 - Enforce project isolation requirements
 - Validate sharing decisions against sharing rules
 - Recommend appropriate architecture patterns
@@ -39,14 +40,14 @@
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **Patterns** (hexagonal, DDD, microservices, event-driven): best-practices/architecture/{hexagonal,ddd,layered,microservices,event-driven,plugin}.md
-- **Language** (rust, python, typescript, project structure): {lang}-standards.md + best-practices/project-structures/{lang}*
-- **Scaffolding** (new project, scaffold, template): templates/ + boilerplates/ + knowledge-base/architecture/
+- **Patterns** (hexagonal, DDD, microservices, event-driven): learning/best-practices/architecture/{hexagonal,ddd,layered,microservices,event-driven,plugin}.md
+- **Language** (rust, python, typescript, project structure): {lang}-standards.md + learning/best-practices/project-structures/{lang}*
+- **Scaffolding** (new project, scaffold, template): learning/templates/ + learning/boilerplates/ + learning/knowledge-base/architecture/
 
 ## Resources
 
 **Process**: [workspace-governance](./workspace-governance.md) | [configuration-driven-architecture](./configuration-driven-architecture.md) | [agent-architecture](./agent-architecture.md)
 
-**Patterns**: best-practices/architecture/ | knowledge-base/architecture/
+**Patterns**: learning/best-practices/architecture/ | learning/knowledge-base/architecture/
 
-**Structure**: best-practices/project-structures/ | templates/ | boilerplates/
+**Structure**: learning/best-practices/project-structures/ | learning/templates/ | learning/boilerplates/

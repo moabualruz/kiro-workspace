@@ -21,6 +21,7 @@ Single responsibility per agent. Composability into workflows. Async-first for s
 ## Implementation Standards
 
 **Module Organization**:
+
 ```
 src/agents/
 ├── mod.rs                 # Re-exports
@@ -30,6 +31,7 @@ src/agents/
 ```
 
 **Common Trait**:
+
 ```rust
 pub trait Agent: Send + Sync {
     type Input; type Output; type Error: std::error::Error;
@@ -59,7 +61,8 @@ pub trait Agent: Send + Sync {
 
 **Automatic Loading**: Load this file when detecting: "agent", "ricecoder", "TUI", "async", "workflow", "composition", "specialized component"
 
-**Agent Architecture Enforcement**: 
+**Agent Architecture Enforcement**:
+
 - Ensure single responsibility per agent
 - Validate async-first patterns
 - Recommend proper error propagation
