@@ -28,5 +28,9 @@ check*.txt
 #build artifacts
 target
 **/target
+
+# Ignore everything inside projects
 projects/**
-projects/ricecoder
+
+# Keep the directory placeholder
+!projects/.gitkeep
