@@ -1,0 +1,1 @@
+we are working on the project rice coder that resides under projects/ricecoder and it's github documentation lives in projects/ricecoder.wiki
