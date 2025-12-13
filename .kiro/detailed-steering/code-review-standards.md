@@ -1,8 +1,13 @@
----
-inclusion: always
+# Code Review Standards (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [Quality Steering](./quality-steering.md) - Generic quality guidance
+- **Specialized Document**: [Quality Code Review Steering](./quality-code-review-steering.md) - Detailed code review standards
+
 ---
 
-# Code Review Standards
+# Code Review Standards (Original Content)
 
 **Purpose**: Code review processes, findings classification, and automated correction. Reviews enforce workspace standards while remaining actionable and non-blocking.
 

@@ -1,4 +1,13 @@
-# Security & Compliance
+# Security & Compliance (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [Security Steering](./security-steering.md) - Generic security guidance with conditional links
+- **Specialized Documents**: Security input, authentication, data, compliance, and audit steering documents
+
+---
+
+# Security & Compliance (Original Content)
 
 **Command**: Defense in depth. Least privilege. Validate all inputs. Never log secrets. Compliance drives design.
 

@@ -1,9 +1,13 @@
----
-inclusion: fileMatch
-fileMatchPattern: ['projects/ricecoder/**/*.rs', 'projects/ricecoder/**/*.toml']
+# RiceCoder Code Reuse (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [RiceCoder Steering](./ricecoder-steering.md) - Generic RiceCoder guidance with conditional links
+- **Specialized Documents**: RiceCoder reuse, documentation, CLI, integration, and quality steering documents
+
 ---
 
-# RiceCoder Code Reuse
+# RiceCoder Code Reuse (Original Content)
 
 **Purpose**: Reusing existing code from `automation/` project when building RiceCoder. Maximizes code reuse while maintaining RiceCoder's focused scope and TUI-first architecture.
 

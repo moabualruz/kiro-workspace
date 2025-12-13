@@ -1,4 +1,18 @@
-# Quality Standards
+# Quality Standards (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [Quality Steering](./quality-steering.md) - Generic quality guidance with conditional links
+- **Specialized Documents**:
+  - [Formatting](./quality-formatting-steering.md)
+  - [Linting](./quality-linting-steering.md)
+  - [Type Safety](./quality-type-safety-steering.md)
+  - [Testing](./quality-testing-steering.md)
+  - [Code Review](./quality-code-review-steering.md)
+
+---
+
+# Quality Standards (Original Content)
 
 **Command**: Zero warnings in production. Language conventions first. Type safety mandatory. Test all public APIs.
 

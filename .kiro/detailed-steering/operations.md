@@ -1,8 +1,17 @@
----
-inclusion: always
+# Operations & Maintenance (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [Operations Steering](./operations-steering.md) - Generic operations guidance with conditional links
+- **Specialized Documents**:
+  - [Command Execution](./operations-command-execution-steering.md)
+  - [Logging](./operations-logging-steering.md)
+  - [Process Management](./operations-process-management-steering.md)
+  - [Deployment](./operations-deployment-steering.md)
+
 ---
 
-# Operations & Maintenance
+# Operations & Maintenance (Original Content)
 
 **Core Principle**: Windows-first operations with deterministic command execution, comprehensive logging, and proper tool selection for each task type.
 

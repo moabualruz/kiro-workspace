@@ -1,4 +1,15 @@
-# Architecture Standards
+# Architecture Standards (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [Architecture Steering](./architecture-steering.md) - Generic architecture guidance with conditional links
+- **Specialized Documents**:
+  - [System Architecture](./architecture-system-steering.md)
+  - [Configuration Architecture](./architecture-configuration-steering.md)
+
+---
+
+# Architecture Standards (Original Content)
 
 **Command**: Project isolation. Metadata-driven design. Deterministic generation. Rust-first implementation.
 

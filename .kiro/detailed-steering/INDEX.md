@@ -4,17 +4,34 @@
 
 ## Quick Navigation
 
-**Core Principles**: [Workspace Governance](./workspace-governance.md) (project isolation, spec-driven execution), [Architecture Standards](./architecture-standards.md) (module organization, code generation), [Quality Standards](./quality-standards.md) (code quality, testing, zero warnings), [Specification Process](./specification-process.md) (spec-driven development methodology)
+**Parent Steering Documents** (generic guidance with conditional links):
+- [Development Process Steering](./development-process-steering.md) (spec-driven development phases)
+- [Quality Steering](./quality-steering.md) (code quality, testing, zero warnings)
+- [Operations Steering](./operations-steering.md) (command execution, logging, deployment)
+- [Architecture Steering](./architecture-steering.md) (system design, configuration patterns)
+- [Security Steering](./security-steering.md) (security practices, compliance)
+- [RiceCoder Steering](./ricecoder-steering.md) (RiceCoder development, CLI patterns)
+- [Workspace Governance Steering](./workspace-governance-steering.md) (project isolation, sharing rules)
 
-**Configuration-Driven Architecture**: [Configuration-Driven Architecture](./configuration-driven-architecture.md) ⭐ START HERE (core principles, implementation checklist, patterns), [LSP-First Architecture](./lsp-first-architecture.md) (LSP provider priority for RiceCoder)
+**Specialized Steering Documents** (detailed implementations):
+- **Development**: [Discovery](./development-discovery-steering.md), [Requirements](./development-requirements-steering.md), [Design](./development-design-steering.md), [Tasks](./development-tasks-steering.md), [Execution](./development-execution-steering.md)
+- **Quality**: [Formatting](./quality-formatting-steering.md), [Linting](./quality-linting-steering.md), [Type Safety](./quality-type-safety-steering.md), [Testing](./quality-testing-steering.md), [Code Review](./quality-code-review-steering.md)
+- **Operations**: [Command Execution](./operations-command-execution-steering.md), [Logging](./operations-logging-steering.md), [Process Management](./operations-process-management-steering.md), [Deployment](./operations-deployment-steering.md)
+- **Architecture**: [System Architecture](./architecture-system-steering.md), [Configuration](./architecture-configuration-steering.md)
+- **Security**: [Input Validation](./security-input-steering.md), [Authentication](./security-authentication-steering.md), [Data Protection](./security-data-steering.md), [Compliance](./security-compliance-steering.md), [Audit](./security-audit-steering.md)
 
-**Language and Code Quality**: [Language Steering](./language-steering.md) (language-specific conventions), [Rust Code Quality](./rust-code-quality.md) (Rust standards), [Rust Module Organization](./rust-module-organization.md) (module patterns), [Rust Memory Safety](./rust-memory-safety.md) (memory safety), [Rust CLI Patterns](./rust-cli-patterns.md) (CLI applications), [TypeScript Standards](./typescript-standards.md) (TypeScript/JavaScript), [Python Standards](./python-standards.md) (Python development), [Go Standards](./go-standards.md) (Go development), [Java Standards](./java-standards.md) (Java/Spring Boot), [Code Review Standards](./code-review-standards.md) (review criteria)
+**Language and Code Quality**: [Language Steering](./language-steering.md) (language-specific conventions), [Rust Code Quality](./rust-code-quality.md), [TypeScript Standards](./typescript-standards.md), [Python Standards](./python-standards.md), [Go Standards](./go-standards.md), [Java Standards](./java-standards.md)
 
-**Architecture and Design**: [Agent Architecture](./agent-architecture.md) (agent design for ricecoder), [Templates and Boilerplates](./templates-boilerplates.md) (project templates), [White-Labeling Standards](./white-labeling-standards.md) (multi-tenant branding)
-
-**Operations and Maintenance**: [Operations](./operations.md) (command execution, logging), [Observability](./observability.md) (logging, metrics, tracing), [Security and Compliance](./security-compliance.md) (security practices), [Validation Guide](./validation-guide.md) (documentation link validation), [Update Guide](./update-guide.md) (cross-reference updates)
-
-**RiceCoder Specific**: [RiceCoder Wiki Documentation](./ricecoder-wiki-documentation.md) (wiki maintenance), [RiceCoder Reuse](./ricecoder-reuse.md) (code reuse patterns)
+**Legacy Documents** (being refactored - see parent/specialized above):
+- [Quality Standards](./quality-standards.md) → [Quality Steering](./quality-steering.md)
+- [Operations](./operations.md) → [Operations Steering](./operations-steering.md)
+- [Architecture Standards](./architecture-standards.md) → [Architecture Steering](./architecture-steering.md)
+- [Code Review Standards](./code-review-standards.md) → [Quality Code Review Steering](./quality-code-review-steering.md)
+- [Security Compliance](./security-compliance.md) → [Security Steering](./security-steering.md)
+- [Specification Process](./specification-process.md) → [Development Process Steering](./development-process-steering.md)
+- [Workspace Governance](./workspace-governance.md) → [Workspace Governance Steering](./workspace-governance-steering.md)
+- [RiceCoder Reuse](./ricecoder-reuse.md) → [RiceCoder Steering](./ricecoder-steering.md)
+- [RiceCoder Wiki Documentation](./ricecoder-wiki-documentation.md) → [RiceCoder Steering](./ricecoder-steering.md)
 
 ## Naming Conventions
 
@@ -26,72 +43,106 @@
 **Generic Resources**: No prefix for workspace-wide guidance
 
 - **Specs**: `.kiro/specs/workspace-*`, `.kiro/specs/steering-*` (workspace improvements)
-- **Detailed-Steering**: `architecture-standards.md`, `quality-standards.md` (workspace-wide standards)
+- **Detailed-Steering**: `*-steering.md` (parent documents), `*-*-steering.md` (specialized implementations)
 
-**Specification Process**: Always load [specification-process](./specification-process.md) when doing any speccing work
+**Development Process**: Always load [development-process-steering](./development-process-steering.md) when doing any speccing work
 
 ## By Use Case
 
-**Starting New Feature**: [Specification Process](./specification-process.md) → [Workspace Governance](./workspace-governance.md) → [Architecture Standards](./architecture-standards.md) → If multi-language: [Configuration-Driven Architecture](./configuration-driven-architecture.md)
+**Starting New Feature**: [Development Process Steering](./development-process-steering.md) → [Workspace Governance Steering](./workspace-governance-steering.md) → [Architecture Steering](./architecture-steering.md) → If multi-language: [Architecture Configuration Steering](./architecture-configuration-steering.md)
 
-**Implementing Configuration-Driven Features**: [Configuration-Driven Architecture](./configuration-driven-architecture.md) → [LSP-First Architecture](./lsp-first-architecture.md) (if RiceCoder) → Review design docs → Follow implementation checklist
+**Implementing Configuration-Driven Features**: [Architecture Configuration Steering](./architecture-configuration-steering.md) → [LSP-First Architecture](./lsp-first-architecture.md) (if RiceCoder) → Review design docs → Follow implementation checklist
 
-**Code Review**: [Code Review Standards](./code-review-standards.md) → [Language Steering](./language-steering.md) → [Rust Code Quality](./rust-code-quality.md) → [Security and Compliance](./security-compliance.md)
+**Code Review**: [Quality Code Review Steering](./quality-code-review-steering.md) → [Language Steering](./language-steering.md) → [Rust Code Quality](./rust-code-quality.md) → [Security Steering](./security-steering.md)
 
-**Maintaining Documentation**: [RiceCoder Wiki Documentation](./ricecoder-wiki-documentation.md) → [Validation Guide](./validation-guide.md) → [Update Guide](./update-guide.md)
+**Maintaining Documentation**: [RiceCoder Steering](./ricecoder-steering.md) → [Validation Guide](./validation-guide.md) → [Update Guide](./update-guide.md)
 
-**Operations and Deployment**: [Operations](./operations.md) → [Observability](./observability.md) → [Security and Compliance](./security-compliance.md)
+**Operations and Deployment**: [Operations Steering](./operations-steering.md) → [Observability](./observability.md) → [Security Steering](./security-steering.md)
 
 ## Key Principles Summary
 
-1. **Configuration-Driven First**: All language-specific and customizable behavior in configuration files, not hardcoded. Documents: [Configuration-Driven Architecture](./configuration-driven-architecture.md), [LSP-First Architecture](./lsp-first-architecture.md)
+1. **Configuration-Driven First**: All language-specific and customizable behavior in configuration files, not hardcoded. Documents: [Architecture Configuration Steering](./architecture-configuration-steering.md), [LSP-First Architecture](./lsp-first-architecture.md)
 
-2. **Project Isolation**: Each project in `/projects/` completely independent with own codebase, specs, standards. Document: [Workspace Governance](./workspace-governance.md)
+2. **Project Isolation**: Each project in `/projects/` completely independent with own codebase, specs, standards. Document: [Workspace Governance Steering](./workspace-governance-steering.md)
 
-3. **Spec-Driven Development**: Always work from specs when available. Read phases in order: discovery → requirements → design → tasks. Document: [Specification Process](./specification-process.md)
+3. **Spec-Driven Development**: Always work from specs when available. Read phases in order: discovery → requirements → design → tasks. Document: [Development Process Steering](./development-process-steering.md)
 
-4. **Zero Warnings**: All code must compile/lint without warnings. Warnings indicate potential bugs. Documents: [Quality Standards](./quality-standards.md), [Rust Code Quality](./rust-code-quality.md)
+4. **Zero Warnings**: All code must compile/lint without warnings. Warnings indicate potential bugs. Documents: [Quality Steering](./quality-steering.md), [Rust Code Quality](./rust-code-quality.md)
 
 5. **Language Idioms First**: Follow language-specific conventions and idioms before workspace preferences. Document: [Language Steering](./language-steering.md)
 
 ## Document Relationships
 
 ```text
-Workspace Governance
-├── Architecture Standards
-│   ├── Configuration-Driven Architecture
-│   ├── LSP-First Architecture (RiceCoder)
-│   ├── Agent Architecture (RiceCoder)
-│   └── Templates and Boilerplates
-├── Specification Process
-├── Quality Standards
-│   ├── Language Steering
-│   ├── Rust Code Quality/Memory Safety/Module Organization/CLI Patterns
-│   ├── TypeScript Standards
-│   ├── Python Standards
-│   ├── Go Standards
-│   ├── Java Standards
-│   └── Code Review Standards
-├── Operations
-│   ├── Observability
-│   ├── Security and Compliance
-│   ├── Update Guide
-│   └── Validation Guide
-├── White-Labeling Standards
-└── RiceCoder Specific
-    ├── RiceCoder Wiki Documentation
-    └── RiceCoder Reuse
+Parent Steering Documents (Generic with Conditional Links)
+├── Development Process Steering
+│   ├── Development Discovery Steering
+│   ├── Development Requirements Steering
+│   ├── Development Design Steering
+│   ├── Development Tasks Steering
+│   └── Development Execution Steering
+├── Quality Steering
+│   ├── Quality Formatting Steering
+│   ├── Quality Linting Steering
+│   ├── Quality Type Safety Steering
+│   ├── Quality Testing Steering
+│   └── Quality Code Review Steering
+├── Operations Steering
+│   ├── Operations Command Execution Steering
+│   ├── Operations Logging Steering
+│   ├── Operations Process Management Steering
+│   └── Operations Deployment Steering
+├── Architecture Steering
+│   ├── Architecture System Steering
+│   └── Architecture Configuration Steering
+├── Security Steering
+│   ├── Security Input Steering
+│   ├── Security Authentication Steering
+│   ├── Security Data Steering
+│   ├── Security Compliance Steering
+│   └── Security Audit Steering
+├── RiceCoder Steering
+│   ├── RiceCoder Reuse Steering
+│   ├── RiceCoder Documentation Steering
+│   ├── RiceCoder CLI Steering
+│   ├── RiceCoder Integration Steering
+│   └── RiceCoder Quality Steering
+└── Workspace Governance Steering
+    ├── Workspace Isolation Steering
+    ├── Workspace Spec Steering
+    ├── Workspace Sharing Steering
+    ├── Workspace Naming Steering
+    └── Workspace Quality Steering
+
+Language-Specific Documents
+├── Language Steering
+├── Rust Code Quality
+├── TypeScript Standards
+├── Python Standards
+├── Go Standards
+└── Java Standards
+
+Legacy Documents (Being Refactored)
+├── Quality Standards → Quality Steering
+├── Operations → Operations Steering
+├── Architecture Standards → Architecture Steering
+├── Code Review Standards → Quality Code Review Steering
+├── Security Compliance → Security Steering
+├── Specification Process → Development Process Steering
+├── Workspace Governance → Workspace Governance Steering
+├── RiceCoder Reuse → RiceCoder Steering
+└── RiceCoder Wiki Documentation → RiceCoder Steering
 ```
 
 ## How to Use This Index
 
-**New Team Members**: [Workspace Governance](./workspace-governance.md) → [Architecture Standards](./architecture-standards.md) → Language-specific steering → [Quality Standards](./quality-standards.md) → [Specification Process](./specification-process.md)
+**New Team Members**: [Workspace Governance Steering](./workspace-governance-steering.md) → [Architecture Steering](./architecture-steering.md) → Language-specific steering → [Quality Steering](./quality-steering.md) → [Development Process Steering](./development-process-steering.md)
 
-**Feature Implementation**: [Specification Process](./specification-process.md) → If multi-language: [Configuration-Driven Architecture](./configuration-driven-architecture.md) → Feature design docs → Implementation checklist
+**Feature Implementation**: [Development Process Steering](./development-process-steering.md) → If multi-language: [Architecture Configuration Steering](./architecture-configuration-steering.md) → Feature design docs → Implementation checklist
 
-**Code Review**: [Code Review Standards](./code-review-standards.md) → Language-specific standards → [Quality Standards](./quality-standards.md) → [Security and Compliance](./security-compliance.md)
+**Code Review**: [Quality Code Review Steering](./quality-code-review-steering.md) → Language-specific standards → [Quality Steering](./quality-steering.md) → [Security Steering](./security-steering.md)
 
-**Operations**: [Operations](./operations.md) → [Observability](./observability.md) → [Security and Compliance](./security-compliance.md)
+**Operations**: [Operations Steering](./operations-steering.md) → [Observability](./observability.md) → [Security Steering](./security-steering.md)
 
 ## Document Status
 

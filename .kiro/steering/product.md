@@ -58,16 +58,17 @@ inclusion: always
 
 **Load When Needed** (trigger keywords in parentheses):
 
-- **New Projects** (new project, create project, scaffold): [workspace-governance.md](../detailed-steering/workspace-governance.md)
-- **Planning/Design** (plan, design, architect, spec, requirements): [specification-process.md](../detailed-steering/specification-process.md)
-- **Code Quality Issues** (warnings, errors, lint, test coverage, quality): [quality-standards.md](../detailed-steering/quality-standards.md) + [code-review-standards.md](../detailed-steering/code-review-standards.md)
-- **Security Work** (security, vulnerability, auth, permissions): [security-compliance.md](../detailed-steering/security-compliance.md)
-- **Operations** (deploy, CI/CD, build, release, ops): [operations.md](../detailed-steering/operations.md) + [observability.md](../detailed-steering/observability.md)
-- **RiceCoder Development** (ricecoder, CLI tool): [ricecoder-reuse.md](../detailed-steering/ricecoder-reuse.md) + [ricecoder-wiki-documentation.md](../detailed-steering/ricecoder-wiki-documentation.md)
+- **New Projects** (new project, create project, scaffold): [workspace-governance-steering.md](../detailed-steering/workspace-governance-steering.md)
+- **Planning/Design** (plan, design, architect, spec, requirements): [development-process-steering.md](../detailed-steering/development-process-steering.md)
+- **Code Quality Issues** (warnings, errors, lint, test coverage, quality): [quality-steering.md](../detailed-steering/quality-steering.md)
+- **Security Work** (security, vulnerability, auth, permissions): [security-steering.md](../detailed-steering/security-steering.md)
+- **Operations** (deploy, CI/CD, ops, build, release): [operations-steering.md](../detailed-steering/operations-steering.md)
+- **Architecture** (architecture, system design, patterns): [architecture-steering.md](../detailed-steering/architecture-steering.md)
+- **RiceCoder Development** (ricecoder, CLI tool): [ricecoder-steering.md](../detailed-steering/ricecoder-steering.md)
 - **Language-Specific Work** (rust, python, typescript, go, java): [language-steering.md](../detailed-steering/language-steering.md) + {language}-standards.md
 
 ## Cross-References
 
 **Core Steering**: [structure.md](./structure.md) | [tech.md](./tech.md)
 
-**Detailed Steering** (conditional): [workspace-governance](../detailed-steering/workspace-governance.md) | [specification-process](../detailed-steering/specification-process.md) | [architecture-standards](../detailed-steering/architecture-standards.md) | [quality-standards](../detailed-steering/quality-standards.md) | [security-compliance](../detailed-steering/security-compliance.md) | [operations](../detailed-steering/operations.md)
+**Detailed Steering** (conditional): [workspace-governance-steering](../detailed-steering/workspace-governance-steering.md) | [development-process-steering](../detailed-steering/development-process-steering.md) | [architecture-steering](../detailed-steering/architecture-steering.md) | [quality-steering](../detailed-steering/quality-steering.md) | [security-steering](../detailed-steering/security-steering.md) | [operations-steering](../detailed-steering/operations-steering.md)

@@ -1,4 +1,13 @@
-# Workspace Governance
+# Workspace Governance (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [Workspace Governance Steering](./workspace-governance-steering.md) - Generic governance guidance with conditional links
+- **Specialized Documents**: Workspace isolation, spec, sharing, naming, and quality steering documents
+
+---
+
+# Workspace Governance (Original Content)
 
 **Command**: Project isolation by default. Spec-driven execution. Explicit sharing only. No implicit dependencies.
 

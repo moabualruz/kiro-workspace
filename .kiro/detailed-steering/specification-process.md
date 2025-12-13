@@ -1,4 +1,13 @@
-# Specification Process
+# Specification Process (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [Development Process Steering](./development-process-steering.md) - Generic development guidance with conditional links
+- **Specialized Documents**: Development discovery, requirements, design, tasks, and execution steering documents
+
+---
+
+# Specification Process (Original Content)
 
 **Command**: Sequential phases. Requirements before design. Human approval required. Acceptance criteria define success.
 

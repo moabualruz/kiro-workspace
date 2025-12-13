@@ -21,11 +21,11 @@ Core steering files are always loaded:
 
 ### Spec Recognition
 
-Automatically recognize speccing requests and load [specification-process.md](.kiro/detailed-steering/specification-process.md):
+Automatically recognize speccing requests and load [development-process-steering.md](.kiro/detailed-steering/development-process-steering.md):
 
 - **Trigger Words**: "plan", "design", "architect", "implement", "build", "create", "develop", "add feature", "new functionality", "enhancement"
 - **Process**: Discovery → Requirements → Design → Tasks → Execution
-- **Action**: Load specification-process.md immediately when any trigger word is detected
+- **Action**: Load development-process-steering.md immediately when any trigger word is detected
 
 ### Conditional Loading
 
@@ -33,15 +33,15 @@ Load detailed steering based on actual task requirements:
 
 | Task Category | Required Steering Files |
 |---------------|------------------------|
-| **Project Management** | [workspace-governance.md](.kiro/detailed-steering/workspace-governance.md) |
-| **Planning & Design** | [specification-process.md](.kiro/detailed-steering/specification-process.md) |
-| **Spec Implementation** | [specification-process.md](.kiro/detailed-steering/specification-process.md) |
-| **Architecture Work** | [architecture-standards.md](.kiro/detailed-steering/architecture-standards.md) |
-| **Code Quality** | [quality-standards.md](.kiro/detailed-steering/quality-standards.md) + [code-review-standards.md](.kiro/detailed-steering/code-review-standards.md) |
+| **Project Management** | [workspace-governance-steering.md](.kiro/detailed-steering/workspace-governance-steering.md) |
+| **Planning & Design** | [development-process-steering.md](.kiro/detailed-steering/development-process-steering.md) |
+| **Spec Implementation** | [development-process-steering.md](.kiro/detailed-steering/development-process-steering.md) |
+| **Architecture Work** | [architecture-steering.md](.kiro/detailed-steering/architecture-steering.md) |
+| **Code Quality** | [quality-steering.md](.kiro/detailed-steering/quality-steering.md) |
 | **Multi-Language** | [language-steering.md](.kiro/detailed-steering/language-steering.md) + language-specific files |
-| **RiceCoder Project** | [ricecoder-reuse.md](.kiro/detailed-steering/ricecoder-reuse.md) + [ricecoder-wiki-documentation.md](.kiro/detailed-steering/ricecoder-wiki-documentation.md) |
-| **Security Work** | [security-compliance.md](.kiro/detailed-steering/security-compliance.md) |
-| **Operations & Deployment** | [operations.md](.kiro/detailed-steering/operations.md) + [observability.md](.kiro/detailed-steering/observability.md) |
+| **RiceCoder Project** | [ricecoder-steering.md](.kiro/detailed-steering/ricecoder-steering.md) |
+| **Security Work** | [security-steering.md](.kiro/detailed-steering/security-steering.md) |
+| **Operations & Deployment** | [operations-steering.md](.kiro/detailed-steering/operations-steering.md) |
 
 ## Naming Conventions
 
@@ -74,7 +74,7 @@ Load appropriate detailed steering for build/test/quality operations:
 ### Cross-Project Operations
 
 - **Navigation**: Use `path` parameter for project-specific work (e.g., `path: "projects/ricecoder"`). Never use `cd` commands.
-- **Workspace Commands**: Load [operations.md](.kiro/detailed-steering/operations.md)
+- **Workspace Commands**: Load [operations-steering.md](.kiro/detailed-steering/operations-steering.md)
 - **Tool Selection**: Use `getDiagnostics` instead of shell commands for code quality checks
 
 ## Context Awareness
@@ -134,7 +134,7 @@ Load [language-steering.md](.kiro/detailed-steering/language-steering.md) plus l
 
 ## Configuration-Driven Architecture
 
-For multi-language or configurable systems, load [configuration-driven-architecture.md](.kiro/detailed-steering/configuration-driven-architecture.md):
+For multi-language or configurable systems, load [architecture-steering.md](.kiro/detailed-steering/architecture-steering.md) and conditionally [architecture-configuration-steering.md](.kiro/detailed-steering/architecture-configuration-steering.md):
 
 ### Configuration Standards
 
@@ -168,14 +168,14 @@ For multi-language or configurable systems, load [configuration-driven-architect
 
 | Keywords | Load Immediately |
 |----------|------------------|
-| **plan, design, architect, spec, requirements** | [specification-process.md](.kiro/detailed-steering/specification-process.md) |
+| **plan, design, architect, spec, requirements** | [development-process-steering.md](.kiro/detailed-steering/development-process-steering.md) |
 | **rust, cargo, crate** | [rust-code-quality.md](.kiro/detailed-steering/rust-code-quality.md) + [rust-cli-patterns.md](.kiro/detailed-steering/rust-cli-patterns.md) |
 | **python, pip, pytest** | [python-standards.md](.kiro/detailed-steering/python-standards.md) |
 | **typescript, npm, node** | [typescript-standards.md](.kiro/detailed-steering/typescript-standards.md) |
-| **security, auth, permissions** | [security-compliance.md](.kiro/detailed-steering/security-compliance.md) |
-| **deploy, CI/CD, ops, build** | [operations.md](.kiro/detailed-steering/operations.md) |
-| **quality, lint, warnings, coverage** | [quality-standards.md](.kiro/detailed-steering/quality-standards.md) |
-| **ricecoder, CLI tool** | [ricecoder-reuse.md](.kiro/detailed-steering/ricecoder-reuse.md) |
+| **security, auth, permissions** | [security-steering.md](.kiro/detailed-steering/security-steering.md) |
+| **deploy, CI/CD, ops, build** | [operations-steering.md](.kiro/detailed-steering/operations-steering.md) |
+| **quality, lint, warnings, coverage** | [quality-steering.md](.kiro/detailed-steering/quality-steering.md) |
+| **ricecoder, CLI tool** | [ricecoder-steering.md](.kiro/detailed-steering/ricecoder-steering.md) |
 
 ### Command Guidelines
 

@@ -1,4 +1,13 @@
-# RiceCoder Wiki Documentation
+# RiceCoder Wiki Documentation (Legacy)
+
+**Note**: This document has been refactored. See the new structure:
+
+- **Parent Document**: [RiceCoder Steering](./ricecoder-steering.md) - Generic RiceCoder guidance with conditional links
+- **Specialized Documents**: RiceCoder reuse, documentation, CLI, integration, and quality steering documents
+
+---
+
+# RiceCoder Wiki Documentation (Original Content)
 
 **Purpose**: Maintaining and updating the RiceCoder wiki as features are implemented.
 

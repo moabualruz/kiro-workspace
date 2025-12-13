@@ -41,13 +41,20 @@ kiro-workspace/
 └── tech.md                    # Technology standards
 
 .kiro/detailed-steering/       # Load based on task
-├── workspace-governance.md     # Project isolation & specs
-├── architecture-standards.md   # System design patterns
-├── quality-standards.md        # Code quality & testing
+├── *-steering.md              # Parent documents (generic, conditional links)
+│   ├── development-process-steering.md    # Spec-driven development
+│   ├── quality-steering.md               # Code quality standards
+│   ├── operations-steering.md            # Operations & deployment
+│   ├── architecture-steering.md          # System architecture
+│   ├── security-steering.md              # Security practices
+│   ├── ricecoder-steering.md             # RiceCoder development
+│   └── workspace-governance-steering.md  # Project governance
+├── *-steering.md             # Specialized implementations
+│   ├── quality-*-steering.md             # Formatting, linting, testing, etc.
+│   ├── operations-*-steering.md          # Command execution, logging, etc.
+│   ├── development-*-steering.md         # Discovery, requirements, etc.
+│   └── architecture-*-steering.md        # System, configuration, etc.
 ├── language-steering.md        # Multi-language guidance
-├── security-compliance.md      # Security practices
-├── operations.md              # Deployment & maintenance
-├── observability.md           # Logging, metrics, tracing
 ├── [Language-Specific]        # rust-*, typescript-*, python-*, go-*, java-*
 └── [Specialized]              # agent-*, lsp-*, white-labeling-*, etc.
 ```
@@ -83,21 +90,22 @@ kiro-workspace/
 **Always Load**: This file (workspace organization)
 
 **Load When Needed** (trigger keywords in parentheses):
-- **New Projects** (new project, scaffold, create project): [workspace-governance.md](../detailed-steering/workspace-governance.md) + templates/ + boilerplates/
-- **Architecture** (architecture, design patterns, system design): [architecture-standards.md](../detailed-steering/architecture-standards.md) + best-practices/architecture/
+- **New Projects** (new project, scaffold, create project): [workspace-governance-steering.md](../detailed-steering/workspace-governance-steering.md) + templates/ + boilerplates/
+- **Architecture** (architecture, design patterns, system design): [architecture-steering.md](../detailed-steering/architecture-steering.md) + best-practices/architecture/
 - **Language Work** (rust, python, typescript, go, java, multi-language): [language-steering.md](../detailed-steering/language-steering.md) + style-guides/{lang}.md + knowledge-base/{lang}/
-- **Quality** (quality, testing, coverage, lint, warnings): [quality-standards.md](../detailed-steering/quality-standards.md) + checklists/ + best-practices/testing/
-- **Security** (security, auth, permissions, vulnerability): [security-compliance.md](../detailed-steering/security-compliance.md) + best-practices/security/ + checklists/security-*
-- **Operations** (deploy, CI/CD, ops, build, release): [operations.md](../detailed-steering/operations.md) + operations/ + checklists/deployment-*
+- **Quality** (quality, testing, coverage, lint, warnings): [quality-steering.md](../detailed-steering/quality-steering.md) + checklists/ + best-practices/testing/
+- **Security** (security, auth, permissions, vulnerability): [security-steering.md](../detailed-steering/security-steering.md) + best-practices/security/ + checklists/security-*
+- **Operations** (deploy, CI/CD, ops, build, release): [operations-steering.md](../detailed-steering/operations-steering.md) + operations/ + checklists/deployment-*
 
 ## See Also
 
 **Core Steering**: [product.md](./product.md) | [tech.md](./tech.md)
 
 **Detailed Steering** (conditional):
-[workspace-governance](../detailed-steering/workspace-governance.md) |
-[architecture-standards](../detailed-steering/architecture-standards.md) |
+[workspace-governance-steering](../detailed-steering/workspace-governance-steering.md) |
+[development-process-steering](../detailed-steering/development-process-steering.md) |
+[architecture-steering](../detailed-steering/architecture-steering.md) |
 [language-steering](../detailed-steering/language-steering.md) |
-[quality-standards](../detailed-steering/quality-standards.md) |
-[security-compliance](../detailed-steering/security-compliance.md) |
-[operations](../detailed-steering/operations.md)
+[quality-steering](../detailed-steering/quality-steering.md) |
+[security-steering](../detailed-steering/security-steering.md) |
+[operations-steering](../detailed-steering/operations-steering.md)
