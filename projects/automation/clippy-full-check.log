@@ -1,0 +1,267 @@
+    Checking workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+error: unused doc comment
+   --> tests\debug_feature_isolation_property_tests.rs:104:1
+    |
+104 | / /// Property: Debug features are active only in debug mode
+105 | | ///
+106 | | /// For any debug feature, it must be active in debug builds and completely
+107 | | /// inactive in release builds, with no debug output present in release binaries.
+108 | | ///
+109 | | /// **Feature: f19-logging-security, Property 9: Debug Feature Isolation**
+110 | | /// **Validates: Requirements F19-4.2**
+    | |_--------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    = note: `-D unused-doc-comments` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(unused_doc_comments)]`
+
+error: unused import: `std::path::PathBuf`
+  --> tests\m8_distribution_integration_tests.rs:12:5
+   |
+12 | use std::path::PathBuf;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `-D unused-imports` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: unused import: `workspace_tools::infrastructure::distribution::prelude::*`
+   --> tests\m8_distribution_integration_tests.rs:282:9
+    |
+282 |     use workspace_tools::infrastructure::distribution::prelude::*;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `assert!(true)` will be optimized out by the compiler
+  --> tests\debug_feature_isolation_property_tests.rs:43:5
+   |
+43 |     assert!(true);
+   |     ^^^^^^^^^^^^^
+   |
+   = help: remove it
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+   = note: `-D clippy::assertions-on-constants` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::assertions_on_constants)]`
+
+error: the borrowed expression implements the required traits
+  --> tests\ci_structure_validation_accuracy_property_tests.rs:20:15
+   |
+20 |         .args(&["automation/scripts/validate-structure.sh"])
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["automation/scripts/validate-structure.sh"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+   = note: `-D clippy::needless-borrows-for-generic-args` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::needless_borrows_for_generic_args)]`
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:135:14
+    |
+135 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+    = note: `-D clippy::expect-fun-call` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::expect_fun_call)]`
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:176:14
+    |
+176 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:217:14
+    |
+217 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: the borrowed expression implements the required traits
+   --> tests\ci_structure_validation_accuracy_property_tests.rs:165:23
+    |
+165 |                 .args(&["automation/scripts/validate-structure.sh"])
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["automation/scripts/validate-structure.sh"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:257:14
+    |
+257 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:298:14
+    |
+298 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: this `map_or` can be simplified
+   --> tests\architecture_dependency_boundaries_property_tests.rs:139:34
+    |
+139 |             if path.is_file() && path.extension().map_or(false, |ext| ext == "rs") {
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+    = note: `-D clippy::unnecessary-map-or` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unnecessary_map_or)]`
+help: use is_some_and instead
+    |
+139 -             if path.is_file() && path.extension().map_or(false, |ext| ext == "rs") {
+139 +             if path.is_file() && path.extension().is_some_and(|ext| ext == "rs") {
+    |
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:339:14
+    |
+339 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:383:14
+    |
+383 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:421:14
+    |
+421 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:487:14
+    |
+487 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:537:14
+    |
+537 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: function call inside of `expect`
+   --> tests\f28_guides_installation_property_tests.rs:602:14
+    |
+602 |             .expect(&format!("Failed to read {} installation guide", platform));
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+error: useless use of `vec!`
+  --> tests\m8_distribution_integration_tests.rs:89:19
+   |
+89 |       let targets = vec![
+   |  ___________________^
+90 | |         ("linux", "x86_64"),
+91 | |         ("linux", "aarch64"),
+92 | |         ("macos", "x86_64"),
+93 | |         ("macos", "aarch64"),
+94 | |         ("windows", "x86_64"),
+95 | |     ];
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+   = note: `-D clippy::useless-vec` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::useless_vec)]`
+help: you can use an array directly
+   |
+89 ~     let targets = [("linux", "x86_64"),
+90 +         ("linux", "aarch64"),
+91 +         ("macos", "x86_64"),
+92 +         ("macos", "aarch64"),
+93 ~         ("windows", "x86_64")];
+   |
+
+error: useless use of `vec!`
+   --> tests\m8_distribution_integration_tests.rs:121:16
+    |
+121 |       let docs = vec![
+    |  ________________^
+122 | |         "README.md",
+123 | |         "CLI_REFERENCE.md",
+124 | |         "ARCHITECTURE.md",
+125 | |         "API_REFERENCE.md",
+126 | |     ];
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use an array directly
+    |
+121 ~     let docs = ["README.md",
+122 +         "CLI_REFERENCE.md",
+123 +         "ARCHITECTURE.md",
+124 ~         "API_REFERENCE.md"];
+    |
+
+error: useless use of `vec!`
+   --> tests\m8_distribution_integration_tests.rs:139:18
+    |
+139 |       let guides = vec![
+    |  __________________^
+140 | |         "INSTALL_LINUX.md",
+141 | |         "INSTALL_MACOS.md",
+142 | |         "INSTALL_WINDOWS.md",
+143 | |         "GETTING_STARTED.md",
+144 | |         "CONFIGURATION.md",
+145 | |     ];
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use an array directly
+    |
+139 ~     let guides = ["INSTALL_LINUX.md",
+140 +         "INSTALL_MACOS.md",
+141 +         "INSTALL_WINDOWS.md",
+142 +         "GETTING_STARTED.md",
+143 ~         "CONFIGURATION.md"];
+    |
+
+error: could not compile `workspace-tools` (test "architecture_dependency_boundaries_property_tests") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `workspace-tools` (test "ci_structure_validation_accuracy_property_tests") due to 2 previous errors
+error: could not compile `workspace-tools` (test "m8_distribution_integration_tests") due to 5 previous errors
+error: could not compile `workspace-tools` (test "debug_feature_isolation_property_tests") due to 2 previous errors
+error: you should consider adding a `Default` implementation for `AllocationAnalyzer`
+  --> src\bin\allocation_analyzer.rs:45:5
+   |
+45 | /     pub fn new() -> Self {
+46 | |         Self {
+47 | |             allocations: Vec::new(),
+48 | |             allocation_counts: HashMap::new(),
+49 | |         }
+50 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+   = note: `-D clippy::new-without-default` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::new_without_default)]`
+help: try adding this
+   |
+44 + impl Default for AllocationAnalyzer {
+45 +     fn default() -> Self {
+46 +         Self::new()
+47 +     }
+48 + }
+   |
+
+error: could not compile `workspace-tools` (test "f28_guides_installation_property_tests") due to 11 previous errors
+error: could not compile `workspace-tools` (bin "allocation_analyzer" test) due to 1 previous error

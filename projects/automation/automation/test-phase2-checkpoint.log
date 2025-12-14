@@ -1,0 +1,117 @@
+   Compiling workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+error[E0432]: unresolved import `ricecoder_agents`
+ --> tests\agents_integration_tests.rs:9:5
+  |
+9 | use ricecoder_agents::{
+  |     ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+  |
+  = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+  --> tests\agents_integration_tests.rs:61:9
+   |
+61 |         ricecoder_agents::AgentMetrics::default()
+   |         ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+   |
+   = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+   --> tests\agents_integration_tests.rs:121:9
+    |
+121 |         ricecoder_agents::AgentMetrics::default()
+    |         ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+    |
+    = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+  --> tests\agents_integration_tests.rs:41:51
+   |
+41 |     async fn execute(&self, input: AgentInput) -> ricecoder_agents::Result<AgentOutput> {
+   |                                                   ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+   |
+   = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+  --> tests\agents_integration_tests.rs:46:23
+   |
+46 |             metadata: ricecoder_agents::AgentMetadata {
+   |                       ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+   |
+   = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+  --> tests\agents_integration_tests.rs:54:32
+   |
+54 |     fn config_schema(&self) -> ricecoder_agents::ConfigSchema {
+   |                                ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+   |
+   = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+  --> tests\agents_integration_tests.rs:55:9
+   |
+55 |         ricecoder_agents::ConfigSchema {
+   |         ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+   |
+   = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+  --> tests\agents_integration_tests.rs:60:26
+   |
+60 |     fn metrics(&self) -> ricecoder_agents::AgentMetrics {
+   |                          ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+   |
+   = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+  --> tests\agents_integration_tests.rs:90:52
+   |
+90 |     async fn execute(&self, _input: AgentInput) -> ricecoder_agents::Result<AgentOutput> {
+   |                                                    ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+   |
+   = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+  --> tests\agents_integration_tests.rs:92:22
+   |
+92 |             .map(|i| ricecoder_agents::Finding {
+   |                      ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+   |
+   = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+   --> tests\agents_integration_tests.rs:106:23
+    |
+106 |             metadata: ricecoder_agents::AgentMetadata {
+    |                       ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+    |
+    = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+   --> tests\agents_integration_tests.rs:114:32
+    |
+114 |     fn config_schema(&self) -> ricecoder_agents::ConfigSchema {
+    |                                ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+    |
+    = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+   --> tests\agents_integration_tests.rs:115:9
+    |
+115 |         ricecoder_agents::ConfigSchema {
+    |         ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+    |
+    = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `ricecoder_agents`
+   --> tests\agents_integration_tests.rs:120:26
+    |
+120 |     fn metrics(&self) -> ricecoder_agents::AgentMetrics {
+    |                          ^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ricecoder_agents`
+    |
+    = help: if you wanted to use a crate named `ricecoder_agents`, use `cargo add ricecoder_agents` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `workspace-tools` (test "agents_integration_tests") due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...

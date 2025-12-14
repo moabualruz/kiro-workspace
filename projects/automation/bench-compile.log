@@ -1,0 +1,488 @@
+   Compiling workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:20:37
+    |
+ 20 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 20 -             let result = CliParser::try_parse_from(black_box(args));
+ 20 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli\parsing.rs:14:37
+    |
+ 14 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  6 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 14 -             let result = CliParser::try_parse_from(black_box(args));
+ 14 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:28:37
+    |
+ 28 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 28 -             let result = CliParser::try_parse_from(black_box(args));
+ 28 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli\parsing.rs:22:37
+    |
+ 22 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  6 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 22 -             let result = CliParser::try_parse_from(black_box(args));
+ 22 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli\parsing.rs:37:37
+    |
+ 37 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  6 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 37 -             let result = CliParser::try_parse_from(black_box(args));
+ 37 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:45:37
+    |
+ 45 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 45 -             let result = CliParser::try_parse_from(black_box(args));
+ 45 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:53:37
+    |
+ 53 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 53 -             let result = CliParser::try_parse_from(black_box(args));
+ 53 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli\parsing.rs:60:37
+    |
+ 60 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  6 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 60 -             let result = CliParser::try_parse_from(black_box(args));
+ 60 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:61:37
+    |
+ 61 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 61 -             let result = CliParser::try_parse_from(black_box(args));
+ 61 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `new` found for struct `ServiceContainer` in the current scope
+  --> benches\cli\routing.rs:14:48
+   |
+14 |     let container = Arc::new(ServiceContainer::new());
+   |                                                ^^^ function or associated item not found in `ServiceContainer`
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:84:37
+    |
+ 84 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 84 -             let result = CliParser::try_parse_from(black_box(args));
+ 84 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:98:37
+    |
+ 98 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+ 98 -             let result = CliParser::try_parse_from(black_box(args));
+ 98 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:106:37
+    |
+106 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+106 -             let result = CliParser::try_parse_from(black_box(args));
+106 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no method named `to_async` found for mutable reference `&mut criterion::Bencher<'_>` in the current scope
+  --> benches\cli\routing.rs:18:11
+   |
+18 |         b.to_async(tokio::runtime::Runtime::new().unwrap()).iter(|| async {
+   |           ^^^^^^^^ method not found in `&mut criterion::Bencher<'_>`
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:124:37
+    |
+124 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+124 -             let result = CliParser::try_parse_from(black_box(args));
+124 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no method named `to_async` found for mutable reference `&mut criterion::Bencher<'_>` in the current scope
+  --> benches\cli\routing.rs:29:11
+   |
+29 |         b.to_async(tokio::runtime::Runtime::new().unwrap()).iter(|| async {
+   |           ^^^^^^^^ method not found in `&mut criterion::Bencher<'_>`
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:141:37
+    |
+141 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+141 -             let result = CliParser::try_parse_from(black_box(args));
+141 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:149:37
+    |
+149 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+149 -             let result = CliParser::try_parse_from(black_box(args));
+149 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no method named `to_async` found for mutable reference `&mut criterion::Bencher<'_>` in the current scope
+  --> benches\cli\routing.rs:39:11
+   |
+39 |         b.to_async(tokio::runtime::Runtime::new().unwrap()).iter(|| async {
+   |           ^^^^^^^^ method not found in `&mut criterion::Bencher<'_>`
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:157:37
+    |
+157 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+157 -             let result = CliParser::try_parse_from(black_box(args));
+157 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+error[E0599]: no function or associated item named `try_parse_from` found for struct `CliParser` in the current scope
+   --> benches\cli_benchmarks.rs:172:37
+    |
+172 |             let result = CliParser::try_parse_from(black_box(args));
+    |                                     ^^^^^^^^^^^^^^ function or associated item not found in `CliParser`
+    |
+note: if you're trying to build a new `CliParser` consider using one of the following associated functions:
+      CliParser::new
+      CliParser::parse
+   --> D:\work\Kiro Workspace\automation\src\cli\parser.rs:541:5
+    |
+541 |     pub fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^
+...
+546 |     pub fn parse() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Parser` which provides `try_parse_from` is implemented but not in scope; perhaps you want to import it
+    |
+  9 + use clap_builder::derive::Parser;
+    |
+help: there is an associated function `parse_from` with a similar name
+    |
+172 -             let result = CliParser::try_parse_from(black_box(args));
+172 +             let result = CliParser::parse_from(black_box(args));
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `workspace-tools` (bench "lib") due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `workspace-tools` (bench "cli_benchmarks") due to 13 previous errors

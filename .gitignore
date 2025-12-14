@@ -34,3 +34,7 @@ projects/**
 
 # Keep the directory placeholder
 !projects/.gitkeep
+!projects/automation
+!projects/automation/**
+!projects/ricecoder
+!projects/ricecoder.wiki

@@ -1,0 +1,3137 @@
+    Checking workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+warning: the borrowed expression implements the required traits
+  --> tests\test_execution_success_property_tests.rs:17:15
+   |
+17 |         .args(&["test", "--all", "--", "--test-threads=1"])
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["test", "--all", "--", "--test-threads=1"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+   = note: `#[warn(clippy::needless_borrows_for_generic_args)]` on by default
+
+warning: the borrowed expression implements the required traits
+  --> tests\test_execution_success_property_tests.rs:35:15
+   |
+35 |         .args(&["test", "--all", "--no-run"])
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["test", "--all", "--no-run"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+  --> tests\test_execution_success_property_tests.rs:51:15
+   |
+51 |         .args(&["test", "--all", "--", "--nocapture"])
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["test", "--all", "--", "--nocapture"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: this binary expression can be simplified
+   --> tests\evolution_mode_tests.rs:417:13
+    |
+417 |     assert!(doc.summary.duration_seconds > 0 || doc.summary.duration_seconds == 0);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `doc.summary.duration_seconds >= 0`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#double_comparisons
+    = note: `#[warn(clippy::double_comparisons)]` on by default
+
+warning: unused variable: `range`
+  --> tests\standards_auditor_property_tests.rs:67:9
+   |
+67 |     let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
+   |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_range`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `range`
+  --> tests\standards_auditor_property_tests.rs:99:9
+   |
+99 |     let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
+   |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_range`
+
+warning: unused variable: `range`
+   --> tests\standards_auditor_property_tests.rs:158:9
+    |
+158 |     let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_range`
+
+warning: unused variable: `range`
+   --> tests\standards_auditor_property_tests.rs:194:9
+    |
+194 |     let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_range`
+
+warning: unused variable: `now`
+   --> tests\standards_auditor_property_tests.rs:247:9
+    |
+247 |     let now = Utc::now();
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_now`
+
+warning: casting to the same type is unnecessary (`usize` -> `usize`)
+   --> tests\standards_auditor_property_tests.rs:389:26
+    |
+389 |                     10 + j as usize,
+    |                          ^^^^^^^^^^ help: try: `j`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_cast
+    = note: `#[warn(clippy::unnecessary_cast)]` on by default
+
+warning: useless use of `vec!`
+  --> tests\standards_auditor_property_tests.rs:70:21
+   |
+70 |     let standards = vec!["naming", "formatting", "documentation"];
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: you can use an array directly: `["naming", "formatting", "documentation"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+   = note: `#[warn(clippy::useless_vec)]` on by default
+
+warning: useless use of `vec!`
+   --> tests\standards_auditor_property_tests.rs:161:19
+    |
+161 |       let actions = vec![
+    |  ___________________^
+162 | |         EnforcementAction::Blocked,
+163 | |         EnforcementAction::Warned,
+164 | |         EnforcementAction::Reported,
+165 | |         EnforcementAction::AutoFixed,
+166 | |     ];
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use an array directly
+    |
+161 ~     let actions = [EnforcementAction::Blocked,
+162 +         EnforcementAction::Warned,
+163 +         EnforcementAction::Reported,
+164 ~         EnforcementAction::AutoFixed];
+    |
+
+warning: variable does not need to be mutable
+   --> tests\conflict_resolution_unit_tests.rs:217:9
+    |
+217 |     let mut existing = create_test_standard(
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> tests\conflict_resolution_unit_tests.rs:224:9
+    |
+224 |     let mut imported = create_test_standard(
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: using `clone` on type `ViolationSeverity` which implements the `Copy` trait
+   --> tests\standards_violation_report_property_tests.rs:588:29
+    |
+588 |             prev_severity = violation.severity.clone();
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try removing the `clone` call: `violation.severity`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#clone_on_copy
+    = note: `#[warn(clippy::clone_on_copy)]` on by default
+
+warning: using `clone` on type `ViolationSeverity` which implements the `Copy` trait
+   --> tests\standards_violation_report_property_tests.rs:600:46
+    |
+600 |                 prev_severity_for_location = violation.severity.clone();
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try removing the `clone` call: `violation.severity`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#clone_on_copy
+
+warning: function call inside of `expect`
+   --> tests\enterprise_boilerplate_e2e_tests.rs:204:18
+    |
+204 |                 .expect(&format!("Failed to create {} directory", feature));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to create {} directory", feature))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+    = note: `#[warn(clippy::expect_fun_call)]` on by default
+
+warning: function call inside of `expect`
+   --> tests\enterprise_boilerplate_e2e_tests.rs:242:18
+    |
+242 |                 .expect(&format!("Failed to create {}", config_file));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to create {}", config_file))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+warning: function call inside of `expect`
+   --> tests\enterprise_boilerplate_e2e_tests.rs:287:39
+    |
+287 |             fs::write(&path, content).expect(&format!("Failed to create {}", file_path));
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to create {}", file_path))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+warning: function call inside of `expect`
+   --> tests\enterprise_boilerplate_e2e_tests.rs:299:47
+    |
+299 |                     fs::read_to_string(&path).expect(&format!("Failed to read {}", file_path));
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {}", file_path))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+warning: function call inside of `expect`
+   --> tests\enterprise_boilerplate_e2e_tests.rs:567:52
+    |
+567 |                     fs::read_to_string(&full_path).expect(&format!("Failed to read {}", path));
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read {}", path))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+warning: unused variable: `skip_dirs`
+   --> tests\directory_structure_compliance_property_tests.rs:418:9
+    |
+418 |     let skip_dirs = vec![
+    |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_skip_dirs`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `file_name`
+   --> tests\directory_structure_compliance_property_tests.rs:446:25
+    |
+446 |                     let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+    |                         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_file_name`
+
+warning: function call inside of `expect`
+   --> tests\module_declaration_updates_property_tests.rs:123:18
+    |
+123 |                 .expect(&format!("Failed to read mod.rs at {:?}", mod_rs));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read mod.rs at {:?}", mod_rs))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+    = note: `#[warn(clippy::expect_fun_call)]` on by default
+
+warning: variable does not need to be mutable
+   --> tests\dependency_updates_report_generator_unit_tests.rs:191:9
+    |
+191 |     let mut dep = Dependency::new("regex", "1.5.0", "1.6.0", false);
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `change`
+   --> tests\dependency_updates_report_generator_unit_tests.rs:417:9
+    |
+417 |     let change = BreakingChange::new("serde", "1.0.0", "2.0.0", "API changed")
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_change`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: this `if` statement can be collapsed
+   --> tests\configuration_file_relocation_property_tests.rs:272:29
+    |
+272 | / ...                   if line.contains("clippy.toml") && !line.trim().starts_with("//") {
+273 | | ...                       if !line.contains("config/") && !line.contains("config\\") {
+274 | | ...                           assert!(
+275 | | ...                               line.contains("config/clippy.toml") || line.contains("config\\clippy.toml"),
+...   |
+281 | | ...                   }
+    | |_______________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_if
+    = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+    |
+272 ~                             if line.contains("clippy.toml") && !line.trim().starts_with("//")
+273 ~                                 && !line.contains("config/") && !line.contains("config\\") {
+274 |                                     assert!(
+...
+279 |                                     );
+280 ~                                 }
+    |
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> tests\graphql_generator_test.rs:293:5
+    |
+293 |     checks.has_valid_syntax = false;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `workspace_tools::generation::graphql_generator::GraphQLQualityGateChecks { has_valid_syntax: false, has_error_handling: false, ..Default::default() }` and removing relevant reassignments
+   --> tests\graphql_generator_test.rs:292:5
+    |
+292 |     let mut checks = GraphQLQualityGateChecks::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+    = note: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+warning: unused import: `DefaultBreakingChangeAnalyzer`
+   --> src\infrastructure\dependency_updates\mod.rs:151:44
+    |
+151 | pub use analyzer::{BreakingChangeAnalyzer, DefaultBreakingChangeAnalyzer};
+    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BuildResult` and `DefaultBuildValidator`
+   --> src\infrastructure\dependency_updates\mod.rs:152:27
+    |
+152 | pub use build_validator::{BuildResult, BuildValidator, DefaultBuildValidator};
+    |                           ^^^^^^^^^^^                  ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `DependencyUpdateOrchestrator` and `OrchestratorConfig`
+   --> src\infrastructure\dependency_updates\mod.rs:154:24
+    |
+154 | pub use orchestrator::{DependencyUpdateOrchestrator, OrchestratorConfig};
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `DefaultReportGenerator`
+   --> src\infrastructure\dependency_updates\mod.rs:155:28
+    |
+155 | pub use report_generator::{DefaultReportGenerator, ReportGenerator};
+    |                            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `DefaultVersionResolver` and `UpdateResult`
+   --> src\infrastructure\dependency_updates\mod.rs:156:20
+    |
+156 | pub use resolver::{DefaultVersionResolver, UpdateResult, VersionResolver};
+    |                    ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+
+warning: unused import: `DefaultDependencyScanner`
+   --> src\infrastructure\dependency_updates\mod.rs:157:19
+    |
+157 | pub use scanner::{DefaultDependencyScanner, DependencyScanner};
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `DefaultTestExecutor` and `TestResult`
+   --> src\infrastructure\dependency_updates\mod.rs:158:25
+    |
+158 | pub use test_executor::{DefaultTestExecutor, TestExecutor, TestResult};
+    |                         ^^^^^^^^^^^^^^^^^^^                ^^^^^^^^^^
+
+warning: unused import: `cicd_orchestrator::CicdOrchestrator`
+  --> src\infrastructure\generation\mod.rs:85:9
+   |
+85 | pub use cicd_orchestrator::CicdOrchestrator;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `fs_snapshot::FileSystemSnapshot`
+  --> src\infrastructure\testing\mod.rs:24:9
+   |
+24 | pub use fs_snapshot::FileSystemSnapshot;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variant name ends with the enum's name
+  --> src\infrastructure\dependency_updates\error.rs:18:5
+   |
+18 |     CargoTomlParseError(String),
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+   = note: `#[warn(clippy::enum_variant_names)]` on by default
+
+warning: variant name ends with the enum's name
+  --> src\infrastructure\dependency_updates\error.rs:21:5
+   |
+21 |     CargoLockParseError(String),
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: variant name ends with the enum's name
+  --> src\infrastructure\dependency_updates\error.rs:24:5
+   |
+24 |     CratesIoError(String),
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: variant name ends with the enum's name
+  --> src\infrastructure\dependency_updates\error.rs:39:5
+   |
+39 |     IoError(String),
+   |     ^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Error`
+  --> src\infrastructure\governance\audit_logger_interface.rs:12:1
+   |
+12 | / pub enum AuditError {
+13 | |     /// Storage error
+14 | |     StorageError(String),
+15 | |     /// Query error
+...  |
+18 | |     SerializationError(String),
+19 | | }
+   | |_^
+   |
+   = help: remove the postfixes and use full paths to the variants instead of glob imports
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Case`
+  --> src\infrastructure\learning\pattern_analyzer.rs:41:1
+   |
+41 | / pub enum NamingConvention {
+42 | |     /// camelCase
+43 | |     CamelCase,
+44 | |     /// snake_case
+...  |
+51 | |     KebabCase,
+52 | | }
+   | |_^
+   |
+   = help: remove the postfixes and use full paths to the variants instead of glob imports
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Error`
+  --> src\infrastructure\learning\pattern_extraction\error_handling.rs:14:1
+   |
+14 | / pub enum PatternExtractionError {
+15 | |     /// Parsing error
+16 | |     ParsingError {
+17 | |         file: String,
+...  |
+33 | |     IntegrationError { component: String, message: String },
+34 | | }
+   | |_^
+   |
+   = help: remove the postfixes and use full paths to the variants instead of glob imports
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Case`
+  --> src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+   |
+59 | / pub enum NamingConvention {
+60 | |     PascalCase,
+61 | |     CamelCase,
+62 | |     SnakeCase,
+63 | |     KebabCase,
+64 | |     UpperCase,
+65 | | }
+   | |_^
+   |
+   = help: remove the postfixes and use full paths to the variants instead of glob imports
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Request`
+   --> src\infrastructure\protocol\types.rs:128:1
+    |
+128 | / pub enum AutomationMessageType {
+129 | |     /// Request for analysis
+130 | |     AnalysisRequest,
+131 | |     /// Request for clarification
+...   |
+138 | |     ApprovalRequest,
+139 | | }
+    | |_^
+    |
+    = help: remove the postfixes and use full paths to the variants instead of glob imports
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Case`
+   --> src\infrastructure\standards\validator.rs:119:1
+    |
+119 | / pub enum NamingPattern {
+120 | |     /// camelCase: starts with lowercase, no separators
+121 | |     CamelCase,
+122 | |     /// PascalCase: starts with uppercase, no separators
+...   |
+129 | |     KebabCase,
+130 | | }
+    | |_^
+    |
+    = help: remove the postfixes and use full paths to the variants instead of glob imports
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same prefix: `File`
+  --> src\infrastructure\standards\watcher.rs:13:1
+   |
+13 | / pub enum WatchEvent {
+14 | |     FileChanged(PathBuf),
+15 | |     FileCreated(PathBuf),
+16 | |     FileDeleted(PathBuf),
+17 | | }
+   | |_^
+   |
+   = help: remove the prefixes and use full paths to the variants instead of glob imports
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Conflict`
+   --> src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | / pub enum RegenerationConflict {
+109 | |     /// Metadata conflict
+110 | |     MetadataConflict {
+111 | |         entity: String,
+...   |
+133 | |     },
+134 | | }
+    | |_^
+    |
+    = help: remove the postfixes and use full paths to the variants instead of glob imports
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Conflict`
+  --> src\infrastructure\workflow\rule_conflict_detector.rs:34:1
+   |
+34 | / pub enum ConflictType {
+35 | |     /// Governance rules conflict
+36 | |     GovernanceConflict,
+37 | |     /// Validation rules conflict
+...  |
+46 | |     ScopeConflict,
+47 | | }
+   | |_^
+   |
+   = help: remove the postfixes and use full paths to the variants instead of glob imports
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: all variants have the same postfix: `Fix`
+   --> src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | / pub enum SuggestionCategory {
+164 | |     /// Syntax error fix
+165 | |     SyntaxFix,
+166 | |     /// Type error fix
+...   |
+173 | |     StyleFix,
+174 | | }
+    | |_^
+    |
+    = help: remove the postfixes and use full paths to the variants instead of glob imports
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#enum_variant_names
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> tests\crud_generator_test.rs:310:5
+    |
+310 |     checks.has_error_handling = false;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `workspace_tools::generation::crud_generator::QualityGateChecks { has_error_handling: false, has_logging: false, ..Default::default() }` and removing relevant reassignments
+   --> tests\crud_generator_test.rs:309:5
+    |
+309 |     let mut checks = QualityGateChecks::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+    = note: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+warning: length comparison to zero
+   --> tests\standards_export_documentation_property_tests.rs:421:13
+    |
+421 |     assert!(examples.as_array().unwrap().len() > 0);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!examples.as_array().unwrap().is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+    = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: `workspace-tools` (test "test_execution_success_property_tests") generated 3 warnings (run `cargo clippy --fix --test "test_execution_success_property_tests"` to apply 3 suggestions)
+warning: `workspace-tools` (test "evolution_mode_tests") generated 1 warning (run `cargo clippy --fix --test "evolution_mode_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "standards_auditor_property_tests") generated 8 warnings (run `cargo clippy --fix --test "standards_auditor_property_tests"` to apply 3 suggestions)
+warning: `workspace-tools` (test "conflict_resolution_unit_tests") generated 2 warnings (run `cargo clippy --fix --test "conflict_resolution_unit_tests"` to apply 2 suggestions)
+warning: `workspace-tools` (test "standards_violation_report_property_tests") generated 2 warnings (run `cargo clippy --fix --test "standards_violation_report_property_tests"` to apply 2 suggestions)
+warning: `workspace-tools` (test "enterprise_boilerplate_e2e_tests") generated 5 warnings (run `cargo clippy --fix --test "enterprise_boilerplate_e2e_tests"` to apply 5 suggestions)
+warning: `workspace-tools` (test "directory_structure_compliance_property_tests") generated 2 warnings
+warning: `workspace-tools` (test "module_declaration_updates_property_tests") generated 1 warning (run `cargo clippy --fix --test "module_declaration_updates_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "dependency_updates_report_generator_unit_tests") generated 2 warnings (run `cargo clippy --fix --test "dependency_updates_report_generator_unit_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "configuration_file_relocation_property_tests") generated 1 warning (run `cargo clippy --fix --test "configuration_file_relocation_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "graphql_generator_test") generated 1 warning
+warning: `workspace-tools` (bin "wst") generated 23 warnings (run `cargo clippy --fix --bin "wst"` to apply 9 suggestions)
+warning: `workspace-tools` (test "crud_generator_test") generated 1 warning
+warning: `workspace-tools` (test "standards_export_documentation_property_tests") generated 1 warning (run `cargo clippy --fix --test "standards_export_documentation_property_tests"` to apply 1 suggestion)
+warning: unused variable: `manager`
+   --> tests\standards_validation_config_manager_property_tests.rs:296:9
+    |
+296 |     let manager = StandardsConfigurationManager::new();
+    |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_manager`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `manager`
+   --> tests\standards_validation_config_manager_property_tests.rs:350:9
+    |
+350 |     let manager = StandardsConfigurationManager::new();
+    |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_manager`
+
+warning: calls to `push` immediately after creation
+   --> tests\standards_validation_config_manager_property_tests.rs:105:5
+    |
+105 | /     let mut rules = vec![];
+106 | |
+107 | |     rules.push(StandardRule {
+108 | |         id: "ts-naming".to_string(),
+...   |
+114 | |         parameters: HashMap::new(),
+115 | |     });
+    | |_______^ help: consider using the `vec![]` macro: `let rules = vec![..];`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#vec_init_then_push
+    = note: `#[warn(clippy::vec_init_then_push)]` on by default
+
+warning: calls to `push` immediately after creation
+   --> tests\standards_validation_config_manager_property_tests.rs:173:5
+    |
+173 | /     let mut rules = vec![];
+174 | |
+175 | |     rules.push(StandardRule {
+176 | |         id: "security-sql-injection".to_string(),
+...   |
+182 | |         parameters: HashMap::new(),
+183 | |     });
+    | |_______^ help: consider using the `vec![]` macro: `let rules = vec![..];`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#vec_init_then_push
+
+warning: calls to `push` immediately after creation
+   --> tests\standards_validation_config_manager_property_tests.rs:300:5
+    |
+300 | /     let mut rules = vec![];
+301 | |
+302 | |     rules.push(StandardRule {
+303 | |         id: "ts-naming".to_string(),
+...   |
+309 | |         parameters: HashMap::new(),
+310 | |     });
+    | |_______^ help: consider using the `vec![]` macro: `let rules = vec![..];`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#vec_init_then_push
+
+warning: calls to `push` immediately after creation
+   --> tests\standards_validation_config_manager_property_tests.rs:354:5
+    |
+354 | /     let mut rules = vec![];
+355 | |
+356 | |     rules.push(StandardRule {
+357 | |         id: "ts-naming".to_string(),
+...   |
+363 | |         parameters: HashMap::new(),
+364 | |     });
+    | |_______^ help: consider using the `vec![]` macro: `let rules = vec![..];`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#vec_init_then_push
+
+warning: use of `default` to create a unit struct
+   --> src\infrastructure\dependency_updates\build_validator.rs:238:26
+    |
+238 |         let _validator = DefaultBuildValidator::default();
+    |                          ^^^^^^^^^^^^^^^^^^^^^-----------
+    |                                               |
+    |                                               help: remove this call to `default`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#default_constructed_unit_structs
+    = note: `#[warn(clippy::default_constructed_unit_structs)]` on by default
+
+warning: use of `default` to create a unit struct
+   --> src\infrastructure\dependency_updates\test_executor.rs:326:25
+    |
+326 |         let _executor = DefaultTestExecutor::default();
+    |                         ^^^^^^^^^^^^^^^^^^^-----------
+    |                                            |
+    |                                            help: remove this call to `default`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#default_constructed_unit_structs
+
+warning: function call inside of `expect`
+  --> tests\import_path_correctness_property_tests.rs:28:48
+   |
+28 |         let content = fs::read_to_string(path).expect(&format!("Failed to read file: {:?}", path));
+   |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read file: {:?}", path))`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+   = note: `#[warn(clippy::expect_fun_call)]` on by default
+
+warning: length comparison to zero
+   --> tests\import_path_correctness_property_tests.rs:137:17
+    |
+137 |                 module_path.len() > 0,
+    |                 ^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!module_path.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+    = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: this `map_or` can be simplified
+   --> tests\import_path_correctness_property_tests.rs:159:21
+    |
+159 |         .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+    = note: `#[warn(clippy::unnecessary_map_or)]` on by default
+help: use is_some_and instead
+    |
+159 -         .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+159 +         .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
+    |
+
+warning: function call inside of `expect`
+   --> tests\import_path_correctness_property_tests.rs:162:48
+    |
+162 |         let content = fs::read_to_string(path).expect(&format!("Failed to read file: {:?}", path));
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read file: {:?}", path))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+warning: function call inside of `expect`
+   --> tests\dependency_updates_audit_completeness_property_tests.rs:247:18
+    |
+247 |                 .expect(&format!("Dependency {} not found", package.name));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|| panic!("Dependency {} not found", package.name))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+    = note: `#[warn(clippy::expect_fun_call)]` on by default
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> tests\audit_logging_unit_tests.rs:194:5
+    |
+194 |     filters.users = Some(vec!["user1".to_string(), "user2".to_string()]);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `workspace_tools::governance::compliance_reporting::AuditFilters { users: Some(vec!["user1".to_string(), "user2".to_string()]), ..Default::default() }` and removing relevant reassignments
+   --> tests\audit_logging_unit_tests.rs:193:5
+    |
+193 |     let mut filters = AuditFilters::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+    = note: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> tests\audit_logging_unit_tests.rs:207:5
+    |
+207 |     filters.date_range = Some(DateRange::new(start, end));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `workspace_tools::governance::compliance_reporting::AuditFilters { date_range: Some(DateRange::new(start, end)), ..Default::default() }` and removing relevant reassignments
+   --> tests\audit_logging_unit_tests.rs:206:5
+    |
+206 |     let mut filters = AuditFilters::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+
+warning: function call inside of `expect`
+   --> tests\dependency_updates_update_idempotence_property_tests.rs:244:18
+    |
+244 |                 .expect(&format!("Update {} should succeed", i + 1));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Update {} should succeed", i + 1))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+    = note: `#[warn(clippy::expect_fun_call)]` on by default
+
+warning: function call inside of `expect`
+   --> tests\dependency_updates_update_idempotence_property_tests.rs:249:18
+    |
+249 |                 .expect(&format!("Failed to read Cargo.toml after update {}", i + 1));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Failed to read Cargo.toml after update {}", i + 1))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+warning: variable does not need to be mutable
+   --> tests\enterprise_boilerplate_generation_e2e_tests.rs:134:13
+    |
+134 |         let mut documentation_files = vec![
+    |             ----^^^^^^^^^^^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `runtime` and `package_manager` are never read
+  --> tests\enterprise_boilerplate_generation_e2e_tests.rs:34:9
+   |
+31 |     struct TechnologyStack {
+   |            --------------- fields in this struct
+...
+34 |         runtime: String,
+   |         ^^^^^^^
+35 |         package_manager: String,
+   |         ^^^^^^^^^^^^^^^
+   |
+   = note: `TechnologyStack` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `source_files` and `compliance_status` are never read
+  --> tests\enterprise_boilerplate_generation_e2e_tests.rs:52:9
+   |
+48 |     struct GeneratedProject {
+   |            ---------------- fields in this struct
+...
+52 |         source_files: Vec<String>,
+   |         ^^^^^^^^^^^^
+...
+55 |         compliance_status: String,
+   |         ^^^^^^^^^^^^^^^^^
+   |
+   = note: `GeneratedProject` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `warnings` is never read
+  --> tests\enterprise_boilerplate_generation_e2e_tests.rs:70:9
+   |
+67 |     struct ComplianceResult {
+   |            ---------------- field in this struct
+...
+70 |         warnings: Vec<String>,
+   |         ^^^^^^^^
+   |
+   = note: `ComplianceResult` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> tests\learning_system_integration_tests.rs:144:9
+    |
+144 |         config.min_confidence = 1.5;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `workspace_tools::learning::learning_system_config::LearningSystemConfiguration { min_confidence: 1.5, ..Default::default() }` and removing relevant reassignments
+   --> tests\learning_system_integration_tests.rs:143:9
+    |
+143 |         let mut config = LearningSystemConfiguration::default();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+    = note: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> tests\learning_system_integration_tests.rs:151:9
+    |
+151 |         config.min_frequency = 0;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `workspace_tools::learning::learning_system_config::LearningSystemConfiguration { min_frequency: 0, ..Default::default() }` and removing relevant reassignments
+   --> tests\learning_system_integration_tests.rs:150:9
+    |
+150 |         let mut config = LearningSystemConfiguration::default();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+
+warning: this `else { if .. }` block can be collapsed
+   --> tests\build_script_relocation_property_tests.rs:355:20
+    |
+355 |               } else {
+    |  ____________________^
+356 | |                 if let Ok(content) = fs::read_to_string(&path) {
+357 | |                     // If script references src/, it should use correct relative path
+358 | |                     if content.contains("src/") {
+...   |
+367 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_else_if
+    = note: `#[warn(clippy::collapsible_else_if)]` on by default
+help: collapse nested if block
+    |
+355 ~             } else if let Ok(content) = fs::read_to_string(&path) {
+356 +                 // If script references src/, it should use correct relative path
+357 +                 if content.contains("src/") {
+358 +                     // From scripts/, src/ should be referenced as ../src/
+359 +                     assert!(
+360 +                         content.contains("../src/") || content.contains("..\\src\\"),
+361 +                         "Build script {:?} should use correct relative path to src/",
+362 +                         path
+363 +                     );
+364 +                 }
+365 +             }
+    |
+
+warning: this `else { if .. }` block can be collapsed
+   --> tests\build_script_relocation_property_tests.rs:487:20
+    |
+487 |               } else {
+    |  ____________________^
+488 | |                 if let Some(ext) = path.extension() {
+489 | |                     if ext == "rs" {
+490 | |                         if let Ok(content) = fs::read_to_string(&path) {
+...   |
+499 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_else_if
+help: collapse nested if block
+    |
+487 ~             } else if let Some(ext) = path.extension() {
+488 +                 if ext == "rs" {
+489 +                     if let Ok(content) = fs::read_to_string(&path) {
+490 +                         assert!(
+491 +                             !content.contains("#[cfg(test)]"),
+492 +                             "Build script {:?} should not contain #[cfg(test)] modules",
+493 +                             path
+494 +                         );
+495 +                     }
+496 +                 }
+497 +             }
+    |
+
+warning: `assert!(true)` will be optimized out by the compiler
+  --> tests\compliance_reporting_integration_tests.rs:16:5
+   |
+16 |     assert!(true);
+   |     ^^^^^^^^^^^^^
+   |
+   = help: remove it
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+   = note: `#[warn(clippy::assertions_on_constants)]` on by default
+
+warning: manual `RangeInclusive::contains` implementation
+   --> tests\compliance_reporting_integration_tests.rs:327:13
+    |
+327 |     assert!(compliance >= 0.0 && compliance <= 100.0);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: use: `(0.0..=100.0).contains(&compliance)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_range_contains
+    = note: `#[warn(clippy::manual_range_contains)]` on by default
+
+warning: length comparison to zero
+  --> tests\obsolete_code_preservation_property_tests.rs:71:25
+   |
+71 |                         content.trim().len() > 0,
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!content.trim().is_empty()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+   = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: this `else { if .. }` block can be collapsed
+   --> tests\obsolete_code_preservation_property_tests.rs:152:20
+    |
+152 |               } else {
+    |  ____________________^
+153 | |                 if let Some(ext) = path.extension() {
+154 | |                     if ext == "rs" {
+155 | |                         if let Ok(content) = fs::read_to_string(&path) {
+...   |
+166 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_else_if
+    = note: `#[warn(clippy::collapsible_else_if)]` on by default
+help: collapse nested if block
+    |
+152 ~             } else if let Some(ext) = path.extension() {
+153 +                 if ext == "rs" {
+154 +                     if let Ok(content) = fs::read_to_string(&path) {
+155 +                         // Check for markers indicating obsolete code
+156 +                         assert!(
+157 +                             !content.contains("// OBSOLETE:")
+158 +                                 || content.contains("// OBSOLETE: moved to legacy"),
+159 +                             "Obsolete code should be moved to legacy/, not left in src/: {:?}",
+160 +                             path
+161 +                         );
+162 +                     }
+163 +                 }
+164 +             }
+    |
+
+warning: this `else { if .. }` block can be collapsed
+   --> tests\obsolete_code_preservation_property_tests.rs:422:20
+    |
+422 |               } else {
+    |  ____________________^
+423 | |                 if let Some(ext) = path.extension() {
+424 | |                     if ext == "rs" {
+425 | |                         if let Ok(content) = fs::read_to_string(&path) {
+...   |
+443 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_else_if
+help: collapse nested if block
+    |
+422 ~             } else if let Some(ext) = path.extension() {
+423 +                 if ext == "rs" {
+424 +                     if let Ok(content) = fs::read_to_string(&path) {
+425 +                         // Legacy code should not have active development markers
+426 +                         // (unless they explain why it was deprecated)
+427 +                         let has_todo = content.contains("TODO");
+428 +                         let has_fixme = content.contains("FIXME");
+429 +                         let has_deprecated_marker =
+430 +                             content.contains("deprecated") || content.contains("obsolete");
+431 + 
+432 +                         if has_todo || has_fixme {
+433 +                             assert!(
+434 +                                 has_deprecated_marker,
+435 +                                 "Legacy file {:?} should not have active development markers (TODO/FIXME)",
+436 +                                 path
+437 +                             );
+438 +                         }
+439 +                     }
+440 +                 }
+441 +             }
+    |
+
+warning: `workspace-tools` (test "standards_validation_config_manager_property_tests") generated 6 warnings
+warning: `workspace-tools` (bin "wst" test) generated 25 warnings (23 duplicates) (run `cargo clippy --fix --bin "wst" --tests` to apply 2 suggestions)
+warning: `workspace-tools` (test "import_path_correctness_property_tests") generated 4 warnings (run `cargo clippy --fix --test "import_path_correctness_property_tests"` to apply 4 suggestions)
+warning: `workspace-tools` (test "dependency_updates_audit_completeness_property_tests") generated 1 warning (run `cargo clippy --fix --test "dependency_updates_audit_completeness_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "audit_logging_unit_tests") generated 2 warnings
+warning: `workspace-tools` (test "dependency_updates_update_idempotence_property_tests") generated 2 warnings (run `cargo clippy --fix --test "dependency_updates_update_idempotence_property_tests"` to apply 2 suggestions)
+warning: `workspace-tools` (test "enterprise_boilerplate_generation_e2e_tests") generated 4 warnings (run `cargo clippy --fix --test "enterprise_boilerplate_generation_e2e_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "learning_system_integration_tests") generated 2 warnings
+warning: `workspace-tools` (test "build_script_relocation_property_tests") generated 2 warnings (run `cargo clippy --fix --test "build_script_relocation_property_tests"` to apply 2 suggestions)
+warning: `workspace-tools` (test "compliance_reporting_integration_tests") generated 2 warnings (run `cargo clippy --fix --test "compliance_reporting_integration_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "obsolete_code_preservation_property_tests") generated 3 warnings (run `cargo clippy --fix --test "obsolete_code_preservation_property_tests"` to apply 3 suggestions)
+warning: this binary expression can be simplified
+  --> tests\audit_logging_property_tests.rs:98:17
+   |
+98 |                 event.violations_found > 0 || event.violations_found == 0,
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `event.violations_found >= 0`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#double_comparisons
+   = note: `#[warn(clippy::double_comparisons)]` on by default
+
+warning: the loop variable `i` is used to index `standards`
+   --> tests\standards_import_export_unit_tests.rs:740:14
+    |
+740 |     for i in 0..3 {
+    |              ^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_range_loop
+    = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator and enumerate()
+    |
+740 -     for i in 0..3 {
+740 +     for (i, <item>) in standards.iter().enumerate().take(3) {
+    |
+
+warning: useless use of `vec!`
+   --> tests\standards_import_export_unit_tests.rs:722:21
+    |
+722 |       let standards = vec![
+    |  _____________________^
+723 | |         create_test_standard("multi-1", "Multi 1", StandardCategory::Naming),
+724 | |         create_test_standard("multi-2", "Multi 2", StandardCategory::Formatting),
+725 | |         create_test_standard("multi-3", "Multi 3", StandardCategory::Security),
+726 | |     ];
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+    = note: `#[warn(clippy::useless_vec)]` on by default
+help: you can use an array directly
+    |
+722 ~     let standards = [create_test_standard("multi-1", "Multi 1", StandardCategory::Naming),
+723 +         create_test_standard("multi-2", "Multi 2", StandardCategory::Formatting),
+724 ~         create_test_standard("multi-3", "Multi 3", StandardCategory::Security)];
+    |
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> tests\migration_generator_test.rs:208:5
+    |
+208 |     checks.has_valid_syntax = true;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `workspace_tools::generation::migration_generator::MigrationQualityGateChecks { has_valid_syntax: true, is_idempotent: true, has_rollback: true, follows_naming_conventions: true, has_documentation: true, is_atomic: true, includes_constraints: true, includes_indexes: true }` and removing relevant reassignments
+   --> tests\migration_generator_test.rs:206:5
+    |
+206 |     let mut checks = MigrationQualityGateChecks::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+    = note: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+warning: field `id` is never read
+  --> tests\enterprise_integrated_workflow_e2e_tests.rs:20:9
+   |
+19 |     struct Document {
+   |            -------- field in this struct
+20 |         id: String,
+   |         ^^
+   |
+   = note: `Document` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `id` is never read
+  --> tests\enterprise_integrated_workflow_e2e_tests.rs:38:9
+   |
+37 |     struct IntegratedProject {
+   |            ----------------- field in this struct
+38 |         id: String,
+   |         ^^
+   |
+   = note: `IntegratedProject` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: useless use of `vec!`
+   --> tests\enterprise_integrated_workflow_e2e_tests.rs:154:20
+    |
+154 |           let docs = vec![
+    |  ____________________^
+155 | |             create_document("requirements.md", "REQUIREMENT", "# Requirements"),
+156 | |             create_document("architecture.md", "DIAGRAM", "# Architecture"),
+157 | |             create_document("api-spec.yaml", "SPECIFICATION", "openapi: 3.0.0"),
+158 | |         ];
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+    = note: `#[warn(clippy::useless_vec)]` on by default
+help: you can use an array directly
+    |
+154 ~         let docs = [create_document("requirements.md", "REQUIREMENT", "# Requirements"),
+155 +             create_document("architecture.md", "DIAGRAM", "# Architecture"),
+156 ~             create_document("api-spec.yaml", "SPECIFICATION", "openapi: 3.0.0")];
+    |
+
+warning: useless use of `vec!`
+   --> tests\enterprise_integrated_workflow_e2e_tests.rs:620:28
+    |
+620 |           let boilerplates = vec![
+    |  ____________________________^
+621 | |             create_boilerplate("spring-boot", "Spring Boot Enterprise"),
+622 | |             create_boilerplate("nestjs", "NestJS Enterprise"),
+623 | |             create_boilerplate("fastapi", "FastAPI Enterprise"),
+624 | |         ];
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use an array directly
+    |
+620 ~         let boilerplates = [create_boilerplate("spring-boot", "Spring Boot Enterprise"),
+621 +             create_boilerplate("nestjs", "NestJS Enterprise"),
+622 ~             create_boilerplate("fastapi", "FastAPI Enterprise")];
+    |
+
+warning: unused variable: `executor`
+   --> tests\dependency_updates_test_executor_unit_tests.rs:338:9
+    |
+338 |     let executor = DefaultTestExecutor::default();
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_executor`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of `default` to create a unit struct
+   --> tests\dependency_updates_test_executor_unit_tests.rs:338:20
+    |
+338 |     let executor = DefaultTestExecutor::default();
+    |                    ^^^^^^^^^^^^^^^^^^^-----------
+    |                                       |
+    |                                       help: remove this call to `default`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#default_constructed_unit_structs
+    = note: `#[warn(clippy::default_constructed_unit_structs)]` on by default
+
+warning: `assert!(true)` will be optimized out by the compiler
+  --> tests\cli_document_boilerplate_integration_tests.rs:49:9
+   |
+49 |         assert!(true);
+   |         ^^^^^^^^^^^^^
+   |
+   = help: remove it
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+   = note: `#[warn(clippy::assertions_on_constants)]` on by default
+
+warning: `assert!(true)` will be optimized out by the compiler
+  --> tests\cli_document_boilerplate_integration_tests.rs:63:9
+   |
+63 |         assert!(true);
+   |         ^^^^^^^^^^^^^
+   |
+   = help: remove it
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+  --> tests\cli_document_boilerplate_integration_tests.rs:78:9
+   |
+78 |         assert!(true);
+   |         ^^^^^^^^^^^^^
+   |
+   = help: remove it
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+  --> tests\cli_document_boilerplate_integration_tests.rs:93:9
+   |
+93 |         assert!(true);
+   |         ^^^^^^^^^^^^^
+   |
+   = help: remove it
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:108:9
+    |
+108 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:122:9
+    |
+122 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:138:9
+    |
+138 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:153:9
+    |
+153 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:168:9
+    |
+168 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:189:9
+    |
+189 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:204:9
+    |
+204 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:218:9
+    |
+218 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:232:9
+    |
+232 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:246:9
+    |
+246 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:260:9
+    |
+260 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\cli_document_boilerplate_integration_tests.rs:274:9
+    |
+274 |         assert!(true);
+    |         ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: unused doc comment
+   --> tests\cli_completion_property_tests.rs:104:1
+    |
+104 | / /// **Feature: complete-cli-commands, Property 6: Shell Completion Command Names**
+105 | | ///
+106 | | /// *For any* shell (bash, zsh, fish) and any set of registered commands,
+107 | | /// when a completion request is made, the completion response SHALL include
+108 | | /// all matching command names.
+109 | | ///
+110 | | /// **Validates: Requirements REQ-F6-1-4.1**
+    | |_-------------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+   --> tests\cli_completion_property_tests.rs:148:1
+    |
+148 | / /// **Feature: complete-cli-commands, Property 7: Shell Completion Options**
+149 | | ///
+150 | | /// *For any* shell and any command with options, when a completion request
+151 | | /// is made for options, the completion response SHALL include all available
+152 | | /// option names and their valid values when applicable.
+153 | | ///
+154 | | /// **Validates: Requirements REQ-F6-1-4.2**
+    | |_-------------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\cli_completion_property_tests.rs:210:1
+    |
+210 | / /// **Feature: complete-cli-commands, Property 8: Completion Script Validity**
+211 | | ///
+212 | | /// *For any* shell (bash, zsh, fish), the generated completion script SHALL
+213 | | /// be syntactically valid and executable in that shell without errors.
+214 | | ///
+215 | | /// **Validates: Requirements REQ-F6-1-4.1, REQ-F6-1-4.2**
+    | |_---------------------------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\cli_completion_property_tests.rs:275:1
+    |
+275 | / /// **Feature: complete-cli-commands, Property 9: Installation Instructions Presence**
+276 | | ///
+277 | | /// *For any* shell (bash, zsh, fish), the installation process SHALL provide
+278 | | /// clear, shell-specific instructions for enabling command completion.
+279 | | ///
+280 | | /// **Validates: Requirements REQ-F6-1-4.3**
+    | |_-------------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\cli_completion_property_tests.rs:330:1
+    |
+330 | /// Test that completion filtering works correctly
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\cli_completion_property_tests.rs:379:1
+    |
+379 | /// Test that completion response is sorted
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\cli_completion_property_tests.rs:411:1
+    |
+411 | /// Test that all shells generate scripts with commands
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:140:22
+    |
+140 |     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+    = note: `#[warn(clippy::manual_contains)]` on by default
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:144:29
+    |
+144 |       let has_architectural = pattern_types
+    |  _____________________________^
+145 | |         .iter()
+146 | |         .any(|t| *t == PatternType::Architectural);
+    | |__________________________________________________^ help: try: `pattern_types.contains(&PatternType::Architectural)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:150:22
+    |
+150 |     let has_domain = pattern_types.iter().any(|t| *t == PatternType::Domain);
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Domain)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:154:21
+    |
+154 |     let has_style = pattern_types.iter().any(|t| *t == PatternType::CodeStyle);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::CodeStyle)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:248:8
+    |
+248 |     if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:251:8
+    |
+251 |       if pattern_types
+    |  ________^
+252 | |         .iter()
+253 | |         .any(|t| *t == PatternType::Architectural)
+    | |__________________________________________________^ help: try: `pattern_types.contains(&PatternType::Architectural)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:257:8
+    |
+257 |     if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Domain)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:260:8
+    |
+260 |     if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::CodeStyle)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:270:22
+    |
+270 |     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:336:8
+    |
+336 |     if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:339:8
+    |
+339 |       if pattern_types
+    |  ________^
+340 | |         .iter()
+341 | |         .any(|t| *t == PatternType::Architectural)
+    | |__________________________________________________^ help: try: `pattern_types.contains(&PatternType::Architectural)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:345:8
+    |
+345 |     if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Domain)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:348:8
+    |
+348 |     if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::CodeStyle)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:358:22
+    |
+358 |     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:456:8
+    |
+456 |     if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:459:8
+    |
+459 |       if pattern_types
+    |  ________^
+460 | |         .iter()
+461 | |         .any(|t| *t == PatternType::Architectural)
+    | |__________________________________________________^ help: try: `pattern_types.contains(&PatternType::Architectural)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:465:8
+    |
+465 |     if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Domain)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:468:8
+    |
+468 |     if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::CodeStyle)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:478:22
+    |
+478 |     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:559:8
+    |
+559 |     if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:562:8
+    |
+562 |       if pattern_types
+    |  ________^
+563 | |         .iter()
+564 | |         .any(|t| *t == PatternType::Architectural)
+    | |__________________________________________________^ help: try: `pattern_types.contains(&PatternType::Architectural)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:568:8
+    |
+568 |     if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Domain)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:571:8
+    |
+571 |     if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::CodeStyle)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> tests\pattern_extraction_completeness_property_tests.rs:581:22
+    |
+581 |     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `pattern_types.contains(&PatternType::Naming)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_contains
+
+warning: empty lines after doc comment
+   --> tests\snapshot_conversion_examples.rs:189:1
+    |
+189 | / /// 10. Commit both test and snapshot files
+...   |
+211 | |
+    | |_^
+...
+228 |   fn test_create_project_with_timestamps() {
+    |   -------------------------------------- the comment documents this function
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#empty_line_after_doc_comments
+    = note: `#[warn(clippy::empty_line_after_doc_comments)]` on by default
+    = help: if the empty lines are unintentional, remove them
+help: if the doc comment should not document function `test_create_project_with_timestamps` then comment it out
+    |
+178 ~ // /// Step-by-step conversion workflow:
+179 ~ // ///
+180 ~ // /// 1. Identify test to convert (e.g., test_version_output_old)
+181 ~ // /// 2. Create new test with snapshot assertion
+182 ~ // /// 3. Run test: `cargo test test_version_output`
+183 ~ // /// 4. Test fails with "No snapshot found" (expected)
+184 ~ // /// 5. Review snapshot: `cargo insta review`
+185 ~ // /// 6. Approve snapshot if correct
+186 ~ // /// 7. Re-run test: `cargo test test_version_output`
+187 ~ // /// 8. Test passes (snapshot matches)
+188 ~ // /// 9. Remove old test
+189 ~ // /// 10. Commit both test and snapshot files
+    |
+
+warning: empty lines after doc comment
+   --> tests\snapshot_conversion_examples.rs:329:1
+    |
+329 | / /// - User-independent (don't fail due to usernames in paths)
+...   |
+354 | |
+    | |_^
+...
+373 |   fn normalization_patterns_documented() {}
+    |   ------------------------------------ the comment documents this function
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#empty_line_after_doc_comments
+    = help: if the empty lines are unintentional, remove them
+help: if the doc comment should not document function `normalization_patterns_documented` then comment it out
+    |
+303 ~ // /// Common normalization patterns:
+304 ~ // ///
+305 ~ // /// 1. ISO 8601 Timestamps:
+306 ~ // ///    - Input: "2024-11-18T10:30:00Z"
+307 ~ // ///    - Output: "[timestamp]"
+308 ~ // ///
+309 ~ // /// 2. UUIDs:
+310 ~ // ///    - Input: "550e8400-e29b-41d4-a716-446655440000"
+311 ~ // ///    - Output: "[uuid]"
+312 ~ // ///
+313 ~ // /// 3. Unix Home Paths:
+314 ~ // ///    - Input: "/home/username/project"
+315 ~ // ///    - Output: "[home]/project"
+316 ~ // ///
+317 ~ // /// 4. Windows Home Paths:
+318 ~ // ///    - Input: "C:\\Users\\username\\project"
+319 ~ // ///    - Output: "[home]\\project"
+320 ~ // ///
+321 ~ // /// 5. Temp Directories:
+322 ~ // ///    - Input: "/tmp/rust_temp_abc123"
+323 ~ // ///    - Output: "[temp]"
+324 ~ // ///
+325 ~ // /// These normalizations ensure tests are:
+326 ~ // /// - Deterministic (same output every run)
+327 ~ // /// - Platform-independent (work on Windows, Linux, macOS)
+328 ~ // /// - Time-independent (don't fail due to timestamps)
+329 ~ // /// - User-independent (don't fail due to usernames in paths)
+330 |
+...
+334 |
+335 ~ // /// Workflow for tests with normalization:
+336 ~ // ///
+337 ~ // /// 1. Write test with assert_command_snapshot
+338 ~ // /// 2. Run test: `cargo test test_name`
+339 ~ // /// 3. Test fails with "No snapshot found"
+340 ~ // /// 4. Review snapshot: `cargo insta review`
+341 ~ // /// 5. Verify normalization was applied correctly:
+342 ~ // ///    - Check that timestamps show as "[timestamp]"
+343 ~ // ///    - Check that UUIDs show as "[uuid]"
+344 ~ // ///    - Check that paths are normalized
+345 ~ // /// 6. Approve snapshot if correct
+346 ~ // /// 7. Re-run test to verify it passes
+347 ~ // /// 8. Make a change to the code
+348 ~ // /// 9. Run test again - it should fail showing the diff
+349 ~ // /// 10. Review and approve if change is intentional
+    |
+
+warning: field `temp_dir` is never read
+  --> tests\common\mod.rs:17:9
+   |
+16 | pub struct E2ETestWorkspace {
+   |            ---------------- field in this struct
+17 |     pub temp_dir: TempDir,
+   |         ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unit tests in doctest are not executed
+  --> tests\snapshot_conversion_examples.rs:19:5
+   |
+19 |   /// #[test]
+   |  _____^
+20 | | /// fn test_version_output_old() {
+   | |______________________________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#test_attr_in_doctest
+   = note: `#[warn(clippy::test_attr_in_doctest)]` on by default
+
+warning: unit tests in doctest are not executed
+  --> tests\snapshot_conversion_examples.rs:49:5
+   |
+49 |   /// #[test]
+   |  _____^
+50 | | /// fn test_help_output_old() {
+   | |___________________________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#test_attr_in_doctest
+
+warning: unit tests in doctest are not executed
+  --> tests\snapshot_conversion_examples.rs:71:5
+   |
+71 |   /// #[test]
+   |  _____^
+72 | | /// fn test_list_command_old() {
+   | |____________________________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#test_attr_in_doctest
+
+warning: unit tests in doctest are not executed
+   --> tests\snapshot_conversion_examples.rs:100:5
+    |
+100 |   /// #[test]
+    |  _____^
+101 | | /// fn test_invalid_command_old() {
+    | |_______________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#test_attr_in_doctest
+
+warning: unit tests in doctest are not executed
+   --> tests\snapshot_conversion_examples.rs:127:5
+    |
+127 |   /// #[test]
+    |  _____^
+128 | | /// fn test_init_command_old() {
+    | |____________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#test_attr_in_doctest
+
+warning: doc list item without indentation
+   --> tests\snapshot_conversion_examples.rs:212:5
+    |
+212 | /// Example of a test that requires normalization for volatile data
+    |     ^
+    |
+    = help: if this is supposed to be its own paragraph, add a blank line
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#doc_lazy_continuation
+    = note: `#[warn(clippy::doc_lazy_continuation)]` on by default
+help: indent this line
+    |
+212 | ///     Example of a test that requires normalization for volatile data
+    |     ++++
+
+warning: unit tests in doctest are not executed
+   --> tests\snapshot_conversion_examples.rs:216:5
+    |
+216 |   /// #[test]
+    |  _____^
+217 | | /// fn test_create_project_old() {
+    | |______________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#test_attr_in_doctest
+
+warning: unit tests in doctest are not executed
+   --> tests\snapshot_conversion_examples.rs:251:5
+    |
+251 |   /// #[test]
+    |  _____^
+252 | | /// fn test_status_report_old() {
+    | |_____________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#test_attr_in_doctest
+
+warning: doc list item without indentation
+   --> tests\snapshot_conversion_examples.rs:335:5
+    |
+335 | /// Workflow for tests with normalization:
+    |     ^
+    |
+    = help: if this is supposed to be its own paragraph, add a blank line
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#doc_lazy_continuation
+help: indent this line
+    |
+335 | ///   Workflow for tests with normalization:
+    |     ++
+
+warning: doc list item without indentation
+   --> tests\snapshot_conversion_examples.rs:355:5
+    |
+355 | /// Common issues and solutions:
+    |     ^
+    |
+    = help: if this is supposed to be its own paragraph, add a blank line
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#doc_lazy_continuation
+help: indent this line
+    |
+355 | ///     Common issues and solutions:
+    |     ++++
+
+warning: function `arb_workspace_id` is never used
+  --> tests\standards_exception_matching_property_tests.rs:20:4
+   |
+20 | fn arb_workspace_id() -> impl Strategy<Value = String> {
+   |    ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `arb_developer_id` is never used
+  --> tests\standards_exception_matching_property_tests.rs:24:4
+   |
+24 | fn arb_developer_id() -> impl Strategy<Value = String> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `arb_exception_scope` is never used
+  --> tests\standards_exception_matching_property_tests.rs:28:4
+   |
+28 | fn arb_exception_scope(file_path: String) -> impl Strategy<Value = ExceptionScope> {
+   |    ^^^^^^^^^^^^^^^^^^^
+
+warning: you should consider adding a `Default` implementation for `TestWorkspace`
+  --> tests\integration_tests.rs:16:5
+   |
+16 | /     pub fn new() -> Self {
+17 | |         let temp_dir = TempDir::new().expect("Failed to create temp directory");
+18 | |         let root = temp_dir.path().to_path_buf();
+...  |
+21 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+   = note: `#[warn(clippy::new_without_default)]` on by default
+help: try adding this
+   |
+14 + impl Default for TestWorkspace {
+15 +     fn default() -> Self {
+16 +         Self::new()
+17 +     }
+18 + }
+   |
+
+warning: length comparison to zero
+   --> tests\integration_tests.rs:294:17
+    |
+294 |         assert!(lines.len() > 0, "Dataset should contain entries");
+    |                 ^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!lines.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+    = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: length comparison to zero
+   --> tests\integration_tests.rs:348:13
+    |
+348 |             unknown_folders.len() > 0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!unknown_folders.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: length comparison to zero
+   --> tests\integration_tests.rs:649:17
+    |
+649 |         assert!(dataset.len() > 0, "Dataset should contain entries");
+    |                 ^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!dataset.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: length comparison to zero
+   --> tests\integration_tests.rs:716:17
+    |
+716 |         assert!(shared_lines.len() > 0, "Shared dataset should have entries");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!shared_lines.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: length comparison to zero
+   --> tests\integration_tests.rs:743:13
+    |
+743 |             planner_lines.len() > 0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!planner_lines.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: length comparison to zero
+   --> tests\integration_tests.rs:764:17
+    |
+764 |         assert!(coder_lines.len() > 0, "Coder dataset should have entries");
+    |                 ^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!coder_lines.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: length comparison to zero
+   --> tests\integration_tests.rs:836:17
+    |
+836 |         assert!(shared.len() > 0, "Shared dataset should have content");
+    |                 ^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!shared.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: length comparison to zero
+   --> tests\integration_tests.rs:885:13
+    |
+885 |             unknown_folders.len() > 0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!unknown_folders.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: `workspace-tools` (test "audit_logging_property_tests") generated 1 warning (run `cargo clippy --fix --test "audit_logging_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "standards_import_export_unit_tests") generated 2 warnings (run `cargo clippy --fix --test "standards_import_export_unit_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "migration_generator_test") generated 1 warning
+warning: `workspace-tools` (test "enterprise_integrated_workflow_e2e_tests") generated 4 warnings (run `cargo clippy --fix --test "enterprise_integrated_workflow_e2e_tests"` to apply 2 suggestions)
+warning: `workspace-tools` (test "dependency_updates_test_executor_unit_tests") generated 2 warnings (run `cargo clippy --fix --test "dependency_updates_test_executor_unit_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "cli_document_boilerplate_integration_tests") generated 16 warnings
+warning: `workspace-tools` (test "cli_completion_property_tests") generated 7 warnings
+warning: `workspace-tools` (test "pattern_extraction_completeness_property_tests") generated 24 warnings (run `cargo clippy --fix --test "pattern_extraction_completeness_property_tests"` to apply 24 suggestions)
+warning: `workspace-tools` (test "snapshot_conversion_examples") generated 13 warnings
+warning: `workspace-tools` (test "standards_exception_matching_property_tests") generated 3 warnings
+warning: `workspace-tools` (test "integration_tests") generated 9 warnings (run `cargo clippy --fix --test "integration_tests"` to apply 9 suggestions)
+warning: function call inside of `expect`
+   --> tests\dependency_updates_version_accuracy_property_tests.rs:270:18
+    |
+270 |                 .expect(&format!("Dependency {} not found", package.name));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|| panic!("Dependency {} not found", package.name))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+    = note: `#[warn(clippy::expect_fun_call)]` on by default
+
+warning: the borrowed expression implements the required traits
+  --> tests\compilation_success_check_property_tests.rs:15:15
+   |
+15 |         .args(&["check", "--all-targets"])
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["check", "--all-targets"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+   = note: `#[warn(clippy::needless_borrows_for_generic_args)]` on by default
+
+warning: the borrowed expression implements the required traits
+  --> tests\compilation_success_check_property_tests.rs:31:15
+   |
+31 |         .args(&["check", "--lib"])
+   |               ^^^^^^^^^^^^^^^^^^^ help: change this to: `["check", "--lib"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+  --> tests\compilation_success_check_property_tests.rs:47:15
+   |
+47 |         .args(&["check", "--bins"])
+   |               ^^^^^^^^^^^^^^^^^^^^ help: change this to: `["check", "--bins"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+  --> tests\compilation_success_check_property_tests.rs:63:15
+   |
+63 |         .args(&["check", "--all-targets"])
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["check", "--all-targets"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+  --> tests\compilation_success_check_property_tests.rs:88:15
+   |
+88 |         .args(&["check", "--all-targets", "--all-features"])
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["check", "--all-targets", "--all-features"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: length comparison to zero
+   --> tests\workspace_extension_test.rs:105:41
+    |
+105 |     assert!(output.stdout.is_empty() || output.stdout.len() > 0);
+    |                                         ^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!output.stdout.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+    = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: length comparison to zero
+   --> tests\workspace_extension_test.rs:106:41
+    |
+106 |     assert!(output.stderr.is_empty() || output.stderr.len() > 0);
+    |                                         ^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!output.stderr.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\workspace_extension_test.rs:151:5
+    |
+151 |     assert!(true);
+    |     ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+    = note: `#[warn(clippy::assertions_on_constants)]` on by default
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\workspace_extension_test.rs:162:5
+    |
+162 |     assert!(true);
+    |     ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\workspace_extension_test.rs:269:5
+    |
+269 |     assert!(true);
+    |     ^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+
+warning: `assert!(true)` will be optimized out by the compiler
+ --> tests\m3_learning_system_module_structure_tests.rs:8:5
+  |
+8 |     assert!(true);
+  |     ^^^^^^^^^^^^^
+  |
+  = help: remove it
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+  = note: `#[warn(clippy::assertions_on_constants)]` on by default
+
+warning: this expression always evaluates to false
+   --> tests\dependency_updates_build_validator_unit_tests.rs:230:14
+    |
+230 |     assert!(!output.is_empty());
+    |              ^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#const_is_empty
+    = note: `#[warn(clippy::const_is_empty)]` on by default
+
+warning: useless use of `vec!`
+   --> tests\compliance_reporting_models_test.rs:324:20
+    |
+324 |       let criteria = vec![
+    |  ____________________^
+325 | |         RankingCriteria::ViolationCount,
+326 | |         RankingCriteria::Severity,
+327 | |         RankingCriteria::CompliancePercentage,
+328 | |         RankingCriteria::LastUpdated,
+329 | |     ];
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+    = note: `#[warn(clippy::useless_vec)]` on by default
+help: you can use an array directly
+    |
+324 ~     let criteria = [RankingCriteria::ViolationCount,
+325 +         RankingCriteria::Severity,
+326 +         RankingCriteria::CompliancePercentage,
+327 ~         RankingCriteria::LastUpdated];
+    |
+
+warning: useless use of `vec!`
+   --> tests\compliance_reporting_models_test.rs:412:19
+    |
+412 |     let formats = vec![ExportFormat::Csv, ExportFormat::Json, ExportFormat::Pdf];
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: you can use an array directly: `[ExportFormat::Csv, ExportFormat::Json, ExportFormat::Pdf]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+
+warning: useless use of `vec!`
+   --> tests\compliance_reporting_models_test.rs:432:19
+    |
+432 |       let actions = vec![
+    |  ___________________^
+433 | |         EnforcementAction::Blocked,
+434 | |         EnforcementAction::Allowed,
+435 | |         EnforcementAction::AllowedWithWarning,
+436 | |     ];
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use an array directly
+    |
+432 ~     let actions = [EnforcementAction::Blocked,
+433 +         EnforcementAction::Allowed,
+434 ~         EnforcementAction::AllowedWithWarning];
+    |
+
+warning: function `get_workspace_root` is never used
+  --> tests\enterprise_document_collection_e2e_tests.rs:19:8
+   |
+19 |     fn get_workspace_root() -> PathBuf {
+   |        ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `name` is never read
+  --> tests\enterprise_document_collection_e2e_tests.rs:44:9
+   |
+42 |     struct ProjectMetadata {
+   |            --------------- field in this struct
+43 |         id: String,
+44 |         name: String,
+   |         ^^^^
+   |
+   = note: `ProjectMetadata` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: useless use of `vec!`
+  --> tests\binary_file_relocation_property_tests.rs:98:31
+   |
+98 |     let disallowed_binaries = vec!["cli.rs", "main_cli.rs", "automation.rs", "tool.rs"];
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: you can use an array directly: `["cli.rs", "main_cli.rs", "automation.rs", "tool.rs"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+   = note: `#[warn(clippy::useless_vec)]` on by default
+
+warning: calls to `push` immediately after creation
+   --> tests\standards_configuration_application_consistency_property_tests.rs:349:5
+    |
+349 | /     let mut rules = vec![];
+350 | |
+351 | |     rules.push(StandardRule {
+352 | |         id: "rule-1".to_string(),
+...   |
+358 | |         parameters: HashMap::new(),
+359 | |     });
+    | |_______^ help: consider using the `vec![]` macro: `let rules = vec![..];`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#vec_init_then_push
+    = note: `#[warn(clippy::vec_init_then_push)]` on by default
+
+warning: calls to `push` immediately after creation
+   --> tests\standards_configuration_application_consistency_property_tests.rs:387:5
+    |
+387 | /     let mut rules2 = vec![];
+388 | |
+389 | |     rules2.push(StandardRule {
+390 | |         id: "rule-2".to_string(),
+...   |
+396 | |         parameters: HashMap::new(),
+397 | |     });
+    | |_______^ help: consider using the `vec![]` macro: `let rules2 = vec![..];`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#vec_init_then_push
+
+warning: `workspace-tools` (test "dependency_updates_version_accuracy_property_tests") generated 1 warning (run `cargo clippy --fix --test "dependency_updates_version_accuracy_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "compilation_success_check_property_tests") generated 5 warnings (run `cargo clippy --fix --test "compilation_success_check_property_tests"` to apply 5 suggestions)
+warning: `workspace-tools` (test "workspace_extension_test") generated 6 warnings (1 duplicate) (run `cargo clippy --fix --test "workspace_extension_test"` to apply 2 suggestions)
+warning: `workspace-tools` (test "m3_learning_system_module_structure_tests") generated 1 warning
+warning: `workspace-tools` (test "dependency_updates_build_validator_unit_tests") generated 1 warning
+warning: `workspace-tools` (test "compliance_reporting_models_test") generated 3 warnings (run `cargo clippy --fix --test "compliance_reporting_models_test"` to apply 3 suggestions)
+warning: `workspace-tools` (test "enterprise_document_collection_e2e_tests") generated 2 warnings
+warning: `workspace-tools` (test "binary_file_relocation_property_tests") generated 1 warning (run `cargo clippy --fix --test "binary_file_relocation_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "standards_configuration_application_consistency_property_tests") generated 2 warnings
+warning: length comparison to zero
+   --> tests\trend_analysis_property_tests.rs:346:9
+    |
+346 |         trends.data_points.len() > 0,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!trends.data_points.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+    = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: length comparison to zero
+   --> tests\trend_analysis_property_tests.rs:433:9
+    |
+433 |         compliance_values.len() > 0,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!compliance_values.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+
+warning: unused variable: `approval_record`
+   --> tests\improvement_proposals_integration_tests.rs:427:9
+    |
+427 |     let approval_record = workflow.approve_proposal(&proposal_id, "admin-1").unwrap();
+    |         ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_approval_record`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: length comparison to one
+   --> tests\improvement_proposals_integration_tests.rs:749:9
+    |
+749 |         trail3.len() >= 1,
+    |         ^^^^^^^^^^^^^^^^^ help: using `!is_empty` is clearer and more explicit: `!trail3.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#len_zero
+    = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: unused variable: `original_updated_at`
+   --> tests\standards_exception_registry_expiration_property_tests.rs:194:9
+    |
+194 |     let original_updated_at = exception.updated_at;
+    |         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_original_updated_at`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: the borrowed expression implements the required traits
+   --> tests\enterprise_boilerplate_feature_integration_tests.rs:271:17
+    |
+271 |                 &format!("// {} module", feature),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `format!("// {} module", feature)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+    = note: `#[warn(clippy::needless_borrows_for_generic_args)]` on by default
+
+warning: the borrowed expression implements the required traits
+   --> tests\enterprise_boilerplate_feature_integration_tests.rs:278:17
+    |
+278 |                 &format!("# {} configuration", feature),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `format!("# {} configuration", feature)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: unnecessary use of `to_string`
+   --> tests\domain_pattern_extraction_property_tests.rs:378:31
+    |
+378 |         all_entities.contains(&"User".to_string()),
+    |                               ^^^^^^^^^^^^^^^^^^^ help: replace it with: `"User"`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_to_owned
+    = note: `#[warn(clippy::unnecessary_to_owned)]` on by default
+
+warning: unnecessary use of `to_string`
+   --> tests\domain_pattern_extraction_property_tests.rs:382:31
+    |
+382 |         all_entities.contains(&"Order".to_string()),
+    |                               ^^^^^^^^^^^^^^^^^^^^ help: replace it with: `"Order"`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_to_owned
+
+warning: unnecessary use of `to_string`
+   --> tests\domain_pattern_extraction_property_tests.rs:386:31
+    |
+386 |         all_entities.contains(&"Product".to_string()),
+    |                               ^^^^^^^^^^^^^^^^^^^^^^ help: replace it with: `"Product"`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_to_owned
+
+warning: unnecessary use of `to_string`
+   --> tests\domain_pattern_extraction_property_tests.rs:390:31
+    |
+390 |         all_entities.contains(&"OrderItem".to_string()),
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^ help: replace it with: `"OrderItem"`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_to_owned
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:347:5
+    |
+347 | /     /// Property 3: Standards Compliance
+348 | |     ///
+349 | |     /// For any generated enterprise project, all generated code SHALL comply with
+350 | |     /// the governance rules and standards defined in workspace configuration.
+...   |
+355 | |     /// 3. All violations have valid severity levels
+356 | |     /// 4. Compliance reports are properly structured
+    | |_____------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:411:5
+    |
+411 | /     /// Property: Governance Rule Consistency
+412 | |     ///
+413 | |     /// For any set of governance rules, applying them to the same project multiple
+414 | |     /// times should produce identical compliance reports.
+415 | |     ///
+416 | |     /// This ensures that standards application is deterministic and reproducible.
+    | |_____-----------------------------------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:465:5
+    |
+465 | /     /// Property: Violation Reporting Consistency
+466 | |     ///
+467 | |     /// For any set of violations, the violation report should consistently categorize
+468 | |     /// them by severity level.
+469 | |     ///
+470 | |     /// This ensures that violation reporting is consistent and predictable.
+    | |_____-----------------------------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:515:5
+    |
+515 | /     /// Property: Standards Application Idempotence
+516 | |     ///
+517 | |     /// For any project and governance rules, applying standards multiple times
+518 | |     /// should produce the same result.
+519 | |     ///
+520 | |     /// This ensures that standards application is idempotent and safe to repeat.
+    | |_____----------------------------------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:569:5
+    |
+569 | /     /// Property: Required Configuration Enforcement
+570 | |     ///
+571 | |     /// For any generated project, if required configuration files are missing,
+572 | |     /// the compliance status should be non-compliant.
+573 | |     ///
+574 | |     /// This ensures that required standards are enforced.
+    | |_____-----------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: fields `description` and `category` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:19:9
+   |
+16 |     struct GovernanceRule {
+   |            -------------- fields in this struct
+...
+19 |         description: String,
+   |         ^^^^^^^^^^^
+20 |         category: String,
+   |         ^^^^^^^^
+   |
+   = note: `GovernanceRule` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `root_path`, `structure`, `source_files`, `documentation_files`, `cicd_files`, and `compliance_status` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:36:9
+   |
+35 |     struct GeneratedProject {
+   |            ---------------- fields in this struct
+36 |         root_path: String,
+   |         ^^^^^^^^^
+37 |         structure: ProjectStructure,
+   |         ^^^^^^^^^
+38 |         configuration_files: Vec<ConfigurationFile>,
+39 |         source_files: Vec<SourceFile>,
+   |         ^^^^^^^^^^^^
+40 |         documentation_files: Vec<DocumentationFile>,
+   |         ^^^^^^^^^^^^^^^^^^^
+41 |         cicd_files: Vec<CICDFile>,
+   |         ^^^^^^^^^^
+42 |         applied_standards: Vec<String>,
+43 |         compliance_status: ComplianceStatus,
+   |         ^^^^^^^^^^^^^^^^^
+   |
+   = note: `GeneratedProject` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `root` and `directories` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:48:9
+   |
+47 |     struct ProjectStructure {
+   |            ---------------- fields in this struct
+48 |         root: String,
+   |         ^^^^
+49 |         directories: Vec<String>,
+   |         ^^^^^^^^^^^
+   |
+   = note: `ProjectStructure` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `content` is never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:55:9
+   |
+53 |     struct ConfigurationFile {
+   |            ----------------- field in this struct
+54 |         path: String,
+55 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `ConfigurationFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:60:9
+   |
+59 |     struct SourceFile {
+   |            ---------- fields in this struct
+60 |         path: String,
+   |         ^^^^
+61 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `SourceFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:66:9
+   |
+65 |     struct DocumentationFile {
+   |            ----------------- fields in this struct
+66 |         path: String,
+   |         ^^^^
+67 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `DocumentationFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:72:9
+   |
+71 |     struct CICDFile {
+   |            -------- fields in this struct
+72 |         path: String,
+   |         ^^^^
+73 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `CICDFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `id`, `warnings`, and `recommendations` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:85:9
+   |
+84 |     struct ComplianceReport {
+   |            ---------------- fields in this struct
+85 |         id: String,
+   |         ^^
+...
+90 |         warnings: Vec<String>,
+   |         ^^^^^^^^
+91 |         recommendations: Vec<String>,
+   |         ^^^^^^^^^^^^^^^
+   |
+   = note: `ComplianceReport` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `id` and `location` are never read
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:96:9
+    |
+ 95 |     struct Violation {
+    |            --------- fields in this struct
+ 96 |         id: String,
+    |         ^^
+...
+100 |         location: String,
+    |         ^^^^^^^^
+    |
+    = note: `Violation` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: `workspace-tools` (test "trend_analysis_property_tests") generated 2 warnings (run `cargo clippy --fix --test "trend_analysis_property_tests"` to apply 2 suggestions)
+warning: `workspace-tools` (test "improvement_proposals_integration_tests") generated 2 warnings (run `cargo clippy --fix --test "improvement_proposals_integration_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "standards_exception_registry_expiration_property_tests") generated 1 warning
+warning: `workspace-tools` (test "enterprise_boilerplate_feature_integration_tests") generated 2 warnings (run `cargo clippy --fix --test "enterprise_boilerplate_feature_integration_tests"` to apply 2 suggestions)
+warning: `workspace-tools` (lib test) generated 2 warnings (2 duplicates)
+warning: `workspace-tools` (test "domain_pattern_extraction_property_tests") generated 4 warnings
+warning: `workspace-tools` (test "enterprise_boilerplate_standards_compliance_property_tests") generated 14 warnings
+warning: the borrowed expression implements the required traits
+  --> tests\dependency_updates_cli_integration_tests.rs:11:15
+   |
+11 |         .args(&["run", "--"])
+   |               ^^^^^^^^^^^^^^ help: change this to: `["run", "--"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+   = note: `#[warn(clippy::needless_borrows_for_generic_args)]` on by default
+
+warning: function call inside of `expect`
+   --> tests\cli_e2e_command_discovery_tests.rs:365:18
+    |
+365 |                 .expect(&format!("Should generate help for {}", cmd_name));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Should generate help for {}", cmd_name))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+    = note: `#[warn(clippy::expect_fun_call)]` on by default
+
+warning: function call inside of `expect`
+   --> tests\cli_e2e_command_discovery_tests.rs:458:18
+    |
+458 |                 .expect(&format!("Should generate help for {}", cmd.name));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|_| panic!("Should generate help for {}", cmd.name))`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#expect_fun_call
+
+warning: unused import: `workspace_tools::standards::ComplianceReport`
+ --> tests\standards_compliance_reporter_property_tests.rs:7:5
+  |
+7 | use workspace_tools::standards::ComplianceReport;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `assert!(true)` will be optimized out by the compiler
+ --> tests\standards_workflow_integration_tests.rs:8:5
+  |
+8 |     assert!(true);
+  |     ^^^^^^^^^^^^^
+  |
+  = help: remove it
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+  = note: `#[warn(clippy::assertions_on_constants)]` on by default
+
+warning: value assigned to `workflow_state` is never read
+   --> tests\cli_e2e_error_handling_tests.rs:517:17
+    |
+517 |         let mut workflow_state = "initial";
+    |                 ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: used `assert_eq!` with a literal bool
+   --> tests\cli_e2e_error_handling_tests.rs:380:9
+    |
+380 |         assert_eq!(attempts[0].2, false); // First attempt invalid
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#bool_assert_comparison
+    = note: `#[warn(clippy::bool_assert_comparison)]` on by default
+help: replace it with `assert!(..)`
+    |
+380 -         assert_eq!(attempts[0].2, false); // First attempt invalid
+380 +         assert!(!attempts[0].2); // First attempt invalid
+    |
+
+warning: used `assert_eq!` with a literal bool
+   --> tests\cli_e2e_error_handling_tests.rs:381:9
+    |
+381 |         assert_eq!(attempts[1].2, false); // Second attempt invalid
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#bool_assert_comparison
+help: replace it with `assert!(..)`
+    |
+381 -         assert_eq!(attempts[1].2, false); // Second attempt invalid
+381 +         assert!(!attempts[1].2); // Second attempt invalid
+    |
+
+warning: used `assert_eq!` with a literal bool
+   --> tests\cli_e2e_error_handling_tests.rs:382:9
+    |
+382 |         assert_eq!(attempts[2].2, true); // Third attempt valid
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#bool_assert_comparison
+help: replace it with `assert!(..)`
+    |
+382 -         assert_eq!(attempts[2].2, true); // Third attempt valid
+382 +         assert!(attempts[2].2); // Third attempt valid
+    |
+
+warning: `assert!(true)` will be optimized out by the compiler
+ --> tests\rule_learner_tests.rs:8:5
+  |
+8 |     assert!(true);
+  |     ^^^^^^^^^^^^^
+  |
+  = help: remove it
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+  = note: `#[warn(clippy::assertions_on_constants)]` on by default
+
+warning: unused variable: `stderr`
+   --> tests\rust_edition_update_property_tests.rs:469:9
+    |
+469 |     let stderr = String::from_utf8_lossy(&output.stderr);
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_stderr`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:156:15
+    |
+156 |         .args(&["build", "--all"])
+    |               ^^^^^^^^^^^^^^^^^^^ help: change this to: `["build", "--all"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+    = note: `#[warn(clippy::needless_borrows_for_generic_args)]` on by default
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:178:15
+    |
+178 |         .args(&["build", "--all"])
+    |               ^^^^^^^^^^^^^^^^^^^ help: change this to: `["build", "--all"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:209:15
+    |
+209 |         .args(&["build", "--all", "--all-features"])
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["build", "--all", "--all-features"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:308:15
+    |
+308 |         .args(&["check", "--all"])
+    |               ^^^^^^^^^^^^^^^^^^^ help: change this to: `["check", "--all"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:331:15
+    |
+331 |         .args(&["metadata", "--format-version", "1"])
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["metadata", "--format-version", "1"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:360:15
+    |
+360 |         .args(&["tree", "--depth", "1"])
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["tree", "--depth", "1"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:387:15
+    |
+387 |         .args(&["test", "--all", "--", "--test-threads=1"])
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["test", "--all", "--", "--test-threads=1"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:465:15
+    |
+465 |         .args(&["build", "--all"])
+    |               ^^^^^^^^^^^^^^^^^^^ help: change this to: `["build", "--all"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> tests\rust_edition_update_property_tests.rs:501:45
+    |
+501 |     let design_content = fs::read_to_string(&design_path).expect("Failed to read design document");
+    |                                             ^^^^^^^^^^^^ help: change this to: `design_path`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: useless use of `vec!`
+   --> tests\rust_edition_update_property_tests.rs:490:26
+    |
+490 |       let possible_paths = vec![
+    |  __________________________^
+491 | |         PathBuf::from(".kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+492 | |         PathBuf::from("../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+493 | |         PathBuf::from("../../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+494 | |     ];
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+    = note: `#[warn(clippy::useless_vec)]` on by default
+help: you can use an array directly
+    |
+490 ~     let possible_paths = [PathBuf::from(".kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+491 +         PathBuf::from("../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+492 ~         PathBuf::from("../../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md")];
+    |
+
+warning: unnecessary `if let` since only the `Ok` variant of the iterator element is used
+  --> tests\boilerplate_cli_integration_tests.rs:66:9
+   |
+66 | /         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+67 | |         {
+68 | |             if let Ok(entry) = entry {
+69 | |                 let path = entry.path();
+...  |
+81 | |         }
+   | |_________^
+   |
+help: try `.flatten()` and remove the `if let` statement in the for loop
+  --> tests\boilerplate_cli_integration_tests.rs:68:13
+   |
+68 | /             if let Ok(entry) = entry {
+69 | |                 let path = entry.path();
+70 | |                 if path.is_dir() {
+71 | |                     boilerplate_count += 1;
+...  |
+80 | |             }
+   | |_____________^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_flatten
+   = note: `#[warn(clippy::manual_flatten)]` on by default
+help: try
+   |
+66 ~         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory").flatten()
+67 ~         {
+68 +             let path = entry.path();
+69 +             if path.is_dir() {
+70 +                 boilerplate_count += 1;
+71 +                 let yaml_path = path.join("metadata.yaml");
+72 +                 let json_path = path.join("metadata.json");
+73 + 
+74 +                 if yaml_path.exists() || json_path.exists() {
+75 +                     metadata_found = true;
+76 +                     break;
+77 +                 }
+78 +             }
+79 +         }
+   |
+
+warning: unnecessary `if let` since only the `Ok` variant of the iterator element is used
+   --> tests\boilerplate_cli_integration_tests.rs:163:9
+    |
+163 | /         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+164 | |         {
+165 | |             if let Ok(entry) = entry {
+166 | |                 let path = entry.path();
+...   |
+186 | |         }
+    | |_________^
+    |
+help: try `.flatten()` and remove the `if let` statement in the for loop
+   --> tests\boilerplate_cli_integration_tests.rs:165:13
+    |
+165 | /             if let Ok(entry) = entry {
+166 | |                 let path = entry.path();
+167 | |                 if path.is_dir() {
+...   |
+185 | |             }
+    | |_____________^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_flatten
+help: try
+    |
+163 ~         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory").flatten()
+164 ~         {
+165 +             let path = entry.path();
+166 +             if path.is_dir() {
+167 +                 // Check for config directory
+168 +                 let config_dir = path.join("config");
+169 +                 if config_dir.exists() {
+170 +                     // Verify that config files exist
+171 +                     let config_files: Vec<_> = fs::read_dir(&config_dir)
+172 +                         .expect("Failed to read config directory")
+173 +                         .filter_map(|e| e.ok())
+174 +                         .filter(|e| e.path().is_file())
+175 +                         .collect();
+176 + 
+177 +                     // Should have at least one config file
+178 +                     assert!(
+179 +                         !config_files.is_empty(),
+180 +                         "Expected to find config files in boilerplate"
+181 +                     );
+182 +                 }
+183 +             }
+184 +         }
+    |
+
+warning: unnecessary `if let` since only the `Ok` variant of the iterator element is used
+   --> tests\boilerplate_cli_integration_tests.rs:200:9
+    |
+200 | /         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+201 | |         {
+202 | |             if let Ok(entry) = entry {
+203 | |                 let path = entry.path();
+...   |
+220 | |         }
+    | |_________^
+    |
+help: try `.flatten()` and remove the `if let` statement in the for loop
+   --> tests\boilerplate_cli_integration_tests.rs:202:13
+    |
+202 | /             if let Ok(entry) = entry {
+203 | |                 let path = entry.path();
+204 | |                 if path.is_dir() {
+...   |
+219 | |             }
+    | |_____________^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_flatten
+help: try
+    |
+200 ~         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory").flatten()
+201 ~         {
+202 +             let path = entry.path();
+203 +             if path.is_dir() {
+204 +                 // Check for metadata
+205 +                 let yaml_path = path.join("metadata.yaml");
+206 +                 let json_path = path.join("metadata.json");
+207 + 
+208 +                 if yaml_path.exists() {
+209 +                     let content =
+210 +                         fs::read_to_string(&yaml_path).expect("Failed to read metadata.yaml");
+211 +                     assert!(!content.is_empty(), "Metadata file should not be empty");
+212 +                 } else if json_path.exists() {
+213 +                     let content =
+214 +                         fs::read_to_string(&json_path).expect("Failed to read metadata.json");
+215 +                     assert!(!content.is_empty(), "Metadata file should not be empty");
+216 +                 }
+217 +             }
+218 +         }
+    |
+
+warning: unnecessary `if let` since only the `Ok` variant of the iterator element is used
+   --> tests\boilerplate_cli_integration_tests.rs:236:9
+    |
+236 | /         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+237 | |         {
+238 | |             if let Ok(entry) = entry {
+239 | |                 let path = entry.path();
+...   |
+257 | |         }
+    | |_________^
+    |
+help: try `.flatten()` and remove the `if let` statement in the for loop
+   --> tests\boilerplate_cli_integration_tests.rs:238:13
+    |
+238 | /             if let Ok(entry) = entry {
+239 | |                 let path = entry.path();
+240 | |                 if path.is_dir() {
+...   |
+256 | |             }
+    | |_____________^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_flatten
+help: try
+    |
+236 ~         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory").flatten()
+237 ~         {
+238 +             let path = entry.path();
+239 +             if path.is_dir() {
+240 +                 // Extract technology from directory name
+241 +                 if let Some(dir_name) = path.file_name() {
+242 +                     if let Some(name_str) = dir_name.to_str() {
+243 +                         // Boilerplate names typically contain technology info
+244 +                         // e.g., "enterprise-spring-boot", "enterprise-nestjs"
+245 +                         if name_str.contains("spring") {
+246 +                             tech_stacks.insert("spring-boot");
+247 +                         } else if name_str.contains("nestjs") {
+248 +                             tech_stacks.insert("nestjs");
+249 +                         } else if name_str.contains("fastapi") {
+250 +                             tech_stacks.insert("fastapi");
+251 +                         }
+252 +                     }
+253 +                 }
+254 +             }
+255 +         }
+    |
+
+warning: unnecessary `if let` since only the `Ok` variant of the iterator element is used
+   --> tests\boilerplate_cli_integration_tests.rs:276:9
+    |
+276 | /         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+277 | |         {
+278 | |             if let Ok(entry) = entry {
+279 | |                 let path = entry.path();
+...   |
+309 | |         }
+    | |_________^
+    |
+help: try `.flatten()` and remove the `if let` statement in the for loop
+   --> tests\boilerplate_cli_integration_tests.rs:278:13
+    |
+278 | /             if let Ok(entry) = entry {
+279 | |                 let path = entry.path();
+280 | |                 if path.is_dir() {
+281 | |                     boilerplate_count += 1;
+...   |
+308 | |             }
+    | |_____________^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_flatten
+help: try
+    |
+276 ~         for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory").flatten()
+277 ~         {
+278 +             let path = entry.path();
+279 +             if path.is_dir() {
+280 +                 boilerplate_count += 1;
+281 +                 // Check for expected directories or files
+282 +                 let has_src = path.join("src").exists();
+283 +                 let has_template = path.join("template").exists();
+284 +                 let has_config = path.join("config").exists();
+285 +                 let has_docs = path.join("docs").exists();
+286 +                 let has_readme = path.join("README.md").exists();
+287 +                 let has_package_json = path.join("package.json").exists();
+288 +                 let has_pom_xml = path.join("pom.xml").exists();
+289 +                 let has_cargo_toml = path.join("Cargo.toml").exists();
+290 + 
+291 +                 // At least one of these should exist
+292 +                 let has_content = has_src
+293 +                     || has_template
+294 +                     || has_config
+295 +                     || has_docs
+296 +                     || has_readme
+297 +                     || has_package_json
+298 +                     || has_pom_xml
+299 +                     || has_cargo_toml;
+300 + 
+301 +                 assert!(
+302 +                     has_content,
+303 +                     "Boilerplate {} should have some content structure",
+304 +                     path.display()
+305 +                 );
+306 +             }
+307 +         }
+    |
+
+warning: `assert!(true)` will be optimized out by the compiler
+   --> tests\boilerplate_cli_integration_tests.rs:346:9
+    |
+346 |         assert!(true, "Boilerplate CLI commands should be registered");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: remove it
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#assertions_on_constants
+    = note: `#[warn(clippy::assertions_on_constants)]` on by default
+
+warning: unused variable: `src_core`
+  --> tests\test_directory_structure_mirroring_property_tests.rs:68:9
+   |
+68 |     let src_core = Path::new("src/core");
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_src_core`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `tests_infra`
+   --> tests\test_directory_structure_mirroring_property_tests.rs:113:9
+    |
+113 |     let tests_infra = Path::new("tests/infrastructure");
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tests_infra`
+
+warning: unused variable: `root_test_files`
+   --> tests\test_directory_structure_mirroring_property_tests.rs:199:9
+    |
+199 |     let root_test_files: Vec<_> = WalkDir::new(tests_path)
+    |         ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_root_test_files`
+
+warning: manually reimplementing `div_ceil`
+   --> tests\dependency_updates_breaking_change_detection_property_tests.rs:212:32
+    |
+212 |         let expected_changes = (count + 1) / 2; // Count of even indices
+    |                                ^^^^^^^^^^^^^^^ help: consider using `.div_ceil()`: `count.div_ceil(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_div_ceil
+    = note: `#[warn(clippy::manual_div_ceil)]` on by default
+
+warning: the borrowed expression implements the required traits
+   --> tests\standards_exception_api_integration_tests.rs:167:14
+    |
+167 |         .uri(&format!("/{}", request_id))
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `format!("/{}", request_id)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+    = note: `#[warn(clippy::needless_borrows_for_generic_args)]` on by default
+
+warning: the borrowed expression implements the required traits
+   --> tests\standards_exception_api_integration_tests.rs:252:14
+    |
+252 |         .uri(&format!("/approve/{}", request_id))
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `format!("/approve/{}", request_id)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> tests\standards_exception_api_integration_tests.rs:322:14
+    |
+322 |         .uri(&format!("/reject/{}", request_id))
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `format!("/reject/{}", request_id)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: unused variable: `coordinator`
+    --> tests\protocol_coordinator_integration_tests.rs:1412:9
+     |
+1412 |     let coordinator = ProtocolCoordinator::new()
+     |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_coordinator`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: non-binding `let` on a future
+    --> tests\protocol_coordinator_integration_tests.rs:1426:5
+     |
+1426 |     let _ = integration.handle_llm_unavailability("req-2");
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: consider awaiting the future or dropping explicitly with `std::mem::drop`
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#let_underscore_future
+     = note: `#[warn(clippy::let_underscore_future)]` on by default
+
+warning: useless use of `vec!`
+    --> tests\protocol_coordinator_integration_tests.rs:1103:18
+     |
+1103 |       let phases = vec![
+     |  __________________^
+1104 | |         (
+1105 | |             "AnalysisRequest",
+1106 | |             "analysis",
+...    |
+1143 | |         ),
+1144 | |     ];
+     | |_____^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+     = note: `#[warn(clippy::useless_vec)]` on by default
+help: you can use an array directly
+     |
+1103 ~     let phases = [(
+1104 +             "AnalysisRequest",
+1105 +             "analysis",
+1106 +             serde_json::json!({
+1107 +                 "requirements": {
+1108 +                     "description": "Test",
+1109 +                     "context": "Testing",
+1110 +                     "constraints": []
+1111 +                 }
+1112 +             }),
+1113 +         ),
+1114 +         (
+1115 +             "RefinementRequest",
+1116 +             "refinement",
+1117 +             serde_json::json!({
+1118 +                 "artifact": {
+1119 +                     "artifact_type": "code",
+1120 +                     "content": "test",
+1121 +                     "language": "rust",
+1122 +                     "context": "test"
+1123 +                 },
+1124 +                 "refinement_goals": ["Test"]
+1125 +             }),
+1126 +         ),
+1127 +         (
+1128 +             "ValidationRequest",
+1129 +             "validation",
+1130 +             serde_json::json!({
+1131 +                 "artifact": {
+1132 +                     "artifact_type": "code",
+1133 +                     "content": "test",
+1134 +                     "language": "rust",
+1135 +                     "context": "test"
+1136 +                 },
+1137 +                 "requirements": {
+1138 +                     "description": "Test",
+1139 +                     "acceptance_criteria": ["Test"]
+1140 +                 }
+1141 +             }),
+1142 ~         )];
+     |
+
+warning: `workspace-tools` (test "dependency_updates_cli_integration_tests") generated 1 warning (run `cargo clippy --fix --test "dependency_updates_cli_integration_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "cli_e2e_command_discovery_tests") generated 2 warnings (run `cargo clippy --fix --test "cli_e2e_command_discovery_tests"` to apply 2 suggestions)
+warning: `workspace-tools` (test "standards_compliance_reporter_property_tests") generated 1 warning (run `cargo clippy --fix --test "standards_compliance_reporter_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "standards_workflow_integration_tests") generated 1 warning
+warning: `workspace-tools` (test "cli_e2e_error_handling_tests") generated 4 warnings (run `cargo clippy --fix --test "cli_e2e_error_handling_tests"` to apply 3 suggestions)
+warning: `workspace-tools` (test "rule_learner_tests") generated 1 warning
+warning: `workspace-tools` (test "rust_edition_update_property_tests") generated 11 warnings (run `cargo clippy --fix --test "rust_edition_update_property_tests"` to apply 10 suggestions)
+warning: `workspace-tools` (test "boilerplate_cli_integration_tests") generated 6 warnings (run `cargo clippy --fix --test "boilerplate_cli_integration_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "test_directory_structure_mirroring_property_tests") generated 3 warnings
+warning: `workspace-tools` (test "dependency_updates_breaking_change_detection_property_tests") generated 1 warning (run `cargo clippy --fix --test "dependency_updates_breaking_change_detection_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "standards_exception_api_integration_tests") generated 3 warnings (run `cargo clippy --fix --test "standards_exception_api_integration_tests"` to apply 3 suggestions)
+warning: `workspace-tools` (test "protocol_coordinator_integration_tests") generated 3 warnings (run `cargo clippy --fix --test "protocol_coordinator_integration_tests"` to apply 1 suggestion)
+warning: unused variable: `resolver`
+   --> tests\dependency_updates_version_resolver_unit_tests.rs:486:9
+    |
+486 |     let resolver = DefaultVersionResolver::new();
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_resolver`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `id`
+  --> tests\standards_exception_approval_workflow_property_tests.rs:10:5
+   |
+10 |     id: &str,
+   |     ^^ help: if this is intentional, prefix it with an underscore: `_id`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `workspace-tools` (test "dependency_updates_version_resolver_unit_tests") generated 1 warning
+error[E0432]: unresolved imports `workspace_tools::standards::ComplianceDataPoint`, `workspace_tools::standards::ComplianceTrends`
+   --> tests\standards_compliance_reporter_unit_tests.rs:287:38
+    |
+287 |     use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
+    |                                      ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^ no `ComplianceTrends` in `infrastructure::standards`
+    |                                      |
+    |                                      no `ComplianceDataPoint` in `infrastructure::standards`
+    |
+    = help: consider importing one of these structs instead:
+            workspace_tools::governance::compliance_reporting::ComplianceDataPoint
+            workspace_tools::standards::compliance::ComplianceDataPoint
+    = help: consider importing one of these structs instead:
+            workspace_tools::governance::compliance_reporting::ComplianceTrends
+            workspace_tools::standards::compliance::ComplianceTrends
+
+warning: this binary expression can be simplified
+   --> tests\standards_validation_integration_tests.rs:376:17
+    |
+376 |         assert!(*count > 0 || *count == 0);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `*count >= 0`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#double_comparisons
+    = note: `#[warn(clippy::double_comparisons)]` on by default
+
+error: this boolean expression contains a logic bug
+   --> tests\standards_validation_integration_tests.rs:418:13
+    |
+418 |     assert!(report.has_critical_violations || !report.has_critical_violations);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: it would look like the following: `true`
+    |
+help: this expression can be optimized out by applying boolean operations to the outer expression
+   --> tests\standards_validation_integration_tests.rs:418:13
+    |
+418 |     assert!(report.has_critical_violations || !report.has_critical_violations);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#overly_complex_bool_expr
+    = note: `#[deny(clippy::overly_complex_bool_expr)]` on by default
+
+error[E0432]: unresolved imports `workspace_tools::standards::ComplianceDataPoint`, `workspace_tools::standards::ComplianceTrends`
+   --> tests\standards_compliance_reporter_unit_tests.rs:308:38
+    |
+308 |     use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
+    |                                      ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^ no `ComplianceTrends` in `infrastructure::standards`
+    |                                      |
+    |                                      no `ComplianceDataPoint` in `infrastructure::standards`
+    |
+    = help: consider importing one of these structs instead:
+            workspace_tools::governance::compliance_reporting::ComplianceDataPoint
+            workspace_tools::standards::compliance::ComplianceDataPoint
+    = help: consider importing one of these structs instead:
+            workspace_tools::governance::compliance_reporting::ComplianceTrends
+            workspace_tools::standards::compliance::ComplianceTrends
+
+warning: `workspace-tools` (test "standards_exception_approval_workflow_property_tests") generated 1 warning
+error[E0432]: unresolved imports `workspace_tools::standards::ComplianceDataPoint`, `workspace_tools::standards::ComplianceTrends`
+   --> tests\standards_compliance_reporter_unit_tests.rs:330:38
+    |
+330 |     use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
+    |                                      ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^ no `ComplianceTrends` in `infrastructure::standards`
+    |                                      |
+    |                                      no `ComplianceDataPoint` in `infrastructure::standards`
+    |
+    = help: consider importing one of these structs instead:
+            workspace_tools::governance::compliance_reporting::ComplianceDataPoint
+            workspace_tools::standards::compliance::ComplianceDataPoint
+    = help: consider importing one of these structs instead:
+            workspace_tools::governance::compliance_reporting::ComplianceTrends
+            workspace_tools::standards::compliance::ComplianceTrends
+
+warning: `workspace-tools` (test "standards_validation_integration_tests") generated 1 warning
+error: could not compile `workspace-tools` (test "standards_validation_integration_tests") due to 1 previous error; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+error[E0412]: cannot find type `AuditLogEntry` in this scope
+  --> tests\standards_compliance_reporter_unit_tests.rs:14:6
+   |
+14 | ) -> AuditLogEntry {
+   |      ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing one of these structs
+   |
+ 1 + use workspace_tools::learning::improvement_proposals::AuditLogEntry;
+   |
+ 1 + use workspace_tools::standards::AuditLogEntry;
+   |
+ 1 + use workspace_tools::standards::exception_management::auditor::AuditLogEntry;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `CodeLocation`
+  --> tests\standards_compliance_reporter_unit_tests.rs:17:24
+   |
+17 |         let location = CodeLocation::new(
+   |                        ^^^^^^^^^^^^ use of undeclared type `CodeLocation`
+   |
+help: consider importing one of these structs
+   |
+ 1 + use workspace_tools::governance::compliance_reporting::CodeLocation;
+   |
+ 1 + use workspace_tools::learning::pattern_extraction::models::CodeLocation;
+   |
+ 1 + use workspace_tools::standards::enforcement_types::CodeLocation;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `ViolationSeverity`
+  --> tests\standards_compliance_reporter_unit_tests.rs:27:13
+   |
+27 |             ViolationSeverity::Warning,
+   |             ^^^^^^^^^^^^^^^^^ use of undeclared type `ViolationSeverity`
+   |
+help: consider importing one of these enums
+   |
+ 1 + use workspace_tools::generation::standards_applier::ViolationSeverity;
+   |
+ 1 + use workspace_tools::governance::isolation::ViolationSeverity;
+   |
+ 1 + use workspace_tools::standards::ViolationSeverity;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `AuditLogEntry`
+  --> tests\standards_compliance_reporter_unit_tests.rs:34:21
+   |
+34 |     let mut entry = AuditLogEntry::new(
+   |                     ^^^^^^^^^^^^^ use of undeclared type `AuditLogEntry`
+   |
+help: consider importing one of these structs
+   |
+ 1 + use workspace_tools::learning::improvement_proposals::AuditLogEntry;
+   |
+ 1 + use workspace_tools::standards::AuditLogEntry;
+   |
+ 1 + use workspace_tools::standards::exception_management::auditor::AuditLogEntry;
+   |
+
+Some errors have detailed explanations: E0412, E0432, E0433.
+For more information about an error, try `rustc --explain E0412`.
+error: could not compile `workspace-tools` (test "standards_compliance_reporter_unit_tests") due to 7 previous errors

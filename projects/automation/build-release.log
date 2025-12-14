@@ -1,0 +1,617 @@
+warning: unused imports: `AdminExceptionCommands`, `ApprovalCheckpoint`, `ApprovalDecision`, `CliErrorCode`, `CliErrorType`, `CliError`, `CliIntegration`, `CliParser`, `CommandDoc`, `CommandMetadata`, `CommandRegistry`, `CommandRouter`, `Commands`, `CompletionGenerator`, `CompletionRequest`, `CompletionResponse`, `ComplianceCommands`, `EntityCreationInput`, `EntityCreationWizard`, `ErrorFormatter`, `ErrorOutput`, `ExceptionCommands`, `HelpFormatter`, `HelpOutput`, `OptionHelp`, `OptionMetadata`, `OptionValueType`, `OutputFormat`, `ProjectCreationInput`, `ProjectCreationWizard`, `ReportExceptionCommands`, `Shell`, `StandardsCommands`, and `ValidationCommands`
+   --> src\cli\mod.rs:240:9
+    |
+240 |         CompletionGenerator, CompletionRequest, CompletionResponse, Shell,
+    |         ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^
+241 |         // Error types
+242 |         CliError, CliErrorCode, CliErrorType, ErrorFormatter, ErrorOutput,
+    |         ^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^
+243 |         // Help types
+244 |         CommandDoc, HelpFormatter, HelpOutput, OptionHelp,
+    |         ^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^
+245 |         // Integration types
+246 |         CliIntegration,
+    |         ^^^^^^^^^^^^^^
+247 |         // Parser types
+248 |         CliParser, Commands, OutputFormat,
+    |         ^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^
+249 |         // Registry types
+250 |         CommandMetadata, CommandRegistry, OptionMetadata, OptionValueType,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+251 |         // Router types
+252 |         CommandRouter,
+    |         ^^^^^^^^^^^^^
+253 |         // Command types
+254 |         ComplianceCommands, AdminExceptionCommands, ExceptionCommands, ReportExceptionCommands,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^
+255 |         StandardsCommands, ValidationCommands,
+    |         ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+256 |         // Prompt types
+257 |         ApprovalCheckpoint, ApprovalDecision, EntityCreationInput, EntityCreationWizard,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+258 |         ProjectCreationInput, ProjectCreationWizard,
+    |         ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `CoreError`, `CoreResult`, `EntityField`, `Entity`, `FieldType`, `NamespaceMetadata`, `ProjectIdentity`, `Project`, `SemanticVersion`, `WorkspaceIdentity`, `WorkspaceInitializer`, `WorkspaceType`, and `Workspace`
+   --> src\core\mod.rs:233:9
+    |
+233 |         Entity, EntityField, FieldType,
+    |         ^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^
+234 |         // Error types
+235 |         CoreError, CoreResult,
+    |         ^^^^^^^^^  ^^^^^^^^^^
+236 |         // Identity types
+237 |         ProjectIdentity,
+    |         ^^^^^^^^^^^^^^^
+238 |         // Initialization types
+239 |         WorkspaceInitializer,
+    |         ^^^^^^^^^^^^^^^^^^^^
+240 |         // Namespace types
+241 |         NamespaceMetadata,
+    |         ^^^^^^^^^^^^^^^^^
+242 |         // Versioning types
+243 |         SemanticVersion,
+    |         ^^^^^^^^^^^^^^^
+244 |         // Workspace types
+245 |         Project, Workspace, WorkspaceIdentity, WorkspaceType,
+    |         ^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+
+warning: unused imports: `ArchitecturalPatternDefinition`, `ArchitecturalPatternEnforcer`, `BoilerplateCacheConfig`, `BoilerplateCache`, `BoilerplateError`, `BoilerplateGenerationConfig`, `BoilerplateMetadata`, `BoilerplatePerformanceTracker`, `BoilerplateRegistry`, `BoilerplateResult`, `ComplianceStatus`, `ConfigurationFile`, `DependencyConstraint`, `DocumentationFile`, `DocumentationGenerator`, `EnterpriseFeature`, `FeatureConfigurator`, `GeneratedProject`, `GenerationTimer`, `LayerDefinition`, `ProjectStructure`, `SourceFile`, `StandardsApplier`, `TechnologyStack`, `ValidationResult`, `create_hexagonal_pattern`, and `create_layered_pattern`
+  --> src\infrastructure\boilerplate_management\mod.rs:71:9
+   |
+71 |         ArchitecturalPatternDefinition, ArchitecturalPatternEnforcer, create_hexagonal_pattern,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+72 |         create_layered_pattern, DependencyConstraint, LayerDefinition,
+   |         ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+73 |         // Cache types
+74 |         BoilerplateCache, BoilerplateCacheConfig,
+   |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+75 |         // Error types
+76 |         BoilerplateError, BoilerplateResult,
+   |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+77 |         // Feature configuration types
+78 |         FeatureConfigurator,
+   |         ^^^^^^^^^^^^^^^^^^^
+79 |         // Model types
+80 |         BoilerplateGenerationConfig, BoilerplateMetadata, ComplianceStatus, ConfigurationFile,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+81 |         DocumentationFile, EnterpriseFeature, GeneratedProject, ProjectStructure, SourceFile,
+   |         ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^
+82 |         TechnologyStack, ValidationResult,
+   |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+83 |         // Performance types
+84 |         BoilerplatePerformanceTracker, GenerationTimer,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+85 |         // Registry types
+86 |         BoilerplateRegistry,
+   |         ^^^^^^^^^^^^^^^^^^^
+...
+90 |         DocumentationGenerator,
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+91 |         // Standards applier types
+92 |         StandardsApplier,
+   |         ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `BuildConfig`, `BuildExecutor`, `BuildMetrics`, `JsonFileStorage`, `LintConfig`, `MetricsCollector`, `MetricsStorage`, `ReportGenerator`, and `ReproducibleBuild`
+   --> src\infrastructure\build\mod.rs:148:9
+    |
+148 |         BuildConfig, BuildExecutor, LintConfig,
+    |         ^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^
+149 |         // Metrics types
+150 |         BuildMetrics, MetricsCollector,
+    |         ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+151 |         // Report types
+152 |         ReportGenerator,
+    |         ^^^^^^^^^^^^^^^
+153 |         // Reproducible types
+154 |         ReproducibleBuild,
+    |         ^^^^^^^^^^^^^^^^^
+155 |         // Storage types
+156 |         JsonFileStorage, MetricsStorage,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused imports: `AccessControl`, `AuditEventType`, `AuditEvent`, `AuditLogger`, `CacheConfig`, `CacheStats`, `DefaultFallbackContextHandler`, `DocumentCache`, `DocumentContent`, `DocumentContext`, `DocumentError`, `DocumentManagementService`, `DocumentMetadata`, `DocumentResult`, `DocumentUsage`, `DocumentValidator`, `EncryptionService`, `ErrorDetails`, `FallbackContextHandler`, `FallbackContext`, `FallbackReason`, `GenerationContextProvider`, `GenerationContextSummary`, `GenerationReport`, `GenerationStatus`, `LogLevel`, `OperationTimer`, `PerformanceMetrics`, `PerformanceTracker`, `ProjectDocumentMetadata`, `ProjectMetadataManager`, `StructuredLogEntry`, and `StructuredLogger`
+   --> src\infrastructure\document_management\mod.rs:138:9
+    |
+138 |         AccessControl,
+    |         ^^^^^^^^^^^^^
+139 |         // Audit types
+140 |         AuditLogger,
+    |         ^^^^^^^^^^^
+141 |         // Cache types
+142 |         CacheConfig, DocumentCache, CacheStats,
+    |         ^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^
+143 |         // Encryption types
+144 |         EncryptionService,
+    |         ^^^^^^^^^^^^^^^^^
+145 |         // Error types
+146 |         DocumentError, DocumentResult,
+    |         ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+147 |         // Fallback context types
+148 |         DefaultFallbackContextHandler, FallbackContext, FallbackContextHandler, FallbackReason,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+149 |         // Generation context types
+150 |         DocumentContext, GenerationContextProvider, GenerationContextSummary,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+151 |         // Generation reporting types
+152 |         DocumentUsage, GenerationReport, GenerationStatus,
+    |         ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+153 |         // Logging types
+154 |         ErrorDetails, LogLevel, StructuredLogEntry, StructuredLogger,
+    |         ^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+155 |         // Metadata manager types
+156 |         ProjectMetadataManager,
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+157 |         // Model types
+158 |         AuditEvent, AuditEventType, DocumentContent, DocumentMetadata, ProjectDocumentMetadata,
+    |         ^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^
+159 |         // Performance types
+160 |         OperationTimer, PerformanceMetrics, PerformanceTracker,
+    |         ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+161 |         // Service types
+162 |         DocumentManagementService,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+163 |         // Validator types
+164 |         DocumentValidator,
+    |         ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `BoilerplateFile`, `BoilerplateMetadata`, `Boilerplate`, `CicdConfig`, `CicdOrchestrator`, `CicdPlatform`, `DeploymentManifest`, `DeploymentTarget`, `DockerComposeConfig`, `DockerComposeGenerator`, `EnterpriseBoilerplateDiscovery`, `FeatureCategory`, `FeatureConfig`, `GeneratedCicdConfig`, `GeneratedFile`, `GenerationConfig`, `GenerationError`, `GenerationOrchestrator`, `GenerationOutput`, `GenerationResult`, `GenerationStage`, `GenerationStatistics`, `GitHubActionsConfig`, `GitHubActionsGenerator`, `KubernetesConfig`, `KubernetesGenerator`, `ObservabilityConfig`, `ObservabilityGeneratorConfig`, `ObservabilityGenerator`, `PipelineValidationResult`, `StandardsValidationPipeline`, `TemplateContext`, `TemplateRenderer`, `Template`, `ValidationError`, `ValidationResults`, and `ValidationWarning`
+   --> src\infrastructure\generation\mod.rs:115:9
+    |
+115 |         Boilerplate, BoilerplateFile, BoilerplateMetadata, FeatureCategory, FeatureConfig,
+    |         ^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+116 |         EnterpriseBoilerplateDiscovery, GenerationError, GenerationResult, GeneratedFile,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+117 |         GenerationConfig, GenerationOutput, GenerationOrchestrator, GenerationStage,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+118 |         GenerationStatistics, ValidationError, ValidationResults, ValidationWarning,
+    |         ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+119 |         TemplateRenderer, Template, TemplateContext, CicdConfig, CicdPlatform,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^^^
+120 |         DeploymentManifest, DeploymentTarget, GeneratedCicdConfig, CicdOrchestrator,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+121 |         DockerComposeConfig, DockerComposeGenerator, GitHubActionsConfig, GitHubActionsGenerator,
+    |         ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+122 |         KubernetesConfig, KubernetesGenerator, ObservabilityConfig, ObservabilityGenerator,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+123 |         ObservabilityGeneratorConfig, PipelineValidationResult, StandardsValidationPipeline,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `AccessControlContext`, `AccessControlManager`, `AccessControlResult`, `AccessDecision`, `AccessLogEntry`, `ApprovalRequest`, `ApprovalStatus`, `AuditError`, `AuditLoggerTrait`, `AuditLoggingError`, `AuditLoggingResult`, `AuditResult`, `ComplianceAuditLogger`, `ComplianceCategory`, `ComplianceCriterion`, `ComplianceReport`, `ComplianceRequirement`, `ComplianceResult`, `ComplianceSchema`, `ComplianceSeverity`, `ComplianceValidator`, `ConstraintScope`, `CsrfConfig`, `DefaultAuditLogger`, `EnforcementLevel`, `EnforcementPoint`, `EnforcementPolicy`, `ExportEngine`, `FeatureFlag`, `GovernanceError`, `ImmutableReportMetadata`, `OperationResult`, `Permission`, `ProjectRanker`, `RemediationGuide`, `ReportFilter`, `ReportGenerator`, `RequirementScope`, `RolePermissions`, `Role`, `Rule`, `ScopeTarget`, `ScopeType`, `SecurityConstraintType`, `SecurityConstraint`, `SecurityContext`, `SecurityEnforcement`, `SecurityEnforcer`, `SecurityEventType`, `SecuritySeverity`, `SteeringRuleLoader`, `SteeringRule`, `TrendAnalyzer`, `UnifiedAuditLogger`, `UnifiedComplianceValidator`, `User`, and `ViolationDetector`
+   --> src\infrastructure\governance\mod.rs:130:9
+    |
+130 |         AccessControlContext, AccessControlResult, AccessDecision, AccessLogEntry,
+    |         ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+131 |         ApprovalRequest, ApprovalStatus, Permission, Role, User, RolePermissions,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^  ^^^^  ^^^^^^^^^^^^^^^
+132 |         AccessControlManager,
+    |         ^^^^^^^^^^^^^^^^^^^^
+133 |         // Audit types
+134 |         ComplianceAuditLogger, DefaultAuditLogger, AuditLoggingError, AuditLoggingResult,
+    |         ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+135 |         AuditError, AuditLoggerTrait, AuditResult,
+    |         ^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^
+136 |         // Compliance types
+137 |         ComplianceCategory, ComplianceCriterion, ComplianceRequirement, ComplianceSeverity,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+138 |         EnforcementLevel, EnforcementPoint, EnforcementPolicy, RemediationGuide,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+139 |         RequirementScope, ScopeType, ComplianceValidator,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+140 |         ComplianceReport, ComplianceSchema,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+141 |         ComplianceResult,
+    |         ^^^^^^^^^^^^^^^^
+142 |         // CSRF protection types
+143 |         CsrfConfig,
+    |         ^^^^^^^^^^
+144 |         // Report metadata types
+145 |         ImmutableReportMetadata,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+146 |         // Error types
+147 |         GovernanceError,
+    |         ^^^^^^^^^^^^^^^
+148 |         // Export types
+149 |         ExportEngine,
+    |         ^^^^^^^^^^^^
+150 |         // Feature flag types
+151 |         FeatureFlag,
+    |         ^^^^^^^^^^^
+152 |         // Project ranking types
+153 |         ProjectRanker,
+    |         ^^^^^^^^^^^^^
+154 |         // Report types
+155 |         ReportGenerator, ReportFilter,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+156 |         // Rule types
+157 |         Rule,
+    |         ^^^^
+158 |         // Security types
+159 |         ConstraintScope, OperationResult, ScopeTarget, SecurityConstraint,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+160 |         SecurityConstraintType, SecurityContext, SecurityEnforcement, SecurityEventType,
+    |         ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+161 |         SecuritySeverity, SecurityEnforcer,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+162 |         // Steering types
+163 |         SteeringRule, SteeringRuleLoader,
+    |         ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+164 |         // Trend analysis types
+165 |         TrendAnalyzer,
+    |         ^^^^^^^^^^^^^
+166 |         // Unified types
+167 |         UnifiedAuditLogger, UnifiedComplianceValidator,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+168 |         // Violation types
+169 |         ViolationDetector,
+    |         ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ArchitecturalPatternType` and `ArchitecturalPattern`
+  --> src\infrastructure\learning\pattern_extraction\mod.rs:24:18
+   |
+24 | pub use models::{ArchitecturalPattern, ArchitecturalPatternType};
+   |                  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `extractors::architectural_extractor::DefaultArchitecturalPatternExtractor`
+  --> src\infrastructure\learning\pattern_extraction\mod.rs:25:9
+   |
+25 | pub use extractors::architectural_extractor::DefaultArchitecturalPatternExtractor;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ArchitecturalPatternType`, `BoilerplateImprover`, `BulkLearningCoordinator`, `CodeGenerationIntegration`, `DataFilter`, `DefaultArchitecturalPatternExtractor`, `EvolutionResultDocumenter`, `EvolutionStateManager`, `FilteredDataResult`, `ImprovementProposal`, `LearningBoundaryEnforcer`, `LearningError`, `LearningResult`, `PatternType`, `Pattern`, `ProjectType`, `ResourceStorageIntegration`, `RuleLearner`, and `TemplateOptimizer`
+  --> src\infrastructure\learning\mod.rs:65:9
+   |
+65 |         LearningBoundaryEnforcer, ProjectType,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^
+66 |         // Error types
+67 |         LearningError, LearningResult,
+   |         ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+68 |         // Pattern types
+69 |         Pattern, PatternType, ArchitecturalPatternType, DefaultArchitecturalPatternExtractor,
+   |         ^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+70 |         // Data types
+71 |         DataFilter, FilteredDataResult,
+   |         ^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+72 |         // Improvement types
+73 |         ImprovementProposal, BoilerplateImprover, TemplateOptimizer, RuleLearner,
+   |         ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^
+74 |         // State management types
+75 |         EvolutionStateManager, EvolutionResultDocumenter,
+   |         ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+76 |         // Integration types
+77 |         CodeGenerationIntegration, ResourceStorageIntegration, BulkLearningCoordinator,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `LLMClient`, `LLMConfig`, `LLMContext`, `LLMError`, `LLMExecutor`, and `LLMIntegrationAPI`
+  --> src\infrastructure\llm_integration\mod.rs:66:9
+   |
+66 |         LLMIntegrationAPI,
+   |         ^^^^^^^^^^^^^^^^^
+67 |         // Client types
+68 |         LLMClient,
+   |         ^^^^^^^^^
+69 |         // Configuration types
+70 |         LLMConfig,
+   |         ^^^^^^^^^
+71 |         // Error types
+72 |         LLMError,
+   |         ^^^^^^^^
+73 |         // Executor types
+74 |         LLMExecutor,
+   |         ^^^^^^^^^^^
+75 |         // Model types
+76 |         LLMContext,
+   |         ^^^^^^^^^^
+
+warning: unused import: `ToolDefinition`
+  --> src\infrastructure\mcp\mod.rs:19:9
+   |
+19 |         ToolDefinition,
+   |         ^^^^^^^^^^^^^^
+
+warning: unused imports: `AuditTrail`, `BackupScheduler`, `CollaborationAuditTrail`, `ConcurrentUpdateHandler`, `FeatureReservation`, `MergeConflictResolver`, `MetadataResult`, `ProjectArchivalManager`, `ProjectLifecycleManager`, `ProjectLifecycle`, `ScheduledOperationsExecutor`, `Transaction`, and `UpgradeManager`
+  --> src\infrastructure\metadata\mod.rs:78:9
+   |
+78 |         MetadataResult,
+   |         ^^^^^^^^^^^^^^
+79 |         // Manager types
+80 |         ProjectLifecycleManager, ProjectArchivalManager, UpgradeManager,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+81 |         // Audit types
+82 |         AuditTrail, CollaborationAuditTrail,
+   |         ^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^
+83 |         // Backup types
+84 |         BackupScheduler,
+   |         ^^^^^^^^^^^^^^^
+85 |         // Lifecycle types
+86 |         ProjectLifecycle,
+   |         ^^^^^^^^^^^^^^^^
+87 |         // Sync types
+88 |         ConcurrentUpdateHandler, MergeConflictResolver,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^
+89 |         // Transaction types
+90 |         Transaction,
+   |         ^^^^^^^^^^^
+91 |         // Utility types
+92 |         FeatureReservation, ScheduledOperationsExecutor,
+   |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `APIDefinition`, `APIEndpoint`, `ArchitecturePattern`, `CodebaseAnalysis`, `ConfigMigrator`, `DomainField`, `DomainModel`, `DomainRelationship`, `FileStructureSummary`, `MigrationError`, `MigrationExecutor`, `MigrationOptions`, `MigrationResult`, `MigrationStatus`, `TechnologyStack`, `load_migration_status`, `record_command_usage`, and `save_migration_status`
+  --> src\infrastructure\migration\mod.rs:53:9
+   |
+53 |         ConfigMigrator,
+   |         ^^^^^^^^^^^^^^
+54 |         // Detection types
+55 |         load_migration_status, record_command_usage, save_migration_status, MigrationStatus,
+   |         ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+56 |         // Error types
+57 |         MigrationError, MigrationResult,
+   |         ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+58 |         // Executor types
+59 |         MigrationExecutor,
+   |         ^^^^^^^^^^^^^^^^^
+60 |         // Data types
+61 |         CodebaseAnalysis, TechnologyStack, ArchitecturePattern, DomainModel, DomainField,
+   |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^
+62 |         DomainRelationship, APIDefinition, APIEndpoint, FileStructureSummary, MigrationOptions,
+   |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Ambiguity`, `AnalysisRequest`, `AnalysisRequirements`, `AnalysisResponse`, `Analysis`, `Artifact`, `ClarificationRequest`, `ClarificationResponse`, `Clarification`, `ConfidenceScore`, `FallbackHandler`, `InteractionLogger`, `LowConfidenceHandler`, `MessageMetadata`, `MessageRouter`, `MessageValidator`, `Message`, `ProtocolConfig`, `ProtocolCoordinator`, `ProtocolError`, `ProtocolMetrics`, `ProtocolResult`, `RefinedArtifact`, `RefinementRequest`, `RefinementResponse`, `TimeoutManager`, `ValidationErrorHandler`, `ValidationIssue`, `ValidationRequest`, `ValidationRequirements`, `ValidationResponse`, and `Validation`
+   --> src\infrastructure\protocol\mod.rs:266:9
+    |
+266 |         Ambiguity, Analysis, AnalysisRequest, AnalysisRequirements, AnalysisResponse, Artifact,
+    |         ^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^
+267 |         Clarification, ClarificationRequest, ClarificationResponse, ConfidenceScore, Message,
+    |         ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^
+268 |         MessageMetadata, RefinedArtifact, RefinementRequest, RefinementResponse, Validation,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^
+269 |         ValidationIssue, ValidationRequest, ValidationRequirements, ValidationResponse,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+270 |         // Error types
+271 |         ProtocolError, ProtocolResult,
+    |         ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+272 |         // Configuration types
+273 |         ProtocolConfig,
+    |         ^^^^^^^^^^^^^^
+274 |         // Coordinator types
+275 |         ProtocolCoordinator,
+    |         ^^^^^^^^^^^^^^^^^^^
+276 |         // Fallback types
+277 |         FallbackHandler,
+    |         ^^^^^^^^^^^^^^^
+278 |         // Logger types
+279 |         InteractionLogger,
+    |         ^^^^^^^^^^^^^^^^^
+280 |         // Metrics types
+281 |         ProtocolMetrics,
+    |         ^^^^^^^^^^^^^^^
+282 |         // Router types
+283 |         MessageRouter,
+    |         ^^^^^^^^^^^^^
+284 |         // Timeout types
+285 |         TimeoutManager,
+    |         ^^^^^^^^^^^^^^
+286 |         // Validator types
+287 |         MessageValidator,
+    |         ^^^^^^^^^^^^^^^^
+288 |         // LLM integration types
+289 |         LowConfidenceHandler, ValidationErrorHandler,
+    |         ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `AuditEventType`, `AuditLogEntry`, `AuditLoggerResult`, `AuditLogger`, `AuditTracker`, `BasicStandardsValidator`, `CodeLocation`, `CompatibilityValidator`, `ComplianceDataPoint`, `ComplianceExportFormat`, `ComplianceMetrics`, `ComplianceReport`, `ComplianceReporter`, `ComplianceTrends`, `ConfigurationParser`, `ConflictResolver`, `CorrectionSuggester`, `DashboardQuery`, `DateRange`, `DefaultComplianceReporter`, `DefaultExceptionDashboard`, `DefaultMultiViolationReporter`, `DefaultStandardsConfigManager`, `DefaultStandardsEnforcer`, `DefaultStandardsValidationService`, `DefaultViolationFormatter`, `EnforcementAction`, `EnforcementAuditEvent`, `EnforcementConfig`, `EnforcementPolicy`, `EnforcementResult`, `ExceptionAwareEnforcer`, `ExceptionDashboard`, `ExceptionManager`, `ExportFormat`, `FileBasedAuditor`, `GenerationAttempt`, `GenerationAuditEvent`, `GenerationAuditLogger`, `GenerationBlockerConfig`, `GenerationBlocker`, `GenerationEventType`, `ImportAuditRecord`, `ImportHandler`, `ImportSource`, `InMemoryAuditor`, `InMemoryGenerationAuditLogger`, `InMemoryStandardsRegistry`, `MultiViolationReporter`, `PatternValidator`, `ProfileApplicator`, `ProfileBuilder`, `ProjectCompliance`, `ProjectStandardBinding`, `RemediationEngine`, `ResolutionStrategy`, `RetentionPolicy`, `RuleExample`, `Severity`, `StandardCategory`, `StandardConflict`, `StandardDefinition`, `StandardProfile`, `StandardReference`, `StandardRuleDefinition`, `StandardVersion`, `StandardViolation`, `StandardsAuditor`, `StandardsConfigLoader`, `StandardsConfigManager`, `StandardsEnforcementMiddleware`, `StandardsEnforcer`, `StandardsHotReloader`, `StandardsRegistry`, `StandardsValidationService`, `StandardsValidator`, `SummaryGenerator`, `TrendDirection`, `ValidationAuditEvent`, `ValidationResult`, `ValidatorFactory`, `ValidatorRegistry`, `VersionChange`, `VersionManager`, `ViolationSeverity`, and `WorkspaceStandardsLoader`
+   --> src\infrastructure\standards\mod.rs:141:9
+    |
+141 |         AuditLogger, AuditLoggerResult, EnforcementAuditEvent, ValidationAuditEvent,
+    |         ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+142 |         StandardsAuditor, InMemoryAuditor, FileBasedAuditor, ComplianceMetrics, RetentionPolicy,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+143 |         AuditTracker,
+    |         ^^^^^^^^^^^^
+144 |         // Compliance types
+145 |         ComplianceExportFormat, ComplianceReport, ComplianceDataPoint, ComplianceTrends,
+    |         ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+146 |         ComplianceReporter, DefaultComplianceReporter, ProjectCompliance, TrendDirection,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+147 |         // Configuration types
+148 |         ConfigurationParser, ImportAuditRecord, ImportSource, ProjectStandardBinding, Severity,
+    |         ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^
+149 |         StandardDefinition, StandardProfile, StandardReference, StandardVersion, VersionChange,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+150 |         RuleExample, StandardCategory, StandardRuleDefinition, StandardsConfigManager,
+    |         ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+151 |         DefaultStandardsConfigManager, ExportFormat, StandardsConfigLoader,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^
+152 |         // Enforcement types
+153 |         AuditEventType, AuditLogEntry, EnforcementAction, EnforcementResult, StandardViolation,
+    |         ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+154 |         ValidationResult, ViolationSeverity, CodeLocation, EnforcementConfig, EnforcementPolicy,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+155 |         StandardsEnforcer, DefaultStandardsEnforcer, ExceptionAwareEnforcer,
+    |         ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+156 |         // Exception types
+157 |         ExceptionManager, DashboardQuery, DefaultExceptionDashboard, ExceptionDashboard,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+158 |         // Auditor types
+159 |         DateRange,
+    |         ^^^^^^^^^
+160 |         // Generation types
+161 |         GenerationBlocker, GenerationBlockerConfig, GenerationAuditEvent, GenerationAuditLogger,
+    |         ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^
+162 |         GenerationEventType, GenerationAttempt, InMemoryGenerationAuditLogger,
+    |         ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+163 |         // Loader types
+164 |         WorkspaceStandardsLoader, StandardsHotReloader,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+165 |         // Registry types
+166 |         StandardsRegistry, InMemoryStandardsRegistry,
+    |         ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+167 |         // Resolution types
+168 |         ConflictResolver, ResolutionStrategy, StandardConflict, CorrectionSuggester,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+169 |         // Profile types
+170 |         ProfileBuilder, ProfileApplicator,
+    |         ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+171 |         // Formatting types
+172 |         DefaultViolationFormatter,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+173 |         // Validation types
+174 |         StandardsValidator, BasicStandardsValidator, ValidatorFactory, ValidatorRegistry,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+175 |         DefaultStandardsValidationService, StandardsValidationService,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+176 |         // Middleware types
+177 |         StandardsEnforcementMiddleware,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+178 |         // Utility types
+179 |         PatternValidator, RemediationEngine,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+180 |         SummaryGenerator, VersionManager, ImportHandler,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+181 |         MultiViolationReporter, DefaultMultiViolationReporter, CompatibilityValidator,
+    |         ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `AuditLog`, `FileSystem`, `StorageError`, and `StorageResult`
+  --> src\infrastructure\storage\mod.rs:32:9
+   |
+32 |         StorageError, StorageResult,
+   |         ^^^^^^^^^^^^  ^^^^^^^^^^^^^
+33 |         // Filesystem types
+34 |         FileSystem,
+   |         ^^^^^^^^^^
+35 |         // Audit types
+36 |         AuditLog,
+   |         ^^^^^^^^
+
+warning: unused imports: `TelemetryError` and `TelemetryResult`
+  --> src\infrastructure\telemetry\mod.rs:24:9
+   |
+24 |         TelemetryError, TelemetryResult,
+   |         ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `SnapshotCache` and `SnapshotSizeReporter`
+  --> src\infrastructure\testing\mod.rs:38:9
+   |
+38 |         SnapshotCache, SnapshotSizeReporter,
+   |         ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `AIPayload`, `ApprovalGate`, `Authority`, `AutomationPayload`, `BoilerplateInfo`, `CollaborationMessage`, `ConflictDetector`, `ConflictResolver`, `ConnectivityMonitor`, `CorrectionPropagationManager`, `CorrectionSourceType`, `CorrectionSource`, `CorrectionSuggestion`, `Correction`, `DisagreementApprovalDecision`, `DisagreementApprovalRequest`, `DisagreementDetector`, `DisagreementLogger`, `DisagreementResolver`, `DisagreementType`, `Disagreement`, `DomainEntity`, `DomainLogic`, `EntityAttribute`, `EntityProposalGenerator`, `EntityRelationship`, `EventProposalGenerator`, `GlossaryExtractor`, `HealthDashboard`, `IssueCategory`, `IssueSeverity`, `IssueTracker`, `Issue`, `Location`, `MessageConstraints`, `MessageType`, `MetadataConsistencyMonitor`, `MigrationDashboard`, `MigrationOrchestrator`, `ModeIndicator`, `OperationQueue`, `PhaseContext`, `PhaseHandler`, `PhaseOutput`, `PhaseTransition`, `PropagationStatus`, `PropagationTarget`, `ProtocolMessage`, `ResolutionStatus`, `RuleConflictDetector`, `Severity`, `SourceIdentificationEngine`, `SourceIdentification`, `SourceType`, `SuggestionCategory`, `TemplateInfo`, `TemplateIntegrityMonitor`, `ValidationCategory`, `ValidationEngine`, `WorkflowContext`, `WorkflowEngine`, `WorkflowError`, `WorkflowId`, `WorkflowPersistence`, `WorkflowPhase`, `WorkflowResult`, `WorkflowSnapshot`, `WorkflowState`, and `WorkflowStatus`
+   --> src\infrastructure\workflow\mod.rs:144:9
+    |
+144 |         DomainEntity, DomainLogic, EntityAttribute, EntityRelationship,
+    |         ^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+145 |         // Collaboration types
+146 |         ApprovalGate, CollaborationMessage, Disagreement,
+    |         ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+147 |         DisagreementApprovalRequest, DisagreementApprovalDecision, DisagreementDetector,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+148 |         DisagreementLogger, DisagreementResolver, Authority, DisagreementType,
+    |         ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^^^^^
+149 |         // Error types
+150 |         WorkflowError, WorkflowResult,
+    |         ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+151 |         // Message types
+152 |         AIPayload, ProtocolMessage, AutomationPayload, MessageConstraints, MessageType,
+    |         ^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^
+153 |         // Persistence types
+154 |         WorkflowPersistence, WorkflowSnapshot,
+    |         ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+155 |         // Phase types
+156 |         PhaseContext, PhaseHandler, PhaseOutput, WorkflowPhase,
+    |         ^^^^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^^
+157 |         // State types
+158 |         PhaseTransition, WorkflowState, WorkflowStatus,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+159 |         // Validation types
+160 |         CorrectionSuggestion, Location, Severity, SuggestionCategory, ValidationCategory,
+    |         ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+161 |         ValidationEngine,
+    |         ^^^^^^^^^^^^^^^^
+162 |         // Correction types
+163 |         Correction, CorrectionPropagationManager, CorrectionSource, CorrectionSourceType,
+    |         ^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+164 |         PropagationTarget,
+    |         ^^^^^^^^^^^^^^^^^
+165 |         // Issue tracking types
+166 |         Issue, IssueCategory, IssueSeverity, IssueTracker, PropagationStatus, ResolutionStatus,
+    |         ^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+167 |         // Source identification types
+168 |         SourceIdentification, SourceIdentificationEngine, SourceType, BoilerplateInfo,
+    |         ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^^^^^^
+169 |         TemplateInfo,
+    |         ^^^^^^^^^^^^
+170 |         // Engine types
+171 |         WorkflowEngine,
+    |         ^^^^^^^^^^^^^^
+172 |         // Monitoring types
+173 |         HealthDashboard, ConnectivityMonitor, MetadataConsistencyMonitor,
+    |         ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+174 |         TemplateIntegrityMonitor,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^
+175 |         // Utility types
+176 |         ConflictDetector, ConflictResolver, EntityProposalGenerator, EventProposalGenerator,
+    |         ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+177 |         GlossaryExtractor, MigrationDashboard, MigrationOrchestrator,
+    |         ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^
+178 |         ModeIndicator, OperationQueue, RuleConflictDetector, WorkflowId,
+    |         ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^
+179 |         WorkflowContext,
+    |         ^^^^^^^^^^^^^^^
+
+warning: unused imports: `BuildConfig` and `BuildExecutor`
+   --> src\infrastructure\mod.rs:325:17
+    |
+325 | pub use build::{BuildConfig, BuildExecutor};
+    |                 ^^^^^^^^^^^  ^^^^^^^^^^^^^
+
+warning: unused import: `document_management::DocumentManagementService`
+   --> src\infrastructure\mod.rs:328:9
+    |
+328 | pub use document_management::DocumentManagementService;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `GenerationConfig`, `GenerationOrchestrator`, and `GenerationOutput`
+   --> src\infrastructure\mod.rs:332:18
+    |
+332 |     Boilerplate, GenerationConfig, GenerationError, GenerationOrchestrator, GenerationOutput,
+    |                  ^^^^^^^^^^^^^^^^                   ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+
+warning: unused import: `llm_integration::LLMClient`
+   --> src\infrastructure\mod.rs:340:9
+    |
+340 | pub use llm_integration::LLMClient;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `metadata::MetadataResult`
+   --> src\infrastructure\mod.rs:343:9
+    |
+343 | pub use metadata::MetadataResult;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `protocol::ProtocolCoordinator`
+   --> src\infrastructure\mod.rs:346:9
+    |
+346 | pub use protocol::ProtocolCoordinator;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Boilerplate`, `GenerationError`, `GovernanceError`, `StandardsValidator`, `StorageError`, `TemplateRenderer`, `Template`, `WorkflowEngine`, `WorkflowError`, and `WorkflowId`
+   --> src\infrastructure\mod.rs:367:9
+    |
+367 |         Boilerplate, GenerationError, Template, TemplateRenderer,
+    |         ^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^^^^^
+368 |         // Governance types
+369 |         GovernanceError,
+    |         ^^^^^^^^^^^^^^^
+370 |         // Standards types
+371 |         StandardsValidator,
+    |         ^^^^^^^^^^^^^^^^^^
+372 |         // Workflow types
+373 |         WorkflowEngine, WorkflowError, WorkflowId,
+    |         ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^
+374 |         // Storage types
+375 |         StorageError,
+    |         ^^^^^^^^^^^^
+
+warning: `workspace-tools` (bin "wst") generated 27 warnings (run `cargo fix --bin "wst"` to apply 27 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.46s

@@ -1,0 +1,229 @@
+warning: function `arb_workspace_id` is never used
+  --> tests\standards_exception_matching_property_tests.rs:20:4
+   |
+20 | fn arb_workspace_id() -> impl Strategy<Value = String> {
+   |    ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `arb_developer_id` is never used
+  --> tests\standards_exception_matching_property_tests.rs:24:4
+   |
+24 | fn arb_developer_id() -> impl Strategy<Value = String> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `arb_exception_scope` is never used
+  --> tests\standards_exception_matching_property_tests.rs:28:4
+   |
+28 | fn arb_exception_scope(file_path: String) -> impl Strategy<Value = ExceptionScope> {
+   |    ^^^^^^^^^^^^^^^^^^^
+
+warning: `workspace-tools` (test "standards_exception_matching_property_tests") generated 3 warnings
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:508:5
+    |
+508 | /     /// Property: Standards Application Idempotence
+509 | |     ///
+510 | |     /// For any project and governance rules, applying standards multiple times
+511 | |     /// should produce the same result.
+512 | |     ///
+513 | |     /// This ensures that standards application is idempotent and safe to repeat.
+    | |_____----------------------------------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:562:5
+    |
+562 | /     /// Property: Required Configuration Enforcement
+563 | |     ///
+564 | |     /// For any generated project, if required configuration files are missing,
+565 | |     /// the compliance status should be non-compliant.
+566 | |     ///
+567 | |     /// This ensures that required standards are enforced.
+    | |_____-----------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: fields `description` and `category` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:19:9
+   |
+16 |     struct GovernanceRule {
+   |            -------------- fields in this struct
+...
+19 |         description: String,
+   |         ^^^^^^^^^^^
+20 |         category: String,
+   |         ^^^^^^^^
+   |
+   = note: `GovernanceRule` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `root_path`, `structure`, `source_files`, `documentation_files`, `cicd_files`, and `compliance_status` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:36:9
+   |
+35 |     struct GeneratedProject {
+   |            ---------------- fields in this struct
+36 |         root_path: String,
+   |         ^^^^^^^^^
+37 |         structure: ProjectStructure,
+   |         ^^^^^^^^^
+38 |         configuration_files: Vec<ConfigurationFile>,
+39 |         source_files: Vec<SourceFile>,
+   |         ^^^^^^^^^^^^
+40 |         documentation_files: Vec<DocumentationFile>,
+   |         ^^^^^^^^^^^^^^^^^^^
+41 |         cicd_files: Vec<CICDFile>,
+   |         ^^^^^^^^^^
+42 |         applied_standards: Vec<String>,
+43 |         compliance_status: ComplianceStatus,
+   |         ^^^^^^^^^^^^^^^^^
+   |
+   = note: `GeneratedProject` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `root` and `directories` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:48:9
+   |
+47 |     struct ProjectStructure {
+   |            ---------------- fields in this struct
+48 |         root: String,
+   |         ^^^^
+49 |         directories: Vec<String>,
+   |         ^^^^^^^^^^^
+   |
+   = note: `ProjectStructure` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `content` is never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:55:9
+   |
+53 |     struct ConfigurationFile {
+   |            ----------------- field in this struct
+54 |         path: String,
+55 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `ConfigurationFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:60:9
+   |
+59 |     struct SourceFile {
+   |            ---------- fields in this struct
+60 |         path: String,
+   |         ^^^^
+61 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `SourceFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:66:9
+   |
+65 |     struct DocumentationFile {
+   |            ----------------- fields in this struct
+66 |         path: String,
+   |         ^^^^
+67 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `DocumentationFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:72:9
+   |
+71 |     struct CICDFile {
+   |            -------- fields in this struct
+72 |         path: String,
+   |         ^^^^
+73 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `CICDFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `id`, `warnings`, and `recommendations` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:85:9
+   |
+84 |     struct ComplianceReport {
+   |            ---------------- fields in this struct
+85 |         id: String,
+   |         ^^
+...
+90 |         warnings: Vec<String>,
+   |         ^^^^^^^^
+91 |         recommendations: Vec<String>,
+   |         ^^^^^^^^^^^^^^^
+   |
+   = note: `ComplianceReport` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `id` and `location` are never read
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:96:9
+    |
+ 95 |     struct Violation {
+    |            --------- fields in this struct
+ 96 |         id: String,
+    |         ^^
+...
+100 |         location: String,
+    |         ^^^^^^^^
+    |
+    = note: `Violation` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `temp_dir` is never read
+  --> tests\common\mod.rs:17:9
+   |
+16 | pub struct E2ETestWorkspace {
+   |            ---------------- field in this struct
+17 |     pub temp_dir: TempDir,
+   |         ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `workspace-tools` (test "enterprise_boilerplate_standards_compliance_property_tests") generated 11 warnings
+warning: `workspace-tools` (test "snapshot_conversion_examples") generated 1 warning
+warning: value assigned to `workflow_state` is never read
+   --> tests\cli_e2e_error_handling_tests.rs:527:17
+    |
+527 |         let mut workflow_state = "initial";
+    |                 ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `workflow_state` is never read
+   --> tests\cli_e2e_error_handling_tests.rs:534:9
+    |
+534 |         workflow_state = "error_detected";
+    |         ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: field `id` is never read
+  --> tests\enterprise_integrated_workflow_e2e_tests.rs:20:9
+   |
+19 |     struct Document {
+   |            -------- field in this struct
+20 |         id: String,
+   |         ^^
+   |
+   = note: `Document` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `id` is never read
+  --> tests\enterprise_integrated_workflow_e2e_tests.rs:38:9
+   |
+37 |     struct IntegratedProject {
+   |            ----------------- field in this struct
+38 |         id: String,
+   |         ^^
+   |
+   = note: `IntegratedProject` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: `workspace-tools` (test "cli_e2e_error_handling_tests") generated 2 warnings
+warning: `workspace-tools` (test "enterprise_integrated_workflow_e2e_tests") generated 2 warnings
+warning: `workspace-tools` (test "workspace_extension_test") generated 1 warning (1 duplicate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s

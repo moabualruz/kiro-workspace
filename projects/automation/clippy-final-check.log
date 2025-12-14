@@ -1,0 +1,157 @@
+    Checking workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+error: the borrowed expression implements the required traits
+  --> src\infrastructure\benchmarking\metadata_collection.rs:88:19
+   |
+88 |             .args(&["cpu", "get", "name"])
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["cpu", "get", "name"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+   = note: `-D clippy::needless-borrows-for-generic-args` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::needless_borrows_for_generic_args)]`
+
+error: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\benchmarking\report.rs:228:9
+    |
+228 |         output.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `output.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+    = note: `-D clippy::single-char-add-str` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::single_char_add_str)]`
+
+error: very complex type used. Consider factoring parts into `type` definitions
+  --> src\infrastructure\io_optimization\lazy_loading_integration.rs:79:18
+   |
+79 |         modules: Vec<(String, Box<dyn Fn() -> LazyLoadResult<()> + Send + Sync>)>,
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#type_complexity
+   = note: `-D clippy::type-complexity` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
+
+error: use of `or_insert_with` to construct default value
+   --> src\infrastructure\io_optimization\optimizer.rs:120:18
+    |
+120 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+    = note: `-D clippy::unwrap-or-default` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unwrap_or_default)]`
+
+error: useless use of `vec!`
+   --> src\infrastructure\workflow\clarification_phase.rs:270:43
+    |
+270 |   ...                   .with_options(&vec![
+    |  _____________________________________^
+271 | | ...                       "PostgreSQL".to_string(),
+272 | | ...                       "MySQL".to_string(),
+273 | | ...                       "MongoDB".to_string(),
+274 | | ...                       "DynamoDB".to_string(),
+275 | | ...                       "Other".to_string(),
+276 | | ...                   ])
+    | |_______________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+    = note: `-D clippy::useless-vec` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::useless_vec)]`
+help: you can use a slice directly
+    |
+270 ~                             .with_options(&["PostgreSQL".to_string(),
+271 +                                 "MySQL".to_string(),
+272 +                                 "MongoDB".to_string(),
+273 +                                 "DynamoDB".to_string(),
+274 ~                                 "Other".to_string()])
+    |
+
+error: useless use of `vec!`
+   --> src\infrastructure\workflow\clarification_phase.rs:287:43
+    |
+287 |   ...                   .with_options(&vec![
+    |  _____________________________________^
+288 | | ...                       "JWT".to_string(),
+289 | | ...                       "OAuth2".to_string(),
+290 | | ...                       "Session-based".to_string(),
+291 | | ...                       "API Key".to_string(),
+292 | | ...                       "Other".to_string(),
+293 | | ...                   ])
+    | |_______________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use a slice directly
+    |
+287 ~                             .with_options(&["JWT".to_string(),
+288 +                                 "OAuth2".to_string(),
+289 +                                 "Session-based".to_string(),
+290 +                                 "API Key".to_string(),
+291 ~                                 "Other".to_string()])
+    |
+
+error: useless use of `vec!`
+   --> src\infrastructure\workflow\clarification_phase.rs:304:47
+    |
+304 |   ...                   .with_options(&vec![
+    |  _____________________________________^
+305 | | ...                       "Exceptions".to_string(),
+306 | | ...                       "Result types".to_string(),
+307 | | ...                       "Error codes".to_string(),
+308 | | ...                       "Custom error objects".to_string(),
+309 | | ...                   ])
+    | |_______________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use a slice directly
+    |
+304 ~                                 .with_options(&["Exceptions".to_string(),
+305 +                                     "Result types".to_string(),
+306 +                                     "Error codes".to_string(),
+307 ~                                     "Custom error objects".to_string()])
+    |
+
+error: useless use of `vec!`
+   --> src\infrastructure\workflow\clarification_phase.rs:347:27
+    |
+347 |               .with_options(&vec![
+    |  ___________________________^
+348 | |                 "Monolithic".to_string(),
+349 | |                 "Microservices".to_string(),
+350 | |                 "Serverless".to_string(),
+351 | |                 "Layered".to_string(),
+352 | |                 "Event-driven".to_string(),
+353 | |             ])
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use a slice directly
+    |
+347 ~             .with_options(&["Monolithic".to_string(),
+348 +                 "Microservices".to_string(),
+349 +                 "Serverless".to_string(),
+350 +                 "Layered".to_string(),
+351 ~                 "Event-driven".to_string()])
+    |
+
+error: useless use of `vec!`
+   --> src\infrastructure\workflow\clarification_phase.rs:363:27
+    |
+363 |               .with_options(&vec![
+    |  ___________________________^
+364 | |                 "Docker/Kubernetes".to_string(),
+365 | |                 "AWS Lambda".to_string(),
+366 | |                 "Traditional VPS".to_string(),
+367 | |                 "On-premise".to_string(),
+368 | |                 "Other".to_string(),
+369 | |             ])
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+help: you can use a slice directly
+    |
+363 ~             .with_options(&["Docker/Kubernetes".to_string(),
+364 +                 "AWS Lambda".to_string(),
+365 +                 "Traditional VPS".to_string(),
+366 +                 "On-premise".to_string(),
+367 ~                 "Other".to_string()])
+    |
+
+error: could not compile `workspace-tools` (lib) due to 9 previous errors

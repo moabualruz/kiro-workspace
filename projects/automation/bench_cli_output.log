@@ -1,0 +1,30 @@
+    Finished `bench` profile [optimized] target(s) in 0.47s
+     Running benches\cli_benchmarks.rs (target\release\deps\cli_benchmarks-451ed8734f3e942a.exe)
+Gnuplot not found, using plotters backend
+Benchmarking cli_startup_help
+Benchmarking cli_startup_help: Warming up for 3.0000 s
+AutoHelper - Workspace Automation Workflows
+
+Usage: wst [OPTIONS] <COMMAND>
+
+Commands:
+  project      Project management commands
+  entity       Entity management commands
+  generate     Code generation commands
+  workspace    Workspace management commands
+  dev          Development tools
+  spec         Specification management
+  learn        Learning and evolution commands
+  document     Document management commands
+  compliance   Compliance reporting commands
+  standards    Standards management commands
+  exception    Exception management commands
+  validate     Code validation commands
+  boilerplate  Enterprise boilerplate commands
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -v, --verbose          Enable verbose output
+      --format <FORMAT>  Output format (text, json) [default: text]
+  -h, --help             Print help
+  -V, --version          Print version

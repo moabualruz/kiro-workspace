@@ -1,0 +1,592 @@
+    Checking workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+error[E0599]: no variant or associated item named `UpperCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+  --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:29:38
+   |
+29 |             return NamingConvention::UpperCase;
+   |                                      ^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+   |
+  ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+   |
+59 | pub enum NamingConvention {
+   | ------------------------- variant or associated item `UpperCase` not found for this enum
+
+error[E0599]: no variant or associated item named `KebabCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+  --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:34:38
+   |
+34 |             return NamingConvention::KebabCase;
+   |                                      ^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+   |
+  ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+   |
+59 | pub enum NamingConvention {
+   | ------------------------- variant or associated item `KebabCase` not found for this enum
+
+error[E0599]: no variant or associated item named `SnakeCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+  --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:39:38
+   |
+39 |             return NamingConvention::SnakeCase;
+   |                                      ^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+   |
+  ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+   |
+59 | pub enum NamingConvention {
+   | ------------------------- variant or associated item `SnakeCase` not found for this enum
+
+error[E0599]: no variant or associated item named `PascalCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+  --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:50:38
+   |
+50 |             return NamingConvention::PascalCase;
+   |                                      ^^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+   |
+  ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+   |
+59 | pub enum NamingConvention {
+   | ------------------------- variant or associated item `PascalCase` not found for this enum
+
+error[E0599]: no variant or associated item named `CamelCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+  --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:59:38
+   |
+59 |             return NamingConvention::CamelCase;
+   |                                      ^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+   |
+  ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+   |
+59 | pub enum NamingConvention {
+   | ------------------------- variant or associated item `CamelCase` not found for this enum
+
+error[E0599]: no variant or associated item named `CamelCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+  --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:63:27
+   |
+63 |         NamingConvention::CamelCase
+   |                           ^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+   |
+  ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+   |
+59 | pub enum NamingConvention {
+   | ------------------------- variant or associated item `CamelCase` not found for this enum
+
+error[E0599]: no variant or associated item named `CamelCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+   --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:160:38
+    |
+160 |             return NamingConvention::CamelCase;
+    |                                      ^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+    |
+   ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+    |
+ 59 | pub enum NamingConvention {
+    | ------------------------- variant or associated item `CamelCase` not found for this enum
+
+error[E0599]: no variant or associated item named `CamelCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+   --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:180:42
+    |
+180 |             .unwrap_or(NamingConvention::CamelCase)
+    |                                          ^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+    |
+   ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+    |
+ 59 | pub enum NamingConvention {
+    | ------------------------- variant or associated item `CamelCase` not found for this enum
+
+error[E0599]: no variant or associated item named `PascalCase` found for enum `pattern_extraction::models::NamingConvention` in the current scope
+   --> src\infrastructure\learning\pattern_extraction\fixtures.rs:116:46
+    |
+116 |         naming_convention: NamingConvention::PascalCase,
+    |                                              ^^^^^^^^^^ variant or associated item not found in `pattern_extraction::models::NamingConvention`
+    |
+   ::: src\infrastructure\learning\pattern_extraction\models\mod.rs:59:1
+    |
+ 59 | pub enum NamingConvention {
+    | ------------------------- variant or associated item `PascalCase` not found for this enum
+
+error[E0599]: no variant or associated item named `AnalysisRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:168:82
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `AnalysisRequest` not found for this enum
+...
+168 |             "AnalysisRequest" | "analysisrequest" => Some(AutomationMessageType::AnalysisRequest),
+    |                                                                                  ^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `ClarificationRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:170:45
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `ClarificationRequest` not found for this enum
+...
+170 |                 Some(AutomationMessageType::ClarificationRequest)
+    |                                             ^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `RefinementRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:173:45
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `RefinementRequest` not found for this enum
+...
+173 |                 Some(AutomationMessageType::RefinementRequest)
+    |                                             ^^^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `ValidationRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:176:45
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `ValidationRequest` not found for this enum
+...
+176 |                 Some(AutomationMessageType::ValidationRequest)
+    |                                             ^^^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `ApprovalRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:178:82
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `ApprovalRequest` not found for this enum
+...
+178 |             "ApprovalRequest" | "approvalrequest" => Some(AutomationMessageType::ApprovalRequest),
+    |                                                                                  ^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `AnalysisRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:186:65
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `AnalysisRequest` not found for this enum
+...
+186 |             WorkflowPhase::Analysis => &[AutomationMessageType::AnalysisRequest],
+    |                                                                 ^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `ApprovalRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:187:67
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `ApprovalRequest` not found for this enum
+...
+187 |             WorkflowPhase::Generation => &[AutomationMessageType::ApprovalRequest],
+    |                                                                   ^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `RefinementRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:188:67
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `RefinementRequest` not found for this enum
+...
+188 |             WorkflowPhase::Refinement => &[AutomationMessageType::RefinementRequest],
+    |                                                                   ^^^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `ValidationRequest` found for enum `AutomationMessageType` in the current scope
+   --> src\infrastructure\protocol\types.rs:189:67
+    |
+128 | pub enum AutomationMessageType {
+    | ------------------------------ variant or associated item `ValidationRequest` not found for this enum
+...
+189 |             WorkflowPhase::Validation => &[AutomationMessageType::ValidationRequest],
+    |                                                                   ^^^^^^^^^^^^^^^^^ variant or associated item not found in `AutomationMessageType`
+
+error[E0599]: no variant or associated item named `CamelCase` found for enum `infrastructure::standards::validator::NamingPattern` in the current scope
+   --> src\infrastructure\standards\validator.rs:471:28
+    |
+119 | pub enum NamingPattern {
+    | ---------------------- variant or associated item `CamelCase` not found for this enum
+...
+471 |             NamingPattern::CamelCase => {
+    |                            ^^^^^^^^^ variant or associated item not found in `infrastructure::standards::validator::NamingPattern`
+
+error[E0599]: no variant or associated item named `PascalCase` found for enum `infrastructure::standards::validator::NamingPattern` in the current scope
+   --> src\infrastructure\standards\validator.rs:488:28
+    |
+119 | pub enum NamingPattern {
+    | ---------------------- variant or associated item `PascalCase` not found for this enum
+...
+488 |             NamingPattern::PascalCase => {
+    |                            ^^^^^^^^^^ variant or associated item not found in `infrastructure::standards::validator::NamingPattern`
+
+error[E0599]: no variant or associated item named `SnakeCase` found for enum `infrastructure::standards::validator::NamingPattern` in the current scope
+   --> src\infrastructure\standards\validator.rs:503:28
+    |
+119 | pub enum NamingPattern {
+    | ---------------------- variant or associated item `SnakeCase` not found for this enum
+...
+503 |             NamingPattern::SnakeCase => {
+    |                            ^^^^^^^^^ variant or associated item not found in `infrastructure::standards::validator::NamingPattern`
+
+error[E0599]: no variant or associated item named `ScreamingSnakeCase` found for enum `infrastructure::standards::validator::NamingPattern` in the current scope
+   --> src\infrastructure\standards\validator.rs:517:28
+    |
+119 | pub enum NamingPattern {
+    | ---------------------- variant or associated item `ScreamingSnakeCase` not found for this enum
+...
+517 |             NamingPattern::ScreamingSnakeCase => {
+    |                            ^^^^^^^^^^^^^^^^^^ variant or associated item not found in `infrastructure::standards::validator::NamingPattern`
+    |
+help: there is a variant with a similar name
+    |
+517 -             NamingPattern::ScreamingSnakeCase => {
+517 +             NamingPattern::ScreamingSnake => {
+    |
+
+error[E0599]: no variant or associated item named `KebabCase` found for enum `infrastructure::standards::validator::NamingPattern` in the current scope
+   --> src\infrastructure\standards\validator.rs:539:28
+    |
+119 | pub enum NamingPattern {
+    | ---------------------- variant or associated item `KebabCase` not found for this enum
+...
+539 |             NamingPattern::KebabCase => {
+    |                            ^^^^^^^^^ variant or associated item not found in `infrastructure::standards::validator::NamingPattern`
+
+error[E0599]: no variant or associated item named `FileChanged` found for enum `WatchEvent` in the current scope
+  --> src\infrastructure\standards\watcher.rs:74:65
+   |
+13 | pub enum WatchEvent {
+   | ------------------- variant or associated item `FileChanged` not found for this enum
+...
+74 |                                     let _ = tx.send(WatchEvent::FileChanged(path.clone()));
+   |                                                                 ^^^^^^^^^^^ variant or associated item not found in `WatchEvent`
+
+error[E0599]: no variant or associated item named `FileCreated` found for enum `WatchEvent` in the current scope
+  --> src\infrastructure\standards\watcher.rs:77:61
+   |
+13 | pub enum WatchEvent {
+   | ------------------- variant or associated item `FileCreated` not found for this enum
+...
+77 |                                 let _ = tx.send(WatchEvent::FileCreated(path.clone()));
+   |                                                             ^^^^^^^^^^^ variant or associated item not found in `WatchEvent`
+
+error[E0599]: no variant or associated item named `FileDeleted` found for enum `WatchEvent` in the current scope
+  --> src\infrastructure\standards\watcher.rs:94:45
+   |
+13 | pub enum WatchEvent {
+   | ------------------- variant or associated item `FileDeleted` not found for this enum
+...
+94 |                 let _ = tx.send(WatchEvent::FileDeleted(path.clone()));
+   |                                             ^^^^^^^^^^^ variant or associated item not found in `WatchEvent`
+
+error[E0599]: no variant named `MetadataConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_detector.rs:60:50
+    |
+ 60 |             conflicts.push(RegenerationConflict::MetadataConflict {
+    |                                                  ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `MetadataConflict` not found here
+
+error[E0599]: no variant named `MetadataConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_detector.rs:70:50
+    |
+ 70 |             conflicts.push(RegenerationConflict::MetadataConflict {
+    |                                                  ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `MetadataConflict` not found here
+
+error[E0599]: no variant named `MetadataConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_detector.rs:99:50
+    |
+ 99 |             conflicts.push(RegenerationConflict::MetadataConflict {
+    |                                                  ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `MetadataConflict` not found here
+
+error[E0599]: no variant named `MetadataConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_detector.rs:120:50
+    |
+120 |             conflicts.push(RegenerationConflict::MetadataConflict {
+    |                                                  ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `MetadataConflict` not found here
+
+error[E0599]: no variant named `MetadataConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_detector.rs:141:50
+    |
+141 |             conflicts.push(RegenerationConflict::MetadataConflict {
+    |                                                  ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `MetadataConflict` not found here
+
+error[E0599]: no variant named `MetadataConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_detector.rs:168:58
+    |
+168 |                     conflicts.push(RegenerationConflict::MetadataConflict {
+    |                                                          ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `MetadataConflict` not found here
+
+error[E0599]: no variant named `MetadataConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:106:35
+    |
+106 |             RegenerationConflict::MetadataConflict { .. } => {
+    |                                   ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `MetadataConflict` not found here
+
+error[E0599]: no variant named `CodeConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:110:35
+    |
+110 |             RegenerationConflict::CodeConflict { .. } => {
+    |                                   ^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `CodeConflict` not found here
+
+error[E0599]: no variant named `TemplateConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:114:35
+    |
+114 |             RegenerationConflict::TemplateConflict { .. } => {
+    |                                   ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `TemplateConflict` not found here
+
+error[E0599]: no variant named `RuleConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:118:35
+    |
+118 |             RegenerationConflict::RuleConflict { .. } => {
+    |                                   ^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `RuleConflict` not found here
+
+error[E0599]: no variant named `RuleConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:128:35
+    |
+128 |             RegenerationConflict::RuleConflict {
+    |                                   ^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `RuleConflict` not found here
+
+error[E0599]: no variant named `MetadataConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:167:35
+    |
+167 |             RegenerationConflict::MetadataConflict { entity, field, .. } => {
+    |                                   ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `MetadataConflict` not found here
+
+error[E0599]: no variant named `CodeConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:170:35
+    |
+170 |             RegenerationConflict::CodeConflict {
+    |                                   ^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `CodeConflict` not found here
+
+error[E0599]: no variant named `TemplateConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:175:35
+    |
+175 |             RegenerationConflict::TemplateConflict { file, .. } => {
+    |                                   ^^^^^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `TemplateConflict` not found here
+
+error[E0599]: no variant named `RuleConflict` found for enum `RegenerationConflict`
+   --> src\infrastructure\workflow\conflict_resolver.rs:178:35
+    |
+178 |             RegenerationConflict::RuleConflict { rule_id, .. } => {
+    |                                   ^^^^^^^^^^^^ variant not found in `RegenerationConflict`
+    |
+   ::: src\infrastructure\workflow\regeneration.rs:108:1
+    |
+108 | pub enum RegenerationConflict {
+    | ----------------------------- variant `RuleConflict` not found here
+
+error[E0599]: no variant or associated item named `GovernanceConflict` found for enum `rule_conflict_detector::ConflictType` in the current scope
+   --> src\infrastructure\workflow\rule_conflict_detector.rs:177:66
+    |
+ 34 | pub enum ConflictType {
+    | --------------------- variant or associated item `GovernanceConflict` not found for this enum
+...
+177 |                                     conflict_type: ConflictType::GovernanceConflict,
+    |                                                                  ^^^^^^^^^^^^^^^^^^ variant or associated item not found in `rule_conflict_detector::ConflictType`
+
+error[E0599]: no variant or associated item named `ValidationConflict` found for enum `rule_conflict_detector::ConflictType` in the current scope
+   --> src\infrastructure\workflow\rule_conflict_detector.rs:250:66
+    |
+ 34 | pub enum ConflictType {
+    | --------------------- variant or associated item `ValidationConflict` not found for this enum
+...
+250 |                                     conflict_type: ConflictType::ValidationConflict,
+    |                                                                  ^^^^^^^^^^^^^^^^^^ variant or associated item not found in `rule_conflict_detector::ConflictType`
+
+error[E0599]: no variant or associated item named `NamingConflict` found for enum `rule_conflict_detector::ConflictType` in the current scope
+   --> src\infrastructure\workflow\rule_conflict_detector.rs:316:66
+    |
+ 34 | pub enum ConflictType {
+    | --------------------- variant or associated item `NamingConflict` not found for this enum
+...
+316 |                                     conflict_type: ConflictType::NamingConflict,
+    |                                                                  ^^^^^^^^^^^^^^ variant or associated item not found in `rule_conflict_detector::ConflictType`
+
+error[E0599]: no variant or associated item named `PolicyConflict` found for enum `rule_conflict_detector::ConflictType` in the current scope
+   --> src\infrastructure\workflow\rule_conflict_detector.rs:376:58
+    |
+ 34 | pub enum ConflictType {
+    | --------------------- variant or associated item `PolicyConflict` not found for this enum
+...
+376 |                             conflict_type: ConflictType::PolicyConflict,
+    |                                                          ^^^^^^^^^^^^^^ variant or associated item not found in `rule_conflict_detector::ConflictType`
+
+error[E0599]: no variant or associated item named `SyntaxFix` found for enum `workflow::validation::SuggestionCategory` in the current scope
+   --> src\infrastructure\workflow\validation_engine.rs:261:45
+    |
+261 |                         SuggestionCategory::SyntaxFix,
+    |                                             ^^^^^^^^^ variant or associated item not found in `workflow::validation::SuggestionCategory`
+    |
+   ::: src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | pub enum SuggestionCategory {
+    | --------------------------- variant or associated item `SyntaxFix` not found for this enum
+    |
+help: there is a variant with a similar name
+    |
+261 -                         SuggestionCategory::SyntaxFix,
+262 -                     )
+261 +                         SuggestionCategory::Syntax
+    |
+
+error[E0599]: no variant or associated item named `SyntaxFix` found for enum `workflow::validation::SuggestionCategory` in the current scope
+   --> src\infrastructure\workflow\validation_engine.rs:286:45
+    |
+286 |                         SuggestionCategory::SyntaxFix,
+    |                                             ^^^^^^^^^ variant or associated item not found in `workflow::validation::SuggestionCategory`
+    |
+   ::: src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | pub enum SuggestionCategory {
+    | --------------------------- variant or associated item `SyntaxFix` not found for this enum
+    |
+help: there is a variant with a similar name
+    |
+286 -                         SuggestionCategory::SyntaxFix,
+287 -                     )
+286 +                         SuggestionCategory::Syntax
+    |
+
+error[E0599]: no variant or associated item named `SyntaxFix` found for enum `workflow::validation::SuggestionCategory` in the current scope
+   --> src\infrastructure\workflow\validation_engine.rs:311:45
+    |
+311 |                         SuggestionCategory::SyntaxFix,
+    |                                             ^^^^^^^^^ variant or associated item not found in `workflow::validation::SuggestionCategory`
+    |
+   ::: src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | pub enum SuggestionCategory {
+    | --------------------------- variant or associated item `SyntaxFix` not found for this enum
+    |
+help: there is a variant with a similar name
+    |
+311 -                         SuggestionCategory::SyntaxFix,
+312 -                     )
+311 +                         SuggestionCategory::Syntax
+    |
+
+error[E0599]: no variant or associated item named `SyntaxFix` found for enum `workflow::validation::SuggestionCategory` in the current scope
+   --> src\infrastructure\workflow\validation_engine.rs:359:49
+    |
+359 | ...                   SuggestionCategory::SyntaxFix,
+    |                                           ^^^^^^^^^ variant or associated item not found in `workflow::validation::SuggestionCategory`
+    |
+   ::: src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | pub enum SuggestionCategory {
+    | --------------------------- variant or associated item `SyntaxFix` not found for this enum
+    |
+help: there is a variant with a similar name
+    |
+359 -                             SuggestionCategory::SyntaxFix,
+360 -                         )
+359 +                             SuggestionCategory::Syntax
+    |
+
+error[E0599]: no variant or associated item named `StyleFix` found for enum `workflow::validation::SuggestionCategory` in the current scope
+   --> src\infrastructure\workflow\validation_engine.rs:413:45
+    |
+413 |                         SuggestionCategory::StyleFix,
+    |                                             ^^^^^^^^ variant or associated item not found in `workflow::validation::SuggestionCategory`
+    |
+   ::: src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | pub enum SuggestionCategory {
+    | --------------------------- variant or associated item `StyleFix` not found for this enum
+
+error[E0599]: no variant or associated item named `StyleFix` found for enum `workflow::validation::SuggestionCategory` in the current scope
+   --> src\infrastructure\workflow\validation_engine.rs:433:45
+    |
+433 |                         SuggestionCategory::StyleFix,
+    |                                             ^^^^^^^^ variant or associated item not found in `workflow::validation::SuggestionCategory`
+    |
+   ::: src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | pub enum SuggestionCategory {
+    | --------------------------- variant or associated item `StyleFix` not found for this enum
+
+error[E0599]: no variant or associated item named `SyntaxFix` found for enum `workflow::validation::SuggestionCategory` in the current scope
+   --> src\infrastructure\workflow\validation_phase.rs:606:45
+    |
+606 |                         SuggestionCategory::SyntaxFix,
+    |                                             ^^^^^^^^^ variant or associated item not found in `workflow::validation::SuggestionCategory`
+    |
+   ::: src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | pub enum SuggestionCategory {
+    | --------------------------- variant or associated item `SyntaxFix` not found for this enum
+    |
+help: there is a variant with a similar name
+    |
+606 -                         SuggestionCategory::SyntaxFix,
+607 -                     )
+606 +                         SuggestionCategory::Syntax
+    |
+
+error[E0599]: no variant or associated item named `PatternFix` found for enum `workflow::validation::SuggestionCategory` in the current scope
+   --> src\infrastructure\workflow\validation_phase.rs:626:45
+    |
+626 |                         SuggestionCategory::PatternFix,
+    |                                             ^^^^^^^^^^ variant or associated item not found in `workflow::validation::SuggestionCategory`
+    |
+   ::: src\infrastructure\workflow\validation.rs:163:1
+    |
+163 | pub enum SuggestionCategory {
+    | --------------------------- variant or associated item `PatternFix` not found for this enum
+    |
+help: there is a variant with a similar name
+    |
+626 -                         SuggestionCategory::PatternFix,
+627 -                     )
+626 +                         SuggestionCategory::Pattern
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `workspace-tools` (lib) due to 53 previous errors

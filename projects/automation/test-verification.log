@@ -1,0 +1,563 @@
+   Compiling workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+warning: unused import: `std::path::PathBuf`
+ --> tests\portability_tests.rs:5:9
+  |
+5 |     use std::path::PathBuf;
+  |         ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::path::PathBuf`
+  --> tests\cli_document_boilerplate_integration_tests.rs:16:9
+   |
+16 |     use std::path::PathBuf;
+   |         ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::fs`
+  --> tests\enterprise_document_collection_e2e_tests.rs:16:9
+   |
+16 |     use std::fs;
+   |         ^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Path`
+  --> tests\enterprise_document_collection_e2e_tests.rs:17:21
+   |
+17 |     use std::path::{Path, PathBuf};
+   |                     ^^^^
+
+warning: unused import: `tempfile::TempDir`
+  --> tests\enterprise_document_collection_e2e_tests.rs:18:9
+   |
+18 |     use tempfile::TempDir;
+   |         ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ApprovalDecision`
+ --> tests\standards_exception_approval_workflow_property_tests.rs:4:5
+  |
+4 |     ApprovalDecision, CreateExceptionRequest, DefaultExceptionApprovalWorkflow,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `doc1`
+   --> tests\enterprise_document_collection_e2e_tests.rs:154:13
+    |
+154 |         let doc1 = upload_document(
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_doc1`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `doc2`
+   --> tests\enterprise_document_collection_e2e_tests.rs:160:13
+    |
+160 |         let doc2 = upload_document(&mut project, "architecture.md", "DIAGRAM", "# Architecture");
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_doc2`
+
+warning: unused variable: `doc3`
+   --> tests\enterprise_document_collection_e2e_tests.rs:161:13
+    |
+161 |         let doc3 = upload_document(
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_doc3`
+
+warning: unused variable: `req_doc`
+   --> tests\enterprise_document_collection_e2e_tests.rs:447:13
+    |
+447 |         let req_doc = upload_document(
+    |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_req_doc`
+
+warning: unused variable: `arch_doc`
+   --> tests\enterprise_document_collection_e2e_tests.rs:454:13
+    |
+454 |         let arch_doc = upload_document(
+    |             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_arch_doc`
+
+warning: unused variable: `api_doc`
+   --> tests\enterprise_document_collection_e2e_tests.rs:461:13
+    |
+461 |         let api_doc = upload_document(
+    |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_api_doc`
+
+warning: function `get_workspace_root` is never used
+  --> tests\enterprise_document_collection_e2e_tests.rs:21:8
+   |
+21 |     fn get_workspace_root() -> PathBuf {
+   |        ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `name` is never read
+  --> tests\enterprise_document_collection_e2e_tests.rs:46:9
+   |
+44 |     struct ProjectMetadata {
+   |            --------------- field in this struct
+45 |         id: String,
+46 |         name: String,
+   |         ^^^^
+   |
+   = note: `ProjectMetadata` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:347:5
+    |
+347 | /     /// Property 3: Standards Compliance
+348 | |     ///
+349 | |     /// For any generated enterprise project, all generated code SHALL comply with
+350 | |     /// the governance rules and standards defined in workspace configuration.
+...   |
+355 | |     /// 3. All violations have valid severity levels
+356 | |     /// 4. Compliance reports are properly structured
+    | |_____------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:411:5
+    |
+411 | /     /// Property: Governance Rule Consistency
+412 | |     ///
+413 | |     /// For any set of governance rules, applying them to the same project multiple
+414 | |     /// times should produce identical compliance reports.
+415 | |     ///
+416 | |     /// This ensures that standards application is deterministic and reproducible.
+    | |_____-----------------------------------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:465:5
+    |
+465 | /     /// Property: Violation Reporting Consistency
+466 | |     ///
+467 | |     /// For any set of violations, the violation report should consistently categorize
+468 | |     /// them by severity level.
+469 | |     ///
+470 | |     /// This ensures that violation reporting is consistent and predictable.
+    | |_____-----------------------------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:515:5
+    |
+515 | /     /// Property: Standards Application Idempotence
+516 | |     ///
+517 | |     /// For any project and governance rules, applying standards multiple times
+518 | |     /// should produce the same result.
+519 | |     ///
+520 | |     /// This ensures that standards application is idempotent and safe to repeat.
+    | |_____----------------------------------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:569:5
+    |
+569 | /     /// Property: Required Configuration Enforcement
+570 | |     ///
+571 | |     /// For any generated project, if required configuration files are missing,
+572 | |     /// the compliance status should be non-compliant.
+573 | |     ///
+574 | |     /// This ensures that required standards are enforced.
+    | |_____-----------------------------------------------------^
+    |       |
+    |       rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: fields `description` and `category` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:19:9
+   |
+16 |     struct GovernanceRule {
+   |            -------------- fields in this struct
+...
+19 |         description: String,
+   |         ^^^^^^^^^^^
+20 |         category: String,
+   |         ^^^^^^^^
+   |
+   = note: `GovernanceRule` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `root_path`, `structure`, `source_files`, `documentation_files`, `cicd_files`, and `compliance_status` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:36:9
+   |
+35 |     struct GeneratedProject {
+   |            ---------------- fields in this struct
+36 |         root_path: String,
+   |         ^^^^^^^^^
+37 |         structure: ProjectStructure,
+   |         ^^^^^^^^^
+38 |         configuration_files: Vec<ConfigurationFile>,
+39 |         source_files: Vec<SourceFile>,
+   |         ^^^^^^^^^^^^
+40 |         documentation_files: Vec<DocumentationFile>,
+   |         ^^^^^^^^^^^^^^^^^^^
+41 |         cicd_files: Vec<CICDFile>,
+   |         ^^^^^^^^^^
+42 |         applied_standards: Vec<String>,
+43 |         compliance_status: ComplianceStatus,
+   |         ^^^^^^^^^^^^^^^^^
+   |
+   = note: `GeneratedProject` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `root` and `directories` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:48:9
+   |
+47 |     struct ProjectStructure {
+   |            ---------------- fields in this struct
+48 |         root: String,
+   |         ^^^^
+49 |         directories: Vec<String>,
+   |         ^^^^^^^^^^^
+   |
+   = note: `ProjectStructure` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `content` is never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:55:9
+   |
+53 |     struct ConfigurationFile {
+   |            ----------------- field in this struct
+54 |         path: String,
+55 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `ConfigurationFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:60:9
+   |
+59 |     struct SourceFile {
+   |            ---------- fields in this struct
+60 |         path: String,
+   |         ^^^^
+61 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `SourceFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:66:9
+   |
+65 |     struct DocumentationFile {
+   |            ----------------- fields in this struct
+66 |         path: String,
+   |         ^^^^
+67 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `DocumentationFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `path` and `content` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:72:9
+   |
+71 |     struct CICDFile {
+   |            -------- fields in this struct
+72 |         path: String,
+   |         ^^^^
+73 |         content: String,
+   |         ^^^^^^^
+   |
+   = note: `CICDFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: unused variable: `id`
+  --> tests\standards_exception_approval_workflow_property_tests.rs:11:5
+   |
+11 |     id: &str,
+   |     ^^ help: if this is intentional, prefix it with an underscore: `_id`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `id`, `warnings`, and `recommendations` are never read
+  --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:85:9
+   |
+84 |     struct ComplianceReport {
+   |            ---------------- fields in this struct
+85 |         id: String,
+   |         ^^
+...
+90 |         warnings: Vec<String>,
+   |         ^^^^^^^^
+91 |         recommendations: Vec<String>,
+   |         ^^^^^^^^^^^^^^^
+   |
+   = note: `ComplianceReport` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `id` and `location` are never read
+   --> tests\enterprise_boilerplate_standards_compliance_property_tests.rs:96:9
+    |
+ 95 |     struct Violation {
+    |            --------- fields in this struct
+ 96 |         id: String,
+    |         ^^
+...
+100 |         location: String,
+    |         ^^^^^^^^
+    |
+    = note: `Violation` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: `workspace-tools` (test "portability_tests") generated 1 warning (run `cargo fix --test "portability_tests"` to apply 1 suggestion)
+warning: unused variable: `original_updated_at`
+   --> tests\standards_exception_registry_expiration_property_tests.rs:194:9
+    |
+194 |     let original_updated_at = exception.updated_at;
+    |         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_original_updated_at`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+error[E0432]: unresolved imports `workspace_tools::standards::exception_management::DashboardQuery`, `workspace_tools::standards::exception_management::DefaultExceptionDashboard`, `workspace_tools::standards::exception_management::ExceptionDashboard`
+ --> tests\standards_exception_pending_visibility_property_tests.rs:4:29
+  |
+4 |     CreateExceptionRequest, DashboardQuery, DefaultExceptionDashboard,
+  |                             ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |                             |               |
+  |                             |               no `DefaultExceptionDashboard` in `infrastructure::standards::exception_management`
+  |                             |               help: a similar name exists in the module: `DefaultExceptionMatcher`
+  |                             no `DashboardQuery` in `infrastructure::standards::exception_management`
+5 |     DefaultExceptionRequestHandler, ExceptionDashboard, ExceptionDuration, ExceptionRequestHandler,
+  |                                     ^^^^^^^^^^^^^^^^^^ no `ExceptionDashboard` in `infrastructure::standards::exception_management`
+  |
+  = help: consider importing this struct instead:
+          workspace_tools::standards::exception_management::dashboard::DashboardQuery
+  = help: consider importing this struct instead:
+          workspace_tools::standards::exception_management::dashboard::DefaultExceptionDashboard
+  = help: consider importing this trait instead:
+          workspace_tools::standards::exception_management::dashboard::ExceptionDashboard
+
+warning: comparison is useless due to type limits
+  --> tests\build_executor_test.rs:19:13
+   |
+19 |     assert!(build_result.duration.as_secs() >= 0);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_comparisons)]` on by default
+
+warning: comparison is useless due to type limits
+  --> tests\build_executor_test.rs:76:13
+   |
+76 |     assert!(build_result.duration.as_secs() >= 0);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: comparison is useless due to type limits
+  --> tests\audit_logging_property_tests.rs:98:17
+   |
+98 |                 event.violations_found >= 0,
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_comparisons)]` on by default
+
+warning: comparison is useless due to type limits
+   --> tests\pattern_extraction_metadata_accuracy_property_tests.rs:146:13
+    |
+146 |             pattern.source_location.line >= 0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_comparisons)]` on by default
+
+warning: comparison is useless due to type limits
+   --> tests\pattern_extraction_metadata_accuracy_property_tests.rs:214:13
+    |
+214 |             pattern.source_location.line >= 0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: comparison is useless due to type limits
+   --> tests\pattern_extraction_metadata_accuracy_property_tests.rs:281:13
+    |
+281 |             pattern.source_location.line >= 0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: comparison is useless due to type limits
+   --> tests\pattern_extraction_metadata_accuracy_property_tests.rs:360:13
+    |
+360 |             pattern.source_location.line >= 0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: comparison is useless due to type limits
+   --> tests\pattern_extraction_metadata_accuracy_property_tests.rs:439:13
+    |
+439 |             pattern.source_location.line >= 0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0432`.
+warning: `workspace-tools` (test "cli_document_boilerplate_integration_tests") generated 1 warning (run `cargo fix --test "cli_document_boilerplate_integration_tests"` to apply 1 suggestion)
+error: could not compile `workspace-tools` (test "standards_exception_pending_visibility_property_tests") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error[E0432]: unresolved imports `workspace_tools::learning::pattern_extraction::ArchitecturalPatternType`, `workspace_tools::learning::pattern_extraction::DefaultArchitecturalPatternExtractor`
+  --> tests\architectural_pattern_extraction_tests.rs:14:5
+   |
+14 |     ArchitecturalPatternType, DefaultArchitecturalPatternExtractor,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `DefaultArchitecturalPatternExtractor` in `infrastructure::learning::pattern_extraction`
+   |     |
+   |     no `ArchitecturalPatternType` in `infrastructure::learning::pattern_extraction`
+   |
+   = help: consider importing this enum instead:
+           workspace_tools::learning::pattern_extraction::models::ArchitecturalPatternType
+   = help: consider importing this struct instead:
+           workspace_tools::learning::pattern_extraction::extractors::architectural_extractor::DefaultArchitecturalPatternExtractor
+
+error[E0412]: cannot find type `ImmutableReportMetadata` in module `workspace_tools::governance`
+   --> tests\compliance_reporting_property_tests.rs:687:52
+    |
+687 |     let deserialized: workspace_tools::governance::ImmutableReportMetadata =
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^ not found in `workspace_tools::governance`
+    |
+help: consider importing this struct
+    |
+  9 + use workspace_tools::governance::report_metadata::ImmutableReportMetadata;
+    |
+help: if you import `ImmutableReportMetadata`, refer to it directly
+    |
+687 -     let deserialized: workspace_tools::governance::ImmutableReportMetadata =
+687 +     let deserialized: ImmutableReportMetadata =
+    |
+
+error[E0422]: cannot find struct, variant or union type `ArchitecturalPattern` in module `workspace_tools::learning::pattern_extraction`
+   --> tests\architectural_pattern_extraction_tests.rs:506:66
+    |
+506 |     let pattern = workspace_tools::learning::pattern_extraction::ArchitecturalPattern {
+    |                                                                  ^^^^^^^^^^^^^^^^^^^^ not found in `workspace_tools::learning::pattern_extraction`
+    |
+help: consider importing one of these structs
+    |
+ 12 + use workspace_tools::generation::standards_applier::ArchitecturalPattern;
+    |
+ 12 + use workspace_tools::governance::enterprise_models::ArchitecturalPattern;
+    |
+ 12 + use workspace_tools::learning::pattern_extraction::models::ArchitecturalPattern;
+    |
+help: if you import `ArchitecturalPattern`, refer to it directly
+    |
+506 -     let pattern = workspace_tools::learning::pattern_extraction::ArchitecturalPattern {
+506 +     let pattern = ArchitecturalPattern {
+    |
+
+error[E0432]: unresolved import `workspace_tools::cli::CliError`
+  --> tests\cli_e2e_command_discovery_tests.rs:10:32
+   |
+10 |     use workspace_tools::cli::{CliError, CliIntegration, CommandRegistry, HelpFormatter};
+   |                                ^^^^^^^^ no `CliError` in `cli`
+   |
+   = help: consider importing this struct instead:
+           workspace_tools::cli::error::CliError
+
+warning: `workspace-tools` (test "enterprise_document_collection_e2e_tests") generated 11 warnings (run `cargo fix --test "enterprise_document_collection_e2e_tests"` to apply 3 suggestions)
+warning: unused imports: `CommandRegistry` and `HelpFormatter`
+  --> tests\cli_e2e_command_discovery_tests.rs:10:58
+   |
+10 |     use workspace_tools::cli::{CliError, CliIntegration, CommandRegistry, HelpFormatter};
+   |                                                          ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+Some errors have detailed explanations: E0422, E0432.
+For more information about an error, try `rustc --explain E0422`.
+For more information about this error, try `rustc --explain E0412`.
+error: could not compile `workspace-tools` (test "architectural_pattern_extraction_tests") due to 2 previous errors
+error: could not compile `workspace-tools` (test "compliance_reporting_property_tests") due to 1 previous error
+warning: `workspace-tools` (test "cli_e2e_command_discovery_tests") generated 1 warning
+error: could not compile `workspace-tools` (test "cli_e2e_command_discovery_tests") due to 1 previous error; 1 warning emitted
+error[E0432]: unresolved imports `workspace_tools::standards::CodeLocation`, `workspace_tools::standards::DefaultEnforcementDecisionMaker`, `workspace_tools::standards::DefaultStandardsEnforcer`, `workspace_tools::standards::DefaultViolationFormatter`, `workspace_tools::standards::EnforcementConfig`, `workspace_tools::standards::EnforcementDecisionMaker`, `workspace_tools::standards::EnforcementPolicy`, `workspace_tools::standards::ViolationFormatter`
+ --> tests\standards_enforcement_policy_property_tests.rs:4:5
+  |
+4 |     CodeLocation, DefaultEnforcementDecisionMaker, DefaultStandardsEnforcer,
+  |     ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^ no `DefaultStandardsEnforcer` in `infrastructure::standards`
+  |     |             |
+  |     |             no `DefaultEnforcementDecisionMaker` in `infrastructure::standards`
+  |     no `CodeLocation` in `infrastructure::standards`
+5 |     DefaultViolationFormatter, EnforcementConfig, EnforcementDecisionMaker, EnforcementPolicy,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^ no `EnforcementPolicy` in `infrastructure::standards`
+  |     |                          |                  |
+  |     |                          |                  no `EnforcementDecisionMaker` in `infrastructure::standards`
+  |     |                          no `EnforcementConfig` in `infrastructure::standards`
+  |     no `DefaultViolationFormatter` in `infrastructure::standards`
+6 |     StandardViolation, StandardsEnforcer, ValidationResult, ViolationFormatter, ViolationSeverity,
+  |                                                             ^^^^^^^^^^^^^^^^^^ no `ViolationFormatter` in `infrastructure::standards`
+  |
+  = help: consider importing one of these structs instead:
+          workspace_tools::governance::compliance_reporting::CodeLocation
+          workspace_tools::learning::pattern_extraction::models::CodeLocation
+          workspace_tools::standards::enforcement_types::CodeLocation
+  = help: consider importing this struct instead:
+          workspace_tools::standards::decision::DefaultEnforcementDecisionMaker
+  = help: consider importing this struct instead:
+          workspace_tools::standards::enforcer::DefaultStandardsEnforcer
+  = help: consider importing this struct instead:
+          workspace_tools::standards::formatter::DefaultViolationFormatter
+  = help: consider importing this struct instead:
+          workspace_tools::standards::enforcement_config::EnforcementConfig
+  = help: consider importing this trait instead:
+          workspace_tools::standards::decision::EnforcementDecisionMaker
+  = help: consider importing one of these items instead:
+          workspace_tools::governance::compliance::EnforcementPolicy
+          workspace_tools::standards::enforcement_config::EnforcementPolicy
+  = help: consider importing this trait instead:
+          workspace_tools::standards::formatter::ViolationFormatter
+help: a similar name exists in the module
+  |
+4 -     CodeLocation, DefaultEnforcementDecisionMaker, DefaultStandardsEnforcer,
+4 +     CodeLocation, DefaultEnforcementDecisionMaker, StandardsEnforcer,
+  |
+help: a similar name exists in the module
+  |
+5 -     DefaultViolationFormatter, EnforcementConfig, EnforcementDecisionMaker, EnforcementPolicy,
+5 +     DefaultViolationFormatter, enforcement_config, EnforcementDecisionMaker, EnforcementPolicy,
+  |
+help: a similar name exists in the module
+  |
+5 -     DefaultViolationFormatter, EnforcementConfig, EnforcementDecisionMaker, EnforcementPolicy,
+5 +     DefaultViolationFormatter, EnforcementConfig, EnforcementDecisionMaker, EnforcementAction,
+  |
+
+error[E0433]: failed to resolve: could not find `DefaultViolationFormatter` in `standards`
+   --> tests\standards_enforcement_policy_property_tests.rs:159:53
+    |
+159 |         let formatter = workspace_tools::standards::DefaultViolationFormatter::new();
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^ could not find `DefaultViolationFormatter` in `standards`
+    |
+help: consider importing this struct
+    |
+  1 + use workspace_tools::standards::formatter::DefaultViolationFormatter;
+    |
+help: if you import `DefaultViolationFormatter`, refer to it directly
+    |
+159 -         let formatter = workspace_tools::standards::DefaultViolationFormatter::new();
+159 +         let formatter = DefaultViolationFormatter::new();
+    |
+
+error[E0433]: failed to resolve: could not find `DefaultViolationFormatter` in `standards`
+   --> tests\standards_enforcement_policy_property_tests.rs:280:53
+    |
+280 |         let formatter = workspace_tools::standards::DefaultViolationFormatter::new();
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^ could not find `DefaultViolationFormatter` in `standards`
+    |
+help: consider importing this struct
+    |
+  1 + use workspace_tools::standards::formatter::DefaultViolationFormatter;
+    |
+help: if you import `DefaultViolationFormatter`, refer to it directly
+    |
+280 -         let formatter = workspace_tools::standards::DefaultViolationFormatter::new();
+280 +         let formatter = DefaultViolationFormatter::new();
+    |
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `workspace-tools` (test "standards_enforcement_policy_property_tests") due to 3 previous errors
+warning: `workspace-tools` (test "enterprise_boilerplate_standards_compliance_property_tests") generated 14 warnings
+warning: `workspace-tools` (test "standards_exception_approval_workflow_property_tests") generated 2 warnings (run `cargo fix --test "standards_exception_approval_workflow_property_tests"` to apply 1 suggestion)
+warning: `workspace-tools` (test "standards_exception_registry_expiration_property_tests") generated 1 warning
+warning: `workspace-tools` (test "pattern_extraction_metadata_accuracy_property_tests") generated 5 warnings
+warning: `workspace-tools` (test "build_executor_test") generated 2 warnings
+warning: `workspace-tools` (test "audit_logging_property_tests") generated 1 warning

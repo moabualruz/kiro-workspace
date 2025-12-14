@@ -1,0 +1,111 @@
+   Compiling workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+    Finished `test` profile [optimized + debuginfo] target(s) in 17.49s
+   Doc-tests workspace_tools
+
+running 103 tests
+test src\cli\mod.rs - cli::run (line 224) ... ignored
+test src\infrastructure\build\mod.rs - infrastructure::build (line 20) ... ignored
+test src\infrastructure\build\mod.rs - infrastructure::build (line 52) ... ignored
+test src\infrastructure\build\mod.rs - infrastructure::build (line 79) ... ignored
+test src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::generate_html (line 230) ... ignored
+test src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::generate_json (line 54) ... ignored
+test src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::new (line 22) ... ignored
+test src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::print_summary (line 94) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 38) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 43) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 48) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 53) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 58) ... ignored
+test src\infrastructure\protocol\mod.rs - infrastructure::protocol (line 83) ... ignored
+test src\infrastructure\testing\fs_snapshot.rs - infrastructure::testing::fs_snapshot (line 9) ... ignored
+test src\infrastructure\testing\normalization.rs - infrastructure::testing::normalization::apply_normalization (line 204) ... ignored
+test src\infrastructure\testing\normalization.rs - infrastructure::testing::normalization::apply_normalization (line 221) ... ignored
+test src\infrastructure\testing\normalization.rs - infrastructure::testing::normalization::get_insta_filters (line 250) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput (line 177) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::is_failure (line 293) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::is_success (line 272) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::new (line 210) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::to_snapshot_string (line 238) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::assert_dir_snapshot (line 99) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::assert_dir_snapshot_with_normalizer (line 142) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::assert_file_snapshot (line 27) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::assert_file_snapshot_with_normalizer (line 66) ... ignored
+test src\infrastructure\testing\snapshot_cache.rs - infrastructure::testing::snapshot_cache::SnapshotCache (line 31) ... ignored
+test src\infrastructure\testing\validation.rs - infrastructure::testing::validation (line 8) ... ignored
+test src\lib.rs - (line 116) ... ignored
+test src\lib.rs - (line 132) ... ignored
+test src\lib.rs - (line 40) ... ignored
+test src\lib.rs - (line 59) ... ignored
+test src\lib.rs - (line 89) ... ignored
+test src\lib.rs - cli (line 197) ... ignored
+test src\lib.rs - cli (line 238) ... ignored
+test src\lib.rs - cli (line 253) ... ignored
+test src\lib.rs - cli (line 269) ... ignored
+test src\lib.rs - cli (line 285) ... ignored
+test src\lib.rs - cli (line 301) ... ignored
+test src\lib.rs - cli (line 317) ... ignored
+test src\lib.rs - cli (line 361) ... ignored
+test src\lib.rs - commands (line 242) ... ignored
+test src\lib.rs - commands (line 257) ... ignored
+test src\lib.rs - commands (line 272) ... ignored
+test src\lib.rs - commands (line 287) ... ignored
+test src\lib.rs - commands (line 302) ... ignored
+test src\lib.rs - commands (line 317) ... ignored
+test src\lib.rs - commands (line 332) ... ignored
+test src\lib.rs - commands (line 347) ... ignored
+test src\lib.rs - commands (line 362) ... ignored
+test src\lib.rs - commands (line 377) ... ignored
+test src\lib.rs - commands (line 392) ... ignored
+test src\lib.rs - commands (line 407) ... ignored
+test src\lib.rs - commands (line 422) ... ignored
+test src\lib.rs - commands (line 437) ... ignored
+test src\lib.rs - commands (line 452) ... ignored
+test src\lib.rs - core (line 183) ... ignored
+test src\lib.rs - core (line 199) ... ignored
+test src\lib.rs - core (line 215) ... ignored
+test src\lib.rs - core (line 231) ... ignored
+test src\lib.rs - core (line 247) ... ignored
+test src\lib.rs - core (line 263) ... ignored
+test src\lib.rs - core (line 279) ... ignored
+test src\lib.rs - core (line 295) ... ignored
+test src\lib.rs - deprecated (line 223) ... ignored
+test src\lib.rs - deprecated (line 232) ... ignored
+test src\lib.rs - deprecated (line 244) ... ignored
+test src\lib.rs - deprecated (line 251) ... ignored
+test src\lib.rs - deprecated (line 260) ... ignored
+test src\lib.rs - deprecated (line 267) ... ignored
+test src\lib.rs - infrastructure (line 263) ... ignored
+test src\lib.rs - infrastructure (line 279) ... ignored
+test src\lib.rs - infrastructure (line 295) ... ignored
+test src\lib.rs - infrastructure (line 311) ... ignored
+test src\lib.rs - infrastructure (line 327) ... ignored
+test src\lib.rs - infrastructure (line 343) ... ignored
+test src\lib.rs - infrastructure (line 359) ... ignored
+test src\lib.rs - infrastructure (line 375) ... ignored
+test src\lib.rs - infrastructure (line 391) ... ignored
+test src\lib.rs - infrastructure (line 407) ... ignored
+test src\lib.rs - infrastructure (line 423) ... ignored
+test src\lib.rs - infrastructure (line 439) ... ignored
+test src\lib.rs - infrastructure (line 455) ... ignored
+test src\lib.rs - infrastructure (line 471) ... ignored
+test src\lib.rs - infrastructure (line 487) ... ignored
+test src\lib.rs - infrastructure (line 503) ... ignored
+test src\lib.rs - prelude (line 276) ... ignored
+test src\lib.rs - utils (line 273) ... ignored
+test src\lib.rs - utils (line 290) ... ignored
+test src\lib.rs - utils (line 306) ... ignored
+test src\lib.rs - utils (line 323) ... ignored
+test src\lib.rs - utils (line 334) ... ignored
+test src\lib.rs - utils (line 350) ... ignored
+test src\lib.rs - utils (line 364) ... ignored
+test src\lib.rs - utils (line 382) ... ignored
+test src\lib.rs - utils (line 406) ... ignored
+test src\commands\dataset_builder\models.rs - commands::dataset_builder::models::DatasetEntry::new (line 101) - compile ... ok
+test src\commands\dataset_builder\writer.rs - commands::dataset_builder::writer::DatasetWriter::new (line 146) - compile ... ok
+test src\commands\dataset_builder\classifier.rs - commands::dataset_builder::classifier::FileClassifier::classify (line 70) - compile ... ok
+test src\commands\dataset_builder\mod.rs - commands::dataset_builder::run (line 41) - compile ... ok
+test src\commands\dataset_builder\writer.rs - commands::dataset_builder::writer::DatasetWriter::write_all (line 383) - compile ... ok
+test src\commands\dataset_builder\classifier.rs - commands::dataset_builder::classifier::FileClassifier::new (line 43) - compile ... ok
+
+test result: ok. 6 passed; 0 failed; 97 ignored; 0 measured; 0 filtered out; finished in 0.23s
+

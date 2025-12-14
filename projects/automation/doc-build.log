@@ -1,0 +1,273 @@
+ Documenting workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+warning: unresolved link to `modules`
+   --> src\lib.rs:169:1
+    |
+122 | | //! ### Shared Utilities
+    | |_________________________^
+...
+169 | / /// Deprecated code module
+    |
+    = note: the link appears in this line:
+            
+            - [`modules`] - Deprecated module implementations
+               ^^^^^^^^^
+    = note: no item named `modules` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+    = note: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+
+warning: unresolved link to `run`
+   --> src\lib.rs:186:1
+    |
+163 | | /// - Versioning and initialization
+    | |_______^
+...
+186 | / /// CLI framework
+    |
+    = note: the link appears in this line:
+            
+            The main entry point for the CLI is the [`run`] function:
+                                                     ^^^^^
+    = note: no item named `run` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `OPTIONS`
+  --> src\cli\registry.rs:65:38
+   |
+65 |     /// Usage pattern (e.g., "build [OPTIONS] [TARGET]")
+   |                                      ^^^^^^^ no item named `OPTIONS` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `TARGET`
+  --> src\cli\registry.rs:65:48
+   |
+65 |     /// Usage pattern (e.g., "build [OPTIONS] [TARGET]")
+   |                                                ^^^^^^ no item named `TARGET` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `MessageValidator`
+  --> src\infrastructure\protocol\mod.rs:43:9
+   |
+43 | //! - [`MessageValidator`]: Validates messages against JSON schemas
+   |         ^^^^^^^^^^^^^^^^ no item named `MessageValidator` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `MessageRouter`
+  --> src\infrastructure\protocol\mod.rs:44:9
+   |
+44 | //! - [`MessageRouter`]: Routes messages to appropriate handlers
+   |         ^^^^^^^^^^^^^ no item named `MessageRouter` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `TimeoutManager`
+  --> src\infrastructure\protocol\mod.rs:45:9
+   |
+45 | //! - [`TimeoutManager`]: Manages request timeouts (default 30 seconds)
+   |         ^^^^^^^^^^^^^^ no item named `TimeoutManager` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `InteractionLogger`
+  --> src\infrastructure\protocol\mod.rs:46:9
+   |
+46 | //! - [`InteractionLogger`]: Logs all interactions with timestamps and outcomes
+   |         ^^^^^^^^^^^^^^^^^ no item named `InteractionLogger` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `FallbackHandler`
+  --> src\infrastructure\protocol\mod.rs:47:9
+   |
+47 | //! - [`FallbackHandler`]: Provides fallback when AI is unavailable
+   |         ^^^^^^^^^^^^^^^ no item named `FallbackHandler` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `ProtocolCoordinator`
+  --> src\infrastructure\protocol\mod.rs:51:11
+   |
+51 | //! The [`ProtocolCoordinator`] wires together all components and orchestrates the complete
+   |           ^^^^^^^^^^^^^^^^^^^ no item named `ProtocolCoordinator` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `ProtocolError`
+  --> src\infrastructure\protocol\mod.rs:66:52
+   |
+66 | //! The protocol defines several error types via [`ProtocolError`]:
+   |                                                    ^^^^^^^^^^^^^ no item named `ProtocolError` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `ProtocolConfig`
+  --> src\infrastructure\protocol\mod.rs:81:34
+   |
+81 | //! Configure the protocol via [`ProtocolConfig`]:
+   |                                  ^^^^^^^^^^^^^^ no item named `ProtocolConfig` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `ConfidenceFactor`
+   --> src\infrastructure\protocol\mod.rs:116:35
+    |
+116 | //! See [`ConfidenceScore`] and [`ConfidenceFactor`] for details.
+    |                                   ^^^^^^^^^^^^^^^^ no item named `ConfidenceFactor` in scope
+    |
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `Disagreement`
+   --> src\infrastructure\protocol\mod.rs:128:11
+    |
+128 | //! See [`Disagreement`] for details.
+    |           ^^^^^^^^^^^^ no item named `Disagreement` in scope
+    |
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `colors`
+   --> src\lib.rs:249:1
+    |
+159 | | /// - Workspace management
+    | |_______^
+...
+249 | / /// Shared utilities
+    |
+    = note: the link appears in this line:
+            
+            ### Terminal Colors ([`colors`])
+                                  ^^^^^^^^
+    = note: no item named `colors` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `exec`
+   --> src\lib.rs:249:1
+    |
+159 | | /// - Workspace management
+    | |_______^
+...
+249 | / /// Shared utilities
+    |
+    = note: the link appears in this line:
+            
+            ### Command Execution ([`exec`])
+                                    ^^^^^^
+    = note: no item named `exec` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `fs`
+   --> src\lib.rs:249:1
+    |
+159 | | /// - Workspace management
+    | |_______^
+...
+249 | / /// Shared utilities
+    |
+    = note: the link appears in this line:
+            
+            ### Filesystem Operations ([`fs`])
+                                        ^^^^
+    = note: no item named `fs` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `project`
+   --> src\lib.rs:249:1
+    |
+159 | | /// - Workspace management
+    | |_______^
+...
+249 | / /// Shared utilities
+    |
+    = note: the link appears in this line:
+            
+            ### Project Utilities ([`project`])
+                                    ^^^^^^^^^
+    = note: no item named `project` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `colors`
+   --> src\lib.rs:249:1
+    |
+159 | | /// - Workspace management
+    | |_______^
+...
+249 | / /// Shared utilities
+    |
+    = note: the link appears in this line:
+            
+            - [`colors`] - Terminal color utilities
+               ^^^^^^^^
+    = note: no item named `colors` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `exec`
+   --> src\lib.rs:249:1
+    |
+159 | | /// - Workspace management
+    | |_______^
+...
+249 | / /// Shared utilities
+    |
+    = note: the link appears in this line:
+            
+            - [`exec`] - Command execution utilities
+               ^^^^^^
+    = note: no item named `exec` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `fs`
+   --> src\lib.rs:249:1
+    |
+159 | | /// - Workspace management
+    | |_______^
+...
+249 | / /// Shared utilities
+    |
+    = note: the link appears in this line:
+            
+            - [`fs`] - Filesystem operation utilities
+               ^^^^
+    = note: no item named `fs` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unresolved link to `project`
+   --> src\lib.rs:249:1
+    |
+159 | | /// - Workspace management
+    | |_______^
+...
+249 | / /// Shared utilities
+    |
+    = note: the link appears in this line:
+            
+            - [`project`] - Project management utilities
+               ^^^^^^^^^
+    = note: no item named `project` in scope
+    = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+warning: unclosed HTML tag `StandardVersion`
+  --> src\infrastructure\standards\version_manager.rs:10:34
+   |
+10 |     /// Map of standard_id -> Vec<StandardVersion>
+   |                                  ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(rustdoc::invalid_html_tags)]` on by default
+help: try marking as source code
+   |
+10 |     /// Map of standard_id -> `Vec<StandardVersion>`
+   |                               +                    +
+
+warning: `workspace-tools` (lib doc) generated 23 warnings
+warning: unresolved link to `OPTIONS`
+  --> src\cli\registry.rs:65:38
+   |
+65 |     /// Usage pattern (e.g., "build [OPTIONS] [TARGET]")
+   |                                      ^^^^^^^ no item named `OPTIONS` in scope
+   |
+   = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+   = note: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+
+warning: `workspace-tools` (bin "wst" doc) generated 13 warnings (12 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 50.62s
+   Generated D:\work\Kiro Workspace\automation\target\doc\workspace_tools\index.html and 1 other file

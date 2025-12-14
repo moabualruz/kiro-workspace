@@ -1,0 +1,1831 @@
+    Checking workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+warning: the loop variable `j` is used to index `matrix`
+   --> src\cli\error.rs:523:14
+    |
+523 |     for j in 0..=len2 {
+    |              ^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_range_loop
+    = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator and enumerate()
+    |
+523 -     for j in 0..=len2 {
+523 +     for (j, <item>) in matrix.iter_mut().enumerate().take(len2 + 1) {
+    |
+
+warning: you are using an explicit closure for cloning elements
+   --> src\commands\boilerplate.rs:187:9
+    |
+187 | /         selected_boilerplate
+188 | |             .included_features
+189 | |             .iter()
+190 | |             .map(|f| f.clone())
+    | |_______________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#map_clone
+    = note: `#[warn(clippy::map_clone)]` on by default
+help: consider calling the dedicated `cloned` method
+    |
+187 ~         selected_boilerplate
+188 +             .included_features
+189 +             .iter().cloned()
+    |
+
+warning: you are using an explicit closure for cloning elements
+   --> src\commands\boilerplate.rs:193:44
+    |
+193 |           let feature_options: Vec<String> = selected_boilerplate
+    |  ____________________________________________^
+194 | |             .included_features
+195 | |             .iter()
+196 | |             .map(|f| f.clone())
+    | |_______________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#map_clone
+help: consider calling the dedicated `cloned` method
+    |
+193 ~         let feature_options: Vec<String> = selected_boilerplate
+194 +             .included_features
+195 +             .iter().cloned()
+    |
+
+warning: you should consider adding a `Default` implementation for `DocumentCommandHandler`
+  --> src\commands\document.rs:15:5
+   |
+15 | /     pub fn new() -> Self {
+16 | |         Self
+17 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+   = note: `#[warn(clippy::new_without_default)]` on by default
+help: try adding this
+   |
+13 + impl Default for DocumentCommandHandler {
+14 +     fn default() -> Self {
+15 +         Self::new()
+16 +     }
+17 + }
+   |
+
+warning: the borrowed expression implements the required traits
+  --> src\commands\snapshot.rs:22:14
+   |
+22 |     cmd.args(&["insta", "review"]);
+   |              ^^^^^^^^^^^^^^^^^^^^ help: change this to: `["insta", "review"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+   = note: `#[warn(clippy::needless_borrows_for_generic_args)]` on by default
+
+warning: the borrowed expression implements the required traits
+  --> src\commands\snapshot.rs:26:18
+   |
+26 |         cmd.args(&["--test-name", &name]);
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `["--test-name", &name]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+  --> src\commands\snapshot.rs:68:14
+   |
+68 |     cmd.args(&["insta", "accept"]);
+   |              ^^^^^^^^^^^^^^^^^^^^ help: change this to: `["insta", "accept"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+  --> src\commands\snapshot.rs:72:18
+   |
+72 |         cmd.args(&["--test-name", &p]);
+   |                  ^^^^^^^^^^^^^^^^^^^^ help: change this to: `["--test-name", &p]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> src\commands\snapshot.rs:113:14
+    |
+113 |     cmd.args(&["insta", "reject"]);
+    |              ^^^^^^^^^^^^^^^^^^^^ help: change this to: `["insta", "reject"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> src\commands\snapshot.rs:117:18
+    |
+117 |         cmd.args(&["--test-name", &p]);
+    |                  ^^^^^^^^^^^^^^^^^^^^ help: change this to: `["--test-name", &p]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: the borrowed expression implements the required traits
+   --> src\commands\snapshot.rs:145:14
+    |
+145 |     cmd.args(&["test"]);
+    |              ^^^^^^^^^ help: change this to: `["test"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+
+warning: you should consider adding a `Default` implementation for `StandardsValidationCliHandler`
+  --> src\commands\standards_validation_cli.rs:14:5
+   |
+14 | /     pub fn new() -> Self {
+15 | |         Self
+16 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+   |
+12 + impl Default for StandardsValidationCliHandler {
+13 +     fn default() -> Self {
+14 +         Self::new()
+15 +     }
+16 + }
+   |
+
+warning: this `if` statement can be collapsed
+   --> src\infrastructure\boilerplate_management\architectural_pattern_enforcer.rs:107:13
+    |
+107 | /             if layer.required {
+108 | |                 if !project.structure.directories.contains(&layer.path) {
+109 | |                     project.structure.directories.push(layer.path.clone());
+110 | |                 }
+111 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_if
+    = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+    |
+107 ~             if layer.required
+108 ~                 && !project.structure.directories.contains(&layer.path) {
+109 |                     project.structure.directories.push(layer.path.clone());
+110 ~                 }
+    |
+
+warning: this manual char comparison can be written more succinctly
+   --> src\infrastructure\boilerplate_management\architectural_pattern_enforcer.rs:191:46
+    |
+191 |                 if let Some(end) = rest.find(|c: char| c == ';' || c == '{') {
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using an array of `char`: `[';', '{']`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_pattern_char_comparison
+    = note: `#[warn(clippy::manual_pattern_char_comparison)]` on by default
+
+warning: this manual char comparison can be written more succinctly
+   --> src\infrastructure\boilerplate_management\architectural_pattern_enforcer.rs:202:54
+    |
+202 |                 if let Some(quote_start) = rest.find(|c: char| c == '\'' || c == '"') {
+    |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using an array of `char`: `['\'', '"']`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_pattern_char_comparison
+
+warning: this manual char comparison can be written more succinctly
+   --> src\infrastructure\boilerplate_management\architectural_pattern_enforcer.rs:216:46
+    |
+216 |                 if let Some(end) = rest.find(|c: char| c == ';' || c == '\'' || c == '"') {
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using an array of `char`: `[';', '\'', '"']`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_pattern_char_comparison
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\boilerplate_management\architectural_pattern_enforcer.rs:272:13
+    |
+272 |             doc.push_str("\n");
+    |             ^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `doc.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+    = note: `#[warn(clippy::single_char_add_str)]` on by default
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\boilerplate_management\architectural_pattern_enforcer.rs:284:9
+    |
+284 |         doc.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `doc.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\boilerplate_management\architectural_pattern_enforcer.rs:291:9
+    |
+291 |         doc.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `doc.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: you should consider adding a `Default` implementation for `DocumentIntegrationResult`
+  --> src\infrastructure\boilerplate_management\document_integration.rs:74:5
+   |
+74 | /     pub fn new() -> Self {
+75 | |         DocumentIntegrationResult {
+76 | |             success: true,
+77 | |             documents_included: 0,
+...  |
+84 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+   |
+72 + impl Default for DocumentIntegrationResult {
+73 +     fn default() -> Self {
+74 +         Self::new()
+75 +     }
+76 + }
+   |
+
+warning: manually reimplementing `div_ceil`
+   --> src\infrastructure\document_management\audit.rs:298:27
+    |
+298 |         let total_pages = (total + page_size - 1) / page_size;
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `.div_ceil()`: `total.div_ceil(page_size)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_div_ceil
+    = note: `#[warn(clippy::manual_div_ceil)]` on by default
+
+warning: redundant pattern matching, consider using `is_err()`
+   --> src\infrastructure\document_management\audit_security.rs:304:20
+    |
+304 |             if let Err(_) = entry.verify_integrity() {
+    |             -------^^^^^^--------------------------- help: try: `if entry.verify_integrity().is_err()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#redundant_pattern_matching
+    = note: `#[warn(clippy::redundant_pattern_matching)]` on by default
+
+warning: redundant pattern matching, consider using `is_err()`
+   --> src\infrastructure\document_management\audit_security.rs:315:20
+    |
+315 |             if let Err(_) = log_entries[i].verify_chain_integrity(&log_entries[i - 1]) {
+    |             -------^^^^^^------------------------------------------------------------- help: try: `if log_entries[i].verify_chain_integrity(&log_entries[i - 1]).is_err()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#redundant_pattern_matching
+
+warning: this `if` statement can be collapsed
+   --> src\infrastructure\document_management\deletion.rs:126:9
+    |
+126 | /         if self.deletion_type == "soft" {
+127 | |             if self.retention_days.is_none() || self.expires_at.is_none() {
+128 | |                 return Err(DocumentError::validation_error(
+129 | |                     "Soft delete must have retention_days and expires_at",
+...   |
+132 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+126 ~         if self.deletion_type == "soft"
+127 ~             && (self.retention_days.is_none() || self.expires_at.is_none()) {
+128 |                 return Err(DocumentError::validation_error(
+129 |                     "Soft delete must have retention_days and expires_at",
+130 |                 ));
+131 ~             }
+    |
+
+warning: you should consider adding a `Default` implementation for `GenerationContextSummary`
+   --> src\infrastructure\document_management\generation_context.rs:127:5
+    |
+127 | /     pub fn new() -> Self {
+128 | |         GenerationContextSummary {
+129 | |             total_documents: 0,
+130 | |             available_documents: 0,
+...   |
+143 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+    |
+125 + impl Default for GenerationContextSummary {
+126 +     fn default() -> Self {
+127 +         Self::new()
+128 +     }
+129 + }
+    |
+
+warning: very complex type used. Consider factoring parts into `type` definitions
+   --> src\infrastructure\document_management\health.rs:221:17
+    |
+221 |     recoveries: Arc<parking_lot::RwLock<Vec<(String, DateTime<Utc>)>>>,
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#type_complexity
+    = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: manually reimplementing `div_ceil`
+  --> src\infrastructure\document_management\query.rs:55:27
+   |
+55 |         let total_pages = (total + per_page - 1) / per_page;
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `.div_ceil()`: `total.div_ceil(per_page)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_div_ceil
+
+warning: called `Iterator::last` on a `DoubleEndedIterator`; this will needlessly iterate the entire iterator
+   --> src\infrastructure\document_management\validator.rs:119:25
+    |
+119 |         let extension = filename.split('.').last()?.to_lowercase();
+    |                         ^^^^^^^^^^^^^^^^^^^^------
+    |                                             |
+    |                                             help: try: `next_back()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#double_ended_iterator_last
+    = note: `#[warn(clippy::double_ended_iterator_last)]` on by default
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\generation\enterprise_boilerplate_discovery.rs:65:14
+   |
+65 |             .or_insert_with(Vec::new)
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+   = note: `#[warn(clippy::unwrap_or_default)]` on by default
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\generation\enterprise_boilerplate_discovery.rs:72:18
+   |
+72 |                 .or_insert_with(Vec::new)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\generation\enterprise_boilerplate_discovery.rs:80:18
+   |
+80 |                 .or_insert_with(Vec::new)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: redundant closure
+   --> src\infrastructure\generation\enterprise_boilerplate_discovery.rs:179:26
+    |
+179 |                 .map_err(|e| GenerationError::boilerplate(e))?;
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the associated function itself: `GenerationError::boilerplate`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#redundant_closure
+    = note: `#[warn(clippy::redundant_closure)]` on by default
+
+warning: redundant closure
+   --> src\infrastructure\generation\enterprise_boilerplate_discovery.rs:196:26
+    |
+196 |                 .map_err(|e| GenerationError::boilerplate(e))?;
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the associated function itself: `GenerationError::boilerplate`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#redundant_closure
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\generation\enterprise_feature_dependency.rs:39:14
+   |
+39 |             .or_insert_with(Vec::new);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\generation\enterprise_feature_dependency.rs:40:43
+   |
+40 |         self.dependents.entry(feature_id).or_insert_with(Vec::new);
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\generation\enterprise_feature_dependency.rs:60:14
+   |
+60 |             .or_insert_with(Vec::new);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\generation\enterprise_feature_dependency.rs:69:14
+   |
+69 |             .or_insert_with(Vec::new);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: this `if` statement can be collapsed
+   --> src\infrastructure\generation\llm_refinement_integration.rs:181:9
+    |
+181 | /         if result.confidence < self.config.confidence_threshold {
+182 | |             if self.config.rollback_on_validation_failure {
+183 | |                 return Ok(GeneratedFile {
+184 | |                     path: file.path.clone(),
+...   |
+192 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+181 ~         if result.confidence < self.config.confidence_threshold
+182 ~             && self.config.rollback_on_validation_failure {
+183 |                 return Ok(GeneratedFile {
+...
+190 |                 });
+191 ~             }
+    |
+
+warning: stripping a prefix manually
+   --> src\infrastructure\generation\llm_refinement_integration.rs:234:23
+    |
+234 |             let ext = &pattern[2..];
+    |                       ^^^^^^^^^^^^^
+    |
+note: the prefix was tested here
+   --> src\infrastructure\generation\llm_refinement_integration.rs:233:9
+    |
+233 |         if pattern.starts_with("*.") {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_strip
+    = note: `#[warn(clippy::manual_strip)]` on by default
+help: try using the `strip_prefix` method
+    |
+233 ~         if let Some(ext) = pattern.strip_prefix("*.") {
+234 ~             return path.ends_with(&format!(".{}", ext));
+    |
+
+warning: the borrowed expression implements the required traits
+   --> src\infrastructure\generation\standards_applier.rs:377:21
+    |
+377 | /                     &format!(
+378 | |                         "Project structure does not match pattern: {}",
+379 | |                         pattern.description
+380 | |                     ),
+    | |_____________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#needless_borrows_for_generic_args
+help: change this to
+    |
+377 ~                     format!(
+378 +                         "Project structure does not match pattern: {}",
+379 +                         pattern.description
+380 ~                     ),
+    |
+
+warning: use of `or_insert_with` to construct default value
+    --> src\infrastructure\generation\standards_applier.rs:1084:18
+     |
+1084 |                 .or_insert_with(Vec::new)
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+    --> src\infrastructure\generation\standards_applier.rs:1090:18
+     |
+1090 |                 .or_insert_with(Vec::new)
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\generation\standards_validation_metrics.rs:135:13
+    |
+135 |             report.push_str("\n");
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `report.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: writing `&PathBuf` instead of `&Path` involves a new object where a slice will do
+  --> src\infrastructure\generation\standards_validation_pipeline.rs:47:42
+   |
+47 |     fn detect_language(&self, file_path: &PathBuf) -> GenerationResult<String> {
+   |                                          ^^^^^^^^ help: change this to: `&Path`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#ptr_arg
+   = note: `#[warn(clippy::ptr_arg)]` on by default
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\generation\standards_validation_pipeline.rs:176:9
+    |
+176 |         report.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `report.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: this `if` statement can be collapsed
+   --> src\infrastructure\generation\template.rs:148:21
+    |
+148 | /                     if condition_type == "if" || condition_type == "unless" {
+149 | |                         if stack.is_empty() || stack.pop() != Some(condition_type.clone()) {
+150 | |                             let msg = "Unmatched closing tag".to_string();
+151 | |                             return Err(GenerationError::template(msg));
+152 | |                         }
+153 | |                     }
+    | |_____________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+148 ~                     if (condition_type == "if" || condition_type == "unless") {
+149 ~                         && (stack.is_empty() || stack.pop() != Some(condition_type.clone())) {
+150 |                             let msg = "Unmatched closing tag".to_string();
+151 |                             return Err(GenerationError::template(msg));
+152 ~                         }
+    |
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> src\infrastructure\governance\audit_logger.rs:291:9
+    |
+291 |         filters.users = Some(vec![user.to_string()]);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `infrastructure::governance::compliance_reporting::AuditFilters { users: Some(vec![user.to_string()]), ..Default::default() }` and removing relevant reassignments
+   --> src\infrastructure\governance\audit_logger.rs:290:9
+    |
+290 |         let mut filters = AuditFilters::default();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+    = note: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> src\infrastructure\governance\audit_logger.rs:298:9
+    |
+298 |         filters.standards = Some(vec![standard_id.to_string()]);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `infrastructure::governance::compliance_reporting::AuditFilters { standards: Some(vec![standard_id.to_string()]), ..Default::default() }` and removing relevant reassignments
+   --> src\infrastructure\governance\audit_logger.rs:297:9
+    |
+297 |         let mut filters = AuditFilters::default();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#field_reassign_with_default
+
+warning: this `map_or` can be simplified
+  --> src\infrastructure\governance\audit_test_utils.rs:31:20
+   |
+31 |                   && e.details
+   |  ____________________^
+32 | |                     .get(detail_key)
+33 | |                     .map_or(false, |v| v == detail_value)
+   | |_________________________________________________________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+   = note: `#[warn(clippy::unnecessary_map_or)]` on by default
+help: use is_some_and instead
+   |
+33 -                     .map_or(false, |v| v == detail_value)
+33 +                     .is_some_and(|v| v == detail_value)
+   |
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\governance\csrf_protection.rs:153:14
+    |
+153 |             .or_insert_with(Vec::new)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: calling `push_str()` using a single-character string literal
+  --> src\infrastructure\governance\export_engine.rs:50:9
+   |
+50 |         csv.push_str("\n");
+   |         ^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `csv.push('\n')`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+  --> src\infrastructure\governance\export_engine.rs:85:9
+   |
+85 |         csv.push_str("\n");
+   |         ^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `csv.push('\n')`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\export_engine.rs:112:9
+    |
+112 |         csv.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `csv.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\export_engine.rs:120:9
+    |
+120 |         csv.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `csv.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\export_engine.rs:237:9
+    |
+237 |         pdf_content.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `pdf_content.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\export_engine.rs:277:9
+    |
+277 |         pdf_content.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `pdf_content.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\export_engine.rs:301:9
+    |
+301 |         pdf_content.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `pdf_content.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\export_engine.rs:344:9
+    |
+344 |         pdf_content.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `pdf_content.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\export_engine.rs:355:9
+    |
+355 |         pdf_content.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `pdf_content.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\export_engine.rs:366:9
+    |
+366 |         pdf_content.push_str("\n");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `pdf_content.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\governance\rate_limiter.rs:208:14
+    |
+208 |             .or_insert_with(Vec::new);
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: manual implementation of `Option::map`
+   --> src\infrastructure\governance\rate_limiter.rs:268:9
+    |
+268 | /         if let Some(bucket) = buckets.get(identifier) {
+269 | |             Some(RateLimitStats {
+270 | |                 identifier: identifier.to_string(),
+271 | |                 tokens_available: bucket.remaining(),
+...   |
+276 | |             None
+277 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_map
+    = note: `#[warn(clippy::manual_map)]` on by default
+help: try
+    |
+268 ~         buckets.get(identifier).map(|bucket| RateLimitStats {
+269 +                 identifier: identifier.to_string(),
+270 +                 tokens_available: bucket.remaining(),
+271 +                 capacity: bucket.capacity,
+272 +                 refill_rate: bucket.refill_rate,
+273 +             })
+    |
+
+warning: clamp-like pattern without using clamp function
+   --> src\infrastructure\governance\report_filter.rs:231:9
+    |
+231 |         ((1.0 - violation_ratio) * 100.0).max(0.0).min(100.0)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with clamp: `((1.0 - violation_ratio) * 100.0).clamp(0.0, 100.0)`
+    |
+    = note: clamp will panic if max < min, min.is_nan(), or max.is_nan()
+    = note: clamp returns NaN if the input is NaN
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_clamp
+    = note: `#[warn(clippy::manual_clamp)]` on by default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\governance\report_generator.rs:247:18
+    |
+247 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: clamp-like pattern without using clamp function
+   --> src\infrastructure\governance\report_generator.rs:264:9
+    |
+264 |         ((1.0 - violation_ratio) * 100.0).max(0.0).min(100.0)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with clamp: `((1.0 - violation_ratio) * 100.0).clamp(0.0, 100.0)`
+    |
+    = note: clamp will panic if max < min, min.is_nan(), or max.is_nan()
+    = note: clamp returns NaN if the input is NaN
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_clamp
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\governance\trend_analyzer.rs:152:18
+    |
+152 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: iterating on a map's values
+   --> src\infrastructure\governance\trend_analyzer.rs:157:57
+    |
+157 |           let mut data_points: Vec<ComplianceDataPoint> = aggregated
+    |  _________________________________________________________^
+158 | |             .into_iter()
+159 | |             .map(|(_, bucket_snapshots)| {
+...   |
+187 | |             })
+    | |______________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#iter_kv_map
+    = note: `#[warn(clippy::iter_kv_map)]` on by default
+help: try
+    |
+157 ~         let mut data_points: Vec<ComplianceDataPoint> = aggregated.into_values().map(|bucket_snapshots| {
+158 +                 // Calculate average for the bucket
+159 +                 let avg_compliance = bucket_snapshots
+160 +                     .iter()
+161 +                     .map(|s| s.compliance_percentage)
+162 +                     .sum::<f32>()
+163 +                     / bucket_snapshots.len() as f32;
+164 +                 let avg_violation_count = (bucket_snapshots
+165 +                     .iter()
+166 +                     .map(|s| s.violation_count)
+167 +                     .sum::<usize>() as f32
+168 +                     / bucket_snapshots.len() as f32)
+169 +                     as usize;
+170 + 
+171 +                 // Use the latest timestamp in the bucket
+172 +                 let timestamp = bucket_snapshots
+173 +                     .iter()
+174 +                     .max_by_key(|s| s.timestamp)
+175 +                     .unwrap()
+176 +                     .timestamp;
+177 + 
+178 +                 ComplianceDataPoint {
+179 +                     timestamp,
+180 +                     compliance_percentage: avg_compliance,
+181 +                     violation_count: avg_violation_count,
+182 +                     new_violations: 0,
+183 +                     resolved_violations: 0,
+184 +                 }
+185 +             })
+    |
+
+warning: you should consider adding a `Default` implementation for `AuditStatistics`
+   --> src\infrastructure\governance\unified_audit_logger.rs:334:5
+    |
+334 | /     pub fn new() -> Self {
+335 | |         AuditStatistics {
+336 | |             total_events: 0,
+337 | |             events_by_type: HashMap::new(),
+...   |
+344 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+    |
+332 + impl Default for AuditStatistics {
+333 +     fn default() -> Self {
+334 +         Self::new()
+335 +     }
+336 + }
+    |
+
+warning: you should consider adding a `Default` implementation for `InMemoryUnifiedAuditLogger`
+   --> src\infrastructure\governance\unified_audit_logger.rs:372:5
+    |
+372 | /     pub fn new() -> Self {
+373 | |         InMemoryUnifiedAuditLogger {
+374 | |             events: parking_lot::RwLock::new(Vec::new()),
+375 | |         }
+376 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+    |
+370 + impl Default for InMemoryUnifiedAuditLogger {
+371 +     fn default() -> Self {
+372 +         Self::new()
+373 +     }
+374 + }
+    |
+
+warning: you should consider adding a `Default` implementation for `ComplianceValidationResult`
+  --> src\infrastructure\governance\unified_compliance_validator.rs:88:5
+   |
+88 | /     pub fn new() -> Self {
+89 | |         ComplianceValidationResult {
+90 | |             is_compliant: true,
+91 | |             violations: Vec::new(),
+...  |
+97 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+   |
+86 + impl Default for ComplianceValidationResult {
+87 +     fn default() -> Self {
+88 +         Self::new()
+89 +     }
+90 + }
+   |
+
+warning: you should consider adding a `Default` implementation for `UnifiedComplianceValidator`
+   --> src\infrastructure\governance\unified_compliance_validator.rs:271:5
+    |
+271 | /     pub fn new() -> Self {
+272 | |         UnifiedComplianceValidator {
+273 | |             document_rules: DocumentCollectionComplianceRules::default(),
+274 | |             boilerplate_rules: BoilerplateGenerationComplianceRules::default(),
+275 | |         }
+276 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+    |
+269 + impl Default for UnifiedComplianceValidator {
+270 +     fn default() -> Self {
+271 +         Self::new()
+272 +     }
+273 + }
+    |
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\governance\violation_detector.rs:206:17
+    |
+206 |                 report.push_str("\n");
+    |                 ^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `report.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\learning\improvement_proposals\improvement_applicator.rs:328:12
+    |
+328 |         if single_quotes % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!single_quotes.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+    = note: `#[warn(clippy::manual_is_multiple_of)]` on by default
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\learning\improvement_proposals\improvement_applicator.rs:333:12
+    |
+333 |         if double_quotes % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!double_quotes.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual `!RangeInclusive::contains` implementation
+   --> src\infrastructure\learning\improvement_proposals\proposal_generator.rs:160:12
+    |
+160 |         if pattern_confidence < 0.0 || pattern_confidence > 1.0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: use: `!(0.0..=1.0).contains(&pattern_confidence)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_range_contains
+    = note: `#[warn(clippy::manual_range_contains)]` on by default
+
+warning: writing `&PathBuf` instead of `&Path` involves a new object where a slice will do
+  --> src\infrastructure\learning\improvement_proposals\resource_updater.rs:91:22
+   |
+91 |         backup_path: &PathBuf,
+   |                      ^^^^^^^^ help: change this to: `&Path`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#ptr_arg
+
+warning: casting to the same type is unnecessary (`u32` -> `u32`)
+   --> src\infrastructure\learning\pattern_extraction\error_handling.rs:347:79
+    |
+347 | ...                   std::time::Duration::from_millis(100 * (2_u64.pow(attempt as u32)));
+    |                                                                         ^^^^^^^^^^^^^^ help: try: `attempt`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_cast
+    = note: `#[warn(clippy::unnecessary_cast)]` on by default
+
+warning: this `map_or` can be simplified
+  --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:43:12
+   |
+43 |         if name.chars().next().map_or(false, |c| c.is_uppercase())
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+help: use is_some_and instead
+   |
+43 -         if name.chars().next().map_or(false, |c| c.is_uppercase())
+43 +         if name.chars().next().is_some_and(|c| c.is_uppercase())
+   |
+
+warning: this `map_or` can be simplified
+  --> src\infrastructure\learning\pattern_extraction\extractors\naming_extractor.rs:54:12
+   |
+54 |         if name.chars().next().map_or(false, |c| c.is_lowercase())
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+help: use is_some_and instead
+   |
+54 -         if name.chars().next().map_or(false, |c| c.is_lowercase())
+54 +         if name.chars().next().is_some_and(|c| c.is_lowercase())
+   |
+
+warning: clamp-like pattern without using clamp function
+  --> src\infrastructure\learning\pattern_extraction\metadata_calculator.rs:72:12
+   |
+72 |         Ok(adjusted_confidence.max(0.0).min(1.0))
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with clamp: `adjusted_confidence.clamp(0.0, 1.0)`
+   |
+   = note: clamp will panic if max < min, min.is_nan(), or max.is_nan()
+   = note: clamp returns NaN if the input is NaN
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_clamp
+
+warning: you seem to use `.enumerate()` and immediately discard the index
+   --> src\infrastructure\learning\pattern_extraction\parsers\code_parser.rs:183:34
+    |
+183 |         for (_line_num, line) in code.lines().enumerate() {
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unused_enumerate_index
+    = note: `#[warn(clippy::unused_enumerate_index)]` on by default
+help: remove the `.enumerate()` call
+    |
+183 -         for (_line_num, line) in code.lines().enumerate() {
+183 +         for line in code.lines() {
+    |
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\learning\pattern_extraction\storage\persistence.rs:53:18
+   |
+53 |                 .or_insert_with(Vec::new)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\learning\pattern_extraction\storage\persistence.rs:62:18
+   |
+62 |                 .or_insert_with(Vec::new)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: you are using an explicit closure for cloning elements
+  --> src\infrastructure\learning\pattern_extraction\storage\persistence.rs:81:9
+   |
+81 | /         self.history
+82 | |             .get(pattern_id)
+83 | |             .map(|h| h.clone())
+   | |_______________________________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#map_clone
+help: consider calling the dedicated `cloned` method
+   |
+81 ~         self.history
+82 +             .get(pattern_id).cloned()
+   |
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\learning\pattern_extraction\storage\persistence.rs:101:18
+    |
+101 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: manual `!RangeInclusive::contains` implementation
+   --> src\infrastructure\learning\pattern_extraction\storage\persistence.rs:112:12
+    |
+112 |         if new_confidence < 0.0 || new_confidence > 1.0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: use: `!(0.0..=1.0).contains(&new_confidence)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_range_contains
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\learning\pattern_extraction\storage\persistence.rs:126:18
+    |
+126 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\llm_integration\clients\lm_studio.rs:109:13
+    |
+109 |             prompt.push_str("\n");
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `prompt.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\llm_integration\clients\lm_studio.rs:117:13
+    |
+117 |             prompt.push_str("\n");
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `prompt.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\llm_integration\clients\ollama.rs:105:13
+    |
+105 |             prompt.push_str("\n");
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `prompt.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: calling `push_str()` using a single-character string literal
+   --> src\infrastructure\llm_integration\clients\ollama.rs:113:13
+    |
+113 |             prompt.push_str("\n");
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: consider using `push` with a character literal: `prompt.push('\n')`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#single_char_add_str
+
+warning: using `clone` on type `LLMPlatform` which implements the `Copy` trait
+   --> src\infrastructure\llm_integration\config_manager.rs:251:23
+    |
+251 |             platform: override_config.platform.clone(),
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try removing the `clone` call: `override_config.platform`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#clone_on_copy
+    = note: `#[warn(clippy::clone_on_copy)]` on by default
+
+warning: called `.as_ref().map(|r| r.as_str())` on an `Option` value
+  --> src\infrastructure\llm_integration\feedback_impl\cli.rs:77:30
+   |
+77 |                   let reason = result
+   |  ______________________________^
+78 | |                     .fallback_reason
+79 | |                     .as_ref()
+80 | |                     .map(|r| r.as_str())
+   | |________________________________________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#option_as_ref_deref
+   = note: `#[warn(clippy::option_as_ref_deref)]` on by default
+help: consider using as_deref
+   |
+77 ~                 let reason = result
+78 +                     .fallback_reason.as_deref()
+   |
+
+warning: called `.as_ref().map(|r| r.as_str())` on an `Option` value
+   --> src\infrastructure\llm_integration\feedback_impl\logging.rs:130:26
+    |
+130 |               let reason = result
+    |  __________________________^
+131 | |                 .fallback_reason
+132 | |                 .as_ref()
+133 | |                 .map(|r| r.as_str())
+    | |____________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#option_as_ref_deref
+help: consider using as_deref
+    |
+130 ~             let reason = result
+131 +                 .fallback_reason.as_deref()
+    |
+
+warning: manual implementation of `.is_multiple_of()`
+  --> src\infrastructure\llm_integration\validators\syntax.rs:59:12
+   |
+59 |         if single_quotes % 2 != 0 {
+   |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!single_quotes.is_multiple_of(2)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual implementation of `.is_multiple_of()`
+  --> src\infrastructure\llm_integration\validators\syntax.rs:62:12
+   |
+62 |         if double_quotes % 2 != 0 {
+   |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!double_quotes.is_multiple_of(2)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\llm_integration\validators\syntax.rs:118:12
+    |
+118 |         if single_quotes % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!single_quotes.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\llm_integration\validators\syntax.rs:121:12
+    |
+121 |         if double_quotes % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!double_quotes.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\llm_integration\validators\syntax.rs:124:12
+    |
+124 |         if backticks % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^ help: replace with: `!backticks.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\llm_integration\validators\syntax.rs:179:12
+    |
+179 |         if single_quotes % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!single_quotes.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\llm_integration\validators\syntax.rs:182:12
+    |
+182 |         if double_quotes % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!double_quotes.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\llm_integration\validators\syntax.rs:237:12
+    |
+237 |         if double_quotes % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!double_quotes.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: manual implementation of `.is_multiple_of()`
+   --> src\infrastructure\llm_integration\validators\syntax.rs:240:12
+    |
+240 |         if backticks % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^ help: replace with: `!backticks.is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_is_multiple_of
+
+warning: this `else { if .. }` block can be collapsed
+   --> src\infrastructure\protocol\llm_health_check.rs:178:16
+    |
+178 |           } else {
+    |  ________________^
+179 | |             if let Ok(mut failures) = self.consecutive_failures.lock() {
+180 | |                 *failures += 1;
+181 | |             }
+182 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#collapsible_else_if
+    = note: `#[warn(clippy::collapsible_else_if)]` on by default
+help: collapse nested if block
+    |
+178 ~         } else if let Ok(mut failures) = self.consecutive_failures.lock() {
+179 +             *failures += 1;
+180 +         }
+    |
+
+warning: manual `!RangeInclusive::contains` implementation
+   --> src\infrastructure\protocol\validator.rs:181:12
+    |
+181 |         if confidence < 0.0 || confidence > 1.0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: use: `!(0.0..=1.0).contains(&confidence)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_range_contains
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\standards\audit_tracker.rs:55:14
+   |
+55 |             .or_insert_with(Vec::new)
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: this `map_or` can be simplified
+   --> src\infrastructure\standards\auditor.rs:184:24
+    |
+184 |                     && e.project_id.as_ref().map_or(false, |p| p == project_id)
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+help: use is_some_and instead
+    |
+184 -                     && e.project_id.as_ref().map_or(false, |p| p == project_id)
+184 +                     && e.project_id.as_ref().is_some_and(|p| p == project_id)
+    |
+
+warning: this `map_or` can be simplified
+   --> src\infrastructure\standards\auditor.rs:338:16
+    |
+338 |             if path.extension().map_or(false, |ext| ext == "json") {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+help: use is_some_and instead
+    |
+338 -             if path.extension().map_or(false, |ext| ext == "json") {
+338 +             if path.extension().is_some_and(|ext| ext == "json") {
+    |
+
+warning: this `map_or` can be simplified
+   --> src\infrastructure\standards\auditor.rs:388:16
+    |
+388 |             if path.extension().map_or(false, |ext| ext == "json") {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+help: use is_some_and instead
+    |
+388 -             if path.extension().map_or(false, |ext| ext == "json") {
+388 +             if path.extension().is_some_and(|ext| ext == "json") {
+    |
+
+warning: this `map_or` can be simplified
+   --> src\infrastructure\standards\auditor.rs:475:24
+    |
+475 |                     && e.project_id.as_ref().map_or(false, |p| p == project_id)
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+help: use is_some_and instead
+    |
+475 -                     && e.project_id.as_ref().map_or(false, |p| p == project_id)
+475 +                     && e.project_id.as_ref().is_some_and(|p| p == project_id)
+    |
+
+warning: unnecessary `if let` since only the `Ok` variant of the iterator element is used
+   --> src\infrastructure\standards\auditor.rs:552:17
+    |
+552 | /                 for entry in entries {
+553 | |                     if let Ok(entry) = entry {
+554 | |                         let path = entry.path();
+555 | |                         if path.extension().map_or(false, |ext| ext == "json") {
+...   |
+559 | |                 }
+    | |_________________^
+    |
+help: try `.flatten()` and remove the `if let` statement in the for loop
+   --> src\infrastructure\standards\auditor.rs:553:21
+    |
+553 | /                     if let Ok(entry) = entry {
+554 | |                         let path = entry.path();
+555 | |                         if path.extension().map_or(false, |ext| ext == "json") {
+556 | |                             let _ = fs::remove_file(path);
+557 | |                         }
+558 | |                     }
+    | |_____________________^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_flatten
+    = note: `#[warn(clippy::manual_flatten)]` on by default
+help: try
+    |
+552 ~                 for entry in entries.flatten() {
+553 +                     let path = entry.path();
+554 +                     if path.extension().map_or(false, |ext| ext == "json") {
+555 +                         let _ = fs::remove_file(path);
+556 +                     }
+557 +                 }
+    |
+
+warning: this `map_or` can be simplified
+   --> src\infrastructure\standards\auditor.rs:555:28
+    |
+555 |                         if path.extension().map_or(false, |ext| ext == "json") {
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+help: use is_some_and instead
+    |
+555 -                         if path.extension().map_or(false, |ext| ext == "json") {
+555 +                         if path.extension().is_some_and(|ext| ext == "json") {
+    |
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\compliance.rs:209:22
+    |
+209 |                     .or_insert_with(Vec::new)
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\compliance.rs:222:18
+    |
+222 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\compliance.rs:390:18
+    |
+390 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\config.rs:264:63
+    |
+264 |             let version_list = versions.entry(id.to_string()).or_insert_with(Vec::new);
+    |                                                               ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\config.rs:340:18
+    |
+340 |                 .or_insert_with(HashMap::new);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: you should consider adding a `Default` implementation for `FormattingSuggestionStrategy`
+  --> src\infrastructure\standards\correction_suggester.rs:18:5
+   |
+18 | /     pub fn new() -> Self {
+19 | |         Self
+20 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+   |
+17 + impl Default for FormattingSuggestionStrategy {
+18 +     fn default() -> Self {
+19 +         Self::new()
+20 +     }
+21 + }
+   |
+
+warning: you should consider adding a `Default` implementation for `NamingConventionSuggestionStrategy`
+   --> src\infrastructure\standards\correction_suggester.rs:171:5
+    |
+171 | /     pub fn new() -> Self {
+172 | |         Self
+173 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+    |
+170 + impl Default for NamingConventionSuggestionStrategy {
+171 +     fn default() -> Self {
+172 +         Self::new()
+173 +     }
+174 + }
+    |
+
+warning: you should consider adding a `Default` implementation for `GuidanceStrategy`
+   --> src\infrastructure\standards\correction_suggester.rs:303:5
+    |
+303 | /     pub fn new() -> Self {
+304 | |         let mut templates = HashMap::new();
+...   |
+389 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+    |
+302 + impl Default for GuidanceStrategy {
+303 +     fn default() -> Self {
+304 +         Self::new()
+305 +     }
+306 + }
+    |
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\enforcer.rs:112:18
+    |
+112 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: redundant closure
+  --> src\infrastructure\standards\exception_management\approval_workflow.rs:99:22
+   |
+99 |             .map_err(|e| ExceptionManagementError::ValidationError(e))?;
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the tuple variant itself: `ExceptionManagementError::ValidationError`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#redundant_closure
+
+warning: you should consider adding a `Default` implementation for `AuditLogQuery`
+   --> src\infrastructure\standards\exception_management\auditor.rs:115:5
+    |
+115 | /     pub fn new() -> Self {
+116 | |         Self {
+117 | |             event_type: None,
+118 | |             actor_id: None,
+...   |
+124 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#new_without_default
+help: try adding this
+    |
+113 + impl Default for AuditLogQuery {
+114 +     fn default() -> Self {
+115 +         Self::new()
+116 +     }
+117 + }
+    |
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\exception_management\reporter.rs:194:18
+    |
+194 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\exception_management\reporter.rs:224:18
+    |
+224 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\exception_management\reporter.rs:261:18
+    |
+261 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\exception_management\reporter.rs:305:18
+    |
+305 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\exception_management\reporter.rs:397:18
+    |
+397 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: redundant closure
+  --> src\infrastructure\standards\exception_management\request_handler.rs:72:22
+   |
+72 |             .map_err(|e| ExceptionManagementError::ValidationError(e))?;
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the tuple variant itself: `ExceptionManagementError::ValidationError`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#redundant_closure
+
+warning: redundant closure
+   --> src\infrastructure\standards\exception_management\request_handler.rs:149:22
+    |
+149 |             .map_err(|e| ExceptionManagementError::InvalidScope(e))
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the tuple variant itself: `ExceptionManagementError::InvalidScope`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#redundant_closure
+
+warning: redundant closure
+   --> src\infrastructure\standards\exception_management\request_handler.rs:155:22
+    |
+155 |             .map_err(|e| ExceptionManagementError::InvalidDuration(e))
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the tuple variant itself: `ExceptionManagementError::InvalidDuration`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#redundant_closure
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\standards\formatter.rs:70:18
+   |
+70 |                 .or_insert_with(Vec::new)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: implementation of inherent method `to_string(&self) -> String` for type `infrastructure::standards::generation_blocker::ViolationSummary`
+   --> src\infrastructure\standards\generation_blocker.rs:227:5
+    |
+227 | /     pub fn to_string(&self) -> String {
+228 | |         format!(
+229 | |             "Violations: {} total ({} critical, {} errors, {} warnings, {} info)",
+230 | |             self.total, self.critical, self.errors, self.warnings, self.info
+231 | |         )
+232 | |     }
+    | |_____^
+    |
+    = help: implement trait `Display` for type `infrastructure::standards::generation_blocker::ViolationSummary` instead
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#inherent_to_string
+    = note: `#[warn(clippy::inherent_to_string)]` on by default
+
+warning: using `clone` on type `EnforcementAction` which implements the `Copy` trait
+   --> src\infrastructure\standards\middleware.rs:115:33
+    |
+115 |             enforcement_action: enforcement_result.action.clone(),
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try removing the `clone` call: `enforcement_result.action`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#clone_on_copy
+
+warning: manually reimplementing `div_ceil`
+   --> src\infrastructure\standards\multi_violation_reporter.rs:292:9
+    |
+292 |         (violations.len() + self.config.violations_per_page - 1) / self.config.violations_per_page
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `.div_ceil()`: `violations.len().div_ceil(self.config.violations_per_page)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#manual_div_ceil
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\multi_violation_reporter.rs:304:18
+    |
+304 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\multi_violation_reporter.rs:322:18
+    |
+322 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\standards\organization.rs:85:18
+   |
+85 |                 .or_insert_with(Vec::new)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\organization.rs:123:18
+    |
+123 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\organization.rs:174:18
+    |
+174 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: this `if` has identical blocks
+   --> src\infrastructure\standards\remediation_engine.rs:110:98
+    |
+110 |           if violation.location.file.ends_with(".ts") || violation.location.file.ends_with(".tsx") {
+    |  __________________________________________________________________________________________________^
+111 | |             "typescript".to_string()
+112 | |         } else if violation.location.file.ends_with(".js")
+    | |_________^
+    |
+note: same as this
+   --> src\infrastructure\standards\remediation_engine.rs:114:9
+    |
+114 | /         {
+115 | |             "typescript".to_string()
+116 | |         } else if violation.location.file.ends_with(".rs") {
+    | |_________^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#if_same_then_else
+    = note: `#[warn(clippy::if_same_then_else)]` on by default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\report_generator.rs:130:18
+    |
+130 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\report_generator.rs:145:18
+    |
+145 |                 .or_insert_with(Vec::new)
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\report_generator.rs:259:22
+    |
+259 |                     .or_insert_with(Vec::new)
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\report_generator.rs:265:22
+    |
+265 |                     .or_insert_with(Vec::new)
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\validation_models.rs:177:14
+    |
+177 |             .or_insert_with(Vec::new)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: use of `or_insert_with` to construct default value
+   --> src\infrastructure\standards\validation_models.rs:183:14
+    |
+183 |             .or_insert_with(Vec::new)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+error: indexing into a string with a character position where a byte index is expected
+  --> src\infrastructure\standards\validator.rs:75:21
+   |
+75 |             if code[i..].starts_with(match_text) {
+   |                     ^
+   |
+   = note: a character can take up more than one byte, so they are not interchangeable
+note: position comes from the enumerate iterator
+  --> src\infrastructure\standards\validator.rs:74:14
+   |
+74 |         for (i, ch) in code.chars().enumerate() {
+   |              ^                      ^^^^^^^^^^^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#char_indices_as_byte_indices
+   = note: `#[deny(clippy::char_indices_as_byte_indices)]` on by default
+help: consider using `.char_indices()` instead
+   |
+74 -         for (i, ch) in code.chars().enumerate() {
+74 +         for (i, ch) in code.char_indices() {
+   |
+
+warning: manual arithmetic check found
+  --> src\infrastructure\standards\validator.rs:77:29
+   |
+77 |                 let start = if i > 40 { i - 40 } else { 0 };
+   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace it with: `i.saturating_sub(40)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#implicit_saturating_sub
+   = note: `#[warn(clippy::implicit_saturating_sub)]` on by default
+
+warning: manual arithmetic check found
+   --> src\infrastructure\standards\validator_factory.rs:239:33
+    |
+239 |             let context_start = if start > 40 { start - 40 } else { 0 };
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace it with: `start.saturating_sub(40)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#implicit_saturating_sub
+
+error: regex syntax error: look-around, including look-ahead and look-behind, is not supported
+   --> src\infrastructure\standards\validator_factory.rs:324:35
+    |
+324 |                     Regex::new(r"^(?!.*[;{}])\s*(?:let|const|var|return|import|export)\s+.*$")?;
+    |                                   ^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#invalid_regex
+    = note: `#[deny(clippy::invalid_regex)]` on by default
+
+warning: compiling a regex in a loop
+   --> src\infrastructure\standards\validator_factory.rs:503:37
+    |
+503 |                         let regex = Regex::new(r"^[a-z][a-zA-Z0-9]*$")?;
+    |                                     ^^^^^^^^^^
+    |
+help: move the regex construction outside this loop
+   --> src\infrastructure\standards\validator_factory.rs:498:9
+    |
+498 |         for cap in declare_pattern.captures_iter(code) {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#regex_creation_in_loops
+    = note: `#[warn(clippy::regex_creation_in_loops)]` on by default
+
+warning: compiling a regex in a loop
+   --> src\infrastructure\standards\validator_factory.rs:507:37
+    |
+507 |                         let regex = Regex::new(r"^[A-Z][a-zA-Z0-9]*$")?;
+    |                                     ^^^^^^^^^^
+    |
+help: move the regex construction outside this loop
+   --> src\infrastructure\standards\validator_factory.rs:498:9
+    |
+498 |         for cap in declare_pattern.captures_iter(code) {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#regex_creation_in_loops
+
+warning: compiling a regex in a loop
+   --> src\infrastructure\standards\validator_factory.rs:511:37
+    |
+511 |                         let regex = Regex::new(r"^[a-z_][a-z0-9_]*$")?;
+    |                                     ^^^^^^^^^^
+    |
+help: move the regex construction outside this loop
+   --> src\infrastructure\standards\validator_factory.rs:498:9
+    |
+498 |         for cap in declare_pattern.captures_iter(code) {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#regex_creation_in_loops
+
+warning: very complex type used. Consider factoring parts into `type` definitions
+  --> src\infrastructure\standards\validator_registry.rs:25:17
+   |
+25 |     validators: Arc<RwLock<HashMap<String, Vec<Arc<dyn CodeValidator>>>>>,
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#type_complexity
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\standards\validator_registry.rs:41:14
+   |
+41 |             .or_insert_with(Vec::new)
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: manual arithmetic check found
+  --> src\infrastructure\standards\validator_registry.rs:98:37
+   |
+98 |                 let context_start = if i > 40 { i - 40 } else { 0 };
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace it with: `i.saturating_sub(40)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#implicit_saturating_sub
+
+warning: use of `or_insert_with` to construct default value
+  --> src\infrastructure\standards\version_manager.rs:46:14
+   |
+46 |             .or_insert_with(Vec::new)
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `or_default()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unwrap_or_default
+
+warning: this `map_or` can be simplified
+   --> src\infrastructure\testing\snapshot_size_reporter.rs:209:23
+    |
+209 |             } else if path.extension().map_or(false, |ext| ext == "snap") {
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_map_or
+help: use is_some_and instead
+    |
+209 -             } else if path.extension().map_or(false, |ext| ext == "snap") {
+209 +             } else if path.extension().is_some_and(|ext| ext == "snap") {
+    |
+
+warning: parameter is only used in recursion
+   --> src\infrastructure\testing\snapshot_size_reporter.rs:195:27
+    |
+195 |     fn walk_snapshots<F>(&self, dir: &Path, callback: &mut F) -> Result<()>
+    |                           ^^^^
+    |
+note: parameter used here
+   --> src\infrastructure\testing\snapshot_size_reporter.rs:208:17
+    |
+208 |                 self.walk_snapshots(&path, callback)?;
+    |                 ^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#only_used_in_recursion
+    = note: `#[warn(clippy::only_used_in_recursion)]` on by default
+
+warning: parameter is only used in recursion
+   --> src\infrastructure\testing\fs_snapshot.rs:312:23
+    |
+312 |     fn write_entries(&self, entries: &[SnapshotEntry], output: &mut String, depth: usize) {
+    |                       ^^^^
+    |
+note: parameter used here
+   --> src\infrastructure\testing\fs_snapshot.rs:318:21
+    |
+318 |                     self.write_entries(children, output, depth + 1);
+    |                     ^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#only_used_in_recursion
+
+warning: useless use of `vec!`
+  --> src\commands\standards_cli.rs:76:31
+   |
+76 |         let valid_standards = vec!["naming-conventions", "formatting", "documentation"];
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: you can use an array directly: `["naming-conventions", "formatting", "documentation"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+   = note: `#[warn(clippy::useless_vec)]` on by default
+
+warning: useless use of `vec!`
+  --> src\commands\standards_cli.rs:98:31
+   |
+98 |         let valid_standards = vec!["naming-conventions", "formatting", "documentation"];
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: you can use an array directly: `["naming-conventions", "formatting", "documentation"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+
+warning: useless use of `vec!`
+   --> src\commands\standards_cli.rs:188:35
+    |
+188 |             let valid_standards = vec!["naming-conventions", "formatting", "documentation"];
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: you can use an array directly: `["naming-conventions", "formatting", "documentation"]`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+
+warning: useless use of `vec!`
+  --> src\infrastructure\learning\pattern_extraction\extractors\architectural_extractor.rs:34:32
+   |
+34 |             let repo_methods = vec!["find", "save", "delete", "query", "get", "update"];
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: you can use an array directly: `["find", "save", "delete", "query", "get", "update"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#useless_vec
+
+warning: `workspace-tools` (lib) generated 163 warnings
+error: could not compile `workspace-tools` (lib) due to 2 previous errors; 163 warnings emitted

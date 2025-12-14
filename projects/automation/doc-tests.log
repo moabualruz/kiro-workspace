@@ -1,0 +1,332 @@
+   Compiling workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+    Finished `test` profile [optimized + debuginfo] target(s) in 37.67s
+   Doc-tests workspace_tools
+
+running 103 tests
+test src\cli\mod.rs - cli::run (line 224) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 38) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 43) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 48) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 53) ... ignored
+test src\infrastructure\protocol\config.rs - infrastructure::protocol::config (line 58) ... ignored
+test src\infrastructure\protocol\mod.rs - infrastructure::protocol (line 83) ... ignored
+test src\infrastructure\testing\fs_snapshot.rs - infrastructure::testing::fs_snapshot (line 9) ... ignored
+test src\infrastructure\testing\normalization.rs - infrastructure::testing::normalization::apply_normalization (line 204) ... ignored
+test src\infrastructure\testing\normalization.rs - infrastructure::testing::normalization::apply_normalization (line 221) ... ignored
+test src\infrastructure\testing\normalization.rs - infrastructure::testing::normalization::get_insta_filters (line 250) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::assert_dir_snapshot (line 99) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::assert_dir_snapshot_with_normalizer (line 142) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::assert_file_snapshot (line 27) ... ignored
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::assert_file_snapshot_with_normalizer (line 66) ... ignored
+test src\infrastructure\testing\snapshot_cache.rs - infrastructure::testing::snapshot_cache::SnapshotCache (line 31) ... ignored
+test src\infrastructure\testing\validation.rs - infrastructure::testing::validation (line 8) ... ignored
+test src\lib.rs - (line 115) ... ignored
+test src\lib.rs - (line 131) ... ignored
+test src\lib.rs - (line 40) ... ignored
+test src\lib.rs - (line 59) ... ignored
+test src\lib.rs - (line 88) ... ignored
+test src\lib.rs - cli (line 198) ... ignored
+test src\lib.rs - cli (line 238) ... ignored
+test src\lib.rs - cli (line 253) ... ignored
+test src\lib.rs - cli (line 269) ... ignored
+test src\lib.rs - cli (line 285) ... ignored
+test src\lib.rs - cli (line 301) ... ignored
+test src\lib.rs - cli (line 317) ... ignored
+test src\lib.rs - cli (line 361) ... ignored
+test src\lib.rs - commands (line 242) ... ignored
+test src\lib.rs - commands (line 257) ... ignored
+test src\lib.rs - commands (line 272) ... ignored
+test src\lib.rs - commands (line 287) ... ignored
+test src\lib.rs - commands (line 302) ... ignored
+test src\lib.rs - commands (line 317) ... ignored
+test src\lib.rs - commands (line 332) ... ignored
+test src\lib.rs - commands (line 347) ... ignored
+test src\lib.rs - commands (line 362) ... ignored
+test src\lib.rs - commands (line 377) ... ignored
+test src\lib.rs - commands (line 392) ... ignored
+test src\lib.rs - commands (line 407) ... ignored
+test src\lib.rs - commands (line 422) ... ignored
+test src\lib.rs - commands (line 437) ... ignored
+test src\lib.rs - commands (line 452) ... ignored
+test src\lib.rs - core (line 184) ... ignored
+test src\lib.rs - core (line 200) ... ignored
+test src\lib.rs - core (line 216) ... ignored
+test src\lib.rs - core (line 232) ... ignored
+test src\lib.rs - core (line 248) ... ignored
+test src\lib.rs - core (line 264) ... ignored
+test src\lib.rs - core (line 280) ... ignored
+test src\lib.rs - core (line 296) ... ignored
+test src\lib.rs - deprecated (line 224) ... ignored
+test src\lib.rs - deprecated (line 233) ... ignored
+test src\lib.rs - deprecated (line 245) ... ignored
+test src\lib.rs - deprecated (line 252) ... ignored
+test src\lib.rs - deprecated (line 261) ... ignored
+test src\lib.rs - deprecated (line 268) ... ignored
+test src\lib.rs - infrastructure (line 263) ... ignored
+test src\lib.rs - infrastructure (line 279) ... ignored
+test src\lib.rs - infrastructure (line 295) ... ignored
+test src\lib.rs - infrastructure (line 311) ... ignored
+test src\lib.rs - infrastructure (line 327) ... ignored
+test src\lib.rs - infrastructure (line 343) ... ignored
+test src\lib.rs - infrastructure (line 359) ... ignored
+test src\lib.rs - infrastructure (line 375) ... ignored
+test src\lib.rs - infrastructure (line 391) ... ignored
+test src\lib.rs - infrastructure (line 407) ... ignored
+test src\lib.rs - infrastructure (line 423) ... ignored
+test src\lib.rs - infrastructure (line 439) ... ignored
+test src\lib.rs - infrastructure (line 455) ... ignored
+test src\lib.rs - infrastructure (line 471) ... ignored
+test src\lib.rs - infrastructure (line 487) ... ignored
+test src\lib.rs - infrastructure (line 503) ... ignored
+test src\lib.rs - prelude (line 276) ... ignored
+test src\lib.rs - utils (line 273) ... ignored
+test src\lib.rs - utils (line 290) ... ignored
+test src\lib.rs - utils (line 306) ... ignored
+test src\lib.rs - utils (line 323) ... ignored
+test src\lib.rs - utils (line 334) ... ignored
+test src\lib.rs - utils (line 350) ... ignored
+test src\lib.rs - utils (line 364) ... ignored
+test src\lib.rs - utils (line 382) ... ignored
+test src\lib.rs - utils (line 406) ... ignored
+test src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::print_summary (line 94) - compile ... FAILED
+test src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::generate_json (line 54) - compile ... FAILED
+test src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::new (line 22) ... FAILED
+test src\infrastructure\build\mod.rs - infrastructure::build (line 52) - compile ... FAILED
+test src\infrastructure\build\mod.rs - infrastructure::build (line 20) - compile ... FAILED
+test src\infrastructure\build\mod.rs - infrastructure::build (line 79) - compile ... FAILED
+test src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::generate_html (line 230) - compile ... FAILED
+test src\commands\dataset_builder\models.rs - commands::dataset_builder::models::DatasetEntry::new (line 101) - compile ... ok
+test src\commands\dataset_builder\writer.rs - commands::dataset_builder::writer::DatasetWriter::new (line 146) - compile ... ok
+test src\commands\dataset_builder\mod.rs - commands::dataset_builder::run (line 41) - compile ... ok
+test src\commands\dataset_builder\writer.rs - commands::dataset_builder::writer::DatasetWriter::write_all (line 383) - compile ... ok
+test src\commands\dataset_builder\classifier.rs - commands::dataset_builder::classifier::FileClassifier::new (line 43) - compile ... ok
+test src\commands\dataset_builder\classifier.rs - commands::dataset_builder::classifier::FileClassifier::classify (line 70) - compile ... ok
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput (line 177) ... FAILED
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::is_failure (line 293) ... FAILED
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::to_snapshot_string (line 238) ... FAILED
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::is_success (line 272) ... FAILED
+test src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::new (line 210) ... FAILED
+
+failures:
+
+---- src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::print_summary (line 94) stdout ----
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\report.rs:95:5
+  |
+3 | use automation::build::metrics::BuildMetrics;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\report.rs:96:5
+  |
+4 | use automation::build::report::ReportGenerator;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0433`.
+Couldn't compile the test.
+---- src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::generate_json (line 54) stdout ----
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\report.rs:55:5
+  |
+3 | use automation::build::metrics::BuildMetrics;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\report.rs:56:5
+  |
+4 | use automation::build::report::ReportGenerator;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0433`.
+Couldn't compile the test.
+---- src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::new (line 22) stdout ----
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\report.rs:23:5
+  |
+3 | use automation::build::metrics::BuildMetrics;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\report.rs:24:5
+  |
+4 | use automation::build::report::ReportGenerator;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0433`.
+Couldn't compile the test.
+---- src\infrastructure\build\mod.rs - infrastructure::build (line 52) stdout ----
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\mod.rs:53:5
+  |
+3 | use automation::build::{BuildConfig, BuildExecutor, LintConfig, ReportGenerator, JsonFileStorage, MetricsStorage};
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0433`.
+Couldn't compile the test.
+---- src\infrastructure\build\mod.rs - infrastructure::build (line 20) stdout ----
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\mod.rs:21:5
+  |
+3 | use automation::build::{BuildConfig, BuildExecutor, LintConfig};
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0433`.
+Couldn't compile the test.
+---- src\infrastructure\build\mod.rs - infrastructure::build (line 79) stdout ----
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\mod.rs:80:5
+  |
+3 | use automation::build::ReproducibleBuild;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0433`.
+Couldn't compile the test.
+---- src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::generate_html (line 230) stdout ----
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\report.rs:231:5
+  |
+3 | use automation::build::metrics::BuildMetrics;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `automation`
+ --> src\infrastructure\build\report.rs:232:5
+  |
+4 | use automation::build::report::ReportGenerator;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `automation`
+  |
+  = help: if you wanted to use a crate named `automation`, use `cargo add automation` to add it to your `Cargo.toml`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0433`.
+Couldn't compile the test.
+---- src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput (line 177) stdout ----
+error[E0432]: unresolved import `workspace_tools::testing::CommandOutput`
+ --> src\infrastructure\testing\snapshot.rs:179:5
+  |
+5 | use workspace_tools::testing::CommandOutput;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CommandOutput` in `infrastructure::testing`
+  |
+help: consider importing this struct instead
+  |
+5 | use workspace_tools::testing::snapshot::CommandOutput;
+  |                               ++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.
+Couldn't compile the test.
+---- src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::is_failure (line 293) stdout ----
+error[E0432]: unresolved import `workspace_tools::testing::CommandOutput`
+ --> src\infrastructure\testing\snapshot.rs:295:5
+  |
+5 | use workspace_tools::testing::CommandOutput;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CommandOutput` in `infrastructure::testing`
+  |
+help: consider importing this struct instead
+  |
+5 | use workspace_tools::testing::snapshot::CommandOutput;
+  |                               ++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.
+Couldn't compile the test.
+---- src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::to_snapshot_string (line 238) stdout ----
+error[E0432]: unresolved import `workspace_tools::testing::CommandOutput`
+ --> src\infrastructure\testing\snapshot.rs:240:5
+  |
+5 | use workspace_tools::testing::CommandOutput;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CommandOutput` in `infrastructure::testing`
+  |
+help: consider importing this struct instead
+  |
+5 | use workspace_tools::testing::snapshot::CommandOutput;
+  |                               ++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.
+Couldn't compile the test.
+---- src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::is_success (line 272) stdout ----
+error[E0432]: unresolved import `workspace_tools::testing::CommandOutput`
+ --> src\infrastructure\testing\snapshot.rs:274:5
+  |
+5 | use workspace_tools::testing::CommandOutput;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CommandOutput` in `infrastructure::testing`
+  |
+help: consider importing this struct instead
+  |
+5 | use workspace_tools::testing::snapshot::CommandOutput;
+  |                               ++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.
+Couldn't compile the test.
+---- src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::new (line 210) stdout ----
+error[E0432]: unresolved import `workspace_tools::testing::CommandOutput`
+ --> src\infrastructure\testing\snapshot.rs:212:5
+  |
+5 | use workspace_tools::testing::CommandOutput;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CommandOutput` in `infrastructure::testing`
+  |
+help: consider importing this struct instead
+  |
+5 | use workspace_tools::testing::snapshot::CommandOutput;
+  |                               ++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.
+Couldn't compile the test.
+
+failures:
+    src\infrastructure\build\mod.rs - infrastructure::build (line 20)
+    src\infrastructure\build\mod.rs - infrastructure::build (line 52)
+    src\infrastructure\build\mod.rs - infrastructure::build (line 79)
+    src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::generate_html (line 230)
+    src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::generate_json (line 54)
+    src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::new (line 22)
+    src\infrastructure\build\report.rs - infrastructure::build::report::ReportGenerator::print_summary (line 94)
+    src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput (line 177)
+    src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::is_failure (line 293)
+    src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::is_success (line 272)
+    src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::new (line 210)
+    src\infrastructure\testing\snapshot.rs - infrastructure::testing::snapshot::CommandOutput::to_snapshot_string (line 238)
+
+test result: FAILED. 6 passed; 12 failed; 85 ignored; 0 measured; 0 filtered out; finished in 4.32s
+
+error: doctest failed, to rerun pass `--doc`
