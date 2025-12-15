@@ -178,5 +178,4 @@ The recommended approach focuses on immediate UI/UX and MCP improvements to comp
 - `feature-translation-mapping.md`: Detailed implementation guide for translating competitor features
 - `opencode-analysis.md`: Comprehensive OpenCode codebase analysis
 - `crush-analysis.md`: Comprehensive Crush codebase analysis
-- `enhancement-recommendations.md`: Prioritized roadmap for RiceCoder improvements</content>
-<parameter name="filePath">.kiro/specs/ricecoder-refactor/context/competitor-comparison.md
+- `enhancement-recommendations.md`: Prioritized roadmap for RiceCoder improvements

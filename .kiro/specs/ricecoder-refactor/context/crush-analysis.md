@@ -401,5 +401,4 @@ func (m Model) View() string {
 - **Enterprise**: Strong enterprise features
 - **Community**: Smaller but focused community
 
-This analysis reveals Crush as a sophisticated terminal AI assistant with excellent UI design and extensive configuration capabilities, providing valuable insights for RiceCoder's feature development and user experience design.</content>
-<parameter name="filePath">.kiro/specs/ricecoder-refactor/context/crush-analysis.md
+This analysis reveals Crush as a sophisticated terminal AI assistant with excellent UI design and extensive configuration capabilities, providing valuable insights for RiceCoder's feature development and user experience design.

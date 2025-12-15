@@ -556,5 +556,4 @@ This mapping document should be referenced during implementation to ensure faith
 - `../design.md`: Architecture design this mapping supports
 - `../tasks.md`: Implementation tasks that reference this mapping
 - `competitor-comparison.md`: Strategic analysis this mapping enables
-- `enhancement-recommendations.md`: Feature prioritization guide</content>
-<parameter name="filePath">.kiro/specs/ricecoder-refactor/context/feature-translation-mapping.md
+- `enhancement-recommendations.md`: Feature prioritization guide

@@ -1,1 +1,0 @@
-cargo check -p ricecoder-performance

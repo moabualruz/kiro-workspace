@@ -516,6 +516,49 @@ End-to-End Tests (tests/e2e/)
     └── Property Tests (src/ #[cfg(test)])
 ```
 
+### MCP Testing Architecture
+
+**Hexagonal Testing Pattern**:
+```
+MCP Domain Tests (Unit)
+    │
+    ├── MCP Port Tests (Contract)
+    │
+    ├── MCP Adapter Tests (Integration)
+    │
+    └── MCP Protocol Tests (E2E)
+```
+
+**MCP-Specific Testing Components**:
+- **Domain Layer Testing**: Pure protocol logic, tool definitions, server models
+- **Port Testing**: Use case interfaces, repository contracts, service boundaries  
+- **Adapter Testing**: Transport implementations (stdio/HTTP/SSE), OAuth handlers, audit loggers
+- **Enterprise Security Testing**: RBAC validation, audit trail verification, compliance checks
+
+**Mocking Strategy for MCP**:
+```rust
+// Transport layer mocking
+mock! {
+    pub MCPTransport {
+        async fn send(&self, message: MCPMessage) -> Result<MCPResponse>;
+        async fn receive(&self) -> Result<MCPMessage>;
+    }
+}
+
+// OAuth simulation
+pub struct MockOAuthProvider {
+    pub valid_tokens: HashSet<String>,
+    pub audit_log: Arc<Mutex<Vec<AuditEvent>>>,
+}
+```
+
+**Coverage Optimization**:
+- Protocol parsing: 100% coverage target
+- Error handling: 95% coverage target  
+- Security validation: 100% coverage target
+- Transport layers: 90% coverage target
+- Enterprise features: 95% coverage target
+
 **Competitor Testing Insights**:
 - **OpenCode**: Extensive use of test fixtures, comprehensive LSP testing
 - **Crush**: Property-based testing for complex logic, SQLC-generated test helpers

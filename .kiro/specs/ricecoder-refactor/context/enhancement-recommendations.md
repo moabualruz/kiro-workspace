@@ -270,5 +270,4 @@ The recommended implementation prioritizes user experience improvements first, f
 **Implementation Resources**:
 - `feature-translation-mapping.md`: Detailed code translation guide for competitor features
 - `opencode-analysis.md`: OpenCode feature analysis and codebase insights
-- `crush-analysis.md`: Crush feature analysis and architecture patterns</content>
-<parameter name="filePath">.kiro/specs/ricecoder-refactor/context/enhancement-recommendations.md
+- `crush-analysis.md`: Crush feature analysis and architecture patterns
