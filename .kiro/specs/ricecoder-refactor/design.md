@@ -91,7 +91,36 @@ RiceCoder follows Clean Architecture principles adapted for Rust's ownership sys
 - **Session Management**: Multi-session support with persistence and sharing
 - **Provider Ecosystem**: Curated AI provider management with optimization
 
+### Dependency Injection Container Design
+
+The DI container implements a service locator pattern adapted for Rust's compile-time guarantees and zero-cost abstractions:
+
+**Core Components**:
+- **DIContainer**: Thread-safe service registry using `RwLock<HashMap<TypeId, ServiceDescriptor>>`
+- **ServiceDescriptor**: Contains factory function, lifetime management, and cached instances
+- **Service Lifetimes**: Singleton (shared instance), Transient (new instance per resolution)
+- **Feature-Gated Registration**: Optional service registration based on compile-time features
+
+**Service Registration Pattern**:
+```rust
+container.register(|_| {
+    let service = Arc::new(MyService::new());
+    Ok(service)
+})?;
+```
+
+**Service Resolution Pattern**:
+```rust
+let service: Arc<MyService> = container.resolve()?;
+```
+
+**Thread Safety**: All operations use `RwLock` for concurrent access with minimal contention.
+
+**Feature-Based Configuration**: Services registered conditionally based on Cargo features, enabling different deployment configurations.
+
 ---
+
+
 
 ## 3. Crate Refactoring Plan
 

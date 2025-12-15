@@ -78,6 +78,11 @@ This specification defines the comprehensive refactoring and shipping requiremen
 3. INFRASTRUCTURE layer SHALL implement external interfaces (file system, network, databases)
 4. DEPENDENCY inversion SHALL be implemented through traits defined in domain layer
 5. BUSINESS rules SHALL be testable in isolation without infrastructure dependencies
+6. DEPENDENCY injection SHALL be implemented through a service locator pattern for runtime flexibility
+7. SERVICE registration SHALL support singleton and transient lifetimes with thread-safe access
+8. COMPONENT wiring SHALL be configurable through feature flags for different deployment scenarios
+9. NEW crates SHALL be automatically registered in the DI container during integration
+10. SERVICE resolution SHALL provide compile-time guarantees through trait bounds
 
 ---
 

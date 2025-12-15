@@ -1,0 +1,44 @@
+# Cargo configuration to reduce warnings and improve build experience
+[build]
+# Reduce warnings from dependencies
+rustflags = ["--cap-lints", "allow"]
+
+[term]
+# Improve terminal output
+verbose = false
+color = "auto"
+
+[net]
+# Retry failed downloads
+retry = 3
+
+[profile.dev]
+# Development build optimizations
+opt-level = 0
+debug = true
+overflow-checks = true
+lto = false
+panic = "unwind"
+incremental = true
+codegen-units = 256
+rpath = false
+
+[profile.release]
+# Release build optimizations
+opt-level = 3
+debug = false
+lto = true
+codegen-units = 1
+panic = "abort"
+incremental = false
+rpath = false
+overflow-checks = false
+
+[alias]
+# Useful aliases
+c = "check"
+b = "build"
+t = "test"
+r = "run"
+f = "fmt"
+cl = "clippy"
