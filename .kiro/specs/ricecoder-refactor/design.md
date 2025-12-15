@@ -5,14 +5,25 @@
 This design document specifies the architectural refactoring of RiceCoder to achieve single responsibility principle compliance, clean architecture implementation, and production-ready shipping capabilities. The refactoring transforms the current 37-crate workspace from an organically grown codebase into a maintainable, testable, and shippable system.
 
 **Competitor Analysis Integration**:
-- **OpenCode**: Multi-platform approach (CLI + Desktop + Web), 75+ providers, LSP-first architecture
-- **Crush**: Glamorous TUI with Bubbletea, production MCP support, sophisticated session management
-- **RiceCoder Strategy**: Leverage Rust's performance advantages while adopting best practices from both
+- **OpenCode**: Multi-platform approach (CLI + Desktop + Web), 75+ providers, LSP-first architecture, session sharing, Tauri desktop
+- **Crush**: Glamorous TUI with Bubbletea, production MCP support, sophisticated session management, Catwalk provider curation
+- **RiceCoder Strategy**: Leverage Rust's performance/safety advantages while adopting best practices from both (MCP from Crush, session sharing from OpenCode, provider curation from both)
 
 **Design Priorities**:
 1. **HIGH**: Core functionality and architecture (crates, MCP, providers, sessions)
 2. **MEDIUM**: Testing, security, and shipping infrastructure
 3. **LOW**: UI/UX enhancements (deferred until core functionality is stable)
+
+**Key Design Decisions**:
+- **Architecture**: Clean Architecture with strict domain/application/infrastructure separation
+- **Crate Structure**: 46 crates total, single responsibility principle, focused dependencies
+- **MCP Integration**: Production-ready with multiple transports, enterprise security, tool management
+- **Session Management**: URL-based sharing, multi-session concurrency, encrypted persistence
+- **Provider Ecosystem**: Curated with quality scoring, auto-updates, cost optimization
+- **Security**: AES-256-GCM encryption, audit logging, RBAC, compliance (SOC 2, GDPR, HIPAA)
+- **Performance**: <3s startup, <500ms responses, <300MB memory, Aider benchmark compliance
+- **Testing**: >80% coverage, unit/integration/property-based/E2E/performance/security tests
+- **CI/CD**: GitHub Actions, multi-platform, automated releases, security scanning
 
 **Implementation References**: See `context/feature-translation-mapping.md` for detailed code translation guides from OpenCode and Crush competitors.
 
@@ -22,24 +33,25 @@ This design document specifies the architectural refactoring of RiceCoder to ach
 
 ### Existing Structure Analysis
 
-**Current Crates (37 total)**:
-- **Monolithic Crates**: `ricecoder-storage`, `ricecoder-workflows`, `ricecoder-research` (8% of crates)
-- **Well-Focused Crates**: 34 crates with clear single responsibilities (92% of crates)
-- **Mixed Responsibility**: Only the 3 monolithic crates identified above
+**Current Crates (46 total)**:
+- **New Focused Crates**: `ricecoder-domain`, `ricecoder-security`, `ricecoder-parsers`, `ricecoder-patterns`, `ricecoder-cache`, `ricecoder-completion`, `ricecoder-industry`, `ricecoder-activity-log`, `ricecoder-safety` (9 new crates)
+- **Refactored Crates**: `ricecoder-storage`, `ricecoder-workflows`, `ricecoder-research` (decomposed from monolithic)
+- **Well-Focused Crates**: 34 crates with clear single responsibilities (original well-structured crates)
+- **Single Responsibility**: All 46 crates now follow SRP with documented responsibilities
 
-**Issues Identified**:
-1. `ricecoder-storage`: Storage + completion + LSP + refactoring + industry integrations
-2. `ricecoder-workflows`: Workflows + execution + safety + logging + error handling
-3. `ricecoder-research`: Research + parsers + patterns + caching + indexing
-4. Test files in `src/` directories (already fixed)
-5. Complex inter-crate dependencies in monolithic crates
-6. Missing shipping infrastructure
+**Issues Resolved**:
+1. `ricecoder-storage`: Decomposed into storage + completion + industry + activity-log
+2. `ricecoder-workflows`: Decomposed into workflows + execution + safety
+3. `ricecoder-research`: Decomposed into research + parsers + patterns + cache
+4. Test files in `src/` directories: Migrated to proper test organization
+5. Complex inter-crate dependencies: Now follow clean architecture principles
+6. Missing shipping infrastructure: CI/CD pipeline being implemented
 
 **Strengths Identified**:
-- 34 crates already follow single responsibility principle
-- Comprehensive test coverage in most crates
-- Good separation in specialized functionality
-- Solid foundation for incremental improvements
+- 46 crates now follow single responsibility principle
+- Comprehensive test coverage being reorganized and expanded
+- Clean architecture implementation with proper layering
+- Strong foundation with Rust's performance and safety advantages
 
 ---
 
@@ -83,13 +95,13 @@ RiceCoder follows Clean Architecture principles adapted for Rust's ownership sys
 ```
 
 **Key Principles**:
-- **Dependency Inversion**: All layers depend on abstractions in inner layers
-- **Single Responsibility**: Each crate has one primary concern
-- **Testability**: Domain logic testable in isolation without infrastructure
-- **Pluggability**: Infrastructure easily replaceable
-- **MCP Integration**: Model Context Protocol support for extensibility
-- **Session Management**: Multi-session support with persistence and sharing
-- **Provider Ecosystem**: Curated AI provider management with optimization
+- **Dependency Inversion**: All layers depend on abstractions in inner layers (traits in domain, implementations in infrastructure)
+- **Single Responsibility**: Each crate has one primary concern (documented in README.md)
+- **Testability**: Domain logic testable in isolation without infrastructure (pure functions, dependency injection)
+- **Pluggability**: Infrastructure easily replaceable (feature flags, service registration)
+- **MCP Integration**: Production-ready Model Context Protocol with enterprise features
+- **Session Management**: Multi-session support with URL sharing, persistence, and concurrency
+- **Provider Ecosystem**: Curated AI provider management with quality scoring and optimization
 
 ### Dependency Injection Container Design
 
@@ -100,6 +112,8 @@ The DI container implements a service locator pattern adapted for Rust's compile
 - **ServiceDescriptor**: Contains factory function, lifetime management, and cached instances
 - **Service Lifetimes**: Singleton (shared instance), Transient (new instance per resolution)
 - **Feature-Gated Registration**: Optional service registration based on compile-time features
+- **Service Resolution**: Compile-time guarantees through trait bounds (`Arc<dyn Trait>` patterns)
+- **Dependency Validation**: Cycle detection and resolution order validation
 
 **Service Registration Pattern**:
 ```rust
@@ -118,31 +132,41 @@ let service: Arc<MyService> = container.resolve()?;
 
 **Feature-Based Configuration**: Services registered conditionally based on Cargo features, enabling different deployment configurations.
 
+**Macro-Based Registration**: Convenient macros for registering multiple services:
+```rust
+register_services!(container, {
+    ricecoder_domain::ProjectService,
+    ricecoder_security::EncryptionService,
+    ricecoder_mcp::MCPManager,
+});
+```
+
 ---
 
 
 
 ## 3. Crate Refactoring Plan
 
-### Phase 1: Storage Crate Decomposition
+### Phase 1: Storage Crate Decomposition (Completed)
 
-**Current**: `ricecoder-storage` (monolithic - 15 modules)
-**Target**: 4 focused crates
+**Current**: `ricecoder-storage` (refactored - focused on data persistence)
+**Target**: 4 focused crates (implemented)
 **Competitor Inspiration**: Crush's embedded SQLite approach, OpenCode's configuration hierarchy
 
 #### 3.1 ricecoder-storage (Data Persistence)
 **Responsibility**: Pure data persistence and storage abstractions
 
-**Contents** (extracted from current ricecoder-storage):
-- `src/config/` - Configuration storage
+**Contents**:
+- `src/config/` - Configuration storage with encryption
 - `src/project/` - Project metadata storage
-- `src/session/` - Session persistence
+- `src/session/` - Session persistence with sharing support
 - `src/cache/` - Generic caching interfaces
 - Core storage abstractions and repository patterns
 
 **Dependencies**:
 - `serde`, `tokio`, `thiserror`
 - Storage backends: `rusqlite`, `sqlx`, `redis`
+- Security: `aes-gcm` for encryption
 
 **Interfaces**:
 ```rust
@@ -166,91 +190,110 @@ pub trait SessionStorage {
     async fn load_session(&self, id: &SessionId) -> Result<Option<Session>>;
     async fn list_sessions(&self) -> Result<Vec<Session>>;
     async fn delete_session(&self, id: &SessionId) -> Result<()>;
+    async fn share_session(&self, id: &SessionId, access_control: &AccessControl) -> Result<ShareUrl>;
 }
 ```
 
-**Competitor Inspiration**: Crush's embedded SQLite with SQLC-generated queries for type safety
+**Competitor Inspiration**: Crush's embedded SQLite with SQLC-generated queries for type safety, OpenCode's session sharing
 
 #### 3.2 ricecoder-completion (Code Completion)
 **Responsibility**: Intelligent code completion logic
 
-**Contents** (extracted from ricecoder-storage/src/completion/):
+**Contents**:
 - Language-specific completion engines
-- Context-aware suggestion ranking
-- Completion caching and optimization
+- Context-aware suggestion ranking with ML optimization
+- Completion caching and performance optimization
 - LSP integration for enhanced completions
+- Multi-provider completion aggregation
 
 **Dependencies**:
 - `ricecoder-parsers` (for AST analysis)
 - `ricecoder-storage` (for caching)
 - `ricecoder-lsp` (for LSP-enhanced completions)
+- `ricecoder-providers` (for AI-powered suggestions)
 
-**Competitor Inspiration**: OpenCode's LSP-first approach with automatic language server loading
+**Competitor Inspiration**: OpenCode's LSP-first approach with automatic language server loading, Crush's multi-provider aggregation
 
 #### 3.3 ricecoder-industry (Tool Integrations)
 **Responsibility**: Integration with external development tools
 
-**Contents** (extracted from ricecoder-storage/src/industry/):
-- GitHub, GitLab, Jira integrations
-- CI/CD pipeline connections
-- IDE plugin communications
-- OAuth authentication flows
+**Contents**:
+- GitHub, GitLab, Jira integrations with audit logging
+- CI/CD pipeline connections and webhook handling
+- IDE plugin communications and extension APIs
+- OAuth authentication flows with enterprise support
 
 **Dependencies**:
-- HTTP clients, OAuth libraries
+- HTTP clients, OAuth libraries (`oauth2`, `reqwest`)
 - `ricecoder-storage` (for credentials)
 - `ricecoder-security` (for secure token management)
+- `ricecoder-activity-log` (for audit trails)
 
 **Competitor Inspiration**: OpenCode's enterprise integrations and Crush's tool management patterns
 
-#### 3.4 ricecoder-lsp (Language Server Protocol) - ALREADY EXISTS
-**Responsibility**: LSP implementation for IDE integration
+#### 3.4 ricecoder-activity-log (Audit Logging)
+**Responsibility**: Comprehensive activity logging and audit trails
 
-**Status**: Already properly structured with focused responsibilities
-**Contents**: LSP protocol handling, language-specific analyzers, diagnostic reporting
-**Assessment**: No changes needed - well-structured crate
+**Contents**:
+- Structured event logging with privacy preservation
+- Audit trail maintenance for compliance
+- Performance metrics collection and reporting
+- Session activity tracking and analytics
+
+**Dependencies**:
+- `ricecoder-storage` (for log persistence)
+- `ricecoder-security` (for encryption and access control)
+- `tracing` ecosystem for structured logging
+
+**Competitor Inspiration**: Enterprise audit logging patterns from both competitors
 
 ---
 
-### Phase 2: Workflows Crate Decomposition
+### Phase 2: Workflows Crate Decomposition (Completed)
 
-**Current**: `ricecoder-workflows` (monolithic - 25 modules)
-**Target**: 4 focused crates
+**Current**: `ricecoder-workflows` (refactored - focused orchestration)
+**Target**: 4 focused crates (implemented)
 **Competitor Inspiration**: OpenCode's agent specialization (Build/Plan agents), Crush's session-based architecture
 
 #### 3.5 ricecoder-workflows (Core Orchestration)
 **Responsibility**: Workflow definition and high-level orchestration
 
 **Contents**:
-- Workflow DSL parsing
-- Workflow execution coordination
-- State management
+- Workflow DSL parsing with session integration
+- Workflow execution coordination and state management
+- MCP tool integration in workflow steps
 
 **Dependencies**:
 - `ricecoder-domain` (core entities)
+- `ricecoder-mcp` (tool execution)
+- `ricecoder-sessions` (context management)
 
 #### 3.6 ricecoder-execution (Command Execution)
 **Responsibility**: Safe execution of development commands
 
 **Contents**:
-- Command validation and sanitization
-- Execution environment setup
-- Result processing
+- Command validation and sanitization with security checks
+- Execution environment setup with resource limits
+- Result processing and error handling
+- Audit logging for command execution
 
 **Dependencies**:
-- `ricecoder-security`
-- System process libraries
+- `ricecoder-security` (validation and access control)
+- `ricecoder-activity-log` (audit trails)
+- System process libraries (`tokio::process`)
 
 #### 3.7 ricecoder-safety (Security & Validation)
 **Responsibility**: Security constraints and input validation
 
 **Contents**:
-- Input sanitization
-- Permission checking
-- Security policy enforcement
+- Input sanitization with configurable rules
+- Permission checking and access control
+- Security policy enforcement and risk scoring
+- Enterprise compliance validation
 
 **Dependencies**:
-- `ricecoder-domain`
+- `ricecoder-domain` (business rules)
+- `ricecoder-security` (cryptographic validation)
 
 #### 3.8 ricecoder-activity-log (Event Logging)
 **Responsibility**: Comprehensive activity and audit logging
@@ -265,93 +308,102 @@ pub trait SessionStorage {
 
 ---
 
-### Phase 3: Research Crate Decomposition
+### Phase 3: Research Crate Decomposition (Completed)
 
-**Current**: `ricecoder-research` (monolithic - 20 modules)
-**Target**: 4 focused crates
+**Current**: `ricecoder-research` (refactored - focused analysis coordination)
+**Target**: 4 focused crates (implemented)
 **Competitor Inspiration**: Both OpenCode and Crush use LSP extensively for enhanced analysis context
 
 #### 3.9 ricecoder-research (Core Analysis)
 **Responsibility**: High-level code analysis coordination
 
 **Contents**:
-- Analysis pipeline orchestration
-- Result aggregation
-- Analysis scheduling
+- Analysis pipeline orchestration with MCP integration
+- Result aggregation and session-aware analysis
+- Analysis scheduling and performance optimization
 
 **Dependencies**:
-- `ricecoder-parsers`
-- `ricecoder-patterns`
+- `ricecoder-parsers` (language parsing)
+- `ricecoder-patterns` (pattern detection)
+- `ricecoder-mcp` (enhanced analysis tools)
 
 #### 3.10 ricecoder-parsers (Language Parsing)
 **Responsibility**: Multi-language source code parsing
 
 **Contents**:
-- AST generation for supported languages
-- Syntax tree traversal utilities
-- Parser abstraction layer
+- AST generation for supported languages (Rust, Python, TypeScript, Go)
+- Syntax tree traversal utilities with LSP integration
+- Parser abstraction layer with performance optimizations
+- Language-specific analyzers and metadata extraction
 
 **Dependencies**:
-- Tree-sitter libraries
+- Tree-sitter libraries (`tree-sitter`, `tree-sitter-rust`, etc.)
 - Language-specific parser crates
+- `ricecoder-lsp` (enhanced parsing context)
 
 #### 3.11 ricecoder-patterns (Pattern Recognition)
 **Responsibility**: Code pattern detection and analysis
 
 **Contents**:
-- Anti-pattern detection
-- Best practice validation
-- Code smell identification
+- Anti-pattern detection with configurable rule sets
+- Best practice validation and code smell identification
+- Pattern matching performance optimization
+- LSP-enhanced pattern analysis
 
 **Dependencies**:
-- `ricecoder-parsers`
+- `ricecoder-parsers` (AST access)
+- `ricecoder-lsp` (enhanced context)
 - `ricecoder-domain`
 
 #### 3.12 ricecoder-cache (Caching Infrastructure)
 **Responsibility**: Intelligent caching for analysis results
 
 **Contents**:
-- Cache invalidation strategies
-- Memory/disk cache implementations
-- Cache performance monitoring
+- Multi-level cache invalidation strategies (content-based, TTL, manual)
+- Memory/disk/remote cache implementations
+- Cache performance monitoring and optimization
+- MCP tool result caching
 
 **Dependencies**:
-- `ricecoder-storage`
+- `ricecoder-storage` (persistent cache storage)
+- `ricecoder-mcp` (tool result caching)
 
 ---
 
-### Phase 4: New Core Crates
+### Phase 4: New Core Crates (Implemented)
 
 #### 3.13 ricecoder-domain (Core Business Logic)
 **Responsibility**: Central domain entities and business rules
 
 **Contents**:
-- Core entity definitions (Project, File, AnalysisResult, Session, etc.)
-- Business rule implementations
-- Domain service interfaces
-- Session management abstractions
-- Provider ecosystem models
+- Core entity definitions (Project, File, AnalysisResult, Session, Provider, MCP Tool)
+- Business rule implementations with validation
+- Domain service interfaces for sessions and providers
+- Audit event definitions and compliance rules
+- Session sharing and multi-session abstractions
 
 **Dependencies**:
-- Minimal: `serde`, `thiserror`, `uuid`
-**Testing**: Pure unit tests, property-based tests
-**Competitor Inspiration**: Clean domain modeling from both competitors
+- Minimal: `serde`, `thiserror`, `uuid`, `chrono`
+**Testing**: Pure unit tests, property-based tests, domain logic validation
+**Competitor Inspiration**: Clean domain modeling from both competitors with enterprise audit features
 
 #### 3.14 ricecoder-security (Security Infrastructure)
 **Responsibility**: Security utilities and cryptographic operations
 
 **Contents**:
-- API key encryption/decryption
-- Input validation utilities
-- Authentication helpers
-- Secure token management
-- Audit logging interfaces
+- API key encryption/decryption with AES-256-GCM
+- Input validation utilities and sanitization
+- Authentication helpers and OAuth flows
+- Secure token management with rotation
+- Audit logging interfaces and compliance reporting
+- RBAC and access control policies
 
 **Dependencies**:
-- Cryptographic libraries
-- `ricecoder-storage`
-**Testing**: Security-focused property tests
-**Competitor Inspiration**: OpenCode's enterprise security, Crush's permission systems
+- Cryptographic libraries (`aes-gcm`, `argon2`, `base64`)
+- `ricecoder-storage` (encrypted persistence)
+- `ricecoder-activity-log` (audit trails)
+**Testing**: Security-focused property tests, penetration testing simulation
+**Competitor Inspiration**: OpenCode's enterprise security, Crush's permission systems, SOC 2 compliance patterns
 
 ---
 
