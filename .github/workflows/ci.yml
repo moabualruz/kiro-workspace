@@ -72,26 +72,121 @@ jobs:
         env:
           CARGO_TERM_COLOR: always
 
-      - name: Run tests
-        run: |
-          cd automation
-          cargo test --all-features
-        env:
-          CARGO_TERM_COLOR: always
+       - name: Run tests
+         run: |
+           cd automation
+           cargo test --all-features
+         env:
+           CARGO_TERM_COLOR: always
 
-      - name: Run clippy
-        run: |
-          cd automation
-          cargo clippy --all-targets --all-features
-        env:
-          CARGO_TERM_COLOR: always
-          RUSTFLAGS: -D warnings
+       - name: Run clippy
+         run: |
+           cd automation
+           cargo clippy --all-targets --all-features
+         env:
+           CARGO_TERM_COLOR: always
+           RUSTFLAGS: -D warnings
 
-      - name: Upload artifacts
-        if: success()
-        uses: actions/upload-artifact@v3
+       - name: Upload artifacts
+         if: success()
+         uses: actions/upload-artifact@v3
+         with:
+           name: automation-${{ matrix.os }}-${{ github.sha }}
+           path: automation/target/release/
+           retention-days: 30
+           if-no-files-found: warn
+  ricecoder-quality:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    strategy:
+      matrix:
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
+      fail-fast: true
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: actions-rs/toolchain@v1
         with:
-          name: automation-${{ matrix.os }}-${{ github.sha }}
-          path: automation/target/release/
-          retention-days: 30
-          if-no-files-found: warn
+          toolchain: stable
+          override: true
+          components: rustfmt, clippy
+
+      - name: Verify Rust installation
+        run: |
+          rustc --version
+          cargo --version
+          clippy-driver --version
+
+      - name: Cache cargo registry
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/registry
+          key: ${{ runner.os }}-ricecoder-cargo-registry-${{ hashFiles('projects/ricecoder/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-ricecoder-cargo-registry-
+
+      - name: Cache cargo index
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/git
+          key: ${{ runner.os }}-ricecoder-cargo-git-${{ hashFiles('projects/ricecoder/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-ricecoder-cargo-git-
+
+      - name: Cache target directory
+        uses: actions/cache@v3
+        with:
+          path: projects/ricecoder/target
+          key: ${{ runner.os }}-ricecoder-target-${{ hashFiles('projects/ricecoder/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-ricecoder-target-
+
+       - name: Check formatting
+         run: |
+           cd projects/ricecoder
+           cargo fmt --all -- --check
+
+       - name: Run clippy
+         run: |
+           cd projects/ricecoder
+           cargo clippy --all-targets --all-features -- -D warnings
+         env:
+           CARGO_TERM_COLOR: always
+
+       - name: Build release
+         run: |
+           cd projects/ricecoder
+           cargo build --release --all-features
+         env:
+           CARGO_TERM_COLOR: always
+
+       - name: Run tests
+         run: |
+           cd projects/ricecoder
+           cargo test --all-features
+         env:
+           CARGO_TERM_COLOR: always
+
+       - name: Run security scanning
+         run: |
+           cd projects/ricecoder
+           # Install cargo-audit for vulnerability scanning
+           cargo install cargo-audit --locked
+           # Run security audit
+           cargo audit --json | tee audit-report.json
+           # Check for critical vulnerabilities
+           if grep -q '"severity":"Critical"' audit-report.json; then
+             echo "Critical vulnerabilities found!"
+             exit 1
+           fi
+           # Run license compliance check
+           cargo install cargo-deny --locked
+           cargo deny check licenses
+           # Run security tests
+           cargo test -p ricecoder-security --all-features
+         env:
+           CARGO_TERM_COLOR: always
