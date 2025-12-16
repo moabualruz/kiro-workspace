@@ -1,0 +1,1 @@
+New-Item -ItemType Directory -Force -Path "D:\work\kiro-workspace\projects\ricecoder\crates\ricecoder-security\src"

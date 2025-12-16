@@ -1,0 +1,173 @@
+name: Automated Semantic Release
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      force_release:
+        description: 'Force a release even if no conventional commits'
+        required: false
+        type: boolean
+        default: false
+      prerelease_type:
+        description: 'Pre-release type (alpha, beta, rc)'
+        required: false
+        type: choice
+        options:
+          - alpha
+          - beta
+          - rc
+          - none
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Check if release is needed based on conventional commits
+  check-release-needed:
+    name: Check Release Needed
+    runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.check.outputs.should_release }}
+      next_version: ${{ steps.version.outputs.next_version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install git-cliff
+        run: cargo install git-cliff --locked
+
+      - name: Check for conventional commits since last release
+        id: check
+        run: |
+          cd projects/ricecoder
+
+          # Get last tag
+          LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+
+          if [ -z "$LAST_TAG" ]; then
+            echo "should_release=true" >> $GITHUB_OUTPUT
+            echo "No previous tags found, release needed"
+          else
+            # Check commits since last tag
+            COMMITS=$(git log --oneline $LAST_TAG..HEAD --grep="^feat\|^fix\|^BREAKING\|^perf\|^refactor\|^docs\|^style\|^test\|^chore" | wc -l)
+
+            if [ "$COMMITS" -gt 0 ] || [ "${{ github.event.inputs.force_release }}" == "true" ]; then
+              echo "should_release=true" >> $GITHUB_OUTPUT
+              echo "Found $COMMITS conventional commits since $LAST_TAG"
+            else
+              echo "should_release=false" >> $GITHUB_OUTPUT
+              echo "No conventional commits found since $LAST_TAG"
+            fi
+          fi
+
+      - name: Determine next version
+        id: version
+        if: steps.check.outputs.should_release == 'true'
+        run: |
+          cd projects/ricecoder
+
+          # Get bump type from git-cliff
+          BUMP_TYPE=$(git-cliff --bump)
+
+          # Get current version from Cargo.toml
+          CURRENT_VERSION=$(grep '^version = ' Cargo.toml | sed 's/version = "\(.*\)"/\1/')
+
+          # Calculate next version
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT_VERSION"
+
+          case $BUMP_TYPE in
+            major)
+              NEXT_VERSION="$((MAJOR + 1)).0.0"
+              ;;
+            minor)
+              NEXT_VERSION="$MAJOR.$((MINOR + 1)).0"
+              ;;
+            patch)
+              NEXT_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
+              ;;
+            *)
+              NEXT_VERSION="$CURRENT_VERSION"
+              ;;
+          esac
+
+          # Check for prerelease
+          PRERELEASE_TYPE="${{ github.event.inputs.prerelease_type }}"
+          if [ "$PRERELEASE_TYPE" != "none" ] && [ -n "$PRERELEASE_TYPE" ]; then
+            NEXT_VERSION="${NEXT_VERSION}-${PRERELEASE_TYPE}.1"
+            PRERELEASE="true"
+          else
+            PRERELEASE="false"
+          fi
+
+          echo "next_version=$NEXT_VERSION" >> $GITHUB_OUTPUT
+          echo "prerelease=$PRERELEASE" >> $GITHUB_OUTPUT
+          echo "Calculated next version: $NEXT_VERSION (bump: $BUMP_TYPE)"
+
+  # Create and push tag
+  create-release-tag:
+    name: Create Release Tag
+    runs-on: ubuntu-latest
+    needs: check-release-needed
+    if: needs.check-release-needed.outputs.should_release == 'true'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Create and push tag
+        run: |
+          VERSION="${{ needs.check-release-needed.outputs.next_version }}"
+          TAG="v$VERSION"
+
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+          git tag "$TAG"
+          git push origin "$TAG"
+
+          echo "Created and pushed tag: $TAG"
+
+  # Update version in repository after release
+  update-version-post-release:
+    name: Update Version Post-Release
+    runs-on: ubuntu-latest
+    needs: [check-release-needed, create-release-tag]
+    if: needs.check-release-needed.outputs.should_release == 'true' && needs.create-release-tag.result == 'success'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Update Cargo.toml version
+        run: |
+          cd projects/ricecoder
+          VERSION="${{ needs.check-release-needed.outputs.next_version }}"
+          sed -i "s/^version = \".*\"/version = \"$VERSION\"/" Cargo.toml
+
+      - name: Update CHANGELOG.md
+        run: |
+          cd projects/ricecoder
+          git-cliff --tag "v${{ needs.check-release-needed.outputs.next_version }}" > CHANGELOG.md
+
+      - name: Commit version updates
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add projects/ricecoder/Cargo.toml projects/ricecoder/CHANGELOG.md
+          git commit -m "chore: release v${{ needs.check-release-needed.outputs.next_version }}" || echo "No changes to commit"
+
+      - name: Push changes
+        run: |
+          git push origin main

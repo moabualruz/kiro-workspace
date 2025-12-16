@@ -1,0 +1,1 @@
+mkdir -p D:\work\kiro-workspace\projects\ricecoder\crates\ricecoder-security\src
