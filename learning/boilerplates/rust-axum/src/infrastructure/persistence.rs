@@ -3,16 +3,31 @@ use crate::domain::repositories::TaskRepository;
 use crate::domain::value_objects::{TaskId, TaskStatus};
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
-use sqlx::PgPool;
+use sqlx::{FromRow, PgPool};
 use uuid::Uuid;
+
+#[derive(FromRow)]
+struct TaskRow {
+    id: Uuid,
+    title: String,
+    description: Option<String>,
+    status: String,
+    created_at: DateTime<Utc>,
+    updated_at: DateTime<Utc>,
+}
+
+#[derive(FromRow)]
+struct ExistsRow {
+    exists: bool,
+}
 
 /// SQLx implementation of TaskRepository (adapter).
 pub struct SqlxTaskRepository {
-    pool: PgPool,
+    pool: Arc<PgPool>,
 }
 
 impl SqlxTaskRepository {
-    pub fn new(pool: PgPool) -> Self {
+    pub fn new(pool: Arc<PgPool>) -> Self {
         Self { pool }
     }
 }
@@ -28,7 +43,7 @@ impl TaskRepository for SqlxTaskRepository {
             TaskStatus::Cancelled => "CANCELLED",
         };
 
-        sqlx::query!(
+        sqlx::query(
             r#"
             INSERT INTO tasks (id, title, description, status, created_at, updated_at)
             VALUES ($1, $2, $3, $4, $5, $6)
@@ -38,13 +53,13 @@ impl TaskRepository for SqlxTaskRepository {
                 status = EXCLUDED.status,
                 updated_at = EXCLUDED.updated_at
             "#,
-            id,
-            task.title(),
-            task.description(),
-            status_str,
-            task.created_at(),
-            task.updated_at()
         )
+        .bind(id)
+        .bind(task.title())
+        .bind(task.description())
+        .bind(status_str)
+        .bind(task.created_at())
+        .bind(task.updated_at())
         .execute(&self.pool)
         .await?;
 
@@ -54,14 +69,14 @@ impl TaskRepository for SqlxTaskRepository {
     async fn find_by_id(&self, id: TaskId) -> anyhow::Result<Option<Task>> {
         let uuid: Uuid = id.into();
         
-        let row = sqlx::query!(
+        let row = sqlx::query_as::<sqlx::Postgres, TaskRow>(
             r#"
             SELECT id, title, description, status, created_at, updated_at
             FROM tasks
             WHERE id = $1
             "#,
-            uuid
         )
+        .bind(uuid)
         .fetch_optional(&self.pool)
         .await?;
 
@@ -77,7 +92,7 @@ impl TaskRepository for SqlxTaskRepository {
 
                 // Reconstruct task from database row
                 let task = Task::create(row.title.clone(), row.description.clone())?;
-                
+
                 // Use unsafe reconstruction to set all fields including ID
                 // In production, consider using a builder pattern or constructor
                 let task = unsafe {
@@ -96,7 +111,7 @@ impl TaskRepository for SqlxTaskRepository {
     }
 
     async fn find_all(&self) -> anyhow::Result<Vec<Task>> {
-        let rows = sqlx::query!(
+        let rows = sqlx::query_as::<sqlx::Postgres, TaskRow>(
             r#"
             SELECT id, title, description, status, created_at, updated_at
             FROM tasks
@@ -136,13 +151,13 @@ impl TaskRepository for SqlxTaskRepository {
     async fn delete_by_id(&self, id: TaskId) -> anyhow::Result<bool> {
         let uuid: Uuid = id.into();
         
-        let result = sqlx::query!(
+        let result = sqlx::query(
             r#"
             DELETE FROM tasks
             WHERE id = $1
             "#,
-            uuid
         )
+        .bind(uuid)
         .execute(&self.pool)
         .await?;
 
@@ -152,12 +167,12 @@ impl TaskRepository for SqlxTaskRepository {
     async fn exists_by_id(&self, id: TaskId) -> anyhow::Result<bool> {
         let uuid: Uuid = id.into();
         
-        let result = sqlx::query!(
+        let result = sqlx::query_as::<sqlx::Postgres, ExistsRow>(
             r#"
-            SELECT EXISTS(SELECT 1 FROM tasks WHERE id = $1) as "exists!"
+            SELECT EXISTS(SELECT 1 FROM tasks WHERE id = $1) as exists
             "#,
-            uuid
         )
+        .bind(uuid)
         .fetch_one(&self.pool)
         .await?;
 

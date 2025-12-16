@@ -172,7 +172,7 @@ pub struct SyncResult {
 }
 
 /// Current sync status
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct SyncStatus {
     pub pending_operations: usize,
     pub network_state: NetworkState,

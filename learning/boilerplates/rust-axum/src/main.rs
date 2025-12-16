@@ -23,10 +23,10 @@ async fn main() -> anyhow::Result<()> {
 
     // Initialize database
     let database_url = std::env::var("DATABASE_URL")?;
-    let pool = sqlx::PgPool::connect(&database_url).await?;
+    let pool = Arc::new(sqlx::PgPool::connect(&database_url).await?);
 
     // Build application state
-    let app_state = infrastructure::AppState::new(pool);
+    let app_state = infrastructure::AppState::new(pool.clone());
 
     // Run migrations
     sqlx::migrate!("./migrations")

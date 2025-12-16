@@ -6,12 +6,12 @@ use std::sync::Arc;
 /// Application state containing shared resources.
 #[derive(Clone)]
 pub struct AppState {
-    pub pool: PgPool,
+    pub pool: Arc<sqlx::PgPool>,
     pub task_repository: Arc<dyn crate::domain::repositories::TaskRepository>,
 }
 
 impl AppState {
-    pub fn new(pool: PgPool) -> Self {
+    pub fn new(pool: Arc<sqlx::PgPool>) -> Self {
         let task_repository = Arc::new(persistence::SqlxTaskRepository::new(pool.clone()));
         Self {
             pool,

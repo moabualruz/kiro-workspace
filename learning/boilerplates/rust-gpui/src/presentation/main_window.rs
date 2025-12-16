@@ -14,7 +14,7 @@ pub struct MainWindow {
 }
 
 impl MainWindow {
-    pub fn new(_cx: &mut WindowContext) -> Self {
+    pub fn new(_cx: &mut gpui::Context) -> Self {
         Self {}
     }
 

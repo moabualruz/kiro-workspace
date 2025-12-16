@@ -13,7 +13,7 @@ pub struct TaskListView {
 }
 
 impl TaskListView {
-    pub fn new(_cx: &mut WindowContext) -> Self {
+    pub fn new(_cx: &mut gpui::Context) -> Self {
         Self {}
     }
 }
