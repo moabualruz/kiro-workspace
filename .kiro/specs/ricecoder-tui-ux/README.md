@@ -255,5 +255,4 @@ Maintaining responsive UI:
 - **ricecoder-integration** - TUI integration with external components
 - **ricecoder-testing-qa** - TUI testing and quality assurance
 
-This specification ensures RiceCoder provides a world-class terminal user experience that makes AI-assisted development both powerful and delightful.</content>
-<parameter name="filePath">D:\work\kiro-workspace\.kiro\specs\ricecoder-tui-ux\README.md
+This specification ensures RiceCoder provides a world-class terminal user experience that makes AI-assisted development both powerful and delightful.

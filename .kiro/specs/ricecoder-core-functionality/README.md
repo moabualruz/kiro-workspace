@@ -147,5 +147,4 @@ Optimized for terminal workflows while providing modern UX:
 - **ricecoder-testing-qa** - Testing and quality assurance
 - **ricecoder-research** - Market research and competitive analysis
 
-This specification serves as the foundation for all RiceCoder development, ensuring that core functionality delivers on the vision of enterprise-grade, spec-driven terminal AI development.</content>
-<parameter name="filePath">D:\work\kiro-workspace\.kiro\specs\ricecoder-core-functionality\README.md
+This specification serves as the foundation for all RiceCoder development, ensuring that core functionality delivers on the vision of enterprise-grade, spec-driven terminal AI development.

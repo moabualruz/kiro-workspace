@@ -443,5 +443,4 @@ impl ContinuousMonitor {
 - **ricecoder-integration** - Performance impact of external integrations
 - **ricecoder-testing-qa** - Performance testing and validation
 
-This specification ensures RiceCoder delivers exceptional performance that matches or exceeds industry standards for terminal IDEs and AI coding assistants, providing users with a fast, responsive, and efficient development experience.</content>
-<parameter name="filePath">D:\work\kiro-workspace\.kiro\specs\ricecoder-performance\README.md
+This specification ensures RiceCoder delivers exceptional performance that matches or exceeds industry standards for terminal IDEs and AI coding assistants, providing users with a fast, responsive, and efficient development experience.

@@ -336,5 +336,4 @@ impl AccessController {
 - **ricecoder-integration** - Security integration with external components
 - **ricecoder-testing-qa** - Security testing and validation
 
-This specification ensures RiceCoder provides enterprise-grade security while maintaining usability and performance, making it suitable for the most security-conscious organizations and regulated industries.</content>
-<parameter name="filePath">D:\work\kiro-workspace\.kiro\specs\ricecoder-security\README.md
+This specification ensures RiceCoder provides enterprise-grade security while maintaining usability and performance, making it suitable for the most security-conscious organizations and regulated industries.

@@ -621,5 +621,4 @@ impl QualityDashboard {
 - **ricecoder-performance** - Performance testing and benchmarking
 - **ricecoder-integration** - Integration testing and compatibility validation
 
-This specification ensures RiceCoder maintains enterprise-grade quality through comprehensive testing, automated validation, and continuous quality monitoring throughout its development lifecycle.</content>
-<parameter name="filePath">D:\work\kiro-workspace\.kiro\specs\ricecoder-testing-qa\README.md
+This specification ensures RiceCoder maintains enterprise-grade quality through comprehensive testing, automated validation, and continuous quality monitoring throughout its development lifecycle.

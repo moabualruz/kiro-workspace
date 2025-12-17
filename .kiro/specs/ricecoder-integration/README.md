@@ -438,5 +438,4 @@ impl UpgradePlan {
 - **ricecoder-performance** - Performance impact of integrations
 - **ricecoder-testing-qa** - Integration testing and validation
 
-This specification ensures RiceCoder successfully leverages the best external components while maintaining architectural integrity, performance standards, and long-term maintainability.</content>
-<parameter name="filePath">D:\work\kiro-workspace\.kiro\specs\ricecoder-integration\README.md
+This specification ensures RiceCoder successfully leverages the best external components while maintaining architectural integrity, performance standards, and long-term maintainability.

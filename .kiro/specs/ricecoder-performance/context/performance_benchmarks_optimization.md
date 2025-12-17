@@ -381,5 +381,4 @@ impl PerformanceMonitor {
 - **Alert Response**: <15min response to performance alerts
 - **Optimization Culture**: Regular performance review processes
 
-This performance framework ensures RiceCoder delivers the speed and responsiveness expected from modern AI coding assistants while maintaining efficient resource utilization.</content>
-<parameter name="filePath">D:\work\kiro-workspace\.kiro\specs\ricecoder-release-alpha\context\performance_benchmarks_optimization.md
+This performance framework ensures RiceCoder delivers the speed and responsiveness expected from modern AI coding assistants while maintaining efficient resource utilization.
