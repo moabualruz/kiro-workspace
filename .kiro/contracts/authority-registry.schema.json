@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authority Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "governance",
+    "agent_behavior",
+    "learning_domains",
+    "specs"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "agent_behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_path",
+        "required"
+      ],
+      "properties": {
+        "base_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "learning_domains": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

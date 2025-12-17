@@ -29,6 +29,168 @@ This design document specifies the architectural refactoring of RiceCoder to ach
 
 ---
 
+## Data Models
+
+### Core Entity Definitions
+
+#### Project
+```rust
+pub struct Project {
+    pub id: ProjectId,
+    pub name: String,
+    pub path: PathBuf,
+    pub language: Language,
+    pub config: ProjectConfig,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+    pub metadata: HashMap<String, Value>,
+}
+```
+
+#### File
+```rust
+pub struct File {
+    pub id: FileId,
+    pub project_id: ProjectId,
+    pub path: PathBuf,
+    pub language: Language,
+    pub content: String,
+    pub hash: String,  // Content hash for change detection
+    pub size: u64,
+    pub modified_at: DateTime<Utc>,
+    pub analysis_results: Vec<AnalysisResult>,
+}
+```
+
+#### AnalysisResult
+```rust
+pub struct AnalysisResult {
+    pub id: AnalysisResultId,
+    pub file_id: FileId,
+    pub analysis_type: AnalysisType,
+    pub result: AnalysisData,
+    pub confidence: f64,
+    pub created_at: DateTime<Utc>,
+    pub metadata: HashMap<String, Value>,
+}
+
+pub enum AnalysisType {
+    Syntax,
+    Semantic,
+    Pattern,
+    Security,
+    Performance,
+}
+```
+
+#### Session
+```rust
+pub struct Session {
+    pub id: SessionId,
+    pub user_id: UserId,
+    pub name: String,
+    pub project_id: Option<ProjectId>,
+    pub provider_id: ProviderId,
+    pub state: SessionState,
+    pub context: SessionContext,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+    pub expires_at: Option<DateTime<Utc>>,
+    pub metadata: HashMap<String, Value>,
+}
+
+pub enum SessionState {
+    Active,
+    Paused,
+    Completed,
+    Failed,
+}
+```
+
+#### Provider
+```rust
+pub struct Provider {
+    pub id: ProviderId,
+    pub name: String,
+    pub provider_type: ProviderType,
+    pub config: ProviderConfig,
+    pub capabilities: Vec<Capability>,
+    pub quality_score: f64,
+    pub reliability_score: f64,
+    pub cost_per_token: f64,
+    pub status: ProviderStatus,
+    pub metadata: HashMap<String, Value>,
+}
+
+pub enum ProviderType {
+    OpenAI,
+    Anthropic,
+    Google,
+    Local,
+    Custom,
+}
+```
+
+#### MCP Tool
+```rust
+pub struct MCPTool {
+    pub id: MCPToolId,
+    pub server_id: MCPServerId,
+    pub name: String,
+    pub description: String,
+    pub input_schema: Value,
+    pub output_schema: Value,
+    pub capabilities: Vec<ToolCapability>,
+    pub enabled: bool,
+    pub permission_level: PermissionLevel,
+    pub metadata: HashMap<String, Value>,
+}
+
+pub enum ToolCapability {
+    Read,
+    Write,
+    Execute,
+    Search,
+}
+```
+
+#### User
+```rust
+pub struct User {
+    pub id: UserId,
+    pub username: String,
+    pub email: String,
+    pub preferences: UserPreferences,
+    pub permissions: Vec<Permission>,
+    pub created_at: DateTime<Utc>,
+    pub last_login: DateTime<Utc>,
+    pub metadata: HashMap<String, Value>,
+}
+```
+
+#### Configuration
+```rust
+pub struct Configuration {
+    pub global: GlobalConfig,
+    pub project: Option<ProjectConfig>,
+    pub session: Option<SessionConfig>,
+    pub providers: Vec<ProviderConfig>,
+    pub mcp_servers: Vec<MCPServerConfig>,
+    pub security: SecurityConfig,
+    pub metadata: HashMap<String, Value>,
+}
+
+pub struct GlobalConfig {
+    pub default_provider: ProviderId,
+    pub theme: Theme,
+    pub logging_level: LogLevel,
+    pub cache_settings: CacheSettings,
+    pub security_settings: SecuritySettings,
+}
+```
+
+---
+
 ## 1. Current Architecture Assessment
 
 ### Existing Structure Analysis
@@ -947,3 +1109,31 @@ Each phase includes validation checkpoints and rollback capabilities to ensure s
 - Leverage competitor insights without copying
 - Focus on Rust's performance and safety advantages
 - Ensure all crates work correctly before UI improvements
+
+### Phase 7: MCP Integration Completion (1 week)
+- Complete MCP server integration into core architecture
+- Implement MCP tool execution with enterprise security
+- Add MCP protocol validation and error handling
+- Wire MCP into CLI and TUI interfaces with controls
+- Validate MCP functionality across all interfaces
+
+### Phase 8: Interface Enhancements (1 week)
+- Enhance session management in CLI and TUI
+- Implement provider management interfaces
+- Add multi-session support and controls
+- Create provider switching and monitoring UI
+- Validate interface functionality and user experience
+
+### Phase 9: Enterprise Features Implementation (2 weeks)
+- Implement enterprise session sharing controls
+- Add provider governance and compliance features
+- Validate enterprise security and audit logging
+- Test enterprise integration scenarios
+- Ensure compliance with SOC 2, GDPR, HIPAA requirements
+
+### Phase 10: Quality Assurance and Launch (2 weeks)
+- Enforce zero warnings policy across all crates
+- Perform final security and penetration testing
+- Complete accessibility and usability validation
+- Conduct final performance and scalability testing
+- Prepare production release and documentation
