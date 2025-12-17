@@ -34,14 +34,14 @@
 **Always Load**: This file (core technology standards)
 
 **Load When Needed** (trigger keywords in parentheses):
-- **Language Work** (rust, python, typescript, go, java, language-specific): [language-steering.md](../detailed-steering/language-steering.md) + language-specific detailed steering
-- **Architecture** (architecture, system design, patterns): [architecture-steering.md](../detailed-steering/architecture-steering.md)
-- **Quality Issues** (warnings, errors, lint, test coverage, quality): [quality-steering.md](../detailed-steering/quality-steering.md)
-- **Operations** (deploy, CI/CD, ops, build, release): [operations-steering.md](../detailed-steering/operations-steering.md)
-- **Security** (security, auth, permissions, vulnerability): [security-steering.md](../detailed-steering/security-steering.md)
+- **Language Work** (rust, python, typescript, go, java, language-specific): [language-steering.md](./../detailed-steering/language-steering.md) + language-specific detailed steering
+- **Architecture** (architecture, system design, patterns): [architecture-steering.md](./../detailed-steering/architecture-steering.md)
+- **Quality Issues** (warnings, errors, lint, test coverage, quality): [quality-steering.md](./../detailed-steering/quality-steering.md)
+- **Operations** (deploy, CI/CD, ops, build, release): [operations-steering.md](./../detailed-steering/operations-steering.md)
+- **Security** (security, auth, permissions, vulnerability): [security-steering.md](./../detailed-steering/security-steering.md)
 
 ## See Also
 
 **Core**: [product.md](./product.md) | [structure.md](./structure.md)
 
-**Detailed** (conditional): [language-steering](../detailed-steering/language-steering.md) | [quality-steering](../detailed-steering/quality-steering.md) | [security-steering](../detailed-steering/security-steering.md) | [operations-steering](../detailed-steering/operations-steering.md) | [architecture-steering](../detailed-steering/architecture-steering.md)
+**Detailed** (conditional): [language-steering](./../detailed-steering/language-steering.md) | [quality-steering](./../detailed-steering/quality-steering.md) | [security-steering](./../detailed-steering/security-steering.md) | [operations-steering](./../detailed-steering/operations-steering.md) | [architecture-steering](./../detailed-steering/architecture-steering.md)
