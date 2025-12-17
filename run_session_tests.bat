@@ -1,0 +1,1 @@
+cd /d/work/kiro-workspace/projects/ricecoder && bash scripts/run_session_tests.sh

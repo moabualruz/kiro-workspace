@@ -93,23 +93,36 @@ jobs:
           fi
         id: breaking
 
-      - name: Validate enterprise compliance
-        run: |
-          cd projects/ricecoder
-          echo "🏢 Running enterprise compliance validation..."
+       - name: Validate enterprise compliance
+         run: |
+           cd projects/ricecoder
+           echo "🏢 Running enterprise compliance validation..."
 
-          # SOC 2 checks
-          if ! grep -r "audit.*log" src/ crates/ 2>/dev/null; then
-            echo "❌ Audit logging not found"
-            exit 1
-          fi
+           # SOC 2 checks
+           if ! grep -r "audit.*log" src/ crates/ 2>/dev/null; then
+             echo "❌ Audit logging not found"
+             exit 1
+           fi
 
-          # Security checks
-          if grep -r "unsafe {" src/ crates/ 2>/dev/null; then
-            echo "⚠️  Unsafe code found - ensure it's necessary and audited"
-          fi
+           # Security checks
+           if grep -r "unsafe {" src/ crates/ 2>/dev/null; then
+             echo "⚠️  Unsafe code found - ensure it's necessary and audited"
+           fi
 
-          echo "✅ Enterprise compliance checks passed"
+           # Enterprise hardening checks
+           echo "🔒 Checking enterprise hardening features..."
+           if ! grep -r "enterprise.*security" Cargo.toml; then
+             echo "❌ Enterprise security features not configured"
+             exit 1
+           fi
+
+           # Compliance documentation checks
+           if [ ! -f "SECURITY.md" ]; then
+             echo "❌ Security policy not found"
+             exit 1
+           fi
+
+           echo "✅ Enterprise compliance checks passed"
 
     outputs:
       breaking_changes: ${{ steps.breaking.outputs.breaking_changes }}
@@ -150,22 +163,28 @@ jobs:
       - name: Install git-cliff
         run: cargo install git-cliff --locked
 
-      - name: Generate changelog
-        id: changelog
-        run: |
-          cd projects/ricecoder
-          git-cliff --latest --strip header > CHANGELOG_LATEST.md
+       - name: Generate changelog and release notes
+         id: changelog
+         run: |
+           cd projects/ricecoder
 
-          # Highlight breaking changes if detected
-          if [[ "${{ needs.release-validation.outputs.breaking_changes }}" == "true" ]]; then
-            sed -i '1s/^/# 🚨 BREAKING CHANGES DETECTED\n\n/' CHANGELOG_LATEST.md
-          fi
+           # Generate comprehensive release notes
+           chmod +x scripts/generate-release-notes.sh
+           ./scripts/generate-release-notes.sh --version "${{ steps.version.outputs.version }}"
 
-          CHANGELOG_CONTENT=$(cat CHANGELOG_LATEST.md)
-          CHANGELOG_CONTENT="${CHANGELOG_CONTENT//'%'/'%25'}"
-          CHANGELOG_CONTENT="${CHANGELOG_CONTENT//$'\n'/'%0A'}"
-          CHANGELOG_CONTENT="${CHANGELOG_CONTENT//$'\r'/'%0D'}"
-          echo "changelog=$CHANGELOG_CONTENT" >> $GITHUB_OUTPUT
+           # Generate traditional changelog for GitHub release
+           git-cliff --latest --strip header > CHANGELOG_LATEST.md
+
+           # Highlight breaking changes if detected
+           if [[ "${{ needs.release-validation.outputs.breaking_changes }}" == "true" ]]; then
+             sed -i '1s/^/# 🚨 BREAKING CHANGES DETECTED\n\n/' CHANGELOG_LATEST.md
+           fi
+
+           CHANGELOG_CONTENT=$(cat CHANGELOG_LATEST.md)
+           CHANGELOG_CONTENT="${CHANGELOG_CONTENT//'%'/'%25'}"
+           CHANGELOG_CONTENT="${CHANGELOG_CONTENT//$'\n'/'%0A'}"
+           CHANGELOG_CONTENT="${CHANGELOG_CONTENT//$'\r'/'%0D'}"
+           echo "changelog=$CHANGELOG_CONTENT" >> $GITHUB_OUTPUT
 
       - name: Upload changelog
         uses: actions/upload-artifact@v4
@@ -231,10 +250,12 @@ jobs:
           path: projects/ricecoder/target
           key: ${{ runner.os }}-release-target-${{ hashFiles('projects/ricecoder/Cargo.lock') }}
 
-      - name: Build release binary
-        run: |
-          cd projects/ricecoder
-          cargo build --release --bin ricecoder
+       - name: Build release binary with enterprise hardening
+         run: |
+           cd projects/ricecoder
+           # Enterprise hardening flags
+           export RUSTFLAGS="-C target-cpu=native -C opt-level=3 -C panic=abort -C codegen-units=1 -C debuginfo=0 -C overflow-checks=on -C control-flow-guard=checks"
+           cargo build --release --bin ricecoder --features enterprise,security-hardened
 
       - name: Package binary
         run: |
@@ -313,21 +334,46 @@ jobs:
           sudo apt-get update && sudo apt-get install -y jq
           cargo install cargo-audit --locked
 
-      - name: Run enterprise security validation
-        run: |
-          cd projects/ricecoder
-          echo "🔒 Running enterprise security validation for release..."
+       - name: Run enterprise security validation
+         run: |
+           cd projects/ricecoder
+           echo "🔒 Running enterprise security validation for release..."
 
-          # Final security audit
-          cargo audit --deny warnings
+           # Final security audit
+           cargo audit --deny warnings
 
-          # Check for any critical issues
-          if cargo audit --json | jq -e '.vulnerabilities.critical > 0' >/dev/null; then
-            echo "❌ Critical security vulnerabilities found in release"
-            exit 1
-          fi
+           # Check for any critical issues
+           if cargo audit --json | jq -e '.vulnerabilities.critical > 0' >/dev/null; then
+             echo "❌ Critical security vulnerabilities found in release"
+             exit 1
+           fi
 
-          echo "✅ Release security validation passed"
+           # Enterprise hardening validation
+           echo "🔐 Validating enterprise hardening..."
+           BINARY_PATH="target/release/ricecoder"
+           if [[ "${{ matrix.os }}" == "windows" ]]; then
+             BINARY_PATH="target/release/ricecoder.exe"
+           fi
+
+           # Check if binary has security features
+           if command -v checksec >/dev/null 2>&1 && [[ "${{ matrix.os }}" != "windows" ]]; then
+             if ! checksec --file="$BINARY_PATH" | grep -q "Full RELRO"; then
+               echo "❌ RELRO not properly configured"
+               exit 1
+             fi
+             if ! checksec --file="$BINARY_PATH" | grep -q "Canary found"; then
+               echo "❌ Stack canary not found"
+               exit 1
+             fi
+           fi
+
+           # Validate enterprise features are compiled in
+           if ! strings "$BINARY_PATH" | grep -q "enterprise"; then
+             echo "❌ Enterprise features not compiled into binary"
+             exit 1
+           fi
+
+           echo "✅ Release security validation passed"
 
       - name: Validate release compliance
         run: |

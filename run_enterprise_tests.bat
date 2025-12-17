@@ -1,0 +1,1 @@
+cd /d/work/kiro-workspace/projects/ricecoder && cargo test -p ricecoder-sessions --test enterprise_features_unit_tests -- --nocapture
