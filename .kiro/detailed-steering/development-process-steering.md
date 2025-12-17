@@ -34,6 +34,8 @@ Spec-driven development with sequential phases. Human approval required between 
 
 **Automatic Loading**: Load this file when detecting: "plan", "design", "architect", "implement", "build", "create", "develop", "add feature", "new functionality", "enhancement", "spec"
 
+**Intent Escalation**: If request lacks clear intent but includes project/spec, load this file and prompt for phase-specific action (e.g., 'Do you want to start with Requirements Synthesizer for this spec?').
+
 **Phase Validation**: Before proceeding to next phase, verify current phase deliverables and approvals
 
 ## Conditional Loading

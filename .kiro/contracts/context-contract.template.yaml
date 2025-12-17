@@ -1,0 +1,41 @@
+contract_id: CC-0000
+parent_contract_id: ""
+issued_by: RiceSpec
+issued_at: "YYYY-MM-DDTHH:MM:SSZ"
+
+governance_scopes:
+  - AI-Control-Root
+  - Global
+  - Global-Details
+  - Project:*
+
+# Required when Project:* is present
+project: "REPLACE_ME_PROJECT_ID"
+
+active_spec: ""
+learning_domains: []
+
+actionable: "REPLACE_ME_ONE_ACTIONABLE_ONLY"
+
+forbidden_actions:
+  - implementation
+  - design
+  - testing
+  - documentation-edit
+  - external-research
+
+expected_output: "REPLACE_ME"
+
+delegation_allowed: false
+allowed_delegatees: []
+
+stop_conditions:
+  - missing-context-contract
+  - unknown-governance-scope
+  - missing-governance-documents
+  - unknown-learning-domain
+  - missing-required-spec-files
+  - ambiguous-instructions
+  - unauthorized-action
+
+context_deltas: []

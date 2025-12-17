@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Context Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "issued_by",
+    "issued_at",
+    "governance_scopes",
+    "actionable",
+    "forbidden_actions",
+    "expected_output",
+    "stop_conditions"
+  ],
+  "properties": {
+    "contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent_contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issued_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issued_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "governance_scopes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concrete project identifier when using Project:* governance scope."
+    },
+    "active_spec": {
+      "type": "string",
+      "minLength": 1
+    },
+    "learning_domains": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "actionable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forbidden_actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expected_output": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegation_allowed": {
+      "type": "boolean"
+    },
+    "allowed_delegatees": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "context_deltas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "governance_scopes": {
+            "contains": {
+              "type": "string",
+              "pattern": "^Project:"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "project"
+        ]
+      }
+    }
+  ]
+}

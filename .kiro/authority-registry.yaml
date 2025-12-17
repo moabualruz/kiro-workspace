@@ -1,0 +1,73 @@
+version: 1
+
+# ============================================================
+# GOVERNANCE SCOPES (BINDING, HIGHEST AUTHORITY)
+# ============================================================
+
+governance:
+  AI-Control-Root:
+    path: .
+
+  Global:
+    path: steering/
+
+  Global-Details:
+    path: detailed-steering/
+
+  # Wildcard project governance. The {project} value comes from the Context Contract.
+  Project:ricecoder:
+    path: detailed-steering/
+
+# ============================================================
+# AGENT BEHAVIOR CONVENTION (BINDING)
+# ============================================================
+# Agent behavior files are authoritative and MUST be loaded explicitly by prompts.
+# Location (relative to {ai-control-folder}):
+#   detailed-steering/agent-behavior/{agent-behavior-file}
+#
+# Example:
+#   detailed-steering/agent-behavior/main-agent.md
+#   detailed-steering/agent-behavior/requirements-synthesizer.md
+#
+# Rules:
+# - If required=true and the requested agent behavior file is missing: STOP.
+
+agent_behavior:
+  base_path: detailed-steering/agent-behavior/
+  required: true
+
+# ============================================================
+# LEARNING DOMAINS (NON-BINDING, READ-ONLY)
+# ============================================================
+
+learning_domains:
+  best-practices:
+    path: learning/best-practices/
+  boilerplates:
+    path: learning/boilerplates/
+  checklists:
+    path: learning/checklists/
+  knowledge-base:
+    path: learning/knowledge-base/
+  spec-driven-development:
+    path: learning/knowledge-base/specification-driven-development/
+  operations:
+    path: learning/operations/
+  scripts:
+    path: learning/scripts/
+  shared:
+    path: learning/shared/
+  style-guides:
+    path: learning/style-guides/
+  templates:
+    path: learning/templates/
+
+# ============================================================
+# SPECIFICATIONS (AUTHORITATIVE PER-SPEC)
+# ============================================================
+# This registry does not enumerate specs by default.
+# Specs are resolved by governance and/or by contract-provided identifiers.
+
+specs:
+  "*":
+    visible: true

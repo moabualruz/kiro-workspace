@@ -22,6 +22,8 @@ inclusion: always
 
 **Automatic Spec Recognition**: Detect planning requests using trigger words: "plan", "design", "architect", "implement", "build", "create", "develop", "add feature", "new functionality". Load [specification-process.md](../detailed-steering/specification-process.md) immediately.
 
+**Intent Parsing**: For each request, extract intent from action verbs and context from project/spec mentions. If context is provided but intent unclear, load spec and ask for next steps.
+
 **Context-Aware Loading**: Load detailed steering files based on actual task requirements, not preemptively. Use the conditional loading tables in each steering file.
 
 **Project Navigation**: Use `path` parameter for project-specific work (e.g., `path: "projects/ricecoder"`). Never use `cd` commands. Respect project boundaries and isolation requirements.
