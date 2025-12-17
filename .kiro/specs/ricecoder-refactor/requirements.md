@@ -23,16 +23,17 @@ This specification defines the comprehensive refactoring and shipping requiremen
 
 ### System Purpose and Boundaries
 
-**Purpose**: RiceCoder is a terminal-first AI-powered development assistant that provides intelligent code analysis, generation, and assistance through both CLI and TUI interfaces, following a research-first approach.
+**Purpose**: RiceCoder is a terminal-first AI-powered development assistant that provides intelligent code analysis, generation, and assistance through CLI, TUI, and API interfaces, following a research-first approach with production-ready enterprise features.
 
 **Boundaries**:
-- ✅ Terminal-first development experience (UI enhancements: LOW priority)
-- ✅ Multi-language code analysis and generation
-- ✅ AI-powered assistance with multiple providers (expand ecosystem)
-- ✅ Spec-driven development workflows
-- ❌ Web interfaces (terminal-only for now)
-- ❌ Non-Rust language development (Rust ecosystem focus)
-- ❌ Real-time collaboration features
+- ✅ Terminal-first development experience (CLI and TUI as primary interfaces)
+- ✅ Multi-language code analysis and generation (Rust ecosystem focus)
+- ✅ AI-powered assistance with curated provider ecosystem
+- ✅ Spec-driven development workflows with MCP integration
+- ✅ RESTful API for integrations and automation
+- ❌ Web browser interfaces (terminal and API only)
+- ❌ Real-time multi-user collaboration features
+- ❌ Non-Rust language development environments
 
 ### High-Level Responsibility Model
 
@@ -53,38 +54,6 @@ This specification defines the comprehensive refactoring and shipping requiremen
 - Enforce clean architecture with proper dependency inversion
 - Maintain comprehensive test coverage and quality gates
 - Ensure production-ready code with zero warnings and security hardening
-
-### Current State Assessment
-
-**Version**: 0.1.72 (actively developed)
-**Architecture**: 37-crate Cargo workspace (34 well-structured + 3 requiring refactoring)
-**Lines of Code**: ~100K+ across all crates
-**Test Coverage**: Extensive but inconsistent
-
-#### Crate Assessment Results
-
-**Well-Structured Crates (34 crates - 92%)**:
-- ✅ **Interface Layer**: `ricecoder-cli`, `ricecoder-tui`
-- ✅ **Application Layer**: `ricecoder-agents`, `ricecoder-orchestration`, `ricecoder-modes`
-- ✅ **Domain Layer**: `ricecoder-config`, `ricecoder-permissions`, `ricecoder-sessions`
-- ✅ **Infrastructure Layer**: `ricecoder-providers`, `ricecoder-files`, `ricecoder-vcs`, `ricecoder-github`, `ricecoder-lsp`, `ricecoder-execution`, `ricecoder-generation`, `ricecoder-tools`, `ricecoder-images`, `ricecoder-themes`, `ricecoder-keybinds`, `ricecoder-learning`, `ricecoder-hooks`, `ricecoder-mcp`, `ricecoder-ide`, `ricecoder-local-models`, `ricecoder-external-lsp`, `ricecoder-domain-agents`, `ricecoder-specs`, `ricecoder-undo-redo`, `ricecoder-refactoring`, `ricecoder-help`, `ricecoder-teams`
-
-**Crates Requiring Refactoring (3 crates - 8%)**:
-- ❌ `ricecoder-storage`: 15 modules, 5+ responsibilities → split into 3 crates
-- ❌ `ricecoder-workflows`: 25 modules, multiple concerns → split into 3 crates
-- ❌ `ricecoder-research`: 20 modules, mixed analysis/parsing → split into 4 crates
-
-#### Issues Status
-
-**Already Resolved**:
-- ✅ **Test Organization**: Fixed - moved test files from `src/` to `tests/` directories
-- ✅ **Compilation**: Fixed - resolved lifetime errors in `ricecoder-tui`
-- ✅ **Code Quality**: Good - zero warnings policy ready for implementation
-
-**Remaining Issues**:
-- Complex inter-crate dependencies (requires clean architecture implementation)
-- Missing shipping infrastructure (CI/CD, releases, documentation)
-- Need to create 9 new focused crates from monolithic decomposition
 
 ---
 
@@ -344,6 +313,23 @@ This specification defines the comprehensive refactoring and shipping requiremen
 5. FALLBACK mechanisms SHALL switch providers on failures (automatic failover, manual override, cost-based selection)
 6. COST optimization SHALL select efficient models automatically (token pricing, performance/cost ratios, usage limits)
 7. COMMUNITY provider contributions SHALL be supported (contribution pipeline, validation, integration testing)
+
+### Requirement 17: Rust Ecosystem and Best Practices
+
+**User Story**: As a Rust developer using RiceCoder, I want the codebase to follow Rust best practices and integrate well with the Rust ecosystem so that I can maintain and extend the code effectively.
+
+**Acceptance Criteria**:
+
+1. THE codebase SHALL follow Rust API guidelines (rust-lang/api-guidelines) for all public interfaces
+2. THE project SHALL use Cargo workspaces effectively with proper feature flags and conditional compilation
+3. THE code SHALL leverage Rust's type system for compile-time guarantees (zero-cost abstractions, trait bounds)
+4. THE dependencies SHALL be minimal and from reputable sources (crates.io with high download counts, active maintenance)
+5. THE error handling SHALL use thiserror and anyhow for ergonomic error management
+6. THE async code SHALL use Tokio as the primary runtime with proper cancellation and timeout handling
+7. THE testing SHALL include integration tests with cargo-nextest for faster execution
+8. THE documentation SHALL use rustdoc with examples and intra-doc links
+9. THE CI/CD SHALL use rust-toolchain for reproducible builds across platforms
+10. THE performance SHALL leverage Rust's zero-cost abstractions and avoid unnecessary allocations
 
 ---
 

@@ -191,35 +191,57 @@ pub struct GlobalConfig {
 
 ---
 
-## 1. Current Architecture Assessment
+## 1. Architecture Overview
 
-### Existing Structure Analysis
+### System Architecture
 
-**Current Crates (46 total)**:
-- **New Focused Crates**: `ricecoder-domain`, `ricecoder-security`, `ricecoder-parsers`, `ricecoder-patterns`, `ricecoder-cache`, `ricecoder-completion`, `ricecoder-industry`, `ricecoder-activity-log`, `ricecoder-safety` (9 new crates)
-- **Refactored Crates**: `ricecoder-storage`, `ricecoder-workflows`, `ricecoder-research` (decomposed from monolithic)
-- **Well-Focused Crates**: 34 crates with clear single responsibilities (original well-structured crates)
-- **Single Responsibility**: All 46 crates now follow SRP with documented responsibilities
+RiceCoder follows Clean Architecture principles adapted for Rust's ownership system and Cargo workspace model:
 
-**Issues Resolved**:
-1. `ricecoder-storage`: Decomposed into storage + completion + industry + activity-log
-2. `ricecoder-workflows`: Decomposed into workflows + execution + safety
-3. `ricecoder-research`: Decomposed into research + parsers + patterns + cache
-4. Test files in `src/` directories: Migrated to proper test organization
-5. Complex inter-crate dependencies: Now follow clean architecture principles
-6. Missing shipping infrastructure: CI/CD pipeline being implemented
+```
+┌─────────────────────────────────────┐
+│         Interface Layer             │
+│  ┌─────────────────────────────────┐ │
+│  │   CLI     TUI     API           │ │
+│  └─────────────────────────────────┘ │
+└─────────────────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────┐
+│       Application Layer             │
+│  ┌─────────────────────────────────┐ │
+│  │  Use Cases & Application Services│ │
+│  └─────────────────────────────────┘ │
+└─────────────────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────┐
+│         Domain Layer                │
+│  ┌─────────────────────────────────┐ │
+│  │  Entities & Business Logic      │ │
+│  └─────────────────────────────────┘ │
+└─────────────────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────┐
+│     Infrastructure Layer           │
+│  ┌─────────────────────────────────┐ │
+│  │  Repositories & External APIs   │ │
+│  └─────────────────────────────────┘ │
+└─────────────────────────────────────┘
+```
 
-**Strengths Identified**:
-- 46 crates now follow single responsibility principle
-- Comprehensive test coverage being reorganized and expanded
-- Clean architecture implementation with proper layering
-- Strong foundation with Rust's performance and safety advantages
+**Key Principles**:
+- **Dependency Inversion**: All layers depend on abstractions in inner layers (traits in domain, implementations in infrastructure)
+- **Single Responsibility**: Each crate has one primary concern (documented in README.md)
+- **Testability**: Domain logic testable in isolation without infrastructure (pure functions, dependency injection)
+- **Pluggability**: Infrastructure easily replaceable (feature flags, service registration)
+- **MCP Integration**: Production-ready Model Context Protocol with enterprise features
+- **Session Management**: Multi-session support with URL sharing, persistence, and concurrency
+- **Provider Ecosystem**: Curated AI provider management with quality scoring and optimization
 
 ---
 
-## 2. Target Architecture Design
-
-### Clean Architecture Implementation
+## 2. Clean Architecture Implementation
 
 RiceCoder follows Clean Architecture principles adapted for Rust's ownership system and Cargo workspace model:
 
@@ -307,228 +329,52 @@ register_services!(container, {
 
 
 
-## 3. Crate Refactoring Plan
+## 3. Component Architecture
 
-### Phase 1: Storage Crate Decomposition (Completed)
+### Core Components
 
-**Current**: `ricecoder-storage` (refactored - focused on data persistence)
-**Target**: 4 focused crates (implemented)
-**Competitor Inspiration**: Crush's embedded SQLite approach, OpenCode's configuration hierarchy
+#### Domain Layer Components
 
-#### 3.1 ricecoder-storage (Data Persistence)
-**Responsibility**: Pure data persistence and storage abstractions
+**ricecoder-domain**: Central domain entities and business rules
+- Core entity definitions (Project, File, AnalysisResult, Session, Provider, MCP Tool)
+- Business rule implementations with validation
+- Domain service interfaces for sessions and providers
+- Audit event definitions and compliance rules
 
-**Contents**:
-- `src/config/` - Configuration storage with encryption
-- `src/project/` - Project metadata storage
-- `src/session/` - Session persistence with sharing support
-- `src/cache/` - Generic caching interfaces
-- Core storage abstractions and repository patterns
+**ricecoder-security**: Security utilities and cryptographic operations
+- API key encryption/decryption with AES-256-GCM
+- Input validation utilities and sanitization
+- Authentication helpers and OAuth flows
+- Audit logging interfaces and RBAC policies
 
-**Dependencies**:
-- `serde`, `tokio`, `thiserror`
-- Storage backends: `rusqlite`, `sqlx`, `redis`
-- Security: `aes-gcm` for encryption
+#### Application Layer Components
 
-**Interfaces**:
-```rust
-#[async_trait]
-pub trait ConfigStorage {
-    async fn save_config(&self, config: &Config) -> Result<()>;
-    async fn load_config(&self) -> Result<Option<Config>>;
-    async fn validate_config(&self, config: &Config) -> Result<ValidationResult>;
-}
-
-#[async_trait]
-pub trait ProjectStorage {
-    async fn save_project(&self, project: &Project) -> Result<()>;
-    async fn find_project(&self, id: &ProjectId) -> Result<Option<Project>>;
-    async fn list_projects(&self) -> Result<Vec<Project>>;
-}
-
-#[async_trait]
-pub trait SessionStorage {
-    async fn save_session(&self, session: &Session) -> Result<()>;
-    async fn load_session(&self, id: &SessionId) -> Result<Option<Session>>;
-    async fn list_sessions(&self) -> Result<Vec<Session>>;
-    async fn delete_session(&self, id: &SessionId) -> Result<()>;
-    async fn share_session(&self, id: &SessionId, access_control: &AccessControl) -> Result<ShareUrl>;
-}
-```
-
-**Competitor Inspiration**: Crush's embedded SQLite with SQLC-generated queries for type safety, OpenCode's session sharing
-
-#### 3.2 ricecoder-completion (Code Completion)
-**Responsibility**: Intelligent code completion logic
-
-**Contents**:
-- Language-specific completion engines
-- Context-aware suggestion ranking with ML optimization
-- Completion caching and performance optimization
-- LSP integration for enhanced completions
-- Multi-provider completion aggregation
-
-**Dependencies**:
-- `ricecoder-parsers` (for AST analysis)
-- `ricecoder-storage` (for caching)
-- `ricecoder-lsp` (for LSP-enhanced completions)
-- `ricecoder-providers` (for AI-powered suggestions)
-
-**Competitor Inspiration**: OpenCode's LSP-first approach with automatic language server loading, Crush's multi-provider aggregation
-
-#### 3.3 ricecoder-industry (Tool Integrations)
-**Responsibility**: Integration with external development tools
-
-**Contents**:
-- GitHub, GitLab, Jira integrations with audit logging
-- CI/CD pipeline connections and webhook handling
-- IDE plugin communications and extension APIs
-- OAuth authentication flows with enterprise support
-
-**Dependencies**:
-- HTTP clients, OAuth libraries (`oauth2`, `reqwest`)
-- `ricecoder-storage` (for credentials)
-- `ricecoder-security` (for secure token management)
-- `ricecoder-activity-log` (for audit trails)
-
-**Competitor Inspiration**: OpenCode's enterprise integrations and Crush's tool management patterns
-
-#### 3.4 ricecoder-activity-log (Audit Logging)
-**Responsibility**: Comprehensive activity logging and audit trails
-
-**Contents**:
-- Structured event logging with privacy preservation
-- Audit trail maintenance for compliance
-- Performance metrics collection and reporting
-- Session activity tracking and analytics
-
-**Dependencies**:
-- `ricecoder-storage` (for log persistence)
-- `ricecoder-security` (for encryption and access control)
-- `tracing` ecosystem for structured logging
-
-**Competitor Inspiration**: Enterprise audit logging patterns from both competitors
-
----
-
-### Phase 2: Workflows Crate Decomposition (Completed)
-
-**Current**: `ricecoder-workflows` (refactored - focused orchestration)
-**Target**: 4 focused crates (implemented)
-**Competitor Inspiration**: OpenCode's agent specialization (Build/Plan agents), Crush's session-based architecture
-
-#### 3.5 ricecoder-workflows (Core Orchestration)
-**Responsibility**: Workflow definition and high-level orchestration
-
-**Contents**:
+**ricecoder-workflows**: Workflow definition and high-level orchestration
 - Workflow DSL parsing with session integration
 - Workflow execution coordination and state management
 - MCP tool integration in workflow steps
 
-**Dependencies**:
-- `ricecoder-domain` (core entities)
-- `ricecoder-mcp` (tool execution)
-- `ricecoder-sessions` (context management)
-
-#### 3.6 ricecoder-execution (Command Execution)
-**Responsibility**: Safe execution of development commands
-
-**Contents**:
+**ricecoder-execution**: Safe execution of development commands
 - Command validation and sanitization with security checks
 - Execution environment setup with resource limits
 - Result processing and error handling
-- Audit logging for command execution
 
-**Dependencies**:
-- `ricecoder-security` (validation and access control)
-- `ricecoder-activity-log` (audit trails)
-- System process libraries (`tokio::process`)
+#### Infrastructure Layer Components
 
-#### 3.7 ricecoder-safety (Security & Validation)
-**Responsibility**: Security constraints and input validation
+**ricecoder-storage**: Pure data persistence and storage abstractions
+- Configuration storage with encryption
+- Project metadata and session persistence
+- Generic caching interfaces and repository patterns
 
-**Contents**:
-- Input sanitization with configurable rules
-- Permission checking and access control
-- Security policy enforcement and risk scoring
-- Enterprise compliance validation
-
-**Dependencies**:
-- `ricecoder-domain` (business rules)
-- `ricecoder-security` (cryptographic validation)
-
-#### 3.8 ricecoder-activity-log (Event Logging)
-**Responsibility**: Comprehensive activity and audit logging
-
-**Contents**:
-- Structured event logging
-- Audit trail maintenance
-- Performance metrics collection
-
-**Dependencies**:
-- `ricecoder-storage`
-
----
-
-### Phase 3: Research Crate Decomposition (Completed)
-
-**Current**: `ricecoder-research` (refactored - focused analysis coordination)
-**Target**: 4 focused crates (implemented)
-**Competitor Inspiration**: Both OpenCode and Crush use LSP extensively for enhanced analysis context
-
-#### 3.9 ricecoder-research (Core Analysis)
-**Responsibility**: High-level code analysis coordination
-
-**Contents**:
-- Analysis pipeline orchestration with MCP integration
-- Result aggregation and session-aware analysis
-- Analysis scheduling and performance optimization
-
-**Dependencies**:
-- `ricecoder-parsers` (language parsing)
-- `ricecoder-patterns` (pattern detection)
-- `ricecoder-mcp` (enhanced analysis tools)
-
-#### 3.10 ricecoder-parsers (Language Parsing)
-**Responsibility**: Multi-language source code parsing
-
-**Contents**:
-- AST generation for supported languages (Rust, Python, TypeScript, Go)
+**ricecoder-parsers**: Multi-language source code parsing
+- AST generation for supported languages
 - Syntax tree traversal utilities with LSP integration
 - Parser abstraction layer with performance optimizations
-- Language-specific analyzers and metadata extraction
 
-**Dependencies**:
-- Tree-sitter libraries (`tree-sitter`, `tree-sitter-rust`, etc.)
-- Language-specific parser crates
-- `ricecoder-lsp` (enhanced parsing context)
-
-#### 3.11 ricecoder-patterns (Pattern Recognition)
-**Responsibility**: Code pattern detection and analysis
-
-**Contents**:
-- Anti-pattern detection with configurable rule sets
-- Best practice validation and code smell identification
-- Pattern matching performance optimization
-- LSP-enhanced pattern analysis
-
-**Dependencies**:
-- `ricecoder-parsers` (AST access)
-- `ricecoder-lsp` (enhanced context)
-- `ricecoder-domain`
-
-#### 3.12 ricecoder-cache (Caching Infrastructure)
-**Responsibility**: Intelligent caching for analysis results
-
-**Contents**:
-- Multi-level cache invalidation strategies (content-based, TTL, manual)
-- Memory/disk/remote cache implementations
-- Cache performance monitoring and optimization
-- MCP tool result caching
-
-**Dependencies**:
-- `ricecoder-storage` (persistent cache storage)
-- `ricecoder-mcp` (tool result caching)
+**ricecoder-mcp**: Model Context Protocol implementation
+- Server and tool abstractions with enterprise security
+- Transport protocols (stdio, HTTP, SSE) with OAuth
+- Tool execution and result handling
 
 ---
 
@@ -625,6 +471,174 @@ POST /api/v1/mcp/tools/{name}  # Execute MCP tool
 - **MCP Integration**: Full Model Context Protocol support (Crush approach)
 - **Provider Switching**: Runtime provider/model changes (Crush approach)
 - **Multi-Session**: Concurrent session management (both competitors)
+- **API Integration**: RESTful API for automation and integrations (OpenCode approach)
+
+---
+
+## 13. Rust Ecosystem Integration
+
+### Cargo Workspace Optimization
+
+**Feature Flags Strategy**:
+```rust
+// Cargo.toml
+[features]
+default = ["cli", "tui"]
+cli = ["ricecoder-cli"]
+tui = ["ricecoder-tui"]
+api = ["ricecoder-api"]
+mcp = ["ricecoder-mcp"]
+enterprise = ["mcp", "api", "security-enhanced"]
+```
+
+**Conditional Compilation**:
+```rust
+#[cfg(feature = "enterprise")]
+pub mod enterprise_features;
+
+#[cfg(feature = "mcp")]
+pub mod mcp_integration;
+```
+
+### Error Handling Patterns
+
+**Custom Error Types with thiserror**:
+```rust
+#[derive(Error, Debug)]
+pub enum RiceCoderError {
+    #[error("Configuration error: {0}")]
+    Config(#[from] ConfigError),
+
+    #[error("Provider error: {0}")]
+    Provider(#[from] ProviderError),
+
+    #[error("MCP protocol error: {0}")]
+    Mcp(#[from] McpError),
+}
+```
+
+**Result Aliases**:
+```rust
+pub type Result<T> = std::result::Result<T, RiceCoderError>;
+```
+
+### Async Runtime Architecture
+
+**Tokio Task Management**:
+```rust
+pub struct TaskManager {
+    runtime: Runtime,
+    handles: Arc<Mutex<HashMap<TaskId, JoinHandle<()>>>>,
+}
+
+impl TaskManager {
+    pub async fn spawn_analysis(&self, project: Project) -> Result<TaskId> {
+        let handle = self.runtime.spawn(async move {
+            // Analysis logic with cancellation support
+        });
+        // Store handle and return ID
+    }
+}
+```
+
+### Type System Utilization
+
+**Zero-Cost Abstractions**:
+```rust
+pub trait Provider: Send + Sync {
+    async fn complete(&self, request: CompletionRequest) -> Result<Completion>;
+}
+
+pub struct ProviderManager<P: Provider> {
+    providers: HashMap<String, P>,
+}
+```
+
+**Compile-Time Guarantees**:
+```rust
+pub fn process_request<P: Provider + 'static>(
+    provider: P,
+    request: Request,
+) -> impl Future<Output = Result<Response>> {
+    async move {
+        // Type-safe provider usage
+    }
+}
+```
+
+### Testing Infrastructure
+
+**Integration Test Setup**:
+```rust
+// tests/integration_tests.rs
+use ricecoder::{Config, RiceCoder};
+
+#[tokio::test]
+async fn test_full_workflow() {
+    let config = Config::test_config();
+    let ricecoder = RiceCoder::new(config).await.unwrap();
+
+    // Full integration test
+}
+```
+
+**Property-Based Testing**:
+```rust
+proptest! {
+    #[test]
+    fn test_config_parsing(input in arb_config_string()) {
+        let config = Config::from_str(&input)?;
+        prop_assert!(config.is_valid());
+    }
+}
+```
+
+### Documentation Standards
+
+**Rustdoc with Examples**:
+```rust
+/// Analyzes a project for code quality issues
+///
+/// # Examples
+///
+/// ```
+/// use ricecoder::ProjectAnalyzer;
+///
+/// let analyzer = ProjectAnalyzer::new();
+/// let result = analyzer.analyze(project).await?;
+/// ```
+pub async fn analyze(&self, project: &Project) -> Result<AnalysisResult>;
+```
+
+### Performance Optimization
+
+**Memory Management**:
+```rust
+pub struct AnalysisCache {
+    cache: Arc<RwLock<HashMap<String, Arc<AnalysisResult>>>>,
+}
+
+impl AnalysisCache {
+    pub fn get_or_compute<F>(&self, key: &str, compute: F) -> Arc<AnalysisResult>
+    where
+        F: FnOnce() -> AnalysisResult,
+    {
+        // Efficient caching with Arc for zero-copy sharing
+    }
+}
+```
+
+**Async Stream Processing**:
+```rust
+pub fn analyze_files(
+    &self,
+    files: impl Stream<Item = File>,
+) -> impl Stream<Item = Result<AnalysisResult>> {
+    files.map(|file| async move {
+        self.analyze_file(file).await
+    })
+}
+```
 
 ---
 
