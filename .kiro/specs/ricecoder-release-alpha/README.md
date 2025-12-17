@@ -1,0 +1,1 @@
+D:\work\kiro-workspace\.kiro\specs\ricecoder-release-alpha\README.md
