@@ -1,5 +1,8 @@
 name: Deploy Documentation
 
+# TEMPORARILY DISABLED - Remove this condition to re-enable
+# Set GITHUB_ACTIONS_ENABLED=true in repository secrets to re-enable
+
 on:
   push:
     branches: [ main ]
@@ -14,16 +17,8 @@ on:
       - 'projects/ricecoder/docs/**'
       - 'projects/ricecoder/src/**'
       - 'projects/ricecoder/Cargo.toml'
-  release:
-    types: [published]
-  workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
@@ -31,8 +26,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Skip all jobs if GitHub Actions are disabled
+  check-enabled:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Check if GitHub Actions are enabled
+        id: check
+        run: |
+          if [ "${{ secrets.GITHUB_ACTIONS_ENABLED }}" = "true" ]; then
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "enabled=false" >> $GITHUB_OUTPUT
+          fi
+
+  # Build job
   # Build job
   build:
+    if: needs.check-enabled.outputs.enabled == 'true'
+    needs: check-enabled
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

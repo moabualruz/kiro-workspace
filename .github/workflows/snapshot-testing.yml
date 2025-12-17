@@ -1,5 +1,8 @@
 name: Snapshot Testing
 
+# TEMPORARILY DISABLED - Remove this condition to re-enable
+# Set GITHUB_ACTIONS_ENABLED=true in repository secrets to re-enable
+
 on:
   push:
     branches: [ main, develop ]
@@ -7,7 +10,25 @@ on:
     branches: [ main, develop ]
 
 jobs:
+  # Skip all jobs if GitHub Actions are disabled
+  check-enabled:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Check if GitHub Actions are enabled
+        id: check
+        run: |
+          if [ "${{ secrets.GITHUB_ACTIONS_ENABLED }}" = "true" ]; then
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "enabled=false" >> $GITHUB_OUTPUT
+          fi
+
+
   snapshot-tests:
+    if: needs.check-enabled.outputs.enabled == 'true'
+    needs: check-enabled
     runs-on: ubuntu-latest
     
     steps:

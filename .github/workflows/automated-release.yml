@@ -1,9 +1,14 @@
 name: Automated Semantic Release
 
+# TEMPORARILY DISABLED - Remove this condition to re-enable
+# Set GITHUB_ACTIONS_ENABLED=true in repository secrets to re-enable
+
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
+  release:
     inputs:
       force_release:
         description: 'Force a release even if no conventional commits'
@@ -24,6 +29,20 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # Skip all jobs if GitHub Actions are disabled
+  check-enabled:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Check if GitHub Actions are enabled
+        id: check
+        run: |
+          if [ "${{ secrets.GITHUB_ACTIONS_ENABLED }}" = "true" ]; then
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "enabled=false" >> $GITHUB_OUTPUT
+          fi
   # Check if release is needed based on conventional commits
   check-release-needed:
     name: Check Release Needed

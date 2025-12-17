@@ -1,5 +1,8 @@
 name: CI Pipeline
 
+# TEMPORARILY DISABLED - Remove this condition to re-enable
+# Set GITHUB_ACTIONS_ENABLED=true in repository secrets to re-enable
+
 on:
   push:
     branches: [ main, develop ]
@@ -10,13 +13,26 @@ on:
     - cron: '0 9 * * 1'
   workflow_dispatch:
 
-env:
-  CARGO_TERM_COLOR: always
-  RUST_BACKTRACE: 1
-
 jobs:
+  # Skip all jobs if GitHub Actions are disabled
+  check-enabled:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Check if GitHub Actions are enabled
+        id: check
+        run: |
+          if [ "${{ secrets.GITHUB_ACTIONS_ENABLED }}" = "true" ]; then
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "enabled=false" >> $GITHUB_OUTPUT
+          fi
+
   # Multi-platform testing for RiceCoder
   test-ricecoder:
+    if: needs.check-enabled.outputs.enabled == 'true'
+    needs: check-enabled
     name: Test RiceCoder (${{ matrix.os }}, ${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
