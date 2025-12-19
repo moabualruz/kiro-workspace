@@ -394,14 +394,28 @@ Detailed steps for each task
 
 ### Task Attributes
 
-Each task should include:
+Each task MUST include:
 
 1. **Clear Objective**: What needs to be accomplished
-2. **Requirements Tracing**: Which requirements it satisfies
-3. **Design References**: Which design sections it implements
+2. **MANDATORY Requirements Tracing**: `_Requirements: X, Y_` - which requirements it satisfies (MUST read these before implementing)
+3. **MANDATORY Design References**: `_Design Sections: A, B_` - which design sections it implements (MUST read these before implementing)
 4. **Dependencies**: What must be done first
 5. **Acceptance Criteria**: How to know it's complete
 6. **Estimated Effort**: Time estimate
+
+**CRITICAL**: The requirements and design references are not optional - they define the task's success criteria and must be read before any implementation begins.
+
+**MANDATORY Task Numbering Format**:
+- Parent task: `X.` (e.g., `8. Task Name`)
+- Research: `X.1` (always first - NO X.0!)
+- Implementation: `X.2`, `X.3`, `X.4`... (continuing from research)
+- **NEVER use .0 numbering anywhere - always start from .1!**
+
+**If Links Are Missing**: When creating or executing tasks without proper linking, you must:
+1. Read the full requirements and design documents
+2. Identify relevant sections for the task
+3. Update the task with proper `_Requirements:` and `_Design Sections:` references
+4. Only then proceed with implementation
 
 ### Task Format
 
@@ -626,6 +640,14 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 - Requirements management: Jama, Doors, Visure
 - Design tools: Lucidchart, Draw.io, PlantUML
 - Task management: Jira, Azure DevOps, Linear
+
+### Internal Resources
+
+- [quick-reference.md](quick-reference.md) - Daily reference guide
+- [spec-file-formats.md](spec-file-formats.md) - Complete templates
+- [spec-workflow-guide.md](spec-workflow-guide.md) - Process workflows
+- [requirements-discovery.md](requirements-discovery.md) - Research techniques
+- [hierarchical-specs.md](hierarchical-specs.md) - Scaling guidance
 
 ## Continuous Improvement
 

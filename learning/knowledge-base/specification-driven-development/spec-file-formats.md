@@ -417,43 +417,87 @@ Every task group with sub-tasks must have a parent task:
 ### 8. Rules Engine Implementation
 
 - [ ] 8. Rules Engine Implementation
-  - Implement rules engine with validation and precedence system
+  - Research rules engine patterns and implement rules engine with validation and precedence system
   - _Requirements: 11, 31, 71_
-  
-  - [ ] 8.1 Create rule structure
+  - _Design Sections: 5, 8_
+
+  - [ ] 8.1 Research rules engine patterns
+    - Review Design Section 5 for engine requirements
+    - Research validation and precedence patterns
+    - Document implementation approach
+    - _Requirements: 11, 31, 71_
+    - _Design Sections: 5, 8_
+
+  - [ ] 8.2 Create rule structure
     - Define rule schema
     - Implement rule parser
     - _Requirements: 11_
-  
-  - [ ] 8.2 Implement validation
+    - _Design Sections: 5_
+
+  - [ ] 8.3 Implement validation
     - Add rule validation logic
     - Create validation error messages
     - _Requirements: 31_
-  
-  - [ ] 8.3 Build precedence system
+    - _Design Sections: 8_
+
+  - [ ] 8.4 Build precedence system
     - Implement rule ordering
     - Handle rule conflicts
     - _Requirements: 71_
+    - _Design Sections: 8_
 ```
 
-**Key Points**:
+**CRITICAL Task Numbering Rules**:
 
-- Parent task (8.) summarizes what the group accomplishes
-- Parent task references all relevant requirements
-- Sub-tasks (8.1, 8.2, 8.3) are indented 2 spaces under parent
-- Sub-task details are indented 4 spaces total
-- Clicking "Start task" on parent executes all sub-tasks
+- **Parent tasks**: Always numbered as `X.` (e.g., `8.`, `10.`, `15.`)
+- **Research steps**: Always numbered as `X.1` (always first sub-task - NO X.0!)
+- **Implementation steps**: Always numbered as `X.2`, `X.3`, `X.4`... continuing from research
+- **NEVER use .0 numbering anywhere - decimal numbers ALWAYS start from .1**
+- **Parent task title** matches the `### X. Title` heading above it
+- **All sub-tasks are indented** 2 spaces under the parent checkbox
+- **Research step (X.1) always comes first** in each task group
 
 ### Requirements Tracing
 
-Every task must reference requirements:
+**MANDATORY**: Every task MUST reference the specific requirements it implements. This is not optional - it defines the task's success criteria.
 
 ```markdown
 - [ ] 2.1 Create User model
   - Implement User class with validation
   - Add email validation
-  - _Requirements: 1.2, 3.3, 5.1_
+  - _Requirements: 1.2, 3.3, 5.1_  ← MANDATORY: Read these before implementing
 ```
+
+**How to Use Requirements Tracing**:
+1. **MANDATORY - Before starting**: Read each referenced requirement from `requirements.md`
+2. **Understand acceptance criteria**: Know exactly what "done" means
+3. **Validate implementation**: Ensure your code satisfies these requirements
+4. **Traceability**: Links implementation back to business needs
+
+### Design Section References
+
+**MANDATORY**: Every task MUST reference the specific design sections that inform the implementation approach.
+
+```markdown
+- [ ] 2.1 Create User model
+  - Implement User class with validation
+  - _Design Sections: 2, 4_  ← MANDATORY: Read these design sections before implementing
+```
+
+**How to Use Design Section References**:
+1. **MANDATORY - Before starting**: Read each referenced design section from `design.md`
+2. **Understand technical constraints**: Know the architectural decisions that apply
+3. **Follow design patterns**: Implement according to the specified approach
+4. **Maintain consistency**: Ensure your implementation aligns with the overall design
+
+**Combined Requirement**: Both `_Requirements: X, Y_` and `_Design Sections: A, B_` are MANDATORY for every task. You cannot properly implement a task without understanding both WHAT it must do (requirements) and HOW it fits into the system (design).
+
+**If Links Are Missing During Implementation**:
+1. Read full `requirements.md` and `design.md`
+2. Identify relevant sections for the task
+3. Update task with proper linking: `_Requirements: X, Y_` and `_Design Sections: A, B_`
+4. If specs need sectioning, update them to have numbered sections
+5. Only then proceed with implementation
 
 ### Phase Organization
 
@@ -677,8 +721,8 @@ specs/<feature-name>/context/<descriptive-name>.md
 - [ ] Tasks are numbered correctly
 - [ ] Each task has sub-tasks
 - [ ] Research steps (X.0) are present
-- [ ] Requirements are traced (_Requirements: X, Y_)
-- [ ] Design sections are referenced (_Design Sections: X_)
+- [ ] **MANDATORY**: Requirements are traced (_Requirements: X, Y_) - defines WHAT the task must accomplish
+- [ ] **MANDATORY**: Design sections are referenced (_Design Sections: X_) - defines HOW the task fits into the system
 - [ ] Optional tasks marked with `*`
 - [ ] Tasks build incrementally
 
@@ -696,22 +740,24 @@ Simply ask your development environment in the chat:
 - "I want to build [feature description]"
 - "Help me spec out [feature idea]"
 
-your development environment will guide you through the three-phase workflow.
+Your development environment will guide you through the three-phase workflow (see [spec-workflow-guide.md](spec-workflow-guide.md) for detailed process).
 
 ### Executing Tasks
 
 1. Open the `tasks.md` file in your IDE
 2. Click "Start task" next to the task you want to work on
-3. your development environment will execute the task and update the status
+3. Your development environment will execute the task and update the status
 4. Review the implementation before proceeding to the next task
+
+For detailed task execution guidelines, see [specification-driven-development.md](specification-driven-development.md#execution-guidelines).
 
 ### Validation
 
-your development environment automatically validates:
+Your development environment automatically validates:
 
-- Requirements format (EARS patterns, INCOSE rules)
+- Requirements format (EARS patterns, INCOSE rules) - see [quick-reference.md](quick-reference.md#incoce-quality-checklist)
 - Design completeness (all requirements addressed)
-- Task traceability (requirements references)
+- Task traceability (requirements references) - see [quick-reference.md](quick-reference.md#requirements-tracing)
 - Implementation correctness (against requirements)
 
 ## Tips

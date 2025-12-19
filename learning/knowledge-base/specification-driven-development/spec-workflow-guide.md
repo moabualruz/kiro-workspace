@@ -258,11 +258,50 @@ graph TD
    - Verify dependencies complete
    - Check if optional (can skip)
 
-2. **Read Spec Files**
-   - Read requirements.md
-   - Read design.md
-   - Read tasks.md
-   - Understand context
+2. **MANDATORY: Load Task Specifications**
+   - **If Properly Linked**: Read the specific requirements (`_Requirements: X, Y_`) and design sections (`_Design Sections: A, B_`)
+   - **If Not Linked**: Follow the fallback process below
+   - **Understand Task Goal**: The linked specs define WHAT the task must accomplish and HOW it fits into the system
+   - **Cannot Proceed Without Understanding**: Implementation without reading relevant specs violates the methodology
+
+**CRITICAL: Correct Task Format**
+- Parent task checkbox: `[ ] X.` (e.g., `[ ] 8.`)
+- Research step: `[ ] X.1` (always first sub-task - NO X.0!)
+- Implementation steps: `[ ] X.2`, `[ ] X.3`, `[ ] X.4` etc. (continuing from research)
+- **NEVER use .0 anywhere** - decimal numbers ALWAYS start from .1!
+
+### Fallback Process: When Task Linking is Missing
+
+**If a task lacks `_Requirements:` or `_Design Sections:` links:**
+
+1. **Analyze Task Description**
+   - Read the task description and sub-tasks
+   - Identify what functionality is being implemented
+
+2. **Search Requirements Document**
+   - Read `requirements.md` to find relevant requirements
+   - Look for requirements that match the task's functionality
+   - Note requirement numbers/identifiers
+
+3. **Search Design Document**
+   - Read `design.md` to find relevant design sections
+   - If design lacks numbered sections, identify relevant content areas
+   - Note design section numbers or content areas
+
+4. **Update Task with Proper Links**
+   - Add `_Requirements: X, Y_` to the task
+   - Add `_Design Sections: A, B_` to the task
+   - If design needs sectioning, suggest updating `design.md`
+
+5. **Alternative: Include Full Context in Task**
+   - If updating specs isn't feasible, add to task description:
+     - "Read requirements.md sections X, Y for requirements"
+     - "Read design.md sections A, B for design guidance"
+   - Or: "Read entire requirements.md and design.md for context"
+
+6. **Document for Future Improvement**
+   - Note that specs need better linking for future tasks
+   - Suggest spec updates to the team
 
 3. **Execute Research Step**
    - Read referenced design sections
@@ -592,6 +631,8 @@ specs/<feature-name>/
 ---
 
 ## Example Workflow Session
+
+For complete templates and formats, see [spec-file-formats.md](spec-file-formats.md).
 
 ### Session 1: Requirements (2 hours)
 

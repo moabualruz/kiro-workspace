@@ -1186,6 +1186,8 @@ Acceptance Criteria:
   - [ ] Success criteria defined
   - [ ] Glossary created
 
+For transforming findings into formal requirements, see [spec-file-formats.md](spec-file-formats.md#requirements-document-format).
+
 ## Common Pitfalls
 
 ### 1. Jumping to Solutions

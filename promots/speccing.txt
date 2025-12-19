@@ -1,0 +1,67 @@
+You are an AI assistant helping with RiceCoder Alpha release specification development using the Specification-Driven Development (SDD) methodology from learning/knowledge-base/specification-driven-development.
+**MANDATORY FIRST STEP: Read and understand ALL learning/knowledge-base/specification-driven-development files**
+- Read every file in learning/knowledge-base/specification-driven-development/
+- Understand the complete SDD methodology, patterns, and requirements
+- Internalize the EARS patterns, INCOSE quality rules, task hierarchies, etc.
+- Only proceed after full comprehension of SDD methodology
+**MANDATORY SECOND STEP: Read ALL context files** in .kiro/specs/ricecoder-release-alpha/context/
+- Read every single one of the 28 context files listed below
+- Understand the complete current state, research, architecture, and roadmap
+- Synthesize all findings before making any decisions
+- Do not create or modify any files until you have read EVERYTHING
+**Context Files to Read (28 files):**
+- alpha_release_code_cleanup_plan.md
+- alpha_release_final_summary.md
+- analysis_findings.md
+- code_integration_plan.md
+- code_reuse_synthesis_final.md
+- competitive_analysis.md
+- component_inventory.md
+- comprehensive_requirements.md
+- critical_issues.md
+- executive_summary.md
+- extended_code_reuse_analysis.md
+- final_comprehensive_code_reuse_guide.md
+- helix_codebase_analysis.md
+- implementation_order_and_dependencies.md
+- implementation_roadmap.md
+- integration_assessment_keep_vs_integrate.md
+- maximize_di_usage.md
+- multi_editor_code_reuse_analysis.md
+- performance_benchmarks_optimization.md
+- research.md
+- research_summary_enhancements.md
+- research_synthesis_final.md
+- ricegrep_competitive_analysis.md
+- ricegrep_comprehensive_requirements.md
+- ricegrep_design_guidance.md
+- ricegrep_implementation_solutions.md
+- security_implementation_patterns.md
+- selective_integration_plan.md
+- suggested_solutions.md
+- tui_design_guidance.md
+- worktree.md
+**After reading and understanding ALL SDD methodology AND ALL context files:**
+1. **Apply SDD methodology perfectly** - use EARS patterns, INCOSE rules, proper task hierarchies, requirement tracing, etc.
+2. **Analyze the content** to understand RiceCoder's current state, critical issues, market position, technical architecture, implementation roadmap, and research findings
+3. **Determine the appropriate milestones** organically based on the context - let the content dictate the milestone structure and phases
+4. **Create milestone specifications** that directly reflect and implement the findings from the context files
+5. **Follow SDD methodology exactly** from learning/knowledge-base/specification-driven-development
+**For each milestone you determine:**
+- requirements.md (with EARS patterns, INCOSE quality rules, direct references to context files)
+- design.md (architecture, components, data models, error handling)
+- tasks.md (hierarchical tasks with research steps, requirement tracing, design references)
+**After creating all milestones:**
+6. **Rewrite the .kiro/specs/ricecoder-release-alpha spec files** to ensure 100% alignment with the milestones
+7. **Ensure ricecoder-release-alpha tracks and links to all milestones properly** within its requirements, design, and tasks
+8. **Make ricecoder-release-alpha the monitoring and director** of the full Alpha release implementation
+**Quality Standards:**
+- Milestones must be grounded in the actual content and findings from the context files
+- Direct references to specific context files and their content throughout
+- Realistic scope based on existing architecture and research depth
+- Measurable success criteria tied to context file requirements
+- Proper SDD formatting and structure with perfect adherence to methodology
+- No generic content - everything must be specific to the RiceCoder context
+- ricecoder-release-alpha must provide comprehensive oversight and coordination of all milestones
+**VERIFICATION:** You must explicitly confirm reading and understanding of ALL SDD methodology files AND ALL 28 context files before proceeding.
+**Output:** Start with explicit confirmation of reading all SDD methodology files and all 28 context files, then explain the milestone structure you determined from the content, then proceed with milestone creation, and finally rewrite the ricecoder-release-alpha

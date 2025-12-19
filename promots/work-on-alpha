@@ -1,0 +1,2 @@
+RiceCoder Alpha Release Execution
+Execute the RiceCoder Alpha Release per your embedded constitution: Load all required knowledge, read .kiro/specs/ricecoder-release-alpha/ specs, target projects/ricecoder/, Check Spec status and Milestone's status, maintain SDD compliance, use todowrite for tracking, run lint/typecheck post-changes, commit only with explicit approval, provide weekly updates, mitigate risks, ensure completion. No execution without user approval.

@@ -57,25 +57,39 @@
 - [ ] 1. Task Group Name
   - Brief description of what this group accomplishes
   - _Requirements: X, Y_
-  
-  - [ ] 1.1 Sub-task
-    - Implementation details
-    - _Requirements: X.1_
-  
+  - _Design Sections: A, B_
+
+  - [ ] 1.1 Research task patterns
+    - Review design sections and requirements
+    - Research implementation approaches
+    - Document findings
+    - _Requirements: X, Y_
+    - _Design Sections: A, B_
+
   - [ ] 1.2 Sub-task
     - Implementation details
+    - _Requirements: X.1_
+    - _Design Sections: A_
+
+  - [ ] 1.3 Sub-task
+    - Implementation details
     - _Requirements: X.2_
-  
-  - [ ]* 1.3 Optional sub-task (marked with *)
+    - _Design Sections: B_
+
+  - [ ]* 1.4 Optional sub-task (marked with *)
     - Testing or documentation
     - _Requirements: X.3_
+    - _Design Sections: A_
 ```
 
-**Key Rules**:
+**CRITICAL Numbering Rules**:
 
-- Create parent task when you have sub-tasks
-- Indent sub-tasks 2 spaces under parent
-- Indent details 4 spaces total
+- **Parent task**: `X.` (e.g., `8.`, `10.`, `15.`) - matches heading number
+- **Research step**: `X.1` (always first sub-task - NO X.0!)
+- **Implementation steps**: `X.2`, `X.3`, `X.4`... (continuing from research)
+- **NEVER use .0 anywhere** - decimal numbers ALWAYS start from .1!
+- **Indentation**: Sub-tasks indented 2 spaces under parent
+- **Details**: Implementation details indented 4 spaces total
 
 ## File Structure
 
@@ -177,12 +191,17 @@ Tasks reference these:
 
 ## Requirements Tracing
 
-Every task references requirements:
+**MANDATORY**: Every task MUST reference both requirements and design sections:
 
 ```
 - [ ] 2.1 Create User model
-  - _Requirements: 1.2, 3.3, 5.1_
+  - _Requirements: 1.2, 3.3, 5.1_  ← WHAT the task must accomplish (MANDATORY)
+  - _Design Sections: 2, 4_        ← HOW it fits into the system (MANDATORY)
 ```
+
+**CRITICAL**: Before implementing ANY task, you MUST read the linked requirements and design sections. This defines the task goal and constraints.
+
+**If No Links Exist**: Read full requirements.md and design.md, identify relevant sections, and update task with proper `_Requirements:` and `_Design Sections:` links.
 
 ## Iteration Pattern
 
@@ -262,10 +281,13 @@ See `specs/workspace-automation-workflows/` for a complete example:
 
 ## Need Help?
 
-1. Read [specification-driven-development.md](specification-driven-development.md) for detailed explanation
-2. Check [spec-file-formats.md](spec-file-formats.md) for templates
-3. Review [spec-workflow-guide.md](spec-workflow-guide.md) for visual guides
-4. Study the real example in `specs/workspace-automation-workflows/`
+1. Read [specification-driven-development.md](specification-driven-development.md) for detailed methodology explanation
+2. Check [spec-file-formats.md](spec-file-formats.md) for complete templates and examples
+3. Review [spec-workflow-guide.md](spec-workflow-guide.md) for visual workflow guides and diagrams
+4. Study [training-guide.md](training-guide.md) for structured learning programs
+5. Use [requirements-discovery.md](requirements-discovery.md) for research techniques
+6. Scale with [hierarchical-specs.md](hierarchical-specs.md) for complex projects
+7. Study the real example in `specs/workspace-automation-workflows/`
 
 ## INCOSE Quality Checklist
 

@@ -1,0 +1,30 @@
+contract_id: CC-001
+parent_contract_id: ""
+issued_by: RiceSolo
+issued_at: "2025-12-18T14:30:00Z"
+
+governance_scopes:
+  - AI-Control-Root
+  - Global
+  - Global-Details
+  - Project:ricecoder
+
+project: "ricecoder"
+active_spec: "ricecoder-release-alpha"
+learning_domains: ["spec-driven-development"]
+actionable: ""
+expected_output: ""
+
+delegation_allowed: false
+allowed_delegatees: []
+
+stop_conditions:
+  - missing-context-contract
+  - unknown-governance-scope
+  - missing-governance-documents
+  - unknown-learning-domain
+  - missing-required-spec-files
+  - ambiguous-instructions
+  - unauthorized-action
+
+context_deltas: []

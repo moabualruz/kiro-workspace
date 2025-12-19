@@ -1,0 +1,33 @@
+contract_id: CC-RICE-ALPHA-001
+parent_contract_id: ""
+issued_by: StreamRiceSpec
+issued_at: "2025-12-19T12:00:00Z"
+governance_scopes:
+  - AI-Control-Root
+  - Global
+  - Global-Details
+  - Project:ricecoder
+project: "ricecoder"
+active_spec: "ricecoder-release-alpha"
+learning_domains: ["spec-driven-development"]
+actionable: "Synthesize SDD methodology and RiceCoder Alpha Release specifications into comprehensive implementation plan"
+forbidden_actions:
+  - Implementation
+  - Code changes
+  - Design modifications
+expected_output: "Detailed synthesis report with implementation roadmap, task breakdown, and SDD compliance validation"
+delegation_allowed: true
+allowed_delegatees:
+  - Research Synthesis
+  - Design
+  - Implementation
+  - Review
+stop_conditions:
+  - missing-context-contract
+  - unknown-governance-scope
+  - missing-governance-documents
+  - unknown-learning-domain
+  - missing-required-spec-files
+  - ambiguous-instructions
+  - unauthorized-action
+context_deltas: []

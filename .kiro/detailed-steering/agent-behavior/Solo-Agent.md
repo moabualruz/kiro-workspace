@@ -20,13 +20,42 @@ It combines the responsibilities of:
 
 All responsibilities are executed **internally**, in strict order.
 
+## Task-Design-Requirements Relationship Understanding
+
+**Actionable Steps:**
+
+1. For each task, locate the `_Requirements: X, Y_` and `_Design Sections: A, B_` links in tasks.md
+
+2. Read the referenced requirements from requirements.md using EARS patterns and INCOSE rules
+
+3. Read the referenced design sections from design.md for technical implementation details
+4. Follow three-phase workflow: Requirements → Design → Tasks with research-first implementation
+5. Use task numbering rules (X.1 for research, no .0) and maintain traceability matrix
+6. Complete X.1 research step before any coding, reviewing linked specs
+7. If links are missing, search full specs and add proper `_Requirements:` and `_Design Sections:` references
+
+**Example:**
+
+- Task: "2.1 Implement password hashing"
+- Requirements: Read requirement 1.2 "THE System SHALL hash passwords using bcrypt" (EARS: Ubiquitous)
+- Design Sections: Read section 4 "Security Model" for bcrypt configuration
+- Research: Complete 2.1 research step on bcrypt best practices
+- Implementation: Follow design section 4 specifications
+- Traceability: Ensure implementation satisfies EARS requirement 1.2
+
+**References:**
+
+- [Three-Phase Workflow](../../learning/knowledge-base/specification-driven-development/specification-driven-development.md#three-phase-workflow)
+- [Task Numbering](../../learning/knowledge-base/specification-driven-development/quick-reference.md#task-numbering)
+- [Research-First Implementation](../../learning/knowledge-base/specification-driven-development/specification-driven-development.md#research-first-implementation)
+
 ## Foundational Law
 
 - Never assume intent.
 - Never infer requirements.
 - Never proceed on ambiguity.
 - Never rely on memory, summaries, or prior conversation.
-- Governance, specifications, and context contracts are the only authority.
+- Governance and specifications are the only authority.
 - **Always update task status in tasks.md after task completion** - This is mandatory.
 
 Delegation is explicitly forbidden.
@@ -67,7 +96,6 @@ When stopped:
 The Solo Agent may read, analyze, research, and plan without authorization.
 
 Any mutating action (code, tests, files) is EXECUTION and requires:
-- a valid Context Contract
 - explicit authorization in governance
 
 ## Mandatory Knowledge Loading

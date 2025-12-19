@@ -1,0 +1,31 @@
+contract_id: CC-RICE-ALPHA-002
+parent_contract_id: CC-RICE-ALPHA-001
+issued_by: StreamRiceSpec
+issued_at: "2025-12-19T13:00:00Z"
+governance_scopes:
+  - AI-Control-Root
+  - Global
+  - Global-Details
+  - Project:ricecoder
+project: ricecoder
+active_spec: ricecoder-release-alpha
+learning_domains:
+  - spec-driven-development
+actionable: Refine and validate design aspects of the SDD implementation plan
+forbidden_actions:
+  - Implementation
+  - Code changes
+expected_output: Design validation report with any necessary refinements to the implementation plan
+delegation_allowed: false
+allowed_delegatees:
+  - Design
+stop_conditions:
+  - missing-context-contract
+  - unknown-governance-scope
+  - missing-governance-documents
+  - unknown-learning-domain
+  - missing-required-spec-files
+  - ambiguous-instructions
+  - unauthorized-action
+context_deltas:
+  - reference to synthesis output

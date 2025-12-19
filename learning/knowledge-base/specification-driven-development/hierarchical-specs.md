@@ -551,13 +551,27 @@ project-root/
 - Milestone Requirement: M1-1.1 (MVP Authentication)
 ```
 
-**In tasks.md**, link to requirements:
+**MANDATORY in tasks.md**: Link to both requirements and design sections:
 
 ```markdown
 - [ ] 2.1 Implement password hashing
-  - _Requirements: F-1.2, M1-1.1, P-1.1_
-  - _Design Sections: 4, 7_
+  - _Requirements: F-1.2, M1-1.1, P-1.1_  ← MANDATORY: Read these before implementing
+  - _Design Sections: 4, 7_                  ← MANDATORY: Read these before implementing
 ```
+
+**For Large Projects**: This traceability is even more critical. Multiple teams working on different features must read the linked specifications to ensure consistency and proper integration.
+
+**MANDATORY Task Format in Hierarchies**:
+- Parent task: `[ ] X.` (e.g., `[ ] F-1.2 Task Name`)
+- Research: `[ ] X.1` (always first sub-task - NO X.0!)
+- Implementation: `[ ] X.2`, `[ ] X.3`, `[ ] X.4`, etc.
+- **NEVER use .0 numbering anywhere - always start from .1!**
+
+**Large Project Fallback**: If linking is incomplete in large hierarchies:
+1. Read relevant milestone and feature specs
+2. Identify requirements and design sections across the hierarchy
+3. Update task linking with proper cross-references (F-1.2, M1-1.1, P-1.1)
+4. Document any needed spec restructuring for better traceability
 
 ## Example: Complete Hierarchy
 
@@ -714,7 +728,7 @@ fi
 
 **Step 2**: Create hierarchy
 
-- If single feature: Keep flat structure
+- If single feature: Keep flat structure (see [spec-file-formats.md](spec-file-formats.md#file-structure))
 - If multiple features: Create milestone structure
 - If multiple milestones: Create full project hierarchy
 
@@ -737,6 +751,8 @@ mv specs/feature-name/* specs/project/milestones/v1.0/features/feature-name/
 - Document feature dependencies
 - Document milestone dependencies
 - Create dependency diagrams
+
+For basic file structures and templates, see [spec-file-formats.md](spec-file-formats.md).
 
 ## Summary
 
