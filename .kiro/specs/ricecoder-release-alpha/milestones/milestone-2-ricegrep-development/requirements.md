@@ -115,4 +115,144 @@ ricegrep establishes RiceCoder as the first AI-enhanced, offline-first code sear
 3. THE ricegrep SHALL display AI confidence scores and context information
 4. THE ricegrep SHALL allow result filtering and sorting in interactive mode
 
+### Requirement 2.8: Watch Mode
+**User Story**: As a developer working on evolving codebases, I want automatic reindexing so that searches stay fast without manual intervention.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support watch mode for continuous file monitoring
+2. THE ricegrep SHALL automatically detect file changes and reindex incrementally
+3. THE ricegrep SHALL maintain search availability during index updates
+4. THE ricegrep SHALL operate fully offline in watch mode
+5. THE ricegrep SHALL provide watch mode status and control options
+
+### Requirement 2.9: Spelling Correction
+**User Story**: As a developer who makes typos, I want intelligent query correction so that I can find results even with imperfect input.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support lexical spelling correction for common typos
+2. THE ricegrep SHALL implement context-aware spelling correction using AI
+3. THE ricegrep SHALL provide observable spelling corrections in output
+4. THE ricegrep SHALL allow users to disable spelling correction layers
+5. THE ricegrep SHALL maintain deterministic fallback without AI
+
+### Requirement 2.10: Replace and Transform Operations
+**User Story**: As a developer performing refactoring, I want to execute transformations so that I can rename symbols and replace patterns across files.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support regex-based replace operations across files
+2. THE ricegrep SHALL implement symbol rename operations with language awareness
+3. THE ricegrep SHALL provide observable transformation metadata
+4. THE ricegrep SHALL execute transformations exactly as instructed
+5. THE ricegrep SHALL support both preview and execution modes
+
+### Requirement 2.11: Configuration System
+**User Story**: As a power user, I want to configure ricegrep behavior so that I can customize indexing, AI usage, and output formats.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support explicit configuration of all features
+2. THE ricegrep SHALL provide scriptable configuration options
+3. THE ricegrep SHALL allow per-invocation configuration overrides
+4. THE ricegrep SHALL maintain sensible defaults for all settings
+5. THE ricegrep SHALL provide configuration validation and error reporting
+
+### Requirement 2.12: Enhanced Output Contract
+**User Story**: As a tool user, I want detailed output metadata so that I can understand what processing was applied and build automation.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL expose raw matches, baseline ranking, and AI-reranked ordering
+2. THE ricegrep SHALL provide metadata about spelling corrections applied
+3. THE ricegrep SHALL indicate whether AI was used and ranking mode
+4. THE ricegrep SHALL support both human-readable and machine-readable output
+5. THE ricegrep SHALL maintain stable output format across versions
+
+### Requirement 2.13: Deterministic Fallback Guarantees
+**User Story**: As a user who disables AI features, I want guaranteed deterministic behavior so that I can rely on consistent, predictable results.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL provide complete non-AI execution path
+2. THE ricegrep SHALL maintain all search functionality when AI is disabled
+3. THE ricegrep SHALL use deterministic baseline ranking without AI
+4. THE ricegrep SHALL preserve match semantics regardless of AI availability
+5. THE ricegrep SHALL provide observable indication of AI usage in output
+
+### Requirement 2.14: Degradation Behavior
+**User Story**: As a user in constrained environments, I want predictable degradation so that ricegrep continues to work when advanced features are unavailable.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL continue operating when indexing is unavailable
+2. THE ricegrep SHALL continue operating when AI models are unavailable
+3. THE ricegrep SHALL continue operating when watch mode fails
+4. THE ricegrep SHALL provide clear indication of degraded functionality
+5. THE ricegrep SHALL maintain core search capabilities in all failure scenarios
+
+### Requirement 2.15: Embedded AI Integration Model
+**User Story**: As a user concerned about AI dependencies, I want clear AI integration boundaries so that I understand when and how AI is used.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL use embedded AI for reranking by default
+2. THE ricegrep SHALL allow complete AI disablement
+3. THE ricegrep SHALL use local models only (no cloud APIs)
+4. THE ricegrep SHALL provide observable AI usage in output metadata
+5. THE ricegrep SHALL maintain functionality when AI processing fails
+
+### Requirement 2.16: Language Awareness Implementation
+**User Story**: As a developer working in specific languages, I want language-aware assistance so that search results are more relevant to my context.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL detect programming languages automatically
+2. THE ricegrep SHALL use language information for ranking improvement only
+3. THE ricegrep SHALL never block operations based on language detection
+4. THE ricegrep SHALL provide language detection results in output metadata
+5. THE ricegrep SHALL support multi-language codebases without configuration
+
+### Requirement 2.17: CLI Workflow Preservation
+**User Story**: As a user familiar with grep workflows, I want preserved CLI patterns so that I can use ricegrep as a drop-in replacement.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support all standard grep command-line patterns
+2. THE ricegrep SHALL provide fast startup and execution
+3. THE ricegrep SHALL maintain stable, parseable output formats
+4. THE ricegrep SHALL support piping and scripting workflows
+5. THE ricegrep SHALL preserve exit codes and error handling conventions
+
+### Requirement 2.18: Store and Sync System
+**User Story**: As a user working across multiple machines, I want file synchronization so that I can access my indexed codebase from anywhere.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support configurable data stores for file synchronization
+2. THE ricegrep SHALL provide sync commands to upload/download indexed data
+3. THE ricegrep SHALL maintain data consistency across sync operations
+4. THE ricegrep SHALL support offline operation with local store
+5. THE ricegrep SHALL provide store status and management commands
+
+### Requirement 2.19: MCP Server Integration
+**User Story**: As an AI tool user, I want MCP server support so that ricegrep can be used as an AI assistant tool.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL provide an MCP server for AI tool integration
+2. THE ricegrep SHALL expose search and indexing capabilities via MCP
+3. THE ricegrep SHALL support MCP protocol for tool calling
+4. THE ricegrep SHALL provide MCP server status and management
+5. THE ricegrep SHALL integrate with MCP-compatible AI assistants
+
+### Requirement 2.20: Plugin and Integration System
+**User Story**: As a user of multiple development tools, I want plugin integrations so that ricegrep works seamlessly with my workflow.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support plugin installation for various tools
+2. THE ricegrep SHALL provide integration commands for Claude Code, Codex, etc.
+3. THE ricegrep SHALL manage plugin lifecycle (install/uninstall)
+4. THE ricegrep SHALL provide plugin status and configuration
+5. THE ricegrep SHALL support extensible plugin architecture
+
+### Requirement 2.21: Answer Generation
+**User Story**: As a user asking questions about code, I want AI-generated answers so that I can get intelligent responses based on search results.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support AI-powered answer generation from results
+2. THE ricegrep SHALL provide configurable answer detail levels
+3. THE ricegrep SHALL maintain answer quality and relevance
+4. THE ricegrep SHALL support answer export and sharing
+5. THE ricegrep SHALL provide answer confidence indicators
+
 ---

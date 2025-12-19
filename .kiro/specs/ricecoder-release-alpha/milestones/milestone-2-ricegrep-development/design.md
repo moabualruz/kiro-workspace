@@ -164,24 +164,573 @@ pub struct SearchMatch {
 - **Graceful Degradation**: Reduced functionality when optional features fail
 - **User Guidance**: Clear error messages with recovery suggestions
 
+## Search Execution Pipeline
+
+The search execution follows an explicit, ordered pipeline with observable stages:
+
+### Pipeline Stages
+
+1. **User Input** → Raw query string from CLI or TUI
+2. **Lexical Spelling Correction** → Deterministic typo correction (always applied)
+   - Character transposition: `teh` → `the`
+   - Common typos: `retrn` → `return`
+   - Keyboard proximity: `functon` → `function`
+3. **Context-Aware Spelling Correction** → AI-powered query refinement (if enabled)
+   - Disambiguation using surrounding context
+   - Shallow reordering for coherence
+   - Term normalization without meaning change
+4. **Raw Matching** → Text/regex matching against files or index
+   - Supports both indexed and direct file scanning
+   - Maintains exact match semantics
+   - Parallel processing for performance
+5. **Baseline Deterministic Ranking** → Match quality scoring (always applied)
+   - Match quality: exact > prefix > substring > fuzzy
+   - Term proximity: closer terms rank higher
+   - Match density: concentrated matches rank higher
+   - Language awareness: language-specific ranking bonuses
+6. **Embedded AI Reranking** → Relevance-based reordering (if enabled)
+   - Reorders existing matches by contextual relevance
+   - Uses local AI models for understanding
+   - Maintains all original matches
+   - Provides confidence scores
+7. **Output** → Formatted results with comprehensive metadata
+
+### Pipeline Guarantees
+
+- **Observability**: Each stage's output is observable in metadata
+- **Disableability**: Any stage can be enabled/disabled via configuration
+- **Deterministic Fallback**: Complete non-AI path always available
+- **Performance**: Pipeline optimized for low-latency iterative workflows
+- **Correctness**: Match semantics never altered by advanced features
+
+## Watch Mode Architecture
+
+### File System Monitoring
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   File System   │───▶│  Change Detector │───▶│ Index Updater   │
+│   Events        │    │  (notify crate)  │    │ (Incremental)   │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│  Search Engine  │◀───│  Index Manager   │◀───│ Updated Index   │
+│  (Always Live)  │    │  (Thread-safe)   │    │ (Atomic Swap)   │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+```
+
+### Watch Mode Components
+- **Change Detector**: Uses `notify` crate for cross-platform file watching
+- **Index Updater**: Incremental updates without blocking search
+- **Atomic Updates**: Index swaps don't interrupt ongoing searches
+
+## Spelling Correction Architecture
+
+### Two-Stage Correction
+```
+User Query → Lexical Correction → Context-Aware Correction → Corrected Query
+     ↓              ↓                        ↓              ↓
+  Raw Input    Deterministic Rules      AI Refinement    Final Query
+```
+
+### Lexical Correction Rules
+- Character transposition: `teh` → `the`
+- Common typos: `retrn` → `return`
+- Missing vowels: `fnctn` → `function`
+- Keyboard proximity errors
+
+### Context-Aware Correction
+- Uses surrounding query terms for disambiguation
+- Applies shallow reordering when beneficial
+- Maintains query meaning and intent
+
+## Replace and Transform Operations
+
+### Replace Operation Flow
+```
+Pattern Matching → Replace Confirmation → File Modification → Backup Creation
+```
+
+### Transform Operation Flow
+```
+Symbol Detection → Language Analysis → Safe Rename → Cross-Reference Updates
+```
+
+### Safety Boundaries
+- ricegrep executes exactly as instructed
+- No safety checks or confirmations
+- All risk management handled by calling layers
+
+## Configuration System
+
+### Configuration Sources (Priority Order)
+1. **Command Line Flags** (highest priority)
+2. **Environment Variables**
+3. **Configuration File** (`~/.ricegrep/config.toml`)
+4. **Project-specific Config** (`.ricegrep.toml`)
+5. **Defaults** (lowest priority)
+
+### Configuration Categories
+- **Indexing**: Watch mode, index location, update frequency
+- **AI**: Enable/disable, model selection, confidence thresholds
+- **Spelling**: Correction layers, custom dictionaries
+- **Output**: Format, metadata verbosity, color schemes
+- **Performance**: Thread count, memory limits, timeouts
+
+## Output Contract
+
+### Output Structure
+```json
+{
+  "query": {
+    "original": "teh fn",
+    "corrected": "the fn",
+    "lexical_corrections": ["teh → the"],
+    "ai_corrections": [],
+    "ai_used": true,
+    "processing_pipeline": ["lexical_correction", "ai_reranking"]
+  },
+  "results": [
+    {
+      "file": "src/main.rs",
+      "line": 15,
+      "content": "fn main() {",
+      "match_type": "exact",
+      "baseline_rank": 1,
+      "ai_rank": 1,
+      "ai_confidence": 0.95,
+      "language_context": "rust",
+      "byte_offset": 245
+    }
+  ],
+  "metadata": {
+    "index_used": true,
+    "index_age_seconds": 300,
+    "watch_mode_active": false,
+    "ai_reranking_applied": true,
+    "spelling_correction_applied": true,
+    "language_detected": "rust",
+    "search_time_ms": 45,
+    "files_searched": 42,
+    "total_matches": 15,
+    "degraded_mode": false,
+    "degradation_reasons": []
+  }
+}
+```
+
+### Output Formats
+- **Human-readable**: Colored, structured text with optional metadata
+- **JSON**: Complete machine-readable output with all metadata
+- **Compact**: Minimal output for scripting (preserves grep compatibility)
+- **Structured**: Tabular format for IDE integration
+
+## Deterministic Fallback Design
+
+### Fallback Execution Path
+
+When AI features are disabled or unavailable:
+
+```
+User Query → Lexical Correction → Raw Matching → Baseline Ranking → Output
+     ↓              ↓                      ↓              ↓              ↓
+No AI Used    Always Applied        Unchanged       Deterministic   Metadata
+                                                             ↓
+                                                    No AI Reranking
+```
+
+### Fallback Guarantees
+
+- **Complete Functionality**: All search features work without AI
+- **Performance**: Same speed characteristics as non-AI mode
+- **Correctness**: Identical match semantics and ranking algorithm
+- **Observability**: Output clearly indicates AI usage status
+- **Consistency**: Same behavior across all environments
+
+### AI Failure Handling
+
+When AI processing fails during execution:
+- Automatically fall back to deterministic path
+- Continue search with baseline ranking
+- Include failure reason in output metadata
+- Maintain full functionality for user
+
+## Degradation Behavior Design
+
+### Degradation Scenarios
+
+1. **Index Unavailable**
+   - Fallback: Direct file scanning
+   - Performance: Slower but functional
+   - Output: `index_used: false`
+
+2. **AI Models Unavailable**
+   - Fallback: Lexical correction + baseline ranking
+   - Output: `ai_reranking_applied: false`
+
+3. **Watch Mode Failure**
+   - Fallback: Manual indexing only
+   - Output: `watch_mode_active: false`
+
+4. **Configuration Errors**
+   - Fallback: Default configuration
+   - Output: Warning messages with correction suggestions
+
+### Degradation Indicators
+
+- **Output Metadata**: Clear flags for degraded functionality
+- **Performance Metrics**: Baseline vs expected performance
+- **Error Messages**: Non-blocking warnings about unavailable features
+- **Status Reporting**: `--status` command shows feature availability
+
+## Embedded AI Integration Model
+
+### AI Usage Boundaries
+
+**Always Available (No Network):**
+- Local model inference
+- Pre-downloaded models
+- Offline operation guaranteed
+
+**Configurable Features:**
+- AI reranking (default: enabled)
+- Context-aware spelling correction (default: enabled)
+- Query understanding (default: enabled)
+
+**Never Required:**
+- Core search functionality
+- Regex matching
+- Basic ranking
+- File operations
+
+### AI Model Management
+
+- **Distribution**: Models bundled with ricegrep or auto-downloaded
+- **Storage**: Local cache with integrity verification
+- **Updates**: Optional model updates (offline-capable)
+- **Fallback**: Graceful degradation when models unavailable
+
+### AI Observability
+
+- **Usage Tracking**: All AI interactions logged in metadata
+- **Confidence Scores**: Every AI decision includes confidence metric
+- **Processing Time**: AI operation timing included in performance metrics
+- **Failure Modes**: Clear indication when AI processing fails
+
+## Language Awareness Implementation
+
+### Language Detection Strategy
+
+**Multi-Layer Detection:**
+1. **File Extension**: Primary detection method
+2. **Content Analysis**: Fallback for unknown extensions
+3. **Shebang Detection**: For script files
+4. **Syntax Patterns**: Language-specific syntax recognition
+
+**Supported Languages:**
+- Rust, Python, JavaScript, TypeScript
+- Java, C, C++, Go, C#
+- PHP, Ruby, Swift, Kotlin, Scala
+- Haskell, and extensible framework
+
+### Language Awareness Features
+
+**Assistive Only (Never Blocking):**
+- **Ranking Improvement**: Language-specific match scoring
+- **False Positive Reduction**: Syntax-aware filtering
+- **Context Enhancement**: Language-specific relevance boosting
+- **Symbol Recognition**: Language-aware identifier detection
+
+**Configuration:**
+- Auto-detection (default)
+- Manual override per search
+- Multi-language codebase support
+- Language-specific search patterns
+
+### Language Metadata
+
+- **Detection Results**: Reported in output metadata
+- **Confidence Scores**: Language detection certainty
+- **Syntax Validation**: Basic syntax awareness for filtering
+- **Symbol Boundaries**: Language-aware symbol recognition
+
+## CLI Workflow Preservation
+
+### Grep Compatibility Matrix
+
+| Feature | grep | mgrep | ricegrep |
+|---------|------|-------|----------|
+| Basic regex | ✅ | ✅ | ✅ |
+| File filtering | ✅ | ✅ | ✅ |
+| Output formats | ✅ | ✅ | ✅ |
+| Piping support | ✅ | ✅ | ✅ |
+| Exit codes | ✅ | ✅ | ✅ |
+| Performance | ❌ | ✅ | ✅ |
+| AI enhancement | ❌ | ❌ | ✅ |
+| Watch mode | ❌ | ❌ | ✅ |
+| Store/Sync | ❌ | ❌ | ✅ |
+| MCP Server | ❌ | ❌ | ✅ |
+| Plugins | ❌ | ❌ | ✅ |
+
+### Workflow Guarantees
+
+**Fast Iteration:**
+- Startup time < 50ms
+- First result display < 100ms
+- Memory usage scales with codebase size
+
+**Stable Interfaces:**
+- Command-line arguments preserved
+- Output format stability guaranteed
+- Environment variable integration
+
+**Scripting Support:**
+- Parseable output formats
+- Consistent error handling
+- Environment variable integration
+
+## Store and Sync System Design
+
+### Store Architecture
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Local Index   │───▶│  Sync Manager    │───▶│  Remote Store   │
+│   (Filesystem)  │    │  (Upload/Download│    │  (Cloud/Local)  │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Search Engine │◀───│  Index Merger    │◀───│  Synced Index   │
+│   (Real-time)   │    │  (Conflict Res.) │    │  (Merged)       │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+```
+
+### Store Types
+- **Local Store**: Filesystem-based storage for offline operation
+- **Cloud Store**: Remote storage for cross-device synchronization
+- **Hybrid Store**: Combination with local caching
+
+### Sync Operations
+- **Upload**: Push local index to remote store
+- **Download**: Pull remote index to local store
+- **Merge**: Conflict resolution for concurrent modifications
+- **Incremental**: Only sync changed files/indexes
+
+## MCP Server Integration Design
+
+### MCP Server Architecture
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   MCP Client    │───▶│  RiceGrep MCP   │───▶│  Search Engine  │
+│   (AI Assistant)│    │  Server          │    │  (Core Logic)   │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+         │                        │                        │
+         │                        │                        │
+         ▼                        ▼                        ▼
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Tool Calls    │    │  MCP Protocol    │    │  Search/Index   │
+│   (JSON-RPC)    │    │  Transport       │    │  Operations     │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+```
+
+### MCP Tools Exposed
+- **search**: Perform semantic code search
+- **index**: Build or update search index
+- **watch**: Start/stop watch mode
+- **sync**: Synchronize with remote store
+- **answer**: Generate AI answers from search results
+
+### MCP Protocol Support
+- **Tool Discovery**: Automatic tool registration
+- **Parameter Validation**: Schema-based parameter checking
+- **Error Handling**: Structured error responses
+- **Streaming**: Real-time result streaming
+
+## Plugin and Integration System Design
+
+### Plugin Architecture
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Plugin Mgr    │───▶│  Plugin Loader   │───▶│  Plugin Hooks   │
+│   (Registry)    │    │  (Dynamic Load)  │    │  (Integration)  │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+         │                        │                        │
+         │                        │                        │
+         ▼                        ▼                        ▼
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│  Claude Code    │    │     Codex        │    │  Factory Droid  │
+│  Integration    │    │  Integration     │    │  Integration    │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+```
+
+### Supported Integrations
+- **Claude Code**: Direct integration with Anthropic's coding assistant
+- **Codex**: GitHub Copilot-style agent integration
+- **Factory Droid**: Automated workflow and task management
+- **OpenCode**: Open-source development environment integration
+
+### Plugin Lifecycle
+- **Discovery**: Automatic plugin detection and loading
+- **Configuration**: Plugin-specific setup and configuration
+- **Integration**: Seamless workflow integration
+- **Updates**: Plugin update and version management
+
+## Answer Generation System Design
+
+### Answer Generation Pipeline
+
+```
+User Query → Search Results → Context Extraction → AI Processing → Formatted Answer
+     ↓              ↓              ↓                      ↓              ↓
+  Raw Input    Ranked Matches   Relevant Context     Answer Gen      Final Output
+```
+
+### Answer Types
+- **Summary**: High-level overview of search results
+- **Explanation**: Detailed explanation of code functionality
+- **Examples**: Usage examples and code snippets
+- **Recommendations**: Suggestions based on search results
+
+### Answer Quality Controls
+- **Relevance Filtering**: Only use highly relevant search results
+- **Confidence Scoring**: Answer confidence indicators
+- **Source Attribution**: Link answers to source code locations
+- **Length Control**: Configurable answer detail levels
+
+### Extended CLI Features
+
+**Backward Compatible:**
+- All existing grep flags supported
+- Additional ricegrep-specific flags clearly marked
+- Configuration file support for complex setups
+
+**Enhanced Workflows:**
+- Interactive TUI mode
+- Watch mode for continuous monitoring
+- Configuration profiles
+- Advanced output formatting options
+
 ## Testing Strategy
 
 ### Unit Testing
 - Search engine algorithm testing with various patterns
 - AI processor mock testing for different query types
 - Index manager operations testing
+- Spelling correction rule testing
 - Error handling and recovery path testing
 
 ### Integration Testing
 - End-to-end search workflows with AI enhancement
 - Index build and query performance testing
+- Watch mode file change detection testing
 - TUI interaction testing with simulated user input
+- Replace/transform operation testing
 - Cross-platform compatibility testing
 
 ### Performance Testing
 - Search speed benchmarking against ripgrep
 - AI processing latency measurement
 - Index build time and size optimization
+- Watch mode overhead measurement
 - Memory usage profiling under load
+- Large codebase scaling tests
+
+## Research and Design Requirements
+
+### Areas Needing Research
+
+1. **Spelling Correction Algorithms**
+   - Research existing lexical correction libraries (symspell, editdistance)
+   - Evaluate context-aware correction approaches
+   - Design correction rule format and extensibility
+
+2. **File Watching Implementation**
+   - Research cross-platform file watching libraries (notify, watchexec)
+   - Design incremental indexing strategies
+   - Evaluate performance impact on large codebases
+
+3. **Replace/Transform Operations**
+   - Research safe file modification patterns
+   - Design transaction-like operations for multi-file changes
+   - Evaluate AST-based vs textual transformation approaches
+
+4. **Configuration Management**
+   - Research configuration file formats (TOML, YAML, JSON)
+   - Design cascading configuration (CLI > env > file > defaults)
+   - Evaluate configuration validation and migration strategies
+
+5. **Language Detection and Analysis**
+   - Research language detection libraries and algorithms
+   - Evaluate syntax tree parsing for different languages
+   - Design language-agnostic analysis interfaces
+
+6. **Store and Sync Systems**
+   - Research local-first data synchronization (Replicache, RxDB, Automerge)
+   - Evaluate cloud storage options for index synchronization
+   - Design conflict resolution strategies for index merging
+
+7. **MCP Server Implementation**
+   - Research Model Context Protocol specification and implementations
+   - Evaluate MCP server libraries and frameworks
+   - Design tool definitions for ricegrep operations
+
+8. **Plugin Architecture**
+   - Research plugin systems (VSCode extensions, JetBrains plugins)
+   - Design plugin discovery and loading mechanisms
+   - Evaluate security implications of plugin execution
+
+9. **Answer Generation Systems**
+   - Research AI-powered answer generation approaches
+   - Evaluate context extraction and summarization techniques
+   - Design answer quality and relevance metrics
+
+6. **Embedded AI Model Management**
+   - Research local AI model formats (GGML, ONNX, custom)
+   - Design model distribution and update mechanisms
+   - Evaluate model size vs performance tradeoffs
+
+### Design Validation Requirements
+
+1. **API Design Review**
+   - Validate trait boundaries between components
+   - Ensure clean separation of concerns
+   - Design error handling patterns
+
+2. **Performance Architecture**
+   - Design memory-efficient data structures
+   - Plan parallel processing strategies
+   - Architect caching and indexing systems
+
+3. **Extensibility Framework**
+   - Design plugin architecture for new languages
+   - Create extension points for AI models
+   - Plan configuration extension mechanisms
+
+4. **Integration Architecture**
+   - Design LSP server communication protocols
+   - Plan session management integration
+   - Architect configuration cascading system
+
+### Implementation Strategy
+
+1. **Incremental Development**
+   - Implement core features first (search, indexing)
+   - Add advanced features iteratively (AI, watch mode)
+   - Ensure backward compatibility at each step
+
+2. **Testing Strategy**
+   - Unit tests for all components
+   - Integration tests for feature combinations
+   - Performance benchmarks against baselines
+   - Compatibility tests with existing tools
+
+3. **Quality Assurance**
+   - Code review and static analysis
+   - Memory safety verification
+   - Performance regression testing
+   - Cross-platform compatibility testing
 
 ---

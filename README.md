@@ -145,6 +145,14 @@ For more details, see the steering files in `.kiro/steering/`.
   - Breaking changes and migration guidance
   - Semantic versioning and support matrix
 
+### Project Documentation
+
+- **[RiceGrep](./ricecoder.wiki/RiceGrep.md)** - AI-enhanced code search tool
+  - Full ripgrep compatibility with intelligent search features
+  - AI-powered natural language queries and spelling correction
+  - Advanced indexing, watch mode, and safe replace operations
+  - Performance optimized with memory mapping and parallel processing
+
 ### Documentation Templates
 
 Reusable templates for consistent documentation across projects:

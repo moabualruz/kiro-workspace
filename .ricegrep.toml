@@ -1,0 +1,50 @@
+# RiceGrep Configuration File
+# This file contains default settings for ricegrep
+# Place this in your home directory (~/.ricegrep.toml) for global settings
+# or in project directories (.ricegrep.toml) for project-specific settings
+
+# Core search settings
+ai_enabled = false
+fuzzy_distance = 2
+max_search_results = 1000
+
+# Watch mode settings
+watch_enabled = false
+watch_timeout_seconds = 300
+watch_clear_screen = false
+watch_poll_interval_ms = 1000
+
+# Output settings
+output_format = "Text"  # "Text" or "Json"
+pretty_json = false
+show_line_numbers = true
+
+# AI settings
+ai_model_path = "/path/to/models"
+ai_timeout_seconds = 30
+ai_memory_limit_mb = 1024
+
+# Spelling correction settings
+spelling_enabled = true
+spelling_max_distance = 2
+spelling_min_score = 0.8
+
+# Language detection settings
+language_detection_enabled = true
+language_ranking_boosts = { rust = 1.2, python = 1.1, javascript = 1.0, typescript = 1.05, go = 1.1, java = 0.9, c = 0.8, cpp = 0.85 }
+
+# Index settings
+index_dir = ".ricegrep"
+max_file_size_mb = 10
+
+# MCP server settings
+mcp_enabled = false
+mcp_port = 8080
+
+# Plugin settings
+plugin_dirs = [".ricegrep/plugins"]
+plugin_enabled = ["claude-code", "codex"]
+
+# Store settings
+store_enabled = true
+store_path = ".ricegrep/store"
