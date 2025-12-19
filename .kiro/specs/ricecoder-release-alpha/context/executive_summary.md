@@ -1,3 +1,6 @@
+IGNORE this File - used for context only.
+
+
 # RiceCoder Release Alpha - Executive Summary
 
 ## Project Status Overview

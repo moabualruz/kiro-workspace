@@ -29,6 +29,16 @@ ricecoder-release-alpha serves as the central coordination and oversight mechani
 - Risk monitoring: Automated identification of delays and issues
 - Communication: Automated stakeholder notifications and updates
 
+## Specification Hierarchy
+
+The RiceCoder Alpha release requirements specification is organized hierarchically to separate coordination concerns from implementation details:
+
+- **Coordination Level**: This specification defines high-level requirements for milestone coordination, quality assurance, risk management, stakeholder communication, and integration validation.
+
+- **Milestone Level**: Detailed implementation requirements for each milestone are documented in dedicated milestone sub-specifications located in the `milestones/` subdirectory.
+
+This hierarchical structure ensures comprehensive coverage while maintaining clarity and traceability across the release process.
+
 ---
 
 ## Glossary
@@ -92,5 +102,21 @@ ricecoder-release-alpha serves as the central coordination and oversight mechani
 3. THE Integration_System SHALL verify API contracts and interfaces
 4. THE Integration_System SHALL test end-to-end workflows
 5. THE Integration_System SHALL maintain system performance and stability
+
+---
+
+## Milestone Sub-Specifications
+
+The detailed requirements for implementing each milestone are documented in separate sub-specifications:
+
+- Milestone 1: Research & Core Foundation
+- Milestone 2: ricegrep Development  
+- Milestone 3: Security & Performance
+- Milestone 4: TUI/UX Development
+- Milestone 5: Integration & Code Reuse
+- Milestone 6: Testing & QA
+- Milestone 7: Alpha Release Preparation
+
+Each sub-specification contains the specific requirements, acceptance criteria, and success criteria for that milestone's implementation.
 
 ---

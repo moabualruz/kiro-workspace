@@ -7,11 +7,11 @@ Integration & Code Reuse systematically combines components from Helix, Zed, and
 ## Phase 1: Helix Integration (Weeks 18-20)
 
 ### 1. TUI Component Integration
-- [ ] 1.1 Copy Helix TUI widgets (Block, Paragraph, Table)
-- [ ] 1.2 Adapt Helix layout system for Ratatui compatibility
-- [ ] 1.3 Integrate Helix completion system with RiceCoder LSP
-- [ ] 1.4 Implement Helix picker system for file selection
-- [ ] 1.5 Connect Helix event system with RiceCoder services
+- [x] 1.1 Copy Helix TUI widgets (Block, Paragraph, Table)
+- [x] 1.2 Adapt Helix layout system for Ratatui compatibility
+- [x] 1.3 Integrate Helix completion system with RiceCoder LSP
+- [x] 1.4 Implement Helix picker system for file selection
+- [x] 1.5 Connect Helix event system with RiceCoder services
 - _Requirements: 5.1_
 - _Design Sections: 1, 4_
 

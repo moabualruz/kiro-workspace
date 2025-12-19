@@ -14,10 +14,12 @@ ricegrep development focuses on creating an AI-enhanced code search tool with fu
 - [ ] 1.5 Add performance optimizations for large codebases
 - _Requirements: 2.1_
 - _Design Sections: 1, 2_
+- _Status: NOT IMPLEMENTED - No ricegrep crate exists_
 
 ### 2. Fuzzy Search Implementation
 - [ ] 2.1 Implement fuzzy string matching algorithm
 - [ ] 2.2 Add spelling correction for programming terms
+- _Status: NOT IMPLEMENTED - No ricegrep crate exists_
 - [ ] 2.3 Create transposition and insertion error handling
 - [ ] 2.4 Implement suggestion system for failed searches
 - [ ] 2.5 Add configuration options for fuzzy search sensitivity

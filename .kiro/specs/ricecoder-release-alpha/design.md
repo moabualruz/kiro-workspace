@@ -4,6 +4,16 @@
 
 ricecoder-release-alpha provides centralized coordination for RiceCoder's Alpha release through automated tracking, validation, and communication systems.
 
+## Specification Hierarchy
+
+The RiceCoder Alpha release design specification is organized hierarchically:
+
+- **Coordination Level**: This specification defines the high-level architecture, components, interfaces, and data models for the release coordination system.
+
+- **Milestone Level**: Detailed implementation designs for each milestone are documented in dedicated milestone sub-designs located in the `milestones/` subdirectory.
+
+This structure separates architectural coordination from detailed implementation while ensuring system-wide consistency.
+
 ## Architecture
 
 ### System Architecture
@@ -154,6 +164,20 @@ pub struct ProjectStatus {
 - **Resource Reallocation**: Dynamic redistribution for bottlenecks
 - **Quality Remediation**: Automated retry and fix suggestions
 - **Stakeholder Escalation**: Critical issue notification and resolution
+
+## Milestone Sub-Designs
+
+The detailed designs for implementing each milestone are documented in separate sub-specifications:
+
+- Milestone 1: Research & Core Foundation
+- Milestone 2: ricegrep Development
+- Milestone 3: Security & Performance
+- Milestone 4: TUI/UX Development
+- Milestone 5: Integration & Code Reuse
+- Milestone 6: Testing & QA
+- Milestone 7: Alpha Release Preparation
+
+Each sub-design contains the component architecture, implementation approaches, and testing strategies specific to that milestone.
 
 ## Testing Strategy
 
