@@ -147,7 +147,7 @@ For more details, see the steering files in `.kiro/steering/`.
 
 ### Project Documentation
 
-- **[RiceGrep](./ricecoder.wiki/RiceGrep.md)** - AI-enhanced code search tool
+- **[RiceGrep](projects/ricecoder.wiki/RiceGrep.md)** - AI-enhanced code search tool
   - Full ripgrep compatibility with intelligent search features
   - AI-powered natural language queries and spelling correction
   - Advanced indexing, watch mode, and safe replace operations
