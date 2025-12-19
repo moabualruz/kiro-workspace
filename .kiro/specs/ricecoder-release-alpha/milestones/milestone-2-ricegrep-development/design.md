@@ -468,7 +468,7 @@ When AI processing fails during execution:
 | Performance | ❌ | ✅ | ✅ |
 | AI enhancement | ❌ | ❌ | ✅ |
 | Watch mode | ❌ | ❌ | ✅ |
-| Store/Sync | ❌ | ❌ | ✅ |
+| Local Storage | ❌ | ❌ | ✅ |
 | MCP Server | ❌ | ❌ | ✅ |
 | Plugins | ❌ | ❌ | ✅ |
 
@@ -489,33 +489,34 @@ When AI processing fails during execution:
 - Consistent error handling
 - Environment variable integration
 
-## Store and Sync System Design
+## Local Database Storage Design (Sync Functionality CANCELLED)
 
 ### Store Architecture
 
 ```
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│   Local Index   │───▶│  Sync Manager    │───▶│  Remote Store   │
-│   (Filesystem)  │    │  (Upload/Download│    │  (Cloud/Local)  │
-└─────────────────┘    └──────────────────┘    └─────────────────┘
-                                                        │
-                                                        ▼
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│   Search Engine │◀───│  Index Merger    │◀───│  Synced Index   │
-│   (Real-time)   │    │  (Conflict Res.) │    │  (Merged)       │
-└─────────────────┘    └──────────────────┘    └─────────────────┘
+┌─────────────────┐    ┌──────────────────┐
+│   Local Index   │───▶│  Local Database  │
+│   (Filesystem)  │    │  (sled/rocksdb)  │
+└─────────────────┘    └──────────────────┘
+         │                        │
+         │                        │
+         ▼                        ▼
+┌─────────────────┐    ┌──────────────────┐
+│   Search Engine │◀───│  Cached Results  │
+│   (Real-time)   │    │  (Performance)   │
+└─────────────────┘    └──────────────────┘
 ```
 
 ### Store Types
 - **Local Store**: Filesystem-based storage for offline operation
-- **Cloud Store**: Remote storage for cross-device synchronization
-- **Hybrid Store**: Combination with local caching
+- **Embedded Database**: sled/rocksdb for structured data storage
+- **Cache Store**: In-memory caching for performance optimization
 
-### Sync Operations
-- **Upload**: Push local index to remote store
-- **Download**: Pull remote index to local store
-- **Merge**: Conflict resolution for concurrent modifications
-- **Incremental**: Only sync changed files/indexes
+### Local Operations (No Sync)
+- **Persistence**: Store search history and preferences locally
+- **Caching**: Improve performance with local data caching
+- **Backup**: Local filesystem backup capabilities
+- **Recovery**: Data integrity and recovery mechanisms
 
 ## MCP Server Integration Design
 
@@ -539,7 +540,6 @@ When AI processing fails during execution:
 - **search**: Perform semantic code search
 - **index**: Build or update search index
 - **watch**: Start/stop watch mode
-- **sync**: Synchronize with remote store
 - **answer**: Generate AI answers from search results
 
 ### MCP Protocol Support
@@ -613,6 +613,110 @@ User Query → Search Results → Context Extraction → AI Processing → Forma
 - Configuration profiles
 - Advanced output formatting options
 
+## Subcommand CLI Architecture
+
+### Command Structure Design
+```
+ricegrep [global-options] <command> [command-options] [args]
+
+Commands:
+├── search     # Core search functionality
+├── watch      # File monitoring mode
+├── mcp        # MCP server mode
+├── install-*  # Plugin installation
+└── help       # Help system
+```
+
+### Subcommand Implementation
+- **Command Registry**: Centralized command registration and dispatch
+- **Option Inheritance**: Global options available to all subcommands
+- **Help Integration**: Automatic help generation for each subcommand
+- **Backward Compatibility**: Direct option usage still supported
+
+### Command Definitions
+- **search**: Primary search with all grep-compatible options
+- **watch**: Continuous monitoring with timeout and filtering
+- **mcp**: MCP server startup with configuration options
+- **install-*/uninstall-***: Plugin management for AI assistants
+
+## Content Display Options Design
+
+### Content Display Architecture
+```
+Search Results → Content Loader → Content Formatter → Display Output
+       ↓              ↓              ↓              ↓
+   Match Lines    File Reader    Syntax Highlight  Terminal/Pager
+```
+
+### Content Loading Strategy
+- **Lazy Loading**: Content loaded only when --content flag used
+- **Memory Limits**: Configurable maximum file size for content display
+- **Streaming**: Large files processed in chunks to prevent memory issues
+- **Caching**: Recently viewed content cached for performance
+
+### Content Formatting Features
+- **Syntax Highlighting**: Language-aware syntax coloring
+- **Match Highlighting**: Search terms highlighted in context
+- **Line Numbers**: Optional line numbering for content
+- **Truncation**: Configurable content length limits
+
+## Reranking Control Options Design
+
+### Reranking Control Flow
+```
+Query Input → AI Available? → --no-rerank Flag? → Reranking Decision
+      ↓              ↓              ↓              ↓
+   Parse Query    Check Models    User Preference  Apply/Deterministic
+```
+
+### Control Mechanisms
+- **Per-Query Control**: --no-rerank flag disables for individual searches
+- **Global Configuration**: Default reranking behavior configurable
+- **AI Status Awareness**: Automatic fallback when AI unavailable
+- **Performance Optimization**: Skip expensive AI calls when disabled
+
+### Deterministic Fallback
+- **TF-IDF Scoring**: Term frequency-based relevance ranking
+- **Position-Based**: Earlier matches ranked higher
+- **Alphabetical**: Consistent tie-breaking
+- **Stable Results**: Identical queries produce identical results
+
+## Enhanced CLI Option Mapping Design
+
+### Option Compatibility Matrix
+```
+Ripgrep Option    | RiceGrep Option    | Purpose
+-----------------|-------------------|---------
+-i               | -i                | Case insensitive
+-r               | -r                | Recursive search
+-m <num>         | -m/--max-count     | Result limiting
+-c               | -c/--content      | Content display
+-v               | -v                | Invert match
+-l               | -l                | Files only
+-o               | -o                | Only matching
+-A/B/C <num>     | -A/-B/-C <num>    | Context lines
+--color          | --color           | Color output
+--json           | --json            | JSON output
+```
+
+### Extended Options
+```
+New Option       | Purpose
+----------------|---------
+-a/--answer     | AI answer generation
+-d/--dry-run    | Safe operation preview
+--no-rerank     | Disable AI reranking
+--max-file-size | Upload size limits
+--store <name>  | Store selection
+```
+
+### Option Precedence
+1. **Subcommand Options**: Highest priority for specific commands
+2. **Global Options**: Apply to all operations
+3. **Configuration File**: Default values and preferences
+4. **Environment Variables**: RICEGREP_* prefixed overrides
+5. **Built-in Defaults**: Fallback values
+
 ## Testing Strategy
 
 ### Unit Testing
@@ -667,10 +771,10 @@ User Query → Search Results → Context Extraction → AI Processing → Forma
    - Evaluate syntax tree parsing for different languages
    - Design language-agnostic analysis interfaces
 
-6. **Store and Sync Systems**
-   - Research local-first data synchronization (Replicache, RxDB, Automerge)
-   - Evaluate cloud storage options for index synchronization
-   - Design conflict resolution strategies for index merging
+6. **Local Database Storage (Sync CANCELLED)**
+   - Research local database options (sled, rocksdb, SQLite)
+   - Design local data persistence and caching strategies
+   - Implement local storage for search history and preferences
 
 7. **MCP Server Implementation**
    - Research Model Context Protocol specification and implementations
@@ -733,4 +837,267 @@ User Query → Search Results → Context Extraction → AI Processing → Forma
    - Performance regression testing
    - Cross-platform compatibility testing
 
+## mgrep Feature Analysis: Missing Design Sections
+
+### Custom Ignore File Support Design
+
+#### .ricegrepignore Architecture
+```
+Project Root
+├── .gitignore          # Standard git ignore patterns
+├── .ricegrepignore     # ricegrep-specific ignore patterns
+└── .ricegrep.toml      # ricegrep configuration
+```
+
+#### Ignore File Processing
+```
+File Discovery → Pattern Loading → Pattern Compilation → Search Filtering
+      ↓              ↓              ↓              ↓
+   .gitignore    .ricegrepignore   Regex Patterns   Filtered Results
+   .ignore       Custom patterns   Gitignore syntax Match Exclusion
+```
+
+#### Pattern Syntax Support
+- **Standard .gitignore syntax**: `*.log`, `build/`, `!important.txt`
+- **Extended patterns**: `**/*.tmp`, `dir[0-9]/`
+- **Comments and blank lines**: `# This is a comment`
+- **Negation patterns**: `!important.log`
+
+#### Integration Points
+- **Search Engine**: Apply ignore patterns during file discovery
+- **Index Manager**: Respect ignore patterns during indexing
+- **Watch Mode**: Use ignore patterns for file monitoring
+- **CLI**: `--no-ignore` flag to bypass ignore files
+
+### Progress Indication During Indexing Design
+
+#### Progress Reporting Architecture
+```
+Index Operation → Progress Tracker → UI Feedback → User Display
+      ↓              ↓              ↓              ↓
+   File Processing  Counters/Update   Spinner/Bar   Terminal Output
+   Batch Operations Time Estimation   Color Coding  Progress %
+```
+
+#### Progress Metrics Tracked
+- **Files Processed**: Current/total file count
+- **Data Size**: Bytes processed vs total
+- **Time Elapsed**: Operation duration
+- **Estimated Completion**: ETA calculation
+- **Error Count**: Failed file processing count
+
+#### UI Components
+- **Spinner**: Rotating indicator for active operations
+- **Progress Bar**: Visual completion percentage
+- **Status Messages**: "Processing file X of Y..."
+- **Summary Display**: Final statistics and completion status
+
+#### Performance Considerations
+- **Low Overhead**: Progress tracking doesn't impact indexing speed
+- **Configurable**: `--quiet` flag disables progress display
+- **Streaming Output**: Real-time updates without buffering
+
+### Dry Run Functionality Design
+
+#### Dry Run Execution Flow
+```
+Command Input → Dry Run Mode? → Operation Simulation → Result Display
+      ↓              ↓              ↓              ↓
+   Parse Args      --dry-run Flag  Mock Operations  Preview Output
+   Validate Input  Skip File I/O   Count Operations No Side Effects
+```
+
+#### Dry Run Capabilities
+- **Search Preview**: Show what would be searched without executing
+- **Index Preview**: Show what files would be indexed
+- **Replace Preview**: Show what changes would be made
+
+#### Output Format
+- **Clear Indication**: "DRY RUN - No changes will be made"
+- **Detailed Preview**: Complete list of planned operations
+- **Statistics**: Counts of affected files, operations, etc.
+- **Exit Codes**: Success/failure simulation
+
+#### Safety Features
+- **No File Modifications**: All operations are read-only
+- **No Network Calls**: Offline simulation only
+- **No Resource Consumption**: Minimal memory/disk usage
+- **Fast Execution**: Quick validation without full processing
+
+### File Size and Quota Management Design
+
+#### Size Management Architecture
+```
+File Discovery → Size Check → Processing Decision → Result Tracking
+      ↓              ↓              ↓              ↓
+   File Metadata   Size Limits     Skip/Process    Size Statistics
+   Stat Calls      Config Limits   Error Logging   Report Generation
+```
+
+#### Size Control Mechanisms
+- **Pre-Processing Filter**: Skip files exceeding limits before processing
+- **Configurable Limits**: `--max-file-size <bytes>` parameter
+- **Size Categories**: Small/Medium/Large file handling strategies
+- **Quota Tracking**: Total size limits for operations
+
+#### Error Handling
+- **Graceful Skipping**: Large files skipped with warning messages
+- **Size Reporting**: Include size information in error messages
+- **Alternative Processing**: Offer streaming for very large files
+- **User Control**: Allow size limit overrides for specific cases
+
+#### Performance Optimization
+- **Early Filtering**: Check sizes before expensive operations
+- **Memory Protection**: Prevent large file loading from exhausting RAM
+- **Streaming Support**: Process large files in chunks when needed
+- **Caching**: Size information cached to avoid repeated stat calls
+
+### Sync Functionality - CANCELLED
+
+**Sync functionality has been cancelled.** Users can manage indexes via git repositories for sharing and backup purposes. Local database storage remains for performance optimization and offline operation.
+
+### Plugin Marketplace System Design
+
+#### Marketplace Architecture
+```
+Plugin Registry → Discovery Service → Installation Manager → Plugin Loader
+      ↓              ↓              ↓              ↓
+   Plugin Index    Search/Filter    Download/Verify  Runtime Loading
+   Metadata        Compatibility    Security Check   Hook Integration
+```
+
+#### Plugin Components
+- **Plugin Manifest**: Metadata, dependencies, compatibility info
+- **Installation Scripts**: Automated setup for different assistants
+- **Runtime Hooks**: Integration points for plugin functionality
+- **Update Mechanism**: Version checking and update management
+
+#### Security Model
+- **Code Signing**: Verify plugin authenticity
+- **Sandboxing**: Isolated execution environment
+- **Permission System**: Granular access controls
+- **Audit Logging**: Track plugin operations
+
+#### Discovery and Distribution
+- **Central Registry**: Official plugin repository
+- **Search and Filtering**: Find plugins by assistant type
+- **Version Management**: Semantic versioning support
+- **Dependency Resolution**: Handle plugin interdependencies
+
+### Multi-Assistant Plugin Support Design
+
+#### Assistant Integration Architecture
+```
+AI Assistant → Plugin Interface → ricegrep Commands → Result Processing
+      ↓              ↓              ↓              ↓
+   Claude Code    Tool Registration  Search/Index    Formatted Output
+    OpenCode       Hook Installation  Watch          Assistant Context
+   Factory Droid  Background Tasks   Answer Gen     Workflow Integration
+```
+
+#### Supported Assistants
+- **Claude Code**: Direct plugin marketplace integration
+- **OpenCode**: Tool definition files and MCP server setup
+- **Codex**: Skill files and background process management
+- **Factory Droid**: Python hooks and session lifecycle management
+- **Cursor**: Extension API integration
+- **Windsurf**: Plugin system compatibility
+
+#### Integration Patterns
+- **Plugin Marketplace**: Direct installation from assistant interfaces
+- **MCP Servers**: Model Context Protocol for tool calling
+- **Hook Systems**: Background process integration
+- **Skill Definitions**: Detailed capability descriptions
+
+### Skill Definition System Design
+
+#### Skill Architecture
+```
+Skill Template → Parameter Schema → Usage Examples → Assistant Integration
+      ↓              ↓              ↓              ↓
+   YAML/JSON       Zod Validation   Do/Don't Guide  Tool Registration
+   Metadata        Type Safety      Best Practices  Discovery Keywords
+```
+
+#### Skill Components
+- **Description**: Clear explanation of skill capabilities
+- **Parameters**: Well-defined input parameters with validation
+- **Examples**: Usage examples showing correct and incorrect usage
+- **Keywords**: Search terms for assistant discovery
+- **Metadata**: Version, author, license information
+
+#### Quality Standards
+- **Clear Descriptions**: Unambiguous capability explanations
+- **Parameter Validation**: Strict input validation schemas
+- **Usage Guidance**: Examples of correct and incorrect usage
+- **Performance Expectations**: Response time and resource usage guidelines
+
+### MCP Server Ecosystem Design
+
+#### MCP Server Architecture
+```
+MCP Client → MCP Server → ricegrep Engine → Tool Results
+      ↓              ↓              ↓              ↓
+   AI Assistant   Protocol Handler  Search/Index    JSON Responses
+    Tool Calls     Message Routing   Watch           Error Handling
+```
+
+#### MCP Tools Exposed
+- **search**: Semantic code search with natural language queries
+- **index**: Build and manage search indexes
+- **watch**: Start/stop continuous file monitoring
+- **answer**: Generate AI-powered answers from search results
+
+#### Protocol Implementation
+- **Tool Discovery**: Automatic tool registration and description
+- **Parameter Handling**: Schema-based parameter validation
+- **Result Streaming**: Real-time result delivery
+- **Error Propagation**: Structured error responses
+
+### Installation and Setup Automation Design
+
+#### Automated Installation Flow
+```
+Assistant Detection → Plugin Download → Configuration Setup → Integration Test
+      ↓              ↓              ↓              ↓
+   Type Recognition  Marketplace API  File Placement  Functionality Check
+   Version Check     Security Verify   Permission Set  Success Confirmation
+```
+
+#### Installation Components
+- **Assistant Detection**: Automatic recognition of installed assistants
+- **Dependency Checking**: Verify system requirements
+- **Configuration Management**: Create/update assistant configuration files
+- **Permission Handling**: Set appropriate file permissions
+- **Uninstall Support**: Clean removal with dependency cleanup
+
+#### Cross-Platform Support
+- **Path Resolution**: Platform-specific path handling
+- **Shell Integration**: Compatible shell script execution
+- **File System Operations**: Cross-platform file operations
+- **Process Management**: Platform-appropriate process spawning
+
+### Background Process Management Design
+
+#### Process Management Architecture
+```
+Process Registry → Lifecycle Manager → Health Monitor → Event Handler
+      ↓              ↓              ↓              ↓
+   Process List    Start/Stop/Kill   Status Checks   Hook Triggers
+   Configuration   Resource Limits   Error Recovery  Assistant Integration
+```
+
+#### Background Processes Supported
+- **Index Watchers**: Continuous file monitoring for index updates
+- **MCP Servers**: Long-running MCP server processes
+- **Plugin Hooks**: Assistant-specific background tasks
+
+#### Lifecycle Management
+- **Process Discovery**: Identify running background processes
+- **Resource Monitoring**: CPU/memory usage tracking
+- **Health Checks**: Automatic restart on failure
+- **Graceful Shutdown**: Clean process termination
+- **Logging Integration**: Process activity logging
+
 ---
+

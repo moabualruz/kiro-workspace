@@ -215,15 +215,17 @@ ricegrep establishes RiceCoder as the first AI-enhanced, offline-first code sear
 4. THE ricegrep SHALL support piping and scripting workflows
 5. THE ricegrep SHALL preserve exit codes and error handling conventions
 
-### Requirement 2.18: Store and Sync System
-**User Story**: As a user working across multiple machines, I want file synchronization so that I can access my indexed codebase from anywhere.
+### Requirement 2.18: Local Database Storage (Sync CANCELLED)
+**User Story**: As a user, I want local data persistence so that search history and preferences are maintained across sessions.
 
 #### Acceptance Criteria
-1. THE ricegrep SHALL support configurable data stores for file synchronization
-2. THE ricegrep SHALL provide sync commands to upload/download indexed data
-3. THE ricegrep SHALL maintain data consistency across sync operations
+1. THE ricegrep SHALL support local database storage for search history
+2. THE ricegrep SHALL provide local caching for performance optimization
+3. THE ricegrep SHALL maintain data consistency in local storage
 4. THE ricegrep SHALL support offline operation with local store
-5. THE ricegrep SHALL provide store status and management commands
+5. THE ricegrep SHALL provide local storage status and management commands
+
+**Note**: Sync functionality has been cancelled. Users can manage indexes via git repositories.
 
 ### Requirement 2.19: MCP Server Integration
 **User Story**: As an AI tool user, I want MCP server support so that ricegrep can be used as an AI assistant tool.
@@ -254,5 +256,153 @@ ricegrep establishes RiceCoder as the first AI-enhanced, offline-first code sear
 3. THE ricegrep SHALL maintain answer quality and relevance
 4. THE ricegrep SHALL support answer export and sharing
 5. THE ricegrep SHALL provide answer confidence indicators
+
+### Requirement 2.22: Subcommand CLI Architecture
+**User Story**: As a power user managing complex search operations, I want organized subcommands so that I can efficiently access different ricegrep capabilities.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support subcommand structure (search, watch, mcp, install-*)
+2. THE ricegrep SHALL provide help for each subcommand individually
+3. THE ricegrep SHALL maintain backward compatibility with direct option usage
+4. THE ricegrep SHALL support command completion and discovery
+5. THE ricegrep SHALL provide consistent subcommand patterns across operations
+
+### Requirement 2.23: Content Display Options
+**User Story**: As a user analyzing search results, I want to view full file contents so that I can understand the complete context of matches.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support --content flag to display full file contents
+2. THE ricegrep SHALL provide content truncation options for large files
+3. THE ricegrep SHALL maintain performance with content display enabled
+4. THE ricegrep SHALL highlight search matches within full content
+5. THE ricegrep SHALL support content filtering and formatting options
+
+### Requirement 2.24: Reranking Control Options
+**User Story**: As a user who prefers deterministic results, I want to disable AI reranking so that I can get consistent, predictable search results.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support --no-rerank flag to disable AI reranking
+2. THE ricegrep SHALL provide deterministic fallback when reranking is disabled
+3. THE ricegrep SHALL maintain performance when reranking is bypassed
+4. THE ricegrep SHALL indicate when reranking is active or disabled
+5. THE ricegrep SHALL allow per-query reranking control
+
+### Requirement 2.25: Enhanced CLI Option Mapping
+**User Story**: As a user familiar with modern CLI tools, I want intuitive option names so that I can efficiently specify search parameters.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support -i flag for case-insensitive search
+2. THE ricegrep SHALL support -r flag for recursive search
+3. THE ricegrep SHALL support -m/--max-count for result limiting
+4. THE ricegrep SHALL support -c/--content for full content display
+5. THE ricegrep SHALL support -a/--answer for AI answer generation
+6. THE ricegrep SHALL support -d/--dry-run for safe operations
+8. THE ricegrep SHALL support --no-rerank for deterministic results
+9. THE ricegrep SHALL support --max-file-size for upload limits
+10. THE ricegrep SHALL maintain ripgrep compatibility alongside new options
+
+### Requirement 2.26: Custom Ignore File Support
+**User Story**: As a user with project-specific ignore patterns, I want custom ignore files so that I can exclude files beyond standard .gitignore patterns.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support .ricegrepignore files for project-specific patterns
+2. THE ricegrep SHALL respect .ricegrepignore in addition to .gitignore
+3. THE ricegrep SHALL follow the same syntax as .gitignore for ignore patterns
+4. THE ricegrep SHALL allow ignore file specification via command-line options
+5. THE ricegrep SHALL provide clear documentation for ignore file usage
+
+### Requirement 2.27: Progress Indication During Indexing
+**User Story**: As a user building indexes on large codebases, I want progress feedback so that I can monitor indexing operations and estimate completion time.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL display progress during index building operations
+2. THE ricegrep SHALL show processed/uploaded file counts during indexing
+3. THE ricegrep SHALL provide time estimates for index completion
+4. THE ricegrep SHALL maintain responsive output during long operations
+5. THE ricegrep SHALL allow progress indication to be disabled for automation
+
+### Requirement 2.28: Dry Run Functionality
+**User Story**: As a user performing potentially destructive operations, I want dry-run capabilities so that I can preview operations without making changes.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support --dry-run flag for search operations
+2. THE ricegrep SHALL support --dry-run flag for indexing operations
+3. THE ricegrep SHALL show what would be done without executing operations
+4. THE ricegrep SHALL provide detailed output of planned operations
+5. THE ricegrep SHALL exit with appropriate codes for automation
+
+### Requirement 2.29: File Size and Quota Management
+**User Story**: As a user working with large files, I want size limits so that I can control resource usage and avoid performance issues.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support --max-file-size parameter for upload limits
+2. THE ricegrep SHALL provide configurable file size limits per operation
+3. THE ricegrep SHALL skip files exceeding size limits with clear messaging
+4. THE ricegrep SHALL provide size statistics in index and search operations
+5. THE ricegrep SHALL allow size limit overrides for specific use cases
+
+### Requirement 2.30: Explicit Sync Functionality - CANCELLED
+**Note**: Sync functionality has been cancelled. Users can manage indexes via git repositories for sharing and backup purposes.
+
+### Requirement 2.31: Plugin Marketplace System
+**User Story**: As a user of multiple AI assistants, I want a plugin marketplace so that I can easily install ricegrep integrations for my preferred tools.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL provide a plugin marketplace infrastructure
+2. THE ricegrep SHALL support plugin discovery and installation
+3. THE ricegrep SHALL manage plugin versioning and dependencies
+4. THE ricegrep SHALL provide plugin validation and security checks
+5. THE ricegrep SHALL support plugin update mechanisms
+
+### Requirement 2.32: Multi-Assistant Plugin Support
+**User Story**: As a user of various AI coding assistants, I want ricegrep integration so that my assistant can use ricegrep for code search.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support Claude Code plugin integration
+2. THE ricegrep SHALL support OpenCode tool integration
+3. THE ricegrep SHALL support Codex agent integration
+4. THE ricegrep SHALL support Factory Droid hooks and skills
+5. THE ricegrep SHALL support Cursor extension integration
+6. THE ricegrep SHALL support Windsurf assistant integration
+
+### Requirement 2.33: Skill Definition System
+**User Story**: As an AI assistant developer, I want detailed skill definitions so that I can properly integrate ricegrep capabilities into my assistant.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL provide detailed skill description templates
+2. THE ricegrep SHALL implement parameter schema definitions for tools
+3. THE ricegrep SHALL include usage examples and best practices
+4. THE ricegrep SHALL support keyword matching for assistant discovery
+5. THE ricegrep SHALL provide skill versioning and update mechanisms
+
+### Requirement 2.34: MCP Server Ecosystem
+**User Story**: As an AI tool ecosystem user, I want MCP server support so that ricegrep integrates seamlessly with MCP-compatible assistants.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL implement MCP server protocol and transport
+2. THE ricegrep SHALL create MCP tool definitions for search operations
+3. THE ricegrep SHALL add MCP server lifecycle management
+4. THE ricegrep SHALL implement MCP error handling and responses
+5. THE ricegrep SHALL create MCP server configuration and startup
+
+### Requirement 2.35: Installation and Setup Automation
+**User Story**: As a user setting up ricegrep with AI assistants, I want automated installation so that I can quickly get ricegrep working with my preferred tools.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL create automated installation scripts for each assistant
+2. THE ricegrep SHALL implement authentication handling for installations
+3. THE ricegrep SHALL add configuration file management for assistants
+4. THE ricegrep SHALL create uninstall and cleanup functionality
+5. THE ricegrep SHALL implement cross-platform installation support
+
+### Requirement 2.36: Background Process Management
+**User Story**: As a user running ricegrep continuously, I want background process management so that indexing and monitoring operations work reliably.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL implement hook system for assistant integrations
+2. THE ricegrep SHALL create background indexing processes
+3. THE ricegrep SHALL add process lifecycle management
+4. THE ricegrep SHALL implement inter-process communication
+5. THE ricegrep SHALL create process monitoring and health checks
 
 ---

@@ -301,7 +301,7 @@ This document provides exhaustive requirements analysis for RiceCoder Release Al
 - Cached model support for offline coding
 - Local model integration (Ollama, LM Studio)
 - Graceful degradation to offline features
-- Sync resumption when connectivity returns
+- Sync resumption when connectivity returns (CANCELLED - sync functionality not implemented)
 
 **EDGE-NET-2**: Intermittent connectivity
 - Request queuing and retry logic
