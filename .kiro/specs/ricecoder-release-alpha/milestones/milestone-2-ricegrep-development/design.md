@@ -458,7 +458,7 @@ When AI processing fails during execution:
 
 ### Grep Compatibility Matrix
 
-| Feature | grep | mgrep | ricegrep |
+| Feature | grep | ripgrep | ricegrep |
 |---------|------|-------|----------|
 | Basic regex | ✅ | ✅ | ✅ |
 | File filtering | ✅ | ✅ | ✅ |
@@ -837,7 +837,7 @@ New Option       | Purpose
    - Performance regression testing
    - Cross-platform compatibility testing
 
-## mgrep Feature Analysis: Missing Design Sections
+## Ripgrep Feature Analysis: Missing Design Sections
 
 ### Custom Ignore File Support Design
 

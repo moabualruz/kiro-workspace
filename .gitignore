@@ -32,3 +32,5 @@ check*.txt
 target
 **/target
 
+#ricegrep indicies
+**/*.idx

@@ -2,13 +2,13 @@
 
 ## Executive Summary
 
-ricegrep represents a strategic enhancement to RiceCoder's tooling ecosystem, providing the first AI-enhanced, offline-first code search tool that maintains full mgrep-class compatibility. This document provides exhaustive requirements covering functional capabilities, non-functional constraints, edge cases, and future extensibility.
+ricegrep represents a strategic enhancement to RiceCoder's tooling ecosystem, providing the first AI-enhanced, offline-first code search tool that maintains full ripgrep-class compatibility. This document provides exhaustive requirements covering functional capabilities, non-functional constraints, edge cases, and future extensibility.
 
 ## Functional Requirements
 
 ### Core Features (Must Have - 100% Complete)
 
-#### 1. **mgrep-Class Search Engine**
+#### 1. **Ripgrep-Class Search Engine**
 **FR-GREP-1**: Full ripgrep/ag compatibility
 - Support all standard grep options and flags
 - Identical command-line interface to ripgrep
@@ -461,7 +461,7 @@ ricegrep represents a strategic enhancement to RiceCoder's tooling ecosystem, pr
 - [ ] Basic grep operations work identically to ripgrep
 - [ ] AI reranking improves result relevance by >70%
 - [ ] Offline operation works in air-gapped environments
-- [ ] All mgrep-class workflows preserved
+- [ ] All ripgrep-class workflows preserved
 
 ### Non-Functional Validation
 - [ ] Performance within 20% of ripgrep for basic searches
@@ -480,7 +480,7 @@ ricegrep represents a strategic enhancement to RiceCoder's tooling ecosystem, pr
 ### Phase 1: Core Engine (P0 - Must Have)
 | Feature | Priority | Effort | Risk | Impact |
 |---------|----------|--------|-------|---------|
-| mgrep compatibility | P0 | High | Low | Critical |
+| ripgrep compatibility | P0 | High | Low | Critical |
 | Basic AI reranking | P0 | High | Medium | Critical |
 | Offline operation | P0 | Medium | Low | Critical |
 | Performance parity | P0 | High | Medium | Critical |
@@ -505,7 +505,7 @@ ricegrep represents a strategic enhancement to RiceCoder's tooling ecosystem, pr
 
 ricegrep must deliver on three core promises:
 
-1. **mgrep-Class Reliability**: Drop-in replacement for ripgrep with identical workflows
+1. **Ripgrep-Class Reliability**: Drop-in replacement for ripgrep with identical workflows
 2. **AI Enhancement**: Intelligent reranking that improves search relevance without compromising speed
 3. **Offline Operation**: Complete functionality without network dependencies
 
