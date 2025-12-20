@@ -33,7 +33,312 @@ ricegrep establishes RiceCoder as the first AI-enhanced, offline-first code sear
 
 ---
 
-## Glossary
+## Disabled Features Requirements
+
+### Requirement 12.1: Database Features Restoration
+**User Story**: As a power user, I want my search history and preferences persisted so that I can maintain continuity across sessions.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL resolve Scylla datetime serialization compatibility issues
+2. THE ricegrep SHALL restore search history storage functionality
+3. THE ricegrep SHALL restore user preferences persistence
+4. THE ricegrep SHALL restore index metadata storage
+5. THE ricegrep SHALL implement database schema migration system
+
+### Requirement 12.2: Search History Persistence
+**User Story**: As a developer, I want my search history saved so that I can review and reuse previous queries.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL store search queries with timestamps
+2. THE ricegrep SHALL associate searches with user identities
+3. THE ricegrep SHALL provide search history retrieval and filtering
+4. THE ricegrep SHALL implement history cleanup and retention policies
+5. THE ricegrep SHALL handle database connection failures gracefully
+
+### Requirement 12.3: User Preferences System
+**User Story**: As a user, I want my preferences remembered so that ricegrep adapts to my workflow.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL persist user-specific settings in database
+2. THE ricegrep SHALL store AI model preferences and configurations
+3. THE ricegrep SHALL remember output format preferences
+4. THE ricegrep SHALL maintain search behavior customizations
+5. THE ricegrep SHALL provide preference import/export capabilities
+
+### Requirement 12.4: Index Metadata Storage
+**User Story**: As a team lead, I want index performance tracked so that I can optimize search infrastructure.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL store index creation and update timestamps
+2. THE ricegrep SHALL track index size and performance metrics
+3. THE ricegrep SHALL record index rebuild operations and durations
+4. THE ricegrep SHALL maintain index health and corruption status
+5. THE ricegrep SHALL provide index analytics and reporting
+
+### Requirement 12.5: Database Migration System
+**User Story**: As a system administrator, I want database schema updates automated so that deployments are reliable.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL implement version-tracked schema migrations
+2. THE ricegrep SHALL support forward and backward migrations
+3. THE ricegrep SHALL validate migration success and data integrity
+4. THE ricegrep SHALL provide migration rollback capabilities
+5. THE ricegrep SHALL handle concurrent migration scenarios
+
+### Requirement 13.1: Full ML Embeddings
+**User Story**: As an advanced user, I want true semantic search so that I can find code by meaning, not just keywords.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL resolve candle/cudarc dependency conflicts
+2. THE ricegrep SHALL implement sentence transformer embeddings
+3. THE ricegrep SHALL provide vector similarity search capabilities
+4. THE ricegrep SHALL integrate ML embeddings with search pipeline
+5. THE ricegrep SHALL support both CPU and CUDA execution modes
+
+### Requirement 13.2: Sentence Transformer Integration
+**User Story**: As a developer, I want semantic understanding of my queries so that natural language searches work effectively.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL load pre-trained sentence transformer models
+2. THE ricegrep SHALL generate embeddings for queries and content
+3. THE ricegrep SHALL handle model loading failures gracefully
+4. THE ricegrep SHALL support multiple embedding model configurations
+5. THE ricegrep SHALL provide embedding quality metrics
+
+### Requirement 13.3: Vector Similarity Search
+**User Story**: As a user, I want fast semantic matching so that searches return relevant results by meaning.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL implement cosine similarity computation
+2. THE ricegrep SHALL support efficient vector search algorithms
+3. THE ricegrep SHALL provide configurable similarity thresholds
+4. THE ricegrep SHALL handle high-dimensional vector operations
+5. THE ricegrep SHALL optimize vector search performance
+
+### Requirement 13.4: Hybrid Search Pipeline
+**User Story**: As a power user, I want the best of both worlds so that I can combine keyword and semantic search effectively.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL combine regex and semantic search results
+2. THE ricegrep SHALL provide hybrid ranking algorithms
+3. THE ricegrep SHALL allow search mode selection (regex/semantic/hybrid)
+4. THE ricegrep SHALL balance speed and accuracy in hybrid searches
+5. THE ricegrep SHALL provide search result provenance information
+
+### Requirement 14.1: Complete CLI Arguments
+**User Story**: As a ripgrep user, I want all expected command-line options so that I can use ricegrep as a full replacement.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL implement --ignore-file option
+2. THE ricegrep SHALL implement --quiet flag
+3. THE ricegrep SHALL implement --dry-run functionality
+4. THE ricegrep SHALL implement --max-filesize option
+5. THE ricegrep SHALL implement --max-files and --max-lines options
+6. THE ricegrep SHALL provide comprehensive argument validation
+
+### Requirement 14.2: Ignore File Support
+**User Story**: As a team developer, I want standard ignore patterns respected so that build artifacts don't clutter search results.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL read .ricegrepignore files
+2. THE ricegrep SHALL support .gitignore-style pattern syntax
+3. THE ricegrep SHALL respect global and local ignore files
+4. THE ricegrep SHALL handle nested ignore file hierarchies
+5. THE ricegrep SHALL provide ignore pattern debugging tools
+
+### Requirement 14.3: Quiet Mode
+**User Story**: As a script writer, I want clean output so that I can process search results programmatically.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL suppress progress indicators in quiet mode
+2. THE ricegrep SHALL suppress informational messages
+3. THE ricegrep SHALL maintain error output in quiet mode
+4. THE ricegrep SHALL provide --quiet flag compatibility
+5. THE ricegrep SHALL allow selective output suppression
+
+### Requirement 14.4: Dry Run Functionality
+**User Story**: As a cautious user, I want to preview operations so that I can verify actions before execution.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL show what would be changed without executing
+2. THE ricegrep SHALL validate operations in dry run mode
+3. THE ricegrep SHALL provide detailed dry run output
+4. THE ricegrep SHALL maintain safe operation in dry run mode
+5. THE ricegrep SHALL support dry run for all modification operations
+
+### Requirement 14.5: Size and Count Limits
+**User Story**: As a performance-conscious user, I want to control resource usage so that searches complete in reasonable time.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL limit processing by file size
+2. THE ricegrep SHALL limit processing by file count
+3. THE ricegrep SHALL limit processing by line count
+4. THE ricegrep SHALL provide clear limit violation messages
+5. THE ricegrep SHALL allow limit configuration and overrides
+
+### Requirement 15.1: Answer Generation
+**User Story**: As a developer, I want AI-generated explanations so that I can understand search results in context.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL analyze search results for patterns
+2. THE ricegrep SHALL generate contextual explanations
+3. THE ricegrep SHALL provide answer confidence scoring
+4. THE ricegrep SHALL support multiple answer formats
+5. THE ricegrep SHALL handle answer generation failures gracefully
+
+### Requirement 15.2: Result Summarization
+**User Story**: As a busy developer, I want concise summaries so that I can quickly understand search result implications.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL summarize result patterns and themes
+2. THE ricegrep SHALL identify common code patterns
+3. THE ricegrep SHALL provide statistical insights
+4. THE ricegrep SHALL generate actionable recommendations
+5. THE ricegrep SHALL support summary customization
+
+### Requirement 15.3: Answer Integration
+**User Story**: As a user, I want answers integrated with results so that I get comprehensive search responses.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL include answers in search output
+2. THE ricegrep SHALL link answers to specific results
+3. THE ricegrep SHALL provide answer metadata and confidence
+4. THE ricegrep SHALL allow answer filtering and sorting
+5. THE ricegrep SHALL support answer export and sharing
+
+### Requirement 16.1: Spelling Correction
+**User Story**: As a user prone to typos, I want automatic corrections so that searches still work despite mistakes.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL detect likely typos in search queries
+2. THE ricegrep SHALL suggest corrected search terms
+3. THE ricegrep SHALL apply corrections automatically or with confirmation
+4. THE ricegrep SHALL maintain correction accuracy for code terms
+5. THE ricegrep SHALL provide correction confidence scoring
+
+### Requirement 16.2: Code-Aware Correction
+**User Story**: As a developer, I want corrections that understand code so that programming terms are handled correctly.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL maintain code-specific dictionaries
+2. THE ricegrep SHALL recognize programming language keywords
+3. THE ricegrep SHALL handle camelCase and snake_case variations
+4. THE ricegrep SHALL preserve code formatting in corrections
+5. THE ricegrep SHALL learn from user corrections
+
+### Requirement 16.3: Correction Integration
+**User Story**: As a user, I want seamless corrections so that typos don't interrupt my workflow.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL integrate corrections into search pipeline
+2. THE ricegrep SHALL provide correction feedback and options
+3. THE ricegrep SHALL allow correction preferences and disabling
+4. THE ricegrep SHALL maintain search performance with corrections
+5. THE ricegrep SHALL support correction in all query types
+
+### Requirement 17.1: Watch Mode
+**User Story**: As a developer working on code, I want automatic updates so that my search results stay current.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL monitor file system changes
+2. THE ricegrep SHALL update search indexes automatically
+3. THE ricegrep SHALL provide real-time search result updates
+4. THE ricegrep SHALL handle large codebase changes efficiently
+5. THE ricegrep SHALL provide watch mode controls and feedback
+
+### Requirement 17.2: File System Monitoring
+**User Story**: As a team developer, I want change detection so that I see updates from all team members.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL detect file creation, modification, deletion
+2. THE ricegrep SHALL handle directory structure changes
+3. THE ricegrep SHALL debounce rapid file changes
+4. THE ricegrep SHALL support multiple filesystem types
+5. THE ricegrep SHALL provide change event filtering
+
+### Requirement 17.3: Incremental Updates
+**User Story**: As a performance-conscious user, I want fast updates so that watch mode doesn't slow down my workflow.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL update indexes incrementally
+2. THE ricegrep SHALL maintain index consistency during updates
+3. THE ricegrep SHALL handle update conflicts and errors
+4. THE ricegrep SHALL provide update progress feedback
+5. THE ricegrep SHALL support partial index rebuilds
+
+### Requirement 18.1: Plugin System
+**User Story**: As an integrator, I want extensible architecture so that I can add custom functionality.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL define plugin interfaces and APIs
+2. THE ricegrep SHALL support dynamic plugin loading
+3. THE ricegrep SHALL provide plugin isolation and sandboxing
+4. THE ricegrep SHALL handle plugin lifecycle management
+5. THE ricegrep SHALL support plugin configuration and settings
+
+### Requirement 18.2: AI Assistant Integrations
+**User Story**: As an AI assistant user, I want native integrations so that I can use ricegrep seamlessly in my workflow.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL implement Claude Code integration
+2. THE ricegrep SHALL implement OpenCode integration
+3. THE ricegrep SHALL implement Codex integration
+4. THE ricegrep SHALL implement Factory Droid integration
+5. THE ricegrep SHALL implement Cursor integration
+6. THE ricegrep SHALL implement Windsurf integration
+
+### Requirement 18.3: Plugin Marketplace
+**User Story**: As a user, I want easy plugin discovery so that I can extend ricegrep functionality.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL provide plugin repository access
+2. THE ricegrep SHALL support plugin installation and updates
+3. THE ricegrep SHALL verify plugin authenticity and safety
+4. THE ricegrep SHALL manage plugin dependencies
+5. THE ricegrep SHALL provide plugin usage analytics
+
+### Requirement 19.1: MCP Server Completion
+**User Story**: As an AI assistant developer, I want full MCP support so that I can integrate ricegrep with any MCP-compatible assistant.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL implement complete MCP protocol
+2. THE ricegrep SHALL provide all required MCP tools
+3. THE ricegrep SHALL handle MCP session management
+4. THE ricegrep SHALL support MCP protocol versioning
+5. THE ricegrep SHALL provide MCP debugging and monitoring
+
+### Requirement 19.2: MCP Tool Ecosystem
+**User Story**: As an assistant user, I want comprehensive tools so that I can perform all search operations through MCP.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL implement search tools via MCP
+2. THE ricegrep SHALL implement replace tools via MCP
+3. THE ricegrep SHALL implement indexing tools via MCP
+4. THE ricegrep SHALL implement configuration tools via MCP
+5. THE ricegrep SHALL implement monitoring tools via MCP
+
+### Requirement 20.1: Background Indexing
+**User Story**: As a user of large codebases, I want fast searches so that I don't wait for results.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL build search indexes in background
+2. THE ricegrep SHALL maintain indexes automatically
+3. THE ricegrep SHALL use indexes for accelerated searching
+4. THE ricegrep SHALL handle index corruption and recovery
+5. THE ricegrep SHALL provide index performance monitoring
+
+### Requirement 20.2: Index Management
+**User Story**: As a system administrator, I want index control so that I can manage search performance.
+
+#### Acceptance Criteria
+1. THE ricegrep SHALL support multiple index configurations
+2. THE ricegrep SHALL provide index creation and deletion
+3. THE ricegrep SHALL handle index versioning and updates
+4. THE ricegrep SHALL support distributed index storage
+5. THE ricegrep SHALL provide index health monitoring
+
+---
+
 
 - **AI Reranking**: Using AI to reorder search results by relevance
 - **Offline-First**: Full functionality without internet connectivity

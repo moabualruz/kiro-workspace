@@ -1,0 +1,25 @@
+contract_id: CC-RICEGREP-LLM-001
+parent_contract_id: ""
+issued_by: RiceSolo
+issued_at: "2025-12-19T13:00:00Z"
+governance_scopes:
+  - AI-Control-Root
+  - Global
+  - Global-Details
+project: "ricegrep"
+active_spec: "ricegrep-llm-integration"
+learning_domains: ["spec-driven-development"]
+actionable: "Complete RiceGrep LLM integration implementation including compilation fixes, testing, and full AI suite deployment"
+forbidden_actions: []
+expected_output: "Fully functional RiceGrep with LLM-powered search, natural language processing, and AI features"
+delegation_allowed: false
+allowed_delegatees: []
+stop_conditions:
+  - missing-context-contract
+  - unknown-governance-scope
+  - missing-governance-documents
+  - unknown-learning-domain
+  - missing-required-spec-files
+  - ambiguous-instructions
+  - unauthorized-action
+context_deltas: []
