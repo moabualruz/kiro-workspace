@@ -1,2 +1,4 @@
-RiceCoder Alpha Release Execution
-Execute the RiceCoder Alpha Release per your embedded constitution based on your agent behaviour file from .kiro/detailed-steering/agent-behavior : Load all required knowledge, read .kiro/specs/ricecoder-release-alpha/ and .kiro/specs/ricecoder-release-alpha/milestones/* specs, target projects/ricecoder/, Check Spec status and Milestone's status, maintain SDD compliance, use todowrite for tracking, run lint/typecheck post-changes, commit only with explicit approval, provide weekly updates, mitigate risks, ensure completion. No execution without user approval. We are now on .kiro/specs/ricecoder-release-alpha/milestones/milestone-2-ricegrep-developmentI
+Read .kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/spec-index.md, target projects/ricecoder/,
+Check Spec status and Milestone's status, maintain SDD compliance, use todowrite for tracking, mitigate risks
+Ensure completion. No execution without user approval. To know where we at use .kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/.agent-routing.json
+Load all required knowledge from all of the above do not take any actions and aske me what to do next once you understood everything.

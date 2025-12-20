@@ -1,0 +1,23 @@
+# Milestone Tasks — v1.0-core-index-and-storage
+
+## Overview
+
+This document groups high-level tasks for the **v1.0-core-index-and-storage** Milestone. Each task is expanded in Feature-level `tasks.md` files.
+
+### 1. Milestone Planning and Coordination
+
+- [ ] 1. Milestone Planning and Coordination
+  - Coordinate design and implementation across Features in this Milestone.
+  - _Requirements: M1-1.1, M1-1.2_
+  - _Design Sections: 1_
+
+  - [ ] 1.1 Research integration risks
+    - Review Feature designs and identify integration challenges.
+    - Document cross-cutting concerns.
+    - _Requirements: M1-1.1_
+    - _Design Sections: 1_
+
+  - [ ] 1.2 Define delivery plan
+    - Sequence Feature work to satisfy dependencies and reduce risk.
+    - _Requirements: M1-1.2_
+    - _Design Sections: 1_
