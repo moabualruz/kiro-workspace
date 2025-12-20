@@ -30,7 +30,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 colored = "2.1"
 
 # Progress bars
-indicatif = "0.17"
+indicatif = { workspace = true }
 
 [dev-dependencies]
 tokio-test = "0.4"

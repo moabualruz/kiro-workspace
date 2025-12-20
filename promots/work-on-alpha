@@ -1,2 +1,116 @@
 RiceCoder Alpha Release Execution
 Execute the RiceCoder Alpha Release per your embedded constitution based on your agent behaviour file from .kiro/detailed-steering/agent-behavior : Load all required knowledge, read .kiro/specs/ricecoder-release-alpha/ and .kiro/specs/ricecoder-release-alpha/milestones/* specs, target projects/ricecoder/, Check Spec status and Milestone's status, maintain SDD compliance, use todowrite for tracking, run lint/typecheck post-changes, commit only with explicit approval, provide weekly updates, mitigate risks, ensure completion. No execution without user approval. We are now on .kiro/specs/ricecoder-release-alpha/milestones/milestone-2-ricegrep-development
+
+
+I asked you for ai upgrades and you answered:
+🔍 Research Results: Local Rust AI Models for RiceGrep Enhancement
+Based on comprehensive online research, here are the best local AI/ML models that can run directly in Rust without external APIs:
+---
+🤖 1. Natural Language Processing - RUST-BERT
+🏆 BEST CHOICE - rust-bert crate
+Why it's perfect for RiceGrep:
+- Local BERT models (DistilBERT, RoBERTa, ELECTRA)
+- Zero external dependencies - runs entirely offline
+- Query understanding - semantic similarity, intent classification
+- Sentence embeddings - perfect for relevance scoring
+- Multiple languages - multilingual models available
+// Example usage for query understanding
+use rust_bert::pipelines::sentence_embeddings::SentenceEmbeddingsModel;
+let model = SentenceEmbeddingsModel::new(Default::default())?;
+let embeddings = model.encode(&["find all functions"])?;
+Performance:
+- Models: 40MB-500MB (DistilBERT is 250MB)
+- Speed: 50-200ms per query on modern hardware
+- Memory: 1-4GB RAM depending on model size
+---
+📝 2. Spell Checking - TYPOS
+🏆 BEST CHOICE - typos crate
+Why it's superior to SymSpell:
+- Source code aware - understands programming terms
+- Extremely fast - designed for monorepos
+- Low false positives - perfect for code
+- Multiple algorithms - SymSpell + custom corrections
+- No dictionaries needed - statistical approach
+use typos::tokens;
+let corpus = "find all functions";
+let corrections = typos::check(corpus)?;
+Performance:
+- Speed: Sub-millisecond per word
+- Memory: Minimal (< 10MB)
+- Accuracy: 99%+ on code with low false positives
+---
+🏆 3. Text Reranking - BM25 + RUST-BERT
+🏆 BEST COMBINATION:
+Option A: BM25 Algorithm (bm25 crate)
+- TF-IDF based ranking - industry standard
+- Stemming support - rust-stemmers integration
+- Stop word filtering - configurable
+- Parallel processing - rayon support
+use bm25::{Index, Language};
+let mut index = Index::new(Language::English)?;
+index.add_document("find all functions in rust code");
+let results = index.search("functions", 10)?;
+Option B: Semantic Reranking (rust-bert)
+- Semantic similarity - understands meaning
+- Context awareness - considers code structure
+- Cross-language - works across different terms
+Hybrid Approach: Use BM25 for speed + BERT for quality reranking
+---
+📊 Comparison: Current vs. Recommended
+| Feature | Current RiceGrep | Recommended Upgrade |
+|---------|------------------|-------------------|
+| NLP Model | Heuristic rules | rust-bert (DistilBERT) |
+| Spell Check | SymSpell | typos (code-aware) |
+| Reranking | Term frequency | BM25 + BERT embeddings |
+| Performance | Fast | Much more accurate |
+| Memory | Low | Moderate (200-500MB) |
+| Accuracy | Good | Excellent |
+---
+🚀 Implementation Plan
+Phase 1: Spell Checking Upgrade
+// Replace symspell with typos
+use typos::{check, Config};
+let config = Config::new();
+let corrections = check("teh", &config)?;
+Phase 2: NLP Enhancement
+// Add rust-bert for query understanding
+use rust_bert::pipelines::sentence_embeddings::SentenceEmbeddingsBuilder;
+let model = SentenceEmbeddingsBuilder::remote(
+    SentenceEmbeddingsModelType::DistiluseBaseMultilingualCased
+).create_model()?;
+Phase 3: Advanced Reranking
+// Implement BM25 + semantic reranking
+use bm25::Index;
+use rust_bert::pipelines::sentence_embeddings::SentenceEmbeddingsModel;
+// BM25 for speed, BERT for quality
+let bm25_results = bm25_index.search(query, 100)?;
+let reranked = bert_model.rerank(query, bm25_results)?;
+---
+💡 Key Advantages of Recommended Models
+rust-bert:
+- State-of-the-art NLP - outperforms heuristic approaches
+- Semantic understanding - grasps intent, not just keywords
+- Multilingual - works across programming languages
+- Embeddings - enables similarity-based reranking
+typos:
+- Code-aware - understands programming terms
+- Extremely fast - optimized for large codebases
+- Statistical approach - learns from real code patterns
+- Low false positives - crucial for code spell checking
+BM25:
+- Industry standard - proven TF-IDF ranking
+- Stemming support - handles word variations
+- Configurable - adapts to different content types
+- Parallel processing - scales with large indexes
+---
+🎯 Migration Strategy
+1. Start with typos - Easy drop-in replacement for spell checking
+2. Add BM25 - Improve reranking without changing core logic
+3. Integrate rust-bert - Major NLP upgrade for query understanding
+4. Hybrid reranking - Combine BM25 speed with BERT quality
+These models will dramatically improve RiceGrep's AI capabilities while maintaining local operation and reasonable performance! 🚀🤖
+The recommended crates are all mature, well-ma
+
+My response is do all these ai recommended upgrades, make sure AI and cuda acceleration are enabled by default unless not available,
+if cuda not available but pytourch is ready onlyswitch to cpu and keep them enabled, else then they auto switch off and fall back to all code behaviour.
+Also test MCP for standard MCP messages seems it is not responding properly or at all

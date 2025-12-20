@@ -81,7 +81,7 @@ Add progress bars:
 
 ```toml
 [dependencies]
-indicatif = "0.17"
+indicatif = { workspace = true }
 ```
 
 ### Progress Bar

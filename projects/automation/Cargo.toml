@@ -48,7 +48,7 @@ toml_edit = "0.22"
 anyhow = "1.0"
 thiserror = "1.0"
 dialoguer = { version = "0.11", features = ["fuzzy-select"] }
-indicatif = "0.17"
+indicatif = { workspace = true }
 chrono = { version = "0.4", features = ["serde"] }
 ignore = "0.4.22"
 sha1 = "0.10"
