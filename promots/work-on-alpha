@@ -8,7 +8,7 @@ Ensure complete implementation of the ultrafast hybrid search system.
 No execution of code changes, builds, or deployments without explicit user approval.
 Use .kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/.agent-routing.json (from the root .kiro folder only) to understand the current project state, routing, and target locations.
 Load all required knowledge from the above files, plus the complete SDD knowledge base (every file and subdirectory recursively from learning/knowledge-base/specification-driven-development/, including README.md, INDEX.md, specification-driven-development.md, quick-reference.md, spec-file-formats.md, spec-workflow-guide.md, training-guide.md, requirements-discovery.md, and hierarchical-specs.md, along with any examples, templates, or related content).
-FIRST: Use glob tool to recursively discover ALL spec files in the project directory to avoid missing nested features/milestones.
+FIRST: Use available tool to recursively discover ALL spec files in the project directory to avoid missing nested features/milestones.
 THEN: For each milestone, check if it has detailed requirements, design, tasks, and rollup structure - report if they are detailed specs or just placeholder templates.
 THEN: For each feature within milestones, check:
 - Milestone linkage (references to milestone requirements)

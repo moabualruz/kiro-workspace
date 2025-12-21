@@ -1,7 +1,7 @@
 # Workspace Steering Index
 
 **Purpose**: Central index of all workspace steering documents and authoritative guidance.  
-This directory is the highest priority decision source for Codex. All reasoning, development flow, architectural choices, and specification actions MUST reference `.kiro/detailed-steering/` before checking any other location.
+This directory is the 2nd highest priority decision source for Codex, after the user. All reasoning, development flow, architectural choices, and specification actions MUST reference `.kiro/detailed-steering/` before checking any other location.
 
 `.kiro/detailed-steering/` overrides:
 1. `.kiro/steering/`
@@ -216,7 +216,7 @@ This closes the loop between discovery and authority.
 - requirements-first design
 
 2. **Workspace Decision Order**
-   steering → learning → user → research → create doc
+   user → steering → learning → research → create doc
 
 3. **Zero Assumption Rule**
    Unknown information must trigger STOP, not invention.
@@ -288,4 +288,4 @@ All documents: active
 Last updated: Jan 2026
 Applies to: all projects
 Authoritative order:
-`detailed-steering > steering > learning > user ask > research`
+`user input > detailed-steering > steering > learning > user ask > research`

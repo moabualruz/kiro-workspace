@@ -1,10 +1,10 @@
 # Development Process Steering
 
-**Command**: Follow sequential phases. Require human approval. Define acceptance criteria. Execute specifications completely.
+**Command**: Follow sequential phases. Require human approval (unless the user explicitly grants unattended mode). Define acceptance criteria. Execute specifications completely.
 
 ## Core Principles
 
-Spec-driven development with sequential phases. Human approval required between phases. Acceptance criteria define success. Complete deliverables before proceeding.
+Spec-driven development with sequential phases. Human approval required between phases unless the user authorizes unattended mode. Acceptance criteria define success. Complete deliverables before proceeding.
 
 ## Process Overview
 
@@ -27,7 +27,7 @@ Spec-driven development with sequential phases. Human approval required between 
 **Use Specs For**: New features, architecture changes, new projects, feature enhancements, major refactoring
 **Don't Use For**: Bug fixes, minor refactoring, performance optimizations, maintenance tasks
 
-**Proceed When**: Phase complete, deliverables ready, human approval obtained, no open questions
+**Proceed When**: Phase complete, deliverables ready, human approval obtained (or unattended mode explicitly granted), no open questions
 **Don't Proceed When**: Phase incomplete, missing deliverables, pending approval, open questions
 
 ## AI Assistant Guidelines
@@ -36,7 +36,7 @@ Spec-driven development with sequential phases. Human approval required between 
 
 **Intent Escalation**: If request lacks clear intent but includes project/spec, load this file and prompt for phase-specific action (e.g., 'Do you want to start with Requirements Synthesizer for this spec?').
 
-**Phase Validation**: Before proceeding to next phase, verify current phase deliverables and approvals
+**Phase Validation**: Before proceeding to next phase, verify current phase deliverables and approvals (defer approvals only if unattended mode is active)
 
 ## Conditional Loading
 
@@ -54,3 +54,11 @@ Spec-driven development with sequential phases. Human approval required between 
 
 **Knowledge Base**: ../../learning/knowledge-base/specification-driven-development/README.md, ../../learning/knowledge-base/specification-driven-development/training-guide.md, ../../learning/knowledge-base/specification-driven-development/spec-workflow-guide.md
 **Templates**: ../../learning/templates/documentation/faq-example.md, ../../learning/templates/documentation/troubleshooting-guide-example.md
+
+## Unattended Mode
+
+If the user explicitly grants unattended mode:
+- Execute all phases sequentially without pausing for intermediate approval.
+- Record every decision, research artifact, and task status as work progresses.
+- Defer the consolidated review/approval conversation to the end of the unattended run.
+- When unattended mode ends, resume the normal approval cadence.

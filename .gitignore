@@ -34,3 +34,4 @@ target
 
 #ricegrep indicies
 **/*.idx
+/temp/

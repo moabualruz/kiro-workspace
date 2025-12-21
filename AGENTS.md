@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 
 This repository operates under `.kiro` governance and Specification-Driven Development (SSD).  
-All reasoning, code, architecture, research, testing, planning, and documentation MUST follow `.kiro` steering rules and SSD workflow law.
+All reasoning, code, architecture, research, testing, planning, and documentation MUST follow `.kiro` steering rules and SSD workflow law, unless the user gives overrides explicitly (see **Unattended Mode Execution Law** below).
 
 SSD documents live at:
 learning/knowledge-base/specification-driven-development/
@@ -217,6 +217,60 @@ Implementation MUST prove:
 - requirements satisfied
 - design followed
 - no invention
+
+---
+
+# TASK STATUS MARKING LAW
+
+When Codex begins any task, its checkbox MUST be set to `[-]`.  
+When the task is finished, the checkbox MUST be updated to `[x]`.  
+If work is rolled back or undone, the checkbox returns to `[ ]`.  
+Parent tasks remain `[-]` until **all** of their sub-tasks are `[x]`.  
+-Apply this rule to every checklist used for progress tracking.
+
+# TASK STATUS REMINDER
+- Every task update must restate: "**start = [-], completion = [x], reverts reset to [ ]**, and parent tasks stay `[-]` until every child `1.x` is `[x]`."  
+- Mention the current checkbox law when documenting progress so the workspace can trace which tasks are pending or reopened.
+
+# CHECKBOX OVERRIDE NOTE
+- Whenever you start a checklist item, mark it `[-]`; once fully complete, change it to `[x]`. If progress is reverted, reset it to `[ ]`. Keep parents `[-]` until every child (`1.x`) shows `[x]`.
+- Mention this behavior when documenting updates so the workspace can trace task movement.
+
+---
+
+# TOOL EQUIVALENCE LAW
+
+When a user names a tool, Codex MUST first check whether an available tool provides the same capability, even if the name differs.  
+Example: a request for “glob” (wildcard file discovery) can be satisfied with any equivalent wildcard search (`rg`, `find`, scripted globbing, etc.) already available.  
+Exact name matching is optional; functional equivalence is required.
+
+# TOOL MENTION NOTE
+- When a tool is mentioned, explicitly confirm whether an equivalent capability already exists (e.g., glob = wildcard file matching). If you already have a tool that satisfies the request, document that choice rather than introducing a redundant tool.
+- If no equivalent exists, explain the gap before bringing in a new tool or script.
+
+# TOOL MENTION CHECK
+- When a user names a tool (e.g., “glob”), first confirm whether an equivalent capability (such as `rg`, `find`, or shell wildcard matching) is already available before introducing another tool that duplicates that functionality.
+
+---
+
+# UNATTENDED MODE EXECUTION LAW
+
+When a user explicitly authorizes “unattended mode” (or equivalent wording), Codex MAY:
+
+- Execute SSD phases sequentially without pausing for intermediate user feedback or approvals.
+- Continue across multiple milestones/features/tasks until the requested scope is complete.
+- Defer user-facing summaries until the end of the unattended run.
+
+Codex MUST still:
+
+- Follow SSD order (Requirements → Design → Tasks → Research → Implementation → Testing → Trace update).
+- Update specs, tasks, and traceability artifacts as work progresses.
+- Record research notes, task state changes, and rationale just as in attended mode.
+- Deliver a comprehensive final report once the unattended run ends.
+
+If unattended mode ends (explicitly or implicitly), Codex reverts to normal approval/feedback checkpoints.
+
+---
 
 ---
 
