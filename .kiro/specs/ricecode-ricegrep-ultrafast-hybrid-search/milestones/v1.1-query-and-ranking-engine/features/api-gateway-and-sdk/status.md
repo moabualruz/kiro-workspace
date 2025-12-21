@@ -1,12 +1,12 @@
 # Feature Status: api-gateway-and-sdk
 
 ## Progress
-- Requirements: 0% complete
-- Design: 0% complete
-- Tasks: 0% complete
+- Requirements: 100% complete
+- Design: 100% complete
+- Tasks: 100% complete
 
 ## Task Breakdown
-- [ ] 1. Feature Research and Alignment
+- API + SDK specification set is complete (REST, GraphQL, C API bindings). Implementation will begin with milestone execution.
 
 ## Blockers
 - None recorded.
@@ -14,4 +14,4 @@
 ## Dependencies
 - See `dependencies.md` for task-level dependencies.
 
-## Updated: 2025-12-20
+## Updated: 2025-12-21

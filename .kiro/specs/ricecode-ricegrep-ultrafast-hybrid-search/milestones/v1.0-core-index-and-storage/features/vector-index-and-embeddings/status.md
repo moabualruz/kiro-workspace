@@ -1,12 +1,12 @@
 # Feature Status: vector-index-and-embeddings
 
 ## Progress
-- Requirements: 0% complete
-- Design: 0% complete
-- Tasks: 0% complete
+- Requirements: 100% complete
+- Design: 100% complete
+- Tasks: 100% complete
 
 ## Task Breakdown
-- [ ] 1. Feature Research and Alignment
+- Specification deliverables (including fallback semantics) are finalized; execution awaits milestone kickoff.
 
 ## Blockers
 - None recorded.
@@ -14,4 +14,4 @@
 ## Dependencies
 - See `dependencies.md` for task-level dependencies.
 
-## Updated: 2025-12-20
+## Updated: 2025-12-21

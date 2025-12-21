@@ -114,6 +114,87 @@ impl BatchProcessor {
 }
 ```
 
+## Fallback Semantic Engine
+
+Hybrid-fallback-specification sections 11–14 assign the non-embedding semantic pipeline to this feature. In addition to dense vectors, the feature maintains PMI graphs, identifier weighting artifacts, and n-gram vectors so that the query engine can execute the fallback path with <50 ms latency and 60–70 % of ANN relevance.
+
+### PMIGraph Service
+```rust
+pub struct PMIGraph {
+    cooccurrences: HashMap<(String, String), u64>,
+    marginals: HashMap<String, u64>,
+    cache: HashMap<(String, String), f32>,
+}
+
+impl PMIGraph {
+    pub fn update_from_identifiers(&mut self, identifiers: &[String]) { /* count co-occurrences */ }
+    pub fn expand_terms(&self, terms: &[String]) -> Vec<(String, f32)> {
+        // PMI(a,b) = log2(P(a,b) / (P(a) * P(b)))
+    }
+}
+```
+- Populated during indexing via identifier streams from chunk metadata.
+- Serialized alongside metadata for fast loading at query time.
+- Provides PMI-based query expansion limited to positive PMI (>2.0) and max five neighbors per seed term.
+
+### Identifier Weighting
+```rust
+pub struct IdentifierScorer {
+    identifier_weight: f32, // default 3.0
+    comment_weight: f32,    // default 2.0
+    code_weight: f32,       // default 1.0
+}
+
+impl IdentifierScorer {
+    pub fn score(&self, chunk: &Chunk, query_terms: &[String]) -> f32 {
+        // camelCase/snake_case splitting with Unicode support
+    }
+}
+```
+- Shares tokenization rules with the chunker.
+- Produces boosts that feed both BM25 field weighting and fallback scoring (γ₂ component).
+
+### N-Gram Vectorizer
+```rust
+pub struct NGramVector {
+    trigrams: HashMap<String, f32>,
+    quadgrams: HashMap<String, f32>,
+}
+
+impl NGramVector {
+    pub fn from_text(text: &str) -> Self { /* normalized trigram/quadgram vectors */ }
+    pub fn cosine_similarity(&self, other: &Self) -> f32 { /* n-gram rerank */ }
+}
+```
+- Generated per chunk and stored via metadata blobs.
+- Query path builds one vector per query and reuses it when reranking the top BM25 candidates.
+
+### Fallback Score Composer
+```rust
+pub struct FallbackScore {
+    pub bm25_score: f32,
+    pub identifier_score: f32,
+    pub pmi_weight: f32,
+    pub ngram_similarity: f32,
+}
+
+impl FallbackScore {
+    pub fn final_score(&self, weights: FallbackWeights) -> f32 {
+        weights.bm25 * self.bm25_score
+            + weights.identifier * self.identifier_score
+            + weights.pmi * self.pmi_weight
+            + weights.ngram * self.ngram_similarity
+    }
+}
+```
+- Default weights follow the project design (γ₁=1.0, γ₂=0.5, γ₃=0.35, γ₄=0.3).
+- Exposes structured telemetry that benchmarking uses to validate the 60–70 % recall target.
+
+### Fallback Pipeline Responsibilities
+1. **Index-time**: update PMI graphs, store identifier tokens, persist n-gram vectors together with existing metadata files.
+2. **Query-time**: expose helper APIs to the query orchestrator to execute `Query → BM25 → PMI expand → BM25 requery → n-gram rerank → scoring`.
+3. **Observability**: emit counts/latency metrics for PMI expansion (<2 ms), BM25 requery, and n-gram rerank (<20 ms) so v1.2 features can enforce SLAs.
+
 ## Interfaces
 
 ### Core Interface

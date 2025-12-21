@@ -2,7 +2,7 @@ Read the spec-index.md exclusively from the root workspace .kiro folder at .kiro
 Target the ricecoder project located at projects/ricecoder/.
 Check the current spec status and milestone status using only files within the root workspace .kiro folder (do not use or reference any other folders like .agent or project-local directories).
 Maintain strict SDD compliance throughout all activities.
-Use todowrite for structured task tracking and progress management.
+Use ant to do tracking tool or a file available to you for structured task tracking and progress management.
 Proactively mitigate risks by identifying dependencies, blockers, and quality gates early.
 Ensure complete implementation of the ultrafast hybrid search system.
 No execution of code changes, builds, or deployments without explicit user approval.

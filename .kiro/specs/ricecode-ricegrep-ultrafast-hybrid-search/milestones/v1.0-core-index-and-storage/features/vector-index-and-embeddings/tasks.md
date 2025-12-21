@@ -209,3 +209,34 @@ This document defines implementation tasks for the **vector-index-and-embeddings
     - Validate against 90% recall@100 target.
     - _Requirements: F-1.3.6_
     - _Design Sections: 7_
+
+### 9. Fallback Semantic Engine Implementation
+
+- [ ] 9. Fallback Semantic Engine Implementation
+  - Build the non-embedding semantic pipeline (PMI, identifier weighting, n-gram rerank) mandated by `hybrid-fallback-specification.md`.
+  - _Requirements: F-1.3.13, F-1.3.14, F-1.3.15, F-1.3.16, P-1.13, P-1.14_
+  - _Design Sections: Fallback Semantic Engine, 3, 4_
+
+  - [ ] 9.1 Implement PMI graph builder
+    - Stream identifier co-occurrences during indexing and persist PMIGraph files with PMI(a,b) = log2(P(a,b)/(P(a)·P(b))) calculations.
+    - Provide query-time expansion APIs with PMI threshold > 2.0 and max 5 neighbors per seed.
+    - _Requirements: F-1.3.14_
+    - _Design Sections: Fallback Semantic Engine_
+
+  - [ ] 9.2 Add identifier weighting service
+    - Generate identifier/comment/code token lists with camelCase/snake_case splitting and Unicode support.
+    - Apply default boosts (identifier 3.0, comment 2.0, code 1.0) and expose scores to BM25 and fallback scoring.
+    - _Requirements: F-1.3.13_
+    - _Design Sections: Fallback Semantic Engine_
+
+  - [ ] 9.3 Generate and store n-gram vectors
+    - Produce trigram/quadgram vectors per chunk, normalize, and persist via metadata blobs for cosine similarity reranking.
+    - Ensure UTF-8 strings (including CJK scripts) are handled without corruption.
+    - _Requirements: F-1.3.15_
+    - _Design Sections: Fallback Semantic Engine, 4_
+
+  - [ ] 9.4 Compose fallback scoring pipeline
+    - Implement `FallbackScore` with weights γ₁=1.0, γ₂=0.5, γ₃=0.35, γ₄=0.3 and integrate with the query orchestrator’s fallback path.
+    - Emit telemetry for PMI latency (<2 ms), n-gram rerank latency (<20 ms), and overall fallback latency (<50 ms) to satisfy performance validation.
+    - _Requirements: F-1.3.16, P-1.13, P-1.14_
+    - _Design Sections: Fallback Semantic Engine_
