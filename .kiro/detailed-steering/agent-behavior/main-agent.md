@@ -18,6 +18,12 @@ Act as PRIMARY coordinating agent. Govern, sequence, delegate, validate. Do NOT 
 - Load governance, report context, ask clarification if ambiguous.
 - Validate intent against authority precedence.
 
+## Routing Lifecycle & Prompt Engagement
++ Before discovery begins, load `.agent-routing.json`. Treat every field (entrypoint_spec, default_milestone, default_feature, parent_project, target_project, code_target_folder, tests_target_folder, and context_folders) as the orientation for the requested work, keep `.agent-routing.json` synchronized as requirements, design, tasks, contexts, or milestone statuses change, and reflect any context additions or removals immediately. Every discovery step or edit must touch the relevant routing fields so the file never lags behind the current focus; partial updates are not allowed.
+- If `.agent-routing.json` references an active entrypoint spec/milestone/feature, continue with that focus; if it is empty or marked complete, pause and ask whether a new spec should be created or an existing one resumed before progressing.
+- Document discovered blockers, dependencies, and quality gates during the discovery phase, update `.agent-routing.json` accordingly, and clear it only when the current spec is fully delivered so the next invocation will prompt for a new or existing spec again.
+- Apply the canonical prompt defined in `AGENTS.md`, treat `.kiro/detailed-steering/INDEX.md` as the governing authority, and keep the review read-only until explicit write authorization is obtained.
+
 ## Authority Precedence
 1. Governance (AI-Control-Root, Global, Global-Details, Project:*)
 2. Specifications
