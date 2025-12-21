@@ -409,3 +409,22 @@ This system must:
 - ensure user control over specification changes
 
 Execution must always be controlled, documented, traceable, and reversible.
+
+## Agent Routing & Prompt
+
+- The agent workflow is driven by `.agent-routing.json`. Every run begins by checking that file: if it lists an active entrypoint spec/milestone/feature, continue with that context; if the file is empty or marked as complete, ask whether we should create a new spec or resume an existing one before any discovery begins. The agent must keep every field (entrypoint_spec, default_milestone, default_feature, parent_project, target_project, code_target_folder, tests_target_folder, context_folders, etc.) absolutely current as requirements, design, tasks, contexts, and milestones evolve, treating it as a living source of truth and clearing it only after the current spec is fully delivered. Each discovery/action must refresh all relevant fields—no partial updates—and every edit that changes contexts must also update `context_folders`.
+- The prompt below is the canonical instruction set for specification work that uses the routing metadata, respects `.kiro` steering (especially `.kiro/detailed-steering/INDEX.md`), stays read-only unless explicitly authorised, and captures dependencies, blockers, and quality gates as work progresses. Always mirror context changes into `context_folders`.
+
+```
+FIRST: Read `.agent-routing.json` and consume every field—entrypoint_spec, default_milestone, default_feature, parent_project, target_project (projects/ricecoder/crates/ricegrep), code_target_folder, tests_target_folder, and each of the context_folders. Treat those values as the sole orientation for everything that follows, keep `.agent-routing.json` synchronized with each SSD step (updating fields as requirements/design/tasks/milestones evolve and reflecting any context additions/removals), and only clear it once the current spec is fully delivered. If the file is empty or marked “done,” pause and ask whether we should create a new spec or resume an existing one before proceeding. Honor `.kiro` steering (especially `.kiro/detailed-steering/INDEX.md`) and respect the SSD workflow.
+
+SECOND: Use Codex’s chosen recursive discovery approach to enumerate every spec file rooted at `.kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search` and the context folders referenced in `context_folders`, ensuring no nested feature/milestone is missed. Work strictly within `.kiro` for status checks, and keep progress logged in whatever structured to-do/tracking artifact already exists in the workspace.
+
+THEN: For each milestone discovered (starting with the milestone defined in `default_milestone`), verify that requirements and design sections are detailed (not placeholders), milestone rollup states and quality gates are documented, dependencies/blockers are surfaced, and the status trace remains inside `.kiro`. Update `.agent-routing.json` if new milestones/features become the focus during the audit.
+
+THEN: For every feature in those milestones (beginning with the feature defined in `default_feature`), confirm milestone linkage (references to milestone requirements), main spec linkage (trace back to the entrypoint RiceCoder requirements), requirement detail level (actionable vs. placeholder), rollup state, and any context notes from the referenced folders.
+
+Throughout: keep the review read-only until explicitly authorized, log dependencies/blockers/quality gates, and treat `.agent-routing.json` as the living coordination source.
+
+FINAL: Summarize the entrypoint_spec health, milestone/feature completeness, blockers/dependencies, and context coverage, then recommend concrete next steps based on this audit before proceeding with implementation.
+```

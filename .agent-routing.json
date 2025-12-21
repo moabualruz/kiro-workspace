@@ -1,0 +1,14 @@
+{
+  "entrypoint_spec": ".kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search",
+  "default_milestone": "v1.0-core-index-and-storage",
+  "default_feature": "bm25-index-engine",
+  "parent_project": "ricecoder",
+  "target_project": "projects/ricecoder/crates/ricegrep",
+  "code_target_folder": "projects/ricecoder/crates/ricegrep/src/",
+  "tests_target_folder": "projects/ricecoder/crates/ricegrep/tests/",
+  "context_folders": [
+    ".kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/context",
+    ".kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/*/context",
+    ".kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/*/features/*/context/"
+  ]
+}
