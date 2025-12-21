@@ -1,4 +1,19 @@
-Read .kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/spec-index.md, target projects/ricecoder/,
-Check Spec status and Milestone's status, maintain SDD compliance, use todowrite for tracking, mitigate risks
-Ensure completion. No execution without user approval. To know where we at use .kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/.agent-routing.json
-Load all required knowledge from all of the above do not take any actions and aske me what to do next once you understood everything.
+Read the spec-index.md exclusively from the root workspace .kiro folder at .kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/spec-index.md.
+Target the ricecoder project located at projects/ricecoder/.
+Check the current spec status and milestone status using only files within the root workspace .kiro folder (do not use or reference any other folders like .agent or project-local directories).
+Maintain strict SDD compliance throughout all activities.
+Use todowrite for structured task tracking and progress management.
+Proactively mitigate risks by identifying dependencies, blockers, and quality gates early.
+Ensure complete implementation of the ultrafast hybrid search system.
+No execution of code changes, builds, or deployments without explicit user approval.
+Use .kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/.agent-routing.json (from the root .kiro folder only) to understand the current project state, routing, and target locations.
+Load all required knowledge from the above files, plus the complete SDD knowledge base (every file and subdirectory recursively from learning/knowledge-base/specification-driven-development/, including README.md, INDEX.md, specification-driven-development.md, quick-reference.md, spec-file-formats.md, spec-workflow-guide.md, training-guide.md, requirements-discovery.md, and hierarchical-specs.md, along with any examples, templates, or related content).
+FIRST: Use glob tool to recursively discover ALL spec files in the project directory to avoid missing nested features/milestones.
+THEN: For each milestone, check if it has detailed requirements, design, tasks, and rollup structure - report if they are detailed specs or just placeholder templates.
+THEN: For each feature within milestones, check:
+- Milestone linkage (references to milestone requirements)
+- Main spec linkage (references to project requirements)
+- Whether requirements are detailed/actionable or just generic placeholders
+- Current status in milestone rollup
+Do not take any actions or make any changes.
+Once you have fully understood the current state, requirements, design, tasks, status, routing, and all loaded knowledge, provide a comprehensive status report and suggest next steps based on findings.

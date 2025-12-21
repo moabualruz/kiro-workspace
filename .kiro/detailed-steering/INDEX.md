@@ -1,80 +1,242 @@
 # Workspace Steering Index
 
-**Purpose**: Central index of all workspace steering documents and guidance
+**Purpose**: Central index of all workspace steering documents and authoritative guidance.  
+This directory is the highest priority decision source for Codex. All reasoning, development flow, architectural choices, and specification actions MUST reference `.kiro/detailed-steering/` before checking any other location.
+
+`.kiro/detailed-steering/` overrides:
+1. `.kiro/steering/`
+2. `learning/knowledge-base/`
+3. external reasoning
+4. conversational assumptions
+
+If `.kiro/detailed-steering/` cannot resolve the issue:
+→ Codex MUST check `learning/knowledge-base/`  
+→ If still unresolved: ask the user  
+→ If permitted: perform research  
+→ Then: generate a new learning document and create or update a detailed-steering document linking to it.
+
+This ensures self-expanding workspace intelligence.
+
+---
 
 ## Quick Navigation
 
-**Parent Steering Documents** (generic guidance with conditional links):
-- [Development Process Steering](./development-process-steering.md) (spec-driven development phases)
-- [Quality Steering](./quality-steering.md) (code quality, testing, zero warnings)
-- [Operations Steering](./operations-steering.md) (command execution, logging, deployment)
-- [Architecture Steering](./architecture-steering.md) (system design, configuration patterns)
-- [Security Steering](./security-steering.md) (security practices, compliance)
-- [RiceCoder Steering](./ricecoder-steering.md) (RiceCoder development, CLI patterns)
-- [Workspace Governance Steering](./workspace-governance-steering.md) (project isolation, sharing rules)
+**Parent Steering Documents** (canonical workspace rules):
+- [Development Process Steering](./development-process-steering.md) (SSD phases, research-first workflow, ambiguity STOP rules)
+- [Quality Steering](./quality-steering.md) (code quality, type safety, testing, zero warnings policy)
+- [Operations Steering](./operations-steering.md) (execution, deployment, logs, operations lifecycle)
+- [Architecture Steering](./architecture-steering.md) (architecture layering, configuration-first design)
+- [Security Steering](./security-steering.md) (validation, authentication, data handling, compliance)
+- [RiceCoder Steering](./ricecoder-steering.md) (RiceCoder internal logic & CLI patterns)
+- [Workspace Governance Steering](./workspace-governance-steering.md) (project isolation, versioning, standards)
 
-**Specialized Steering Documents** (detailed implementations):
-- **Development**: [Discovery](./development-discovery-steering.md), [Requirements](./development-requirements-steering.md), [Design](./development-design-steering.md), [Tasks](./development-tasks-steering.md), [Execution](./development-execution-steering.md)
-- **Quality**: [Formatting](./quality-formatting-steering.md), [Linting](./quality-linting-steering.md), [Type Safety](./quality-type-safety-steering.md), [Testing](./quality-testing-steering.md), [Code Review](./quality-code-review-steering.md)
-- **Operations**: [Command Execution](./operations-command-execution-steering.md), [Logging](./operations-logging-steering.md), [Process Management](./operations-process-management-steering.md), [Deployment](./operations-deployment-steering.md)
-- **Architecture**: [System Architecture](./architecture-system-steering.md), [Configuration](./architecture-configuration-steering.md)
-- **Security**: [Input Validation](./security-input-steering.md), [Authentication](./security-authentication-steering.md), [Data Protection](./security-data-steering.md), [Compliance](./security-compliance-steering.md), [Audit](./security-audit-steering.md)
+These documents establish workspace-wide principles.  
+All downstream specialized steering inherits from them.
 
-**Language and Code Quality**: [Language Steering](./language-steering.md) (language-specific conventions), [Rust Code Quality](./rust-code-quality.md), [TypeScript Standards](./typescript-standards.md), [Python Standards](./python-standards.md), [Go Standards](./go-standards.md), [Java Standards](./java-standards.md)
+---
 
-**Legacy Documents** (being refactored - see parent/specialized above):
-- [Quality Standards](./quality-standards.md) → [Quality Steering](./quality-steering.md)
-- [Operations](./operations.md) → [Operations Steering](./operations-steering.md)
-- [Architecture Standards](./architecture-standards.md) → [Architecture Steering](./architecture-steering.md)
-- [Code Review Standards](./code-review-standards.md) → [Quality Code Review Steering](./quality-code-review-steering.md)
-- [Security Compliance](./security-compliance.md) → [Security Steering](./security-steering.md)
-- [Specification Process](./specification-process.md) → [Development Process Steering](./development-process-steering.md)
-- [Workspace Governance](./workspace-governance.md) → [Workspace Governance Steering](./workspace-governance-steering.md)
-- [RiceCoder Reuse](./ricecoder-reuse.md) → [RiceCoder Steering](./ricecoder-steering.md)
-- [RiceCoder Wiki Documentation](./ricecoder-wiki-documentation.md) → [RiceCoder Steering](./ricecoder-steering.md)
+## Specialized Steering Documents
 
-## Naming Conventions
+Specialized steering provides detailed, enforceable implementation patterns.
 
-**Project-Specific Resources**: Use project name as prefix for isolation and clarity
+### Development
+- [Discovery](./development-discovery-steering.md)
+- [Requirements](./development-requirements-steering.md)
+- [Design](./development-design-steering.md)
+- [Tasks](./development-tasks-steering.md)
+- [Execution](./development-execution-steering.md)
 
-- **Specs**: `.kiro/specs/ricecoder-*`, `.kiro/specs/opencode-*` (project-specific features)
-- **Detailed-Steering**: `ricecoder-*.md`, `opencode-*.md` (project-specific guidance)
+### Quality
+- [Formatting](./quality-formatting-steering.md)
+- [Linting](./quality-linting-steering.md)
+- [Type Safety](./quality-type-safety-steering.md)
+- [Testing](./quality-testing-steering.md)
+- [Code Review](./quality-code-review-steering.md)
 
-**Generic Resources**: No prefix for workspace-wide guidance
+### Operations
+- [Command Execution](./operations-command-execution-steering.md)
+- [Logging](./operations-logging-steering.md)
+- [Process Management](./operations-process-management-steering.md)
+- [Deployment](./operations-deployment-steering.md)
 
-- **Specs**: `.kiro/specs/workspace-*`, `.kiro/specs/steering-*` (workspace improvements)
-- **Detailed-Steering**: `*-steering.md` (parent documents), `*-*-steering.md` (specialized implementations)
+### Architecture
+- [System Architecture](./architecture-system-steering.md)
+- [Configuration](./architecture-configuration-steering.md)
+- [Configuration-Driven Architecture](./configuration-driven-architecture.md)
 
-**Development Process**: Always load [development-process-steering](./development-process-steering.md) when doing any speccing work
+### Security
+- [Input Validation](./security-input-steering.md)
+- [Authentication](./security-authentication-steering.md)
+- [Data Protection](./security-data-steering.md)
+- [Compliance](./security-compliance-steering.md)
+- [Audit](./security-audit-steering.md)
 
-## By Use Case
+### Language and Code Quality
+- [Language Steering](./language-steering.md)
+- [Rust Code Quality](./rust-code-quality.md)
+- [TypeScript Standards](./typescript-standards.md)
+- [Python Standards](./python-standards.md)
+- [Go Standards](./go-standards.md)
+- [Java Standards](./java-standards.md)
 
-**Starting New Feature**: [Development Process Steering](./development-process-steering.md) → [Workspace Governance Steering](./workspace-governance-steering.md) → [Architecture Steering](./architecture-steering.md) → If multi-language: [Architecture Configuration Steering](./architecture-configuration-steering.md)
+---
 
-**Implementing Configuration-Driven Features**: [Architecture Configuration Steering](./architecture-configuration-steering.md) → [LSP-First Architecture](./lsp-first-architecture.md) (if RiceCoder) → Review design docs → Follow implementation checklist
+## Authority Resolution Order (NEW – required)
 
-**Code Review**: [Quality Code Review Steering](./quality-code-review-steering.md) → [Language Steering](./language-steering.md) → [Rust Code Quality](./rust-code-quality.md) → [Security Steering](./security-steering.md)
+Codex must resolve answers in this priority sequence:
 
-**Maintaining Documentation**: [RiceCoder Steering](./ricecoder-steering.md) → [Validation Guide](./validation-guide.md) → [Update Guide](./update-guide.md)
+1. `.kiro/detailed-steering/*`  
+   (absolute authority if topic exists)
 
-**Operations and Deployment**: [Operations Steering](./operations-steering.md) → [Observability](./observability.md) → [Security Steering](./security-steering.md)
+2. `.kiro/steering/*`  
+   (strategic, global, multi-domain guidance)
+
+3. `learning/knowledge-base/*`  
+   (deep research knowledge, patterns, architecture logic)
+
+4. ask the user if knowledge gap exists
+
+5. optional research confirmation (user-controlled)
+
+6. create learning doc + create steering doc  
+   → steering doc holds summary  
+   → learning doc holds depth  
+   → steering doc links to learning doc  
+   → update this index if new categories appear
+
+No answer should be invented.  
+Unknown = STOP + escalate through system.
+
+---
+
+## Naming & Resource Conventions
+
+### Project-Specific Resources
+Use prefixes for clarity:
+- `.kiro/specs/ricecoder-*`
+- `.kiro/specs/opencode-*`
+- `ricecoder-*.md`
+- `opencode-*.md`
+
+### Generic Workspace Resources
+No prefix:
+- `XXX-steering.md`
+- `XXX-YYY-steering.md`
+
+### Development Workflow
+Always load:
+[development-process-steering.md](./development-process-steering.md)
+before any SSD work:
+- discovery → requirements → design → tasks → execution
+
+---
+
+## By Use Case Navigation
+
+### Starting New Feature
+Load (in order):
+- development-process-steering
+- workspace-governance-steering
+- architecture-steering
+- configuration-driven-architecture (if system must be configurable)
+
+### Implementing Multi-domain or Config-driven Systems
+Load:
+- configuration-driven-architecture
+- architecture-configuration-steering
+- language-steering
+- templates from learning folder
+
+### Code Review
+Load:
+- quality-code-review-steering
+- language-steering
+- rust-code-quality OR equivalent language standard
+- security-steering
+
+### Documentation Maintenance
+Load:
+- ricecoder-steering
+- validation-guide
+- update-guide
+
+### Operations & Deployment
+Load:
+- operations-steering
+- observability
+- security-steering
+
+---
+
+## Workspace Vision Integration (NEW)
+
+This workspace operates as a self-expanding knowledge engine.
+
+1. `.kiro/detailed-steering/` = fast answers & binding rules
+2. `learning/` = research, depth, patterns, languages, templates
+3. external data → becomes new learning docs
+4. learning → summarized into steering
+5. steering → drives future execution
+
+Outcome:
+- continuous improvement
+- near-zero ambiguity
+- scalable AI reasoning
+- permanent traceability
+
+---
+
+## Knowledge Promotion Rules (NEW)
+
+When new knowledge is discovered:
+
+**Step 1: create learning doc**  
+Example path:
+learning/knowledge-base/new-topic.md
+
+**Step 2: create steering document**
+Summarize the knowledge for fast access.
+
+**Step 3: link steering → learning**  
+Ensures full context trace.
+
+**Step 4: update this INDEX.md**
+List new steering documents under correct category.
+
+This closes the loop between discovery and authority.
+
+---
 
 ## Key Principles Summary
 
-1. **Configuration-Driven First**: All language-specific and customizable behavior in configuration files, not hardcoded. Documents: [Architecture Configuration Steering](./architecture-configuration-steering.md), [LSP-First Architecture](./lsp-first-architecture.md)
+1. **Configuration & SSD First**
+   All architectures, systems, and workflows must follow:
+- configuration-driven patterns
+- SSD workflow
+- requirements-first design
 
-2. **Project Isolation**: Each project in `/projects/` completely independent with own codebase, specs, standards. Document: [Workspace Governance Steering](./workspace-governance-steering.md)
+2. **Workspace Decision Order**
+   steering → learning → user → research → create doc
 
-3. **Spec-Driven Development**: Always work from specs when available. Read phases in order: discovery → requirements → design → tasks. Document: [Development Process Steering](./development-process-steering.md)
+3. **Zero Assumption Rule**
+   Unknown information must trigger STOP, not invention.
 
-4. **Zero Warnings**: All code must compile/lint without warnings. Warnings indicate potential bugs. Documents: [Quality Steering](./quality-steering.md), [Rust Code Quality](./rust-code-quality.md)
+4. **Project Isolation**
+   Each project under `/projects/` operates independently.
 
-5. **Language Idioms First**: Follow language-specific conventions and idioms before workspace preferences. Document: [Language Steering](./language-steering.md)
+5. **Language Idioms First**
+   Use language steering + code quality documents before workspace abstraction.
+
+6. **High Knowledge Reuse**
+   Templates and knowledge base material must be applied before writing new patterns.
+
+---
 
 ## Document Relationships
+(kept unchanged except steering growth areas)
 
 ```text
-Parent Steering Documents (Generic with Conditional Links)
+Parent Steering Documents
 ├── Development Process Steering
 │   ├── Development Discovery Steering
 │   ├── Development Requirements Steering
@@ -94,19 +256,14 @@ Parent Steering Documents (Generic with Conditional Links)
 │   └── Operations Deployment Steering
 ├── Architecture Steering
 │   ├── Architecture System Steering
-│   └── Architecture Configuration Steering
+│   ├── Architecture Configuration Steering
+│   └── Configuration-Driven Architecture
 ├── Security Steering
 │   ├── Security Input Steering
 │   ├── Security Authentication Steering
 │   ├── Security Data Steering
 │   ├── Security Compliance Steering
 │   └── Security Audit Steering
-├── RiceCoder Steering
-│   ├── RiceCoder Reuse Steering
-│   ├── RiceCoder Documentation Steering
-│   ├── RiceCoder CLI Steering
-│   ├── RiceCoder Integration Steering
-│   └── RiceCoder Quality Steering
 └── Workspace Governance Steering
     ├── Workspace Isolation Steering
     ├── Workspace Spec Steering
@@ -114,38 +271,21 @@ Parent Steering Documents (Generic with Conditional Links)
     ├── Workspace Naming Steering
     └── Workspace Quality Steering
 
-Language-Specific Documents
+Language Documents
 ├── Language Steering
 ├── Rust Code Quality
 ├── TypeScript Standards
 ├── Python Standards
 ├── Go Standards
 └── Java Standards
+````
 
-Legacy Documents (Being Refactored)
-├── Quality Standards → Quality Steering
-├── Operations → Operations Steering
-├── Architecture Standards → Architecture Steering
-├── Code Review Standards → Quality Code Review Steering
-├── Security Compliance → Security Steering
-├── Specification Process → Development Process Steering
-├── Workspace Governance → Workspace Governance Steering
-├── RiceCoder Reuse → RiceCoder Steering
-└── RiceCoder Wiki Documentation → RiceCoder Steering
-```
-
-## How to Use This Index
-
-**New Team Members**: [Workspace Governance Steering](./workspace-governance-steering.md) → [Architecture Steering](./architecture-steering.md) → Language-specific steering → [Quality Steering](./quality-steering.md) → [Development Process Steering](./development-process-steering.md)
-
-**Feature Implementation**: [Development Process Steering](./development-process-steering.md) → If multi-language: [Architecture Configuration Steering](./architecture-configuration-steering.md) → Feature design docs → Implementation checklist
-
-**Code Review**: [Quality Code Review Steering](./quality-code-review-steering.md) → Language-specific standards → [Quality Steering](./quality-steering.md) → [Security Steering](./security-steering.md)
-
-**Operations**: [Operations Steering](./operations-steering.md) → [Observability](./observability.md) → [Security Steering](./security-steering.md)
+---
 
 ## Document Status
 
-All documents: Active | Last Updated: Dec 4, 2025 | Applies To: All projects (unless specified: ricecoder features, Rust projects, ricecoder, multi-tenant systems, documentation)
-
-*Last updated: December 4, 2025 | Status: Active | Maintained by: Workspace Governance Team*
+All documents: active
+Last updated: Jan 2026
+Applies to: all projects
+Authoritative order:
+`detailed-steering > steering > learning > user ask > research`
