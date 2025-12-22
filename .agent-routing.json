@@ -1,14 +1,13 @@
 {
-  "entrypoint_spec": ".kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/",
-  "default_milestone": "v1.2-operations-and-observability/",
-  "default_feature": "monitoring-metrics-and-alerting/",
+  "entrypoint_spec": ".kiro/specs/ricecoder-ricegrep-improvements/",
+  "default_milestone": "ricecoder-ricegrep-improvements/",
+  "default_feature": "",
   "parent_project": "projects/ricecoder/",
   "target_project": "projects/ricecoder/crates/ricegrep/",
-  "code_target_folder": "\projects/ricecoder/crates/ricegrep/src/",
+  "code_target_folder": "projects/ricecoder/crates/ricegrep/src/",
   "tests_target_folder": "projects/ricecoder/crates/ricegrep/tests/",
   "context_folders": [
-    ".kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/context/",
-    ".kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/*/context/",
-    ".kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/*/features/*/context/"
+    ".kiro/specs/ricecoder-ricegrep-improvements/context/"
   ]
 }
+
