@@ -45,6 +45,7 @@ Specialized steering provides detailed, enforceable implementation patterns.
 - [Design](./development-design-steering.md)
 - [Tasks](./development-tasks-steering.md)
 - [Execution](./development-execution-steering.md)
+- [Semantic Search Tooling](./semantic-search-tooling-steering.md)
 
 ### Quality
 - [Formatting](./quality-formatting-steering.md)

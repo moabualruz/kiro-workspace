@@ -9,7 +9,7 @@ This design defines a complete implementation blueprint for standardizing the Ri
 ## Design Metadata
 
 - **Design ID**: ricegrep-cli-improvements
-- **Requirement Links**: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12
+- **Requirement Links**: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.21
 - **Rationale**: Preserve legacy behaviors while aligning CLI ergonomics, plugin lifecycle flows, and documentation to best-practice guidance captured in the research notes.
 - **Architecture Semantics**: No new storage systems; existing CLI output contract remains (data on `stdout`, diagnostics on `stderr`); configuration cascade preserved.
 - **Testing Notes**: Validate CLI help output, option propagation, plugin flows, operational workflows, and observability endpoints through existing CLI and integration tests plus documentation review.
@@ -97,7 +97,7 @@ Design details:
 
 ## D8. Documentation and Traceability Updates
 
-Update RiceGrep documentation to include standardized commands, shared flags, configuration cascade, plugin lifecycle steps, and observability controls. Each doc section includes example commands and references to the research context files. Documentation reiterates the State_Directory constraint and the absence of new database dependencies.
+Update RiceGrep documentation to include standardized commands, shared flags, configuration cascade, plugin lifecycle steps, and observability controls. Each doc section includes example commands and references to the research context files. Documentation reiterates the State_Directory constraint.
 
 Design details:
 - Align README and wiki with the new CLI help output.
@@ -121,6 +121,100 @@ Define explicit step-by-step workflows to ensure predictable UX and automation:
 ## D10. Validation and Testing Strategy
 
 Validate command help output, shared flag propagation, configuration precedence, plugin install/uninstall flows, operational workflow behaviors, and observability endpoints using existing CLI and integration test harnesses. Document validation results in the spec status and update the traceability matrix when tests or validations are completed.
+
+---
+
+## D11. Ripgrep-Compatible Flag Mapping
+
+Extend the CLI parser to accept the ripgrep-compatible flag surface claimed in the docs and map those flags into the gateway request payloads or local behaviors. Provide explicit translation from legacy flags to modern search arguments and document exit-code parity behavior.
+
+Design details:
+- Build a legacy flag adapter that maps ripgrep options into `SearchRequest` fields and local output rendering.
+- Maintain a compatibility matrix to ensure flags retain names, defaults, and output formats.
+
+---
+
+## D12. AI Feature Wiring and Search Enhancements
+
+Expose AI-related flags (`--ai-enhanced`, `--natural-language`, `--answer`, `--content`, `--no-rerank`) in the CLI and ensure they flow into the search execution layer. If the gateway does not yet expose AI toggles, encapsulate these flags in the CLI output and mark them as planned until the API supports them.
+
+Design details:
+- Add a search options struct that captures AI flags alongside query filters.
+- Provide deterministic fallback behavior when AI dependencies are unavailable.
+
+---
+
+## D13. Skill Export and MCP Lifecycle
+
+Implement the MCP server lifecycle and skill export command described in legacy docs. The CLI exposes `ricegrep mcp` to launch the server and `ricegrep export-skills` to emit skill definitions in JSON/YAML.
+
+Design details:
+- Reuse existing MCP logic (legacy code or new module) and ensure auto-watch is optional.
+- Provide deterministic skill export with schema versioning.
+
+---
+
+## D18. MCP Tool Parity for OpenCode
+
+Define MCP tools that mirror OpenCode built-ins (`grep`, `glob`, `list`, `read`, optional `edit`) so RiceGrep can act as a drop-in replacement for file search/navigation.
+
+Design details:
+- Each MCP tool should use RiceGrep’s indexing/search pipeline for deterministic results.
+- Map `grep` -> `ricegrep search`, `glob`/`list` -> `ricegrep files` (with flags), `read` -> file streaming, `edit` -> `ricegrep replace` with dry-run/force safeguards.
+- Tool definitions should align with OpenCode tool schema for compatibility.
+
+---
+
+## D19. Dual Tool Variants (Drop-in + Natural Language)
+
+Expose two MCP tool surfaces: drop-in replacements for built-in search tools and a separate natural-language search tool that can enable semantic or answer-style queries without replacing defaults.
+
+Design details:
+- Keep drop-in tools schema-compatible with OpenCode (`grep`, `glob`, `list`, `read`, `edit/patch`).
+- Add an explicit NL tool (e.g., `nl_search`, `semantic_search`) with fields for NL query and answer/rerank flags.
+- Require opt-in configuration before overriding built-in tools; defaults remain unchanged.
+- Document when to use each variant and explicitly mark performance claims as unverified without benchmark artifacts.
+
+---
+
+## D14. Configuration Schema and Documentation Alignment
+
+Define a minimal configuration schema that matches implemented CLI settings. Update documentation and sample configuration files to reflect only supported keys.
+
+Design details:
+- Validate supported config keys (endpoint, output flags, watch settings) before use.
+- Provide a single source of truth for config documentation to reduce drift.
+
+---
+
+## D15. GPU Acceleration Control (Planned)
+
+Document that GPU acceleration is not yet implemented and capture the intended design for future work.
+
+Design details:
+- Note that the current ONNX Runtime usage does not expose provider/device selection.
+- Record planned configuration keys (`gpu_enabled`, `gpu_provider`, `gpu_device`) and CLI flags for a future implementation.
+- State that any future GPU enablement remains opt-in with CPU fallback.
+
+---
+
+## D16. Ripgrep Alias Subcommand
+
+Expose `ricegrep rg`/`ricegrep ripgrep` as explicit aliases for legacy ripgrep-compatible execution.
+
+Design details:
+- Route the alias subcommand into the same legacy argument mapping as positional mode.
+- Document the alias in help output and examples.
+
+---
+
+## D17. File and Folder Name Search
+
+Add a non-content search path that scans repository paths and filters filenames/folder names with glob/regex options.
+
+Design details:
+- Provide a new CLI subcommand (e.g., `ricegrep files`) or a `--files` search mode to return matching paths.
+- Reuse existing repository scanning utilities and respect `.ricegrepignore`/`--ignore-file` semantics.
 
 ---
 

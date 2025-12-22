@@ -19,7 +19,7 @@ RiceGrep’s current CLI, plugin lifecycle, and operations documentation lack th
 
 ## Non-Goals
 
-- Introduce new storage engines or databases
+- Introduce new storage engines
 - Expand scope beyond `projects/ricecoder/crates/ricegrep`
 - Change observability endpoint payload shapes
 

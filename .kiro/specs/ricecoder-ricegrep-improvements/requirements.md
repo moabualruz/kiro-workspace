@@ -11,7 +11,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 **Primary Audience**: RiceGrep operators, automation engineers, and assistant integrators.
 
 **Boundaries**: The system does NOT:
-- Introduce new storage engines or databases
+- Introduce new storage engines
 - Modify crates outside `projects/ricecoder/crates/ricegrep`
 - Alter observability payload shapes beyond existing contracts
 
@@ -303,7 +303,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 1. THE RiceGrep docs (`projects/ricecoder/crates/ricegrep/README.md`, `projects/ricecoder.wiki/RiceGrep-Operations.md`, etc.) SHALL describe each standardized command, shared flag, and example usage introduced by this spec.
 2. THE documentation SHALL describe the assisted plugin flow requirements (authentication, marketplace/tool registration, hook updates, auto-watch restarts) and list the assistant-specific artifacts involved.
 3. THE documentation SHALL describe the Configuration_Cascade order and list the supported `RICEGREP_*` environment overrides.
-4. THE documentation SHALL state that RiceGrep relies on the State_Directory and does not introduce new databases.
+4. THE documentation SHALL state that RiceGrep relies on the State_Directory for indexes, plugins, and operational artifacts.
 5. THE documentation SHALL cite the context research files and relevant external sources so future reviews can trace decision rationale.
 
 **Dependencies**:
@@ -399,3 +399,246 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 - `context/plugin-research.md`
 - `context/plugin-best-practices.md`
 - `https://clig.dev/`
+
+---
+
+### Requirement R.13: Ripgrep-Compatible Flags and Output (Functional)
+
+**ID**: R.13
+
+**Intent**: Ensure the CLI implements the ripgrep-compatible flag surface claimed by the docs.
+
+**User Story**: As a ripgrep user, I want RiceGrep to accept familiar flags and output formats so existing scripts continue to run without modification.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL accept documented ripgrep flags (`--ignore-case`, `--line-number`, `--context`, `--count`, `--files`, `--files-with-matches`, etc.) and map them to the search pipeline.
+2. WHEN legacy mode is used, THE RiceGrep_CLI SHALL return exit codes consistent with ripgrep semantics for match/no match/error.
+3. THE RiceGrep_CLI SHALL provide text and JSON output formats consistent with the documented examples.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `context/legacy-operations.md`
+- `projects/ricecoder/crates/ricegrep/README.md`
+- `projects/ricecoder.wiki/RiceGrep.md`
+
+**Constraints**:
+- Must not remove existing legacy-compatible flags.
+
+**Trace**:
+- `context/current-cli.md`
+- `context/legacy-operations.md`
+- `projects/ricecoder/crates/ricegrep/README.md`
+- `projects/ricecoder.wiki/RiceGrep.md`
+
+---
+
+### Requirement R.14: AI Feature Flags and Search Enhancements (Functional)
+
+**ID**: R.14
+
+**Intent**: Implement AI search features claimed in user-facing docs.
+
+**User Story**: As a power user, I want to use natural-language queries, answer generation, and deterministic fallback controls through the CLI so AI enhancements are explicit and predictable.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL expose `--ai-enhanced`, `--natural-language`, `--answer`, `--content`, and `--no-rerank` flags that map to search behavior.
+2. WHEN AI features are disabled (flag or config), THE system SHALL fall back to deterministic ranking without failing the command.
+3. THE RiceGrep_CLI SHALL document the behavior and limits of each AI flag in `--help` output.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `context/legacy-operations.md`
+- `projects/ricecoder.wiki/RiceGrep.md`
+
+**Constraints**:
+- Must not require AI dependencies to execute baseline search.
+
+**Trace**:
+- `context/current-cli.md`
+- `context/legacy-operations.md`
+- `projects/ricecoder.wiki/RiceGrep.md`
+
+---
+
+### Requirement R.15: Skill Export and MCP Lifecycle (Functional)
+
+**ID**: R.15
+
+**Intent**: Provide the MCP lifecycle and skill export capabilities claimed in docs.
+
+**User Story**: As an assistant integrator, I want to export skills and manage MCP lifecycle so integrations can be audited and refreshed.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL expose `ricegrep mcp` and `ricegrep export-skills` commands as documented.
+2. WHEN `ricegrep mcp` runs, THE CLI SHALL start the server and optionally auto-start watch mode.
+3. WHEN `ricegrep export-skills` runs, THE CLI SHALL emit skill definitions in JSON or YAML as requested.
+
+---
+
+### Requirement R.20: MCP Tool Parity with OpenCode Built-ins (Functional)
+
+**ID**: R.20
+
+**Intent**: Provide MCP tools that can replace OpenCode built-ins for file search/navigation.
+
+**User Story**: As an OpenCode user, I want RiceGrep MCP tools that cover `grep`, `glob`, `list`, and `read` so I can use RiceGrep’s fast indexing instead of generic tools.
+
+**Acceptance Criteria**:
+1. THE RiceGrep MCP server SHALL expose tools equivalent to `grep`, `glob`, `list`, and `read` with deterministic outputs.
+2. WHERE safe edit/replace is supported, THE MCP server SHALL expose an `edit` or `patch`-equivalent tool that maps to `ricegrep replace` safeguards.
+3. THE tools SHALL honor ignore patterns and default to repository-aware search.
+4. THE MCP tool descriptions SHALL match OpenCode’s tool schema expectations for drop-in replacement.
+
+**Dependencies**:
+- `context/plugin-best-practices.md`
+- `https://opencode.ai/docs/tools/`
+
+**Constraints**:
+- MCP tools must remain opt-in and not override OpenCode defaults unless configured.
+
+**Trace**:
+- `context/plugin-best-practices.md`
+- `https://opencode.ai/docs/tools/`
+
+**Dependencies**:
+- `context/legacy-operations.md`
+- `projects/ricecoder.wiki/RiceGrep.md`
+- `.kiro/archived-crates/ricegrep-legacy/ricegrep/README.md`
+
+**Constraints**:
+- Skill export must remain deterministic and machine-readable.
+
+**Trace**:
+- `context/legacy-operations.md`
+- `projects/ricecoder.wiki/RiceGrep.md`
+- `.kiro/archived-crates/ricegrep-legacy/ricegrep/README.md`
+
+---
+
+### Requirement R.21: Dual Tool Variants for Drop-in and Natural Language Search (Functional)
+
+**ID**: R.21
+
+**Intent**: Provide both drop-in-compatible MCP tools and natural-language-aware variants without forcing overrides.
+
+**User Story**: As an agent integrator, I want a schema-compatible drop-in tool set plus explicit natural-language search tools so I can preserve compatibility while enabling semantic queries.
+
+**Acceptance Criteria**:
+1. THE RiceGrep MCP server SHALL expose drop-in tool variants that match OpenCode schemas and semantics for `grep`, `glob`, `list`, `read`, and safe `edit`/`patch` where supported.
+2. THE RiceGrep MCP server SHALL expose at least one natural-language-aware search tool with explicit NL query/answer flags (e.g., `nl_search`, `semantic_search`) distinct from the drop-in tools.
+3. THE natural-language tools SHALL be opt-in and SHALL NOT override built-in tools unless explicitly configured by the operator.
+4. THE tool documentation SHALL describe when to use drop-in vs natural-language variants and warn that performance claims are unverified unless benchmark data is available.
+
+**Dependencies**:
+- `context/plugin-best-practices.md`
+- `projects/mgrep/README.md`
+
+**Constraints**:
+- Tool overrides must remain opt-in.
+- Performance claims must be treated as hypotheses without benchmark artifacts.
+
+**Trace**:
+- `context/plugin-best-practices.md`
+- `projects/mgrep/README.md`
+
+---
+
+### Requirement R.16: Configuration Surface and Documentation Accuracy (Functional)
+
+**ID**: R.16
+
+**Intent**: Align documented configuration keys and CLI behavior with implemented support.
+
+**User Story**: As an operator, I want the configuration docs to match what the CLI actually reads so I can reliably configure RiceGrep.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL document only the configuration keys it actually reads.
+2. WHEN configuration keys are added, THE CLI SHALL validate and apply them across commands consistently.
+3. THE RiceGrep documentation SHALL reconcile claimed features with implemented behavior or mark them as planned per spec.
+
+**Dependencies**:
+- `projects/ricecoder/crates/ricegrep/README.md`
+- `projects/ricecoder.wiki/RiceGrep.md`
+- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+
+**Constraints**:
+- Documentation updates must not invent unimplemented behavior.
+
+**Trace**:
+- `projects/ricecoder/crates/ricegrep/README.md`
+- `projects/ricecoder.wiki/RiceGrep.md`
+- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+
+---
+
+### Requirement R.17: GPU Acceleration Planning (Functional)
+
+**ID**: R.17
+
+**Intent**: Document that GPU acceleration is planned but not implemented yet, including rationale and future direction.
+
+**User Story**: As an operator, I want clarity on GPU acceleration status so I can plan infrastructure without assuming unsupported capabilities.
+
+**Acceptance Criteria**:
+1. THE RiceGrep documentation SHALL explain that GPU acceleration is not implemented in the current CLI/runtime.
+2. THE documentation SHALL record why GPU acceleration is deferred and outline the intended future configuration approach.
+3. THE documentation SHALL make clear that CPU-only behavior is the current default.
+
+**Dependencies**:
+- `projects/ricecoder/crates/ricegrep/src/vector/embeddings.rs`
+
+**Constraints**:
+- GPU acceleration must remain opt-in when implemented in the future.
+
+**Trace**:
+- `projects/ricecoder/crates/ricegrep/src/vector/embeddings.rs`
+
+---
+
+### Requirement R.18: Ripgrep Subcommand Alias (Functional)
+
+**ID**: R.18
+
+**Intent**: Provide explicit ripgrep-compatible subcommands (`rg`/`ripgrep`) for clarity.
+
+**User Story**: As a ripgrep user, I want to call `ricegrep rg` or `ricegrep ripgrep` so it is explicit I am using ripgrep-compatible behavior.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL expose `ricegrep rg` and/or `ricegrep ripgrep` subcommands that map to legacy search behavior.
+2. THE subcommand SHALL accept the same flags and exit codes as legacy mode.
+3. THE CLI help SHALL document the ripgrep subcommand alias.
+
+**Dependencies**:
+- `projects/ricecoder/crates/ricegrep/src/bin/ricegrep.rs`
+
+**Constraints**:
+- Must not change existing positional legacy behavior.
+
+**Trace**:
+- `projects/ricecoder/crates/ricegrep/src/bin/ricegrep.rs`
+
+---
+
+### Requirement R.19: File and Folder Name Search (Functional)
+
+**ID**: R.19
+
+**Intent**: Support searching file and directory names independently of content.
+
+**User Story**: As a user, I want to search for files or folders by name so I can locate resources without scanning content.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL expose a command/flag to search file and folder names (non-content search).
+2. THE search SHALL support glob patterns and case-sensitivity controls aligned with the CLI flag registry.
+3. WHEN file/folder search runs, THE CLI SHALL return deterministic results and exit codes consistent with content search.
+
+**Dependencies**:
+- `projects/ricecoder/crates/ricegrep/src/chunking/repository.rs`
+- `projects/ricecoder/crates/ricegrep/src/bin/ricegrep.rs`
+
+**Constraints**:
+- File/folder search must not require indexing to return results.
+
+**Trace**:
+- `projects/ricecoder/crates/ricegrep/src/chunking/repository.rs`
+- `projects/ricecoder/crates/ricegrep/src/bin/ricegrep.rs`

@@ -14,4 +14,13 @@
 | R.10 | D2 | 2, 2.2, 2.3 | Workflow UX review | Transparency + next steps |
 | R.11 | D3, D4 | 3, 4 | Reliability review | Non-functional | 
 | R.12 | D5, D6 | 5, 6 | Security review | Data handling |
-| R.1-R.12 | D10 | 9, 9.1, 9.2 | Validation summary | Full validation |
+| R.13 | D11 | 9, 9.1 | Legacy flag mapping review | Ripgrep parity |
+| R.14 | D12 | 9, 9.2 | AI flag validation | AI features |
+| R.15 | D13 | 9, 9.3 | MCP/skill export validation | MCP lifecycle |
+| R.16 | D14 | 9, 9.4 | Documentation accuracy review | Config alignment |
+| R.17 | D15 | 10, 10.1 | GPU config validation | GPU acceleration |
+| R.18 | D16 | 10, 10.2 | Ripgrep alias validation | Ripgrep alias |
+| R.19 | D17 | 10, 10.3 | Path search validation | File/folder search |
+| R.20 | D18 | 9, 9.5 | MCP tool parity validation | OpenCode tools |
+| R.21 | D19 | 9, 9.6 | Tool variant validation | Drop-in vs NL tools |
+| R.1-R.21 | D10 | 11, 11.1, 11.2 | Validation summary | Full validation |

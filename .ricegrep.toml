@@ -3,6 +3,12 @@
 # Place this in your home directory (~/.ricegrep.toml) for global settings
 # or in project directories (.ricegrep.toml) for project-specific settings
 
+# Minimal settings (currently read by the CLI)
+endpoint = "http://localhost:3000"
+json = false
+quiet = false
+
+# Legacy/planned settings below are not read by the current CLI
 # Core search settings
 ai_enabled = false
 fuzzy_distance = 2

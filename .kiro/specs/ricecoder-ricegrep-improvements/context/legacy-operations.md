@@ -14,8 +14,8 @@ This note captures the operational expectations described in `.kiro/archived-cra
 - Safe replace operations and plugin installs feed into skill definitions such as `ricegrep-search` and `ricegrep-replace`, ensuring AI capabilities remain accessible to the assistants.
 
 ## Configuration & Storage (README lines 234-306)
-- Settings cascade CLI flags → `RICEGREP_*` environment variables (`RICEGREP_DATABASE_ENABLED`, `RICEGREP_AI_ENABLED`, `RICEGREP_COLOR`) → local TOML (`.ricecoder/.ricegrep.toml`) → global TOML (`~/Documents/.ricecoder/.ricegrep.toml`) → defaults (`README.md:234-264`).
-- Storage layout places indexes, plugins, and optional database files under `.ricecoder/.ricegrep/` (with subdirectories for `plugins/` and `store/`) so operators know what directories to back up or purge (`README.md:288-306`).
+- Settings cascade CLI flags → `RICEGREP_*` environment variables (`RICEGREP_AI_ENABLED`, `RICEGREP_COLOR`) → local TOML (`.ricecoder/.ricegrep.toml`) → global TOML (`~/Documents/.ricecoder/.ricegrep.toml`) → defaults (`README.md:234-264`).
+- Storage layout places indexes and plugins under `.ricecoder/.ricegrep/` (with subdirectories for `plugins/` and `store/`) so operators know what directories to back up or purge (`README.md:288-306`).
 - Custom ignore files reuse `.gitignore` syntax, supporting negation and path-specific rules, and the CLI accepts `--ignore-file` or relies on `.ricegrepignore` automatically (`README.md:105-126`).
 
 ## Observability & Admin Surfaces (README lines 36-79, 62-77)
