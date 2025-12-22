@@ -1,0 +1,17 @@
+# Traceability Matrix — RiceGrep CLI Improvements
+
+| Requirement ID | Design Section(s) | Task(s) | Validation | Notes |
+| --- | --- | --- | --- | --- |
+| R.1 | D1 | 1, 1.1, 1.2, 1.3 | CLI help/output review | Command registry + flags |
+| R.2 | D2 | 2, 2.1, 2.2, 2.3 | Help UX review | Help + examples |
+| R.3 | D3 | 3, 3.1, 3.2, 3.3 | Config cascade validation | Output contracts |
+| R.4 | D1 | 1, 1.1, 1.3 | Legacy CLI checks | Ripgrep compatibility |
+| R.5 | D4, D9 | 4, 4.1, 4.2, 4.3 | Workflow validation | Operations workflows |
+| R.6 | D5, D6, D9 | 5, 5.1, 5.2, 5.3 | Plugin flow verification | Assisted lifecycle |
+| R.7 | D6 | 5, 5.2, 5.3, 6, 6.1, 6.2 | Auth/safety checks | Safety gates |
+| R.8 | D7 | 7, 7.1 | Observability checks | Endpoint stability |
+| R.9 | D8 | 8, 8.1, 8.2, 8.3, 8.4, 8.5 | Documentation review | Docs + traceability |
+| R.10 | D2 | 2, 2.2, 2.3 | Workflow UX review | Transparency + next steps |
+| R.11 | D3, D4 | 3, 4 | Reliability review | Non-functional | 
+| R.12 | D5, D6 | 5, 6 | Security review | Data handling |
+| R.1-R.12 | D10 | 9, 9.1, 9.2 | Validation summary | Full validation |

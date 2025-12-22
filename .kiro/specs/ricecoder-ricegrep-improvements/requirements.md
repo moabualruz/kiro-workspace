@@ -1,0 +1,401 @@
+# RiceGrep CLI Improvements — Requirements Specification
+
+## Introduction
+
+This specification defines a complete, self-contained upgrade plan for the RiceGrep CLI experience, plugin lifecycle, operational controls, and documentation. The requirements generalize core CLI and operator needs first, then specialize them into detailed command flows so the specification remains usable even if surrounding context is lost.
+
+### System Purpose and Boundaries
+
+**Purpose**: Provide a predictable, automation-friendly RiceGrep CLI and assistant plugin lifecycle with documented observability and operations behavior.
+
+**Primary Audience**: RiceGrep operators, automation engineers, and assistant integrators.
+
+**Boundaries**: The system does NOT:
+- Introduce new storage engines or databases
+- Modify crates outside `projects/ricecoder/crates/ricegrep`
+- Alter observability payload shapes beyond existing contracts
+
+### High-Level Responsibility Model
+
+**Human Responsibilities**:
+- Configure RiceGrep CLI usage and environment overrides
+- Review documentation and validate plugin installs
+- Approve destructive operations (replace/install/uninstall) when required
+
+**Tool/Automation Responsibilities**:
+- Enforce consistent CLI verbs, flags, and help output
+- Execute plugin lifecycle operations with authentication gates and safety checks
+- Preserve watch/index/replace behaviors and telemetry contracts
+
+---
+
+## Research Summary
+
+**Local Sources**:
+- `context/current-cli.md`
+- `context/gap-analysis.md`
+- `context/plugin-research.md`
+- `context/plugin-best-practices.md`
+- `.kiro/archived-crates/ricegrep-legacy/ricegrep/README.md`
+- `projects/ricecoder/crates/ricegrep/README.md`
+- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+
+**Web Sources**:
+- `https://clig.dev/`
+- `https://docs.npmjs.com/cli/v10/commands/npm-install`
+
+**Key Findings**:
+- The CLI must keep a shared flag registry and consistent help output across subcommands, with stdout/stderr separation for automation.
+- Plugin install/uninstall flows are two-phase (platform registration + runtime hook updates) and require authentication plus touched-file reporting.
+- Operational commands (`watch`, `index`, `replace`, `mcp`) must preserve legacy knobs and observability endpoints.
+- Web guidance stresses discoverable help, examples, and deterministic output; install workflows benefit from explicit version pinning syntax.
+
+---
+
+## Glossary
+
+- **RiceGrep_CLI**: The command-line interface exposed by `ricegrep`.
+- **Assistant_Plugin**: Assistant-specific integration (Claude Code, OpenCode, Codex, Factory Droid).
+- **Configuration_Cascade**: CLI > `RICEGREP_*` env > local `.ricegrep.toml` > global `.ricecoder/.ricegrep.toml` > defaults.
+- **State_Directory**: The `.ricecoder/.ricegrep/` storage tree used for state and plugin artifacts.
+- **Observability_Endpoints**: HTTP endpoints `/metrics`, `/metrics/history`, `/alerts`, `/alerts/{name}/ack`, `/alerts/{name}/resolve`, `/health`, `/admin/command`, `/benchmarks/run` and related telemetry.
+
+---
+
+## Requirements
+
+### Requirement R.1: CLI Command Language and Shared Flags (Functional)
+
+**ID**: R.1
+
+**Intent**: Ensure every RiceGrep subcommand shares consistent verbs, flags, and help semantics.
+
+**User Story**: As a RiceGrep operator, I want every subcommand to follow familiar verbs, share flag semantics, and emit consistent help so automation and humans interact with a predictable CLI.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL expose the documented verbs (`search`, `watch`, `index`, `replace`, `plugin`, `mcp`, `process`, `install`, `uninstall`, plus the legacy ripgrep-compatible entry point).
+2. THE RiceGrep_CLI SHALL maintain a normalized flag registry that includes `--quiet`, `--dry-run`, `--max-file-size`, `--no-rerank`, `--json`, `--force`, `--help`, and `--version` across applicable subcommands.
+3. WHEN a shared flag is available in multiple commands, THE RiceGrep_CLI SHALL present the same flag name, default, and description in each help output.
+4. WHERE the legacy ripgrep-compatible entry point is used, THE RiceGrep_CLI SHALL honor the same shared flags and output contracts as the modern subcommands.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `context/plugin-best-practices.md`
+
+**Constraints**:
+- Must preserve existing CLI verbs and aliases.
+
+**Trace**:
+- `context/current-cli.md`
+- `context/plugin-best-practices.md`
+
+---
+
+### Requirement R.2: Help and UX Output Consistency (UX)
+
+**ID**: R.2
+
+**Intent**: Provide predictable, discoverable help output aligned to CLI UX best practices.
+
+**User Story**: As a CLI user, I want help output that is consistent and example-driven so I can quickly discover how to use each command.
+
+**Acceptance Criteria**:
+1. WHEN a command is invoked with `--help`/`-h`/`help`, THE RiceGrep_CLI SHALL display concise descriptions and 2-3 bulleted examples aligned to CLI UX guidance.
+2. WHEN a command is invoked with no arguments and required inputs are missing, THE RiceGrep_CLI SHALL print a short usage summary plus a pointer to `--help`.
+3. WHEN commands emit progress for long-running tasks, THE RiceGrep_CLI SHALL write progress to `stderr` and keep `stdout` machine-readable.
+4. WHEN a user provides invalid input, THE RiceGrep_CLI SHALL emit actionable error messages without stack traces by default.
+
+**Dependencies**:
+- `context/plugin-best-practices.md`
+- `context/current-cli.md`
+
+**Constraints**:
+- Help output must remain deterministic across platforms.
+
+**Trace**:
+- `context/plugin-best-practices.md`
+- `context/current-cli.md`
+- `https://clig.dev/`
+
+---
+
+### Requirement R.3: Output, Exit Codes, and Configuration Cascade (Functional)
+
+**ID**: R.3
+
+**Intent**: Preserve deterministic output channels, exit codes, and configuration precedence across all commands.
+
+**User Story**: As an automation engineer, I want RiceGrep to keep deterministic output streams, exit codes, and configuration precedence so scripts remain stable across upgrades.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL emit machine-readable command results to `stdout` and diagnostics, progress, and spinners to `stderr` for every subcommand.
+2. WHEN a command completes successfully, THE RiceGrep_CLI SHALL return exit code 0, and WHEN a command fails, THE RiceGrep_CLI SHALL return a non-zero exit code aligned to existing failure modes.
+3. WHEN both a CLI flag and a `RICEGREP_*` environment override are set, THE RiceGrep_CLI SHALL honor the CLI flag value.
+4. WHEN a local `.ricegrep.toml` and global `.ricecoder/.ricegrep.toml` both define a value, THE RiceGrep_CLI SHALL honor the local value.
+5. WHERE defaults are used, THE RiceGrep_CLI SHALL apply built-in defaults only after evaluating CLI flags, environment variables, local config, and global config in order.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `context/gap-analysis.md`
+
+**Constraints**:
+- Must retain the existing configuration cascade order.
+
+**Trace**:
+- `context/current-cli.md`
+- `context/gap-analysis.md`
+
+---
+
+### Requirement R.4: Legacy Ripgrep Compatibility (Functional)
+
+**ID**: R.4
+
+**Intent**: Keep drop-in compatibility with ripgrep-style usage while aligning with the shared flag registry.
+
+**User Story**: As a legacy ripgrep user, I want RiceGrep to accept legacy arguments and behave the same as before so existing scripts keep working.
+
+**Acceptance Criteria**:
+1. WHEN the legacy entry point is used (e.g., `ricegrep PATTERN PATH`), THE RiceGrep_CLI SHALL map to the same internal command pipeline as `ricegrep search`.
+2. WHEN legacy flags are used, THE RiceGrep_CLI SHALL preserve existing flag names, defaults, and output semantics.
+3. WHERE a legacy flag overlaps a shared flag, THE RiceGrep_CLI SHALL treat them as identical aliases.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `context/legacy-operations.md`
+
+**Constraints**:
+- Must preserve existing exit code semantics for ripgrep compatibility.
+
+**Trace**:
+- `context/current-cli.md`
+- `context/legacy-operations.md`
+
+---
+
+### Requirement R.5: Operational Workflows for Search/Watch/Index/Replace (Functional + UX)
+
+**ID**: R.5
+
+**Intent**: Preserve operational workflows and knobs that operators rely on for safe indexing and replace operations.
+
+**User Story**: As an operations engineer, I want watch/index/replace workflows to keep the same safety controls and progress indicators so I can run them safely in automation.
+
+**Acceptance Criteria**:
+1. THE `watch`, `index`, `replace`, and `mcp` commands SHALL reuse legacy knobs (`--max-file-size`, `--ignore-file`, `.ricegrepignore`, `--force`, `--dry-run`, `--quiet`, `--no-rerank`).
+2. THE `index` command SHALL continue to expose the `--build`, `--update`, `--status`, and `--clear` verbs.
+3. THE `replace` command SHALL support preview/dry-run mode, lock impacted files during mutation, and require explicit `--force` to apply edits.
+4. WHEN watch/index operations are running, THE RiceGrep_CLI SHALL emit spinners, progress stats, and `stderr` diagnostics to reflect liveness and resource usage.
+5. WHERE `ricegrep mcp` is invoked, THE RiceGrep_CLI SHALL start watch mode after the documented delay so assistant indexes remain fresh.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `context/gap-analysis.md`
+- `context/legacy-operations.md`
+
+**Constraints**:
+- Must preserve existing `.ricegrepignore` semantics and ignore precedence.
+
+**Trace**:
+- `context/current-cli.md`
+- `context/gap-analysis.md`
+- `context/legacy-operations.md`
+
+---
+
+### Requirement R.6: Assisted Plugin Lifecycle (Functional)
+
+**ID**: R.6
+
+**Intent**: Define a consistent, authenticated plugin install/uninstall lifecycle that mirrors legacy behavior.
+
+**User Story**: As an operator integrating RiceGrep with an assistant, I want plugin install/uninstall to follow the two-phase legacy flow and surface authentication/progress so assistants see fresh data immediately.
+
+**Acceptance Criteria**:
+1. WHEN running `ricegrep plugin install <assistant>` or `ricegrep plugin uninstall <assistant>`, THE RiceGrep_CLI SHALL perform a two-phase flow covering marketplace/tool registration and runtime hook updates as documented in the research notes.
+2. WHEN installing Claude Code, THE RiceGrep_CLI SHALL include marketplace registration and plugin install steps consistent with `context/plugin-research.md`.
+3. WHEN installing OpenCode or Codex, THE RiceGrep_CLI SHALL register the MCP tool and update the assistant configuration files documented in `context/plugin-research.md`.
+4. WHEN installing Factory Droid, THE RiceGrep_CLI SHALL update hook/skill assets and merge `settings.json` entries as documented in `context/plugin-research.md`.
+5. WHEN a plugin command mutates global state, THE RiceGrep_CLI SHALL require authentication and emit a list of touched files (e.g., `AGENTS.md`, `~/.config/opencode/opencode.json`, `.factory/settings.json`).
+6. WHERE an optional version tag is supplied (e.g., `assistant@<tag>`), THE RiceGrep_CLI SHALL honor the version pin and report it in the command output.
+7. ON successful install, THE RiceGrep_CLI SHALL restart `ricegrep watch` or the MCP background worker, and ON uninstall, it SHALL remove marketplace/tool registrations and auto-watch hooks while reporting each cleanup step.
+8. WHERE operations mutate state, THE RiceGrep_CLI SHALL support `--dry-run`, `--force`, `--quiet`, and `--no-rerank`.
+
+**Dependencies**:
+- `context/plugin-research.md`
+- `context/gap-analysis.md`
+- `context/plugin-best-practices.md`
+
+**Constraints**:
+- Must not introduce new persistence locations beyond the State_Directory.
+
+**Trace**:
+- `context/plugin-research.md`
+- `context/gap-analysis.md`
+- `context/plugin-best-practices.md`
+- `https://docs.npmjs.com/cli/v10/commands/npm-install`
+
+---
+
+### Requirement R.7: Authentication, Safety, and Consent (Non-Functional + UX)
+
+**ID**: R.7
+
+**Intent**: Ensure state-mutating operations are gated and transparent to operators.
+
+**User Story**: As an operator, I want plugin and replace actions to require authentication and to clearly state what will change so I can trust automation.
+
+**Acceptance Criteria**:
+1. WHEN a command mutates global config or assistant files, THE RiceGrep_CLI SHALL require authentication before any write is performed.
+2. WHEN destructive operations are requested without `--force`, THE RiceGrep_CLI SHALL explain the required confirmation steps and exit with a non-zero code.
+3. WHEN running `--dry-run`, THE RiceGrep_CLI SHALL report planned changes without performing any filesystem writes.
+4. WHEN a command changes state, THE RiceGrep_CLI SHALL list all files touched and the action taken (create/update/delete).
+
+**Dependencies**:
+- `context/plugin-research.md`
+- `context/plugin-best-practices.md`
+
+**Constraints**:
+- Must keep authentication prompts non-interactive when `stdin` is not a TTY.
+
+**Trace**:
+- `context/plugin-research.md`
+- `context/plugin-best-practices.md`
+- `https://clig.dev/`
+
+---
+
+### Requirement R.8: Observability and Admin Surfaces (Functional)
+
+**ID**: R.8
+
+**Intent**: Preserve operational observability endpoints and admin workflows.
+
+**User Story**: As an operations engineer, I want RiceGrep’s telemetry and admin endpoints to remain consistent so dashboards and tooling do not break.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL continue to serve Observability_Endpoints and retain existing payload shapes and telemetry wiring via `VectorTelemetry`, `VectorMetrics`, and `AlertManager`.
+2. WHEN `ricegrep mcp` or other long-running commands run, THE system SHALL continue to emit progress and telemetry updates at the same cadence as the current implementation.
+3. THE admin endpoints SHALL continue to emit `AdminCommandResponse` payloads with `LexicalIngestStats` where applicable.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+
+**Constraints**:
+- Must preserve existing endpoint URLs and schemas.
+
+**Trace**:
+- `context/current-cli.md`
+- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+
+---
+
+### Requirement R.9: Documentation and Traceability (Functional + UX)
+
+**ID**: R.9
+
+**Intent**: Provide operator-facing documentation that is complete, example-driven, and traceable to research sources.
+
+**User Story**: As a document owner, I want the RiceGrep README, wiki, and operations docs to describe the standardized CLI wording, plugin lifecycle, configuration cascade, and observability knobs added by this spec so operators have end-to-end guidance.
+
+**Acceptance Criteria**:
+1. THE RiceGrep docs (`projects/ricecoder/crates/ricegrep/README.md`, `projects/ricecoder.wiki/RiceGrep-Operations.md`, etc.) SHALL describe each standardized command, shared flag, and example usage introduced by this spec.
+2. THE documentation SHALL describe the assisted plugin flow requirements (authentication, marketplace/tool registration, hook updates, auto-watch restarts) and list the assistant-specific artifacts involved.
+3. THE documentation SHALL describe the Configuration_Cascade order and list the supported `RICEGREP_*` environment overrides.
+4. THE documentation SHALL state that RiceGrep relies on the State_Directory and does not introduce new databases.
+5. THE documentation SHALL cite the context research files and relevant external sources so future reviews can trace decision rationale.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `context/plugin-research.md`
+- `context/plugin-best-practices.md`
+
+**Constraints**:
+- Documentation must stay within the existing RiceGrep docs.
+
+**Trace**:
+- `context/current-cli.md`
+- `context/plugin-research.md`
+- `context/plugin-best-practices.md`
+
+---
+
+### Requirement R.10: CLI Workflow Transparency (UX)
+
+**ID**: R.10
+
+**Intent**: Make complex workflows understandable through consistent step-by-step output.
+
+**User Story**: As an operator, I want long-running workflows (install, index, replace) to show progress and next steps so I can monitor or automate them safely.
+
+**Acceptance Criteria**:
+1. WHEN a workflow spans multiple steps, THE RiceGrep_CLI SHALL emit a numbered or labeled progress sequence (start, in-progress, success/failure) to `stderr`.
+2. WHEN a workflow completes, THE RiceGrep_CLI SHALL summarize the outcome and suggest the next relevant command (e.g., `ricegrep watch`, `ricegrep index --status`).
+3. WHEN a workflow fails, THE RiceGrep_CLI SHALL emit a single-line summary followed by actionable recovery steps.
+
+**Dependencies**:
+- `context/plugin-best-practices.md`
+- `context/legacy-operations.md`
+
+**Constraints**:
+- Output must remain compatible with `--quiet` and `--json` modes.
+
+**Trace**:
+- `context/plugin-best-practices.md`
+- `context/legacy-operations.md`
+- `https://clig.dev/`
+
+---
+
+### Requirement R.11: Non-Functional Reliability and Performance (Non-Functional)
+
+**ID**: R.11
+
+**Intent**: Ensure the CLI remains reliable and predictable under automation workloads.
+
+**User Story**: As an automation engineer, I want RiceGrep to stay deterministic and responsive so CI and production workflows do not regress.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL remain deterministic in output ordering for machine-readable outputs.
+2. WHEN AI features are unavailable or fail, THE RiceGrep_CLI SHALL fall back to deterministic ranking without failing the command.
+3. THE RiceGrep_CLI SHALL keep long-running operations responsive by emitting periodic progress updates to `stderr`.
+4. THE RiceGrep_CLI SHALL preserve existing performance targets documented in the legacy README and current operations docs.
+
+**Dependencies**:
+- `context/current-cli.md`
+- `context/legacy-operations.md`
+
+**Constraints**:
+- Must not introduce new performance regressions in watch/index/replace.
+
+**Trace**:
+- `context/current-cli.md`
+- `context/legacy-operations.md`
+
+---
+
+### Requirement R.12: Security and Data Handling (Non-Functional)
+
+**ID**: R.12
+
+**Intent**: Maintain secure handling of authentication, state mutations, and data paths.
+
+**User Story**: As a security-conscious operator, I want RiceGrep to protect sensitive operations and avoid hidden state changes.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL not introduce new persistence locations beyond the State_Directory.
+2. THE RiceGrep_CLI SHALL avoid accepting secrets directly via CLI flags for plugin authentication and instead rely on existing authentication mechanisms.
+3. THE RiceGrep_CLI SHALL log the exact file paths it writes when modifying assistant configurations.
+
+**Dependencies**:
+- `context/plugin-research.md`
+- `context/plugin-best-practices.md`
+
+**Constraints**:
+- Must preserve existing authentication flows.
+
+**Trace**:
+- `context/plugin-research.md`
+- `context/plugin-best-practices.md`
+- `https://clig.dev/`
