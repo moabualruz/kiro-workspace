@@ -1,2 +1,12 @@
-{}
-
+{
+  "entrypoint_spec": ".kiro/specs/ricecoder-ricegrep-improvements/",
+  "default_milestone": "vNext",
+  "default_feature": "9.7 Implement MCP gateway option with stdout default (R.22)",
+  "parent_project": "projects/ricecoder/",
+  "target_project": "projects/ricecoder/",
+  "code_target_folder": "projects/ricecoder/crates/ricegrep/",
+  "tests_target_folder": "projects/ricecoder/crates/ricegrep/",
+  "context_folders": [
+    ".kiro/specs/ricecoder-ricegrep-improvements/context/"
+  ]
+}

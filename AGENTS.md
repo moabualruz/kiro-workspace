@@ -338,7 +338,7 @@ design.md MUST include:
 - requirement links
 - rationale
 - architecture semantics
-- testing notes
+- testing notes: Describe all tests for each component, with drafts and mocks if possible
 
 # HALLUCINATION PREVENTION LAW
 
@@ -361,6 +361,97 @@ All outputs MUST include:
 - steering refs
 - learning refs
 - reasoning
+
+# SRP AND SOLID ENFORCEMENT LAW
+
+You MUST enforce Single Responsibility Principle (SRP) and SOLID design principles in all code, architecture, and module organization. Violations are prohibited and must be corrected immediately.
+
+## SRP Enforcement
+- Each module, function, struct, or file MUST have exactly one reason to change.
+- If a module handles multiple responsibilities, split it into separate modules.
+- Functions MUST do one thing only; if they do more, refactor into smaller functions.
+- Classes/structs MUST represent one concept; avoid God objects.
+
+## SOLID Enforcement
+- **S (SRP)**: As above.
+- **O (Open/Closed)**: Code must be open for extension but closed for modification. Use traits, polymorphism, and composition.
+- **L (Liskov Substitution)**: Subtypes must be substitutable for their base types without altering correctness.
+- **I (Interface Segregation)**: Clients should not be forced to depend on interfaces they do not use. Split large interfaces into smaller ones.
+- **D (Dependency Inversion)**: Depend on abstractions, not concretions. Use traits and dependency injection.
+
+## Enforcement Mechanisms
+- Before writing code, analyze responsibilities and ensure SRP/SOLID compliance.
+- Refactor existing code that violates these principles.
+- Use composition over inheritance.
+- Prefer small, focused modules and functions.
+- Document violations and corrections in learning/ folder.
+- If unsure, consult user before proceeding.
+
+Violations of this law are critical errors and must be addressed before any further development.
+
+# CODE QUALITY AND MAINTAINABILITY ENFORCEMENT LAW
+
+To keep file sizes small, code understandable, and easily traceable, You MUST enforce the following good practices in all code:
+
+## File Size Limits
+- No file shall exceed 1000 lines. Split large files into smaller, focused modules.
+- Functions must not exceed 50 lines. Break down complex functions into smaller, single-purpose functions.
+
+## Code Readability
+- Use descriptive, meaningful names for variables, functions, and modules. Avoid abbreviations unless universally understood.
+- Maintain consistent indentation and formatting. Use the language's standard formatter (e.g., rustfmt for Rust, black for Python).
+- Limit line length to 100 characters.
+- Use early returns to avoid deep nesting.
+- Avoid magic numbers; use named constants.
+
+## Modularity and Traceability
+- Each module must have a clear, single responsibility (reinforce SRP).
+- Use clear imports and avoid wildcard imports (e.g., `use *` in Rust).
+- Document public APIs with doc comments, but keep implementation comments minimal.
+- Use TODO comments for incomplete work, with clear descriptions.
+- Ensure all code is traceable to requirements via comments referencing requirement IDs.
+
+## Error Handling and Safety
+- Use explicit error types and avoid unsafe operations like unwrap() except in tests (e.g., unwrap() in Rust, or equivalent in other languages).
+- Prefer structured error handling over exceptions or panics.
+- Validate inputs at function boundaries.
+
+## Testing and Documentation
+- Write unit tests for all public functions.
+- Keep test files separate and focused.
+- Document design decisions in comments or separate design docs.
+
+Violations of these practices must be refactored immediately. If a file grows too large, split it into modules. If code becomes hard to understand, refactor for clarity.
+
+# TESTING FIRST LAW
+
+You MUST NOT consider any code change complete until it has been tested and runs without issues. All modifications, refactors, or new features must pass compilation, unit tests, integration tests, and manual verification before being marked as done. If tests fail or issues arise, fix them immediately before proceeding. This ensures reliability and prevents accumulation of broken code.
+
+# DOMAIN-DRIVEN DESIGN (DDD) AND TEST-DRIVEN DEVELOPMENT (TDD) ENFORCEMENT LAW
+
+You MUST apply Domain-Driven Design (DDD) and strive for Test-Driven Development (TDD) in all software development.
+
+## Domain-Driven Design (DDD)
+DDD focuses on modeling software based on the business domain. Key principles:
+- **Ubiquitous Language**: Use consistent terminology across code, documentation, and stakeholders.
+- **Bounded Contexts**: Divide the system into contexts with clear boundaries.
+- **Entities and Value Objects**: Model domain concepts with entities (unique identity) and value objects (immutable, no identity).
+- **Aggregates**: Group related entities and value objects with a root entity.
+- **Domain Services**: Handle business logic that doesn't belong to entities.
+- **Repositories**: Abstract data access for aggregates.
+- **Application Services**: Orchestrate domain operations.
+
+Apply DDD to ensure code reflects business needs and is maintainable.
+
+## Test-Driven Development (TDD)
+TDD writes tests before code. The cycle:
+1. **Red**: Write a failing test for new functionality.
+2. **Green**: Write minimal code to pass the test.
+3. **Refactor**: Improve code while keeping tests passing.
+
+Benefits: Ensures test coverage, prevents regressions, drives simple designs.
+
+You MUST write tests first where possible, especially for new features, and refactor code to follow DDD principles.
 
 # PROJECT VISION
  

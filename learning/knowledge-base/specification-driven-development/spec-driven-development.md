@@ -93,7 +93,7 @@ Spec-driven development is a structured approach to building complex features by
 [Error handling strategies]
 
 ## Testing Strategy
-[Approach to testing]
+[Approach to testing, including TDD integration]
 ```
 
 **Key Sections**:
@@ -103,7 +103,7 @@ Spec-driven development is a structured approach to building complex features by
 3. **Components**: Detailed component specifications
 4. **Data Models**: Schemas, types, and structures
 5. **Error Handling**: How errors are managed
-6. **Testing Strategy**: Testing approach
+6. **Testing Strategy**: Testing approach, including TDD cycle and test descriptions for each component
 
 **Design Principles**:
 
@@ -112,6 +112,7 @@ Spec-driven development is a structured approach to building complex features by
 - Highlight design decisions and rationales
 - Specify interfaces and contracts
 - Define data flows and state management
+- **Testing Integration**: Describe all tests for each component, with drafts and mocks if possible
 
 **Approval**: Developer must explicitly approve before moving to tasks
 
@@ -154,6 +155,7 @@ Spec-driven development is a structured approach to building complex features by
 - **Requirements tracing**: Each task references specific requirements
 - **Incremental**: Each task builds on previous tasks
 - **Code-focused**: Only tasks involving writing, modifying, or testing code
+- **TDD Integration**: For implementation tasks, apply TDD cycle: write failing test first, then minimal code, then refactor
 
 **Optional Task Pattern**:
 
@@ -179,6 +181,32 @@ specs/<feature-name>/
     ├── implementation-*.md # Implementation notes
     └── *.md               # Other context files
 ```
+
+## Test-Driven Development (TDD) within SSD
+
+TDD is integrated into SSD to ensure quality and prevent regressions. While SSD provides the overall structure, TDD drives the implementation of individual components.
+
+### TDD Cycle in SSD Context
+
+1. **Red**: Write a failing test based on design specifications and requirements
+2. **Green**: Write minimal code to pass the test
+3. **Refactor**: Improve code while keeping tests passing, ensuring SOLID and SRP compliance
+
+### TDD in SSD Phases
+
+- **Requirements Phase**: Tests are described in acceptance criteria
+- **Design Phase**: Test descriptions, drafts, and mocks are documented for each component
+- **Tasks Phase**: Testing tasks are included, with TDD cycle applied to implementation tasks
+- **Implementation Phase**: Use TDD for each task, writing tests first before code
+- **Testing Phase**: Run all tests, including integration and manual verification
+
+### TDD Benefits in SSD
+
+- Ensures requirements are met through executable specifications
+- Prevents regressions during refactoring
+- Drives simple, focused designs
+- Provides immediate feedback on implementation
+- Integrates seamlessly with SSD's research-first approach
 
 ## Research-First Implementation
 
@@ -249,10 +277,11 @@ Every task begins with a research step (X.0) that is **grounded in requirements 
 
 1. **Read the spec files**: Always read requirements.md, design.md, and tasks.md first
 2. **Start with research**: Execute the X.0 research step
-3. **One task at a time**: Focus on a single task
-4. **Follow sub-tasks**: Complete sub-tasks before parent task
-5. **Skip optional tasks**: Unless explicitly requested
-6. **Stop after completion**: Let user review before proceeding
+3. **Apply TDD**: For coding tasks, write failing tests first based on design specifications
+4. **One task at a time**: Focus on a single task
+5. **Follow sub-tasks**: Complete sub-tasks before parent task
+6. **Skip optional tasks**: Unless explicitly requested
+7. **Stop after completion**: Let user review before proceeding
 
 ### Task Status Management
 
@@ -416,11 +445,12 @@ your development environment: ✅ Spec complete, ready for implementation
 4. **Trace Everything**: Link tasks to requirements
 5. **Document Decisions**: Capture rationale in design
 6. **Research First**: Ground implementation in best practices
-7. **One Task at a Time**: Focus on incremental progress
-8. **Seek Approval**: Get explicit sign-off at each phase
+7. **Apply TDD**: Write tests first for reliable, maintainable code
+8. **One Task at a Time**: Focus on incremental progress
+9. **Seek Approval**: Get explicit sign-off at each phase
 
 ## Conclusion
 
-Spec-driven development provides a structured, systematic approach to building complex features. By separating requirements, design, and implementation into distinct phases with explicit approval gates, teams can build with confidence, clarity, and traceability.
+Spec-driven development provides a structured, systematic approach to building complex features. By separating requirements, design, and implementation into distinct phases with explicit approval gates, and integrating TDD for quality assurance, teams can build with confidence, clarity, and traceability.
 
-The methodology scales from simple features to complex systems, and integrates seamlessly with modern development workflows. The key is discipline: resist the urge to jump straight to coding, and invest time in thoughtful requirements and design first.
+The methodology scales from simple features to complex systems, and integrates seamlessly with modern development workflows including TDD practices. The key is discipline: resist the urge to jump straight to coding, invest time in thoughtful requirements and design first, and write tests before implementation to ensure reliability.

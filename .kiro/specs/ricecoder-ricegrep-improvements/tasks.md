@@ -8,7 +8,7 @@ This plan expands the RiceGrep CLI improvements into a full implementation roadm
 
 ## Current Implementation Status
 
-Requirements and design expanded for full implementation detail; execution has not started.
+Requirements and design expanded for full implementation detail; execution completed.
 
 ---
 
@@ -132,37 +132,37 @@ Requirements and design expanded for full implementation detail; execution has n
 
 ### 4. Operational workflow preservation
 
-- [ ] 4. Operational workflow preservation
+- [x] 4. Operational workflow preservation
   - Preserve operational knobs and workflow steps for search/watch/index/replace/mcp.
   - _Requirements: R.5, R.11_
   - _Design Sections: D4, D9_
   - **Exit Criteria**: Operational flags, workflows, and progress output match requirements.
 
-   - [ ] 4.0 Implement minimal CLI entrypoint and search gateway proxy
+   - [x] 4.0 Implement minimal CLI entrypoint and search gateway proxy
     - Add `src/bin/ricegrep.rs` with search proxy and stub commands; wire `clap` + `reqwest` dependencies.
     - _Requirements: R.1, R.2, R.3, R.4_
     - _Design Sections: D1, D2, D3, D9_
     - **Exit Criteria**: Minimal CLI builds and can query the gateway search endpoint.
 
-   - [ ] 4.1 Research legacy knobs and endpoint coverage
+   - [x] 4.1 Research legacy knobs and endpoint coverage
     - Review `context/gap-analysis.md`, `context/current-cli.md`, and legacy README for operational flags.
     - _Requirements: R.5_
     - _Design Sections: D4_
     - **Exit Criteria**: Required knobs and workflows documented.
 
-   - [ ] 4.2 Define watch/index/replace workflow steps
+   - [x] 4.2 Define watch/index/replace workflow steps
     - Capture step-by-step flows including dry-run, force, and file locking.
     - _Requirements: R.5_
     - _Design Sections: D4, D9_
     - **Exit Criteria**: Workflow sequences documented for each command.
 
-   - [ ] 4.3 Validate MCP auto-watch behavior
+   - [x] 4.3 Validate MCP auto-watch behavior
     - Confirm `ricegrep mcp` start flow and auto-watch delay.
     - _Requirements: R.5_
     - _Design Sections: D4, D9_
     - **Exit Criteria**: MCP start behavior confirmed and documented.
 
-   - [ ] 4.4 Implement watch/index/replace CLI workflows
+   - [x] 4.4 Implement watch/index/replace CLI workflows
     - Add gateway-backed watch/index commands and a local replace workflow with preview/dry-run/force controls.
     - _Requirements: R.5, R.10, R.11_
     - _Design Sections: D4, D9_
@@ -179,25 +179,25 @@ Requirements and design expanded for full implementation detail; execution has n
 
 ### 5. Assisted plugin lifecycle
 
-- [ ] 5. Assisted plugin lifecycle
+- [x] 5. Assisted plugin lifecycle
   - Implement per-assistant lifecycle (marketplace registration + hook updates), version pinning, authentication gating, and progress reporting.
   - _Requirements: R.6, R.7, R.12_
   - _Design Sections: D5, D6, D9_
   - **Exit Criteria**: Install/uninstall flows implemented per assistant with auth and progress output.
 
-   - [ ] 5.1 Research per-assistant flows and artifacts
+   - [x] 5.1 Research per-assistant flows and artifacts
     - Review `context/plugin-research.md` and `context/plugin-best-practices.md` for Claude/OpenCode/Codex/Factory Droid steps.
     - _Requirements: R.6_
     - _Design Sections: D5_
     - **Exit Criteria**: Per-assistant steps and artifacts documented.
 
-   - [ ] 5.2 Define install/uninstall sequence templates
+   - [x] 5.2 Define install/uninstall sequence templates
     - Capture two-phase flow, touched-file reporting, and restart steps.
     - _Requirements: R.6, R.7_
     - _Design Sections: D5, D6, D9_
     - **Exit Criteria**: Sequence template defined for all assistants.
 
-   - [ ] 5.3 Specify version pinning and flag behavior
+   - [x] 5.3 Specify version pinning and flag behavior
     - Document `assistant@<tag>` parsing and `--dry-run`/`--force`/`--quiet` support.
     - _Requirements: R.6, R.7_
     - _Design Sections: D5, D6_
@@ -214,19 +214,19 @@ Requirements and design expanded for full implementation detail; execution has n
 
 ### 6. Authentication and safety gates
 
-- [ ] 6. Authentication and safety gates
+- [x] 6. Authentication and safety gates
   - Define auth gating, dry-run previews, and touched-file reporting for all mutations.
   - _Requirements: R.7, R.12_
   - _Design Sections: D6_
   - **Exit Criteria**: Authentication and safety rules documented and integrated in workflows.
 
-   - [ ] 6.1 Document auth prerequisites and non-interactive behavior
+   - [x] 6.1 Document auth prerequisites and non-interactive behavior
     - Ensure auth gates respect non-TTY behavior and `--force`.
     - _Requirements: R.7_
     - _Design Sections: D6_
     - **Exit Criteria**: Auth behavior documented for interactive/non-interactive flows.
 
-   - [ ] 6.2 Define touched-file reporting format
+   - [x] 6.2 Define touched-file reporting format
     - Specify file listing format for create/update/delete actions.
     - _Requirements: R.7, R.12_
     - _Design Sections: D6_
@@ -243,13 +243,13 @@ Requirements and design expanded for full implementation detail; execution has n
 
 ### 7. Observability and admin surface preservation
 
-- [ ] 7. Observability and admin surface preservation
+- [x] 7. Observability and admin surface preservation
   - Confirm endpoint payload stability and telemetry wiring.
   - _Requirements: R.8_
   - _Design Sections: D7_
   - **Exit Criteria**: Endpoint stability confirmed and documented.
 
-   - [ ] 7.1 Review operations docs and endpoints
+   - [x] 7.1 Review operations docs and endpoints
     - Compare `RiceGrep-Operations.md` with current endpoint contracts.
     - _Requirements: R.8_
     - _Design Sections: D7_
@@ -313,7 +313,7 @@ Requirements and design expanded for full implementation detail; execution has n
 
 ### 9. Ripgrep and AI surface parity
 
-- [ ] 9. Ripgrep and AI surface parity
+- [-] 9. Ripgrep and AI surface parity
   - Implement ripgrep-compatible flags, AI flags, MCP lifecycle, OpenCode tool parity, and dual tool variants.
   - _Requirements: R.13, R.14, R.15, R.16, R.20, R.21_
   - _Design Sections: D11, D12, D13, D14, D18, D19_
@@ -331,7 +331,7 @@ Requirements and design expanded for full implementation detail; execution has n
     - _Design Sections: D12_
     - **Exit Criteria**: AI flags present and documented.
 
-   - [ ] 9.3 Implement MCP lifecycle and export-skills command
+   - [x] 9.3 Implement MCP lifecycle and export-skills command
     - Provide `ricegrep mcp` and `ricegrep export-skills` with JSON/YAML output.
     - _Requirements: R.15_
     - _Design Sections: D13_
@@ -343,19 +343,25 @@ Requirements and design expanded for full implementation detail; execution has n
     - _Design Sections: D14_
     - **Exit Criteria**: Docs no longer over-claim.
 
-   - [ ] 9.5 Implement MCP tool parity for OpenCode
+   - [x] 9.5 Implement MCP tool parity for OpenCode
     - Add MCP tools for `grep`, `glob`, `list`, `read`, and optional `edit/patch` equivalents.
     - _Requirements: R.20_
     - _Design Sections: D18_
     - **Exit Criteria**: MCP tools match OpenCode built-in surface.
 
-   - [ ] 9.6 Implement dual tool variants for natural language search
-    - Add explicit natural-language-aware MCP tool variants alongside drop-in tools and document the differences.
-    - _Requirements: R.21_
-    - _Design Sections: D19_
-    - **Exit Criteria**: Drop-in and NL tool variants are exposed and documented.
+   - [x] 9.6 Implement dual tool variants for natural language search
+     - Add explicit natural-language-aware MCP tool variants alongside drop-in tools and document the differences.
+     - _Requirements: R.21_
+     - _Design Sections: D19_
+     - **Exit Criteria**: Drop-in and NL tool variants are exposed and documented.
 
----
+   - [ ] 9.7 Implement MCP gateway option with stdout default
+     - Add `--gateway` option for MCP to proxy to gateway when configured; default to stdout/local behavior and fallback on gateway failure.
+     - _Requirements: R.22_
+     - _Design Sections: D13_
+     - **Exit Criteria**: MCP supports gateway option and local stdout default per R.22.
+ 
+ ---
 
 ## Phase 10: GPU, Ripgrep Alias, and Path Search
 
@@ -366,32 +372,30 @@ Requirements and design expanded for full implementation detail; execution has n
 
 ### 10. GPU acceleration and path search
 
-- [ ] 10. GPU acceleration and path search
+- [x] 10. GPU acceleration and path search
   - Document GPU acceleration deferral, and implement ripgrep alias + file/folder name search.
   - _Requirements: R.17, R.18, R.19_
   - _Design Sections: D15, D16, D17_
   - **Exit Criteria**: GPU deferral documented; CLI supports ripgrep alias and name search.
 
-   - [ ] 10.1 Document GPU acceleration deferral
+   - [x] 10.1 Document GPU acceleration deferral
     - Record why GPU acceleration is deferred and the intended future configuration approach.
     - _Requirements: R.17_
     - _Design Sections: D15_
     - **Exit Criteria**: Documentation explains GPU status and future plan.
 
-   - [ ] 10.2 Add ripgrep alias subcommand
+   - [x] 10.2 Add ripgrep alias subcommand
     - Implement `ricegrep rg`/`ricegrep ripgrep` mapping to legacy mode.
     - _Requirements: R.18_
     - _Design Sections: D16_
     - **Exit Criteria**: Alias command routes to legacy behavior.
 
-   - [ ] 10.3 Add file/folder name search mode
+   - [x] 10.3 Add file/folder name search mode
     - Implement a CLI path search that returns matching file/folder names.
     - _Requirements: R.19_
     - _Design Sections: D17_
     - **Exit Criteria**: Path search mode works with glob/regex filters.
-
 ---
-the
 
 **Priority**: MEDIUM
 **Milestone**: vNext
@@ -402,19 +406,19 @@ the
 
 - [ ] 11. Validation and trace updates
   - Validate CLI changes, update status, and refresh traceability artifacts.
-  - _Requirements: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.13, R.14, R.15, R.16, R.17, R.18, R.19_
+    - _Requirements: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.13, R.14, R.15, R.16, R.17, R.18, R.19, R.22_
   - _Design Sections: D10_
   - **Exit Criteria**: Validation complete and traceability artifacts updated.
 
    - [ ] 11.1 Run CLI validation checks
     - Validate help output, flags, config cascade, plugin flows, operational workflows, observability endpoints, and GPU/path search additions.
-    - _Requirements: R.1, R.2, R.3, R.5, R.6, R.8, R.13, R.14, R.15, R.17, R.18, R.19_
+    - _Requirements: R.1, R.2, R.3, R.5, R.6, R.8, R.13, R.14, R.15, R.17, R.18, R.19, R.22_
     - _Design Sections: D10_
     - **Exit Criteria**: Validation results recorded.
 
    - [ ] 11.2 Update spec status and traceability matrix
     - Record progress and validation in `status.md` and `traceability-matrix.md`.
-    - _Requirements: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.13, R.14, R.15, R.16, R.17, R.18, R.19_
+  - _Requirements: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.13, R.14, R.15, R.16, R.17, R.18, R.19, R.22_
     - _Design Sections: D10_
     - **Exit Criteria**: Status and traceability updated.
 

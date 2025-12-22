@@ -111,8 +111,10 @@ Design details:
 Define explicit step-by-step workflows to ensure predictable UX and automation:
 
 - **Search (legacy or subcommand)**: parse args -> resolve config -> execute search -> emit results to `stdout` -> emit progress/logs to `stderr` -> exit with appropriate code.
+- **Watch**: resolve paths -> configure timeout/debounce/clear-screen -> start watcher -> emit progress to `stderr` -> on file changes report paths and continue until timeout -> exit non-zero on watch errors.
 - **Index build**: validate paths -> resolve config -> optional dry-run summary -> build index -> emit progress + completion summary -> update telemetry.
-- **Replace**: validate target -> preview (dry-run) -> request `--force` for apply -> lock files -> apply edits -> emit summary + touched files.
+- **Index update/status/clear**: resolve config -> perform action -> emit progress + completion summary -> update telemetry.
+- **Replace**: validate target -> preview (dry-run) -> require `--force` for apply -> lock files -> apply edits -> emit summary + touched files.
 - **Plugin install**: authenticate -> register marketplace/tool -> update hooks/config -> emit touched files -> restart watch/MCP -> emit next steps.
 - **Plugin uninstall**: authenticate -> deregister marketplace/tool -> remove hooks/config -> emit touched files -> restart watch/MCP -> emit next steps.
 
@@ -146,9 +148,12 @@ Design details:
 
 ## D13. Skill Export and MCP Lifecycle
 
-Implement the MCP server lifecycle and skill export command described in legacy docs. The CLI exposes `ricegrep mcp` to launch the server and `ricegrep export-skills` to emit skill definitions in JSON/YAML.
+Implement the MCP server lifecycle and skill export command described in legacy docs. The CLI exposes `ricegrep mcp` to launch the server in stdout mode by default, with optional `--gateway` flag to proxy to a configurable RiceGrep gateway endpoint, supporting all gateway output types and responses. The `ricegrep export-skills` emits skill definitions in JSON/YAML.
 
 Design details:
+- Default to stdout MCP server without gateway dependency.
+- When `--gateway` is specified, proxy tool calls to the gateway and support all its response formats (JSON, text, structured).
+- Fall back to local responses if gateway is unreachable.
 - Reuse existing MCP logic (legacy code or new module) and ensure auto-watch is optional.
 - Provide deterministic skill export with schema versioning.
 

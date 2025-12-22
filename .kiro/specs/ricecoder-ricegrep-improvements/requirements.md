@@ -543,6 +543,27 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 
 ---
 
+### Requirement R.22: MCP Default Mode with Gateway Support (Functional)
+
+**ID**: R.22
+
+**Intent**: Default MCP to stdout mode with optional configurable gateway, supporting all gateway output types and responses.
+
+**User Story**: As an assistant integrator, I want MCP to default to stdout for local use but support gateway for remote or advanced features, with full compatibility to gateway responses.
+
+**Acceptance Criteria**:
+1. THE `ricegrep mcp` command SHALL default to stdout MCP server mode without requiring a gateway.
+2. THE MCP server SHALL support an optional `--gateway` flag to proxy requests to a configurable RiceGrep gateway endpoint.
+3. WHEN using gateway mode, THE MCP SHALL support all output types and response formats provided by the gateway (JSON, text, structured data).
+4. THE MCP SHALL fall back gracefully if the gateway is unreachable, providing local-only responses where possible.
+5. THE CLI help SHALL document the gateway option and its benefits.
+
+**Dependencies**: R.15, R.20, R.21
+**Constraints**: No new dependencies without approval; use existing rmcp and reqwest.
+**Trace**: D13, D18, D19
+
+---
+
 ### Requirement R.16: Configuration Surface and Documentation Accuracy (Functional)
 
 **ID**: R.16
