@@ -170,12 +170,12 @@ pub struct ProjectStatus {
 The detailed designs for implementing each milestone are documented in separate sub-specifications:
 
 - Milestone 1: Research & Core Foundation
-- Milestone 2: ricegrep Development
-- Milestone 3: Security & Performance
-- Milestone 4: TUI/UX Development
-- Milestone 5: Integration & Code Reuse
-- Milestone 6: Testing & QA
-- Milestone 7: Alpha Release Preparation
+- Milestone 2: Security & Performance
+- Milestone 3: TUI/UX Development
+- Milestone 4: Integration & Code Reuse
+- Milestone 5: Testing & QA
+- Milestone 6: Alpha Release Preparation
+- Milestone 7: Code Quality Refactoring
 
 Each sub-design contains the component architecture, implementation approaches, and testing strategies specific to that milestone.
 

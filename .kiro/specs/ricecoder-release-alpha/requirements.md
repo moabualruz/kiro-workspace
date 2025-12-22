@@ -110,12 +110,12 @@ This hierarchical structure ensures comprehensive coverage while maintaining cla
 The detailed requirements for implementing each milestone are documented in separate sub-specifications:
 
 - Milestone 1: Research & Core Foundation
-- Milestone 2: ricegrep Development  
-- Milestone 3: Security & Performance
-- Milestone 4: TUI/UX Development
-- Milestone 5: Integration & Code Reuse
-- Milestone 6: Testing & QA
-- Milestone 7: Alpha Release Preparation
+- Milestone 2: Security & Performance
+- Milestone 3: TUI/UX Development
+- Milestone 4: Integration & Code Reuse
+- Milestone 5: Testing & QA
+- Milestone 6: Alpha Release Preparation
+- Milestone 7: Code Quality Refactoring
 
 Each sub-specification contains the specific requirements, acceptance criteria, and success criteria for that milestone's implementation.
 

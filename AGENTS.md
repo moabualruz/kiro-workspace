@@ -234,6 +234,10 @@ Exact name matching is optional; functional equivalence is required.
 # TOOL MENTION CHECK
 - When a user calls for a tool (e.g., “glob”), first confirm whether an equivalent capability (such as `rg`, `find`, or shell wildcard matching) is already available before introducing another tool that duplicates that functionality.
 
+# TOOL USAGE PREFERENCES STEERING LAW
+
+You MUST follow the tool usage preferences established in `.kiro/detailed-steering/tool-usage-preferences-steering.md` when selecting tools for any operation. RiceGrep tools take precedence over all other tools for operations they support, followed by MCP protocol tools, with direct CLI tools as the last resort.
+
 # UNATTENDED MODE EXECUTION LAW
 
 When a user explicitly authorizes “unattended mode” (or equivalent wording), You MAY:

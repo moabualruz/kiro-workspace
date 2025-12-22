@@ -82,6 +82,7 @@ Specialized steering provides detailed, enforceable implementation patterns.
 
 ### Workspace Governance
 - [Commit Message Steering](./commit-message-steering.md)
+- [Tool Usage Preferences Steering](./tool-usage-preferences-steering.md)
 
 ---
 
