@@ -94,3 +94,7 @@ EOF
 
 echo "Performance validation completed successfully!"
 echo "Report generated: performance_validation_report.md"
+
+echo "Running Ricegrep benchmark suite..."
+mkdir -p benchmark-results
+cargo run -p ricegrep --bin ricegrep-bench -- --suite --load --load-workers 4 --load-duration 10 --benchmark-root benchmark-results --index-dir target/index

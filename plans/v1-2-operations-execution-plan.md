@@ -26,11 +26,11 @@ Kick off v1.2 by sequencing instrumentation → benchmarking → admin tooling w
 - Benchmark results storage (latency traces, recall/precision metrics) must target the long-term store defined in the benchmark feature and expose summary stats to CI gating logic.
 
 ## Action items
-[-] Document current instrumentation + alerting status (context notes, `milestone-coordination-1.md`), capture dependencies for the deferred dashboard gating, and keep milestone plan tasks marked `[-]`.
-[-] Start admin feature research (`1. Feature Research and Alignment`) with its subtasks `[-]` and record findings/plans in `context/research-1.md`.
-[ ] Activate monitoring feature research tasks, tie them to `plans/ops-alerting-dashboard-plan` insights, and ensure Grafana/prometheus coverage references remain aligned with the new context notes.
-[ ] Launch benchmarking research & harness tasks (features 1, 2, 3) by marking their top-level checkboxes `[-]`, ingesting golden corpora, and implementing evaluation/CI gating sketches.
-[ ] Extend automation to regression detection + load testing (features 4 and 5) to feed alerts and dashboards, with explicit hooks into `VectorMetrics` and `AlertEngine`.
+[x] Document current instrumentation + alerting status (context notes, `milestone-coordination-1.md`), capture dependencies for the deferred dashboard gating, and keep milestone plan tasks marked `[-]`.
+[x] Start admin feature research (`1. Feature Research and Alignment`) with its subtasks `[-]` and record findings/plans in `context/research-1.md`.
+[x] Activate monitoring feature research tasks, tie them to `plans/ops-alerting-dashboard-plan` insights, and ensure Grafana/prometheus coverage references remain aligned with the new context notes.
+[x] Launch benchmarking research & harness tasks (features 1, 2, 3) by marking their top-level checkboxes `[-]`, ingesting golden corpora, and implementing evaluation/CI gating sketches.
+[x] Extend automation to regression detection + load testing (features 4 and 5) to feed alerts and dashboards, with explicit hooks into `VectorMetrics` and `AlertEngine`.
 [ ] Update traceability artifacts (`dependencies.md`, trace matrix) and AGENTS/plan statuses after each major step, noting when deferred plans become eligible.
 
 ## Testing and validation

@@ -13,4 +13,11 @@
 
 ## External Research Summary
 
-- Identify best practices, patterns, and tooling relevant to this Feature before implementation.
+- Reviewed the feature design (Sections 1‑4) to understand the fusion pipeline (CandidateSelector, FusionEngine, ScoreNormalizer, QualityValidator) plus data models (`HybridWeights`, `FusedResults`, `QualityMetrics`).
+- Confirmed requirements F-2.2.1–F-2.2.18 expect Reciprocal Rank Fusion, weighted interpolation, learned fusion, quality validation, and monitoring integration.
+
+## Findings
+
+- Plan to benchmark implementations of RRF, weighted blending, and adaptive fusion by prototyping small fusion components that operate on Tantivy `ScoredChunk` results plus ANN hits; candidate selection will deduplicate and diversify results as described in the design.
+- Score normalization research should evaluate min-max versus z-score strategies before coding, tracking the required quality metrics (NDCG@10, precision@5, MRR, fusion confidence) and aligning with the QualityValidator’s monitoring hooks.
+- Observability/alerting research will catalog metric exporters for latency/quality and define thresholds for telemetry so the final implementation satisfies the monitoring dependencies noted in Task 5 and requirement F-2.2.16.
