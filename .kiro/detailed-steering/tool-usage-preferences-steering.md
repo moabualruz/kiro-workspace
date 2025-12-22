@@ -157,6 +157,7 @@ let content = fs::read_to_string("file.txt")?;
 - `development-process-steering.md` - Development workflow guidelines
 - `quality-steering.md` - Code quality requirements
 - `operations-steering.md` - Operational tool usage
+- `learning/operations/ricegrep-skills/` - Detailed skill documentation for all RiceGrep tools
 
 ## Authority
 
