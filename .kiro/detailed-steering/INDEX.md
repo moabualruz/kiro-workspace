@@ -80,6 +80,9 @@ Specialized steering provides detailed, enforceable implementation patterns.
 - [Go Standards](./go-standards.md)
 - [Java Standards](./java-standards.md)
 
+### Workspace Governance
+- [Commit Message Steering](./commit-message-steering.md)
+
 ---
 
 ## Authority Resolution Order (NEW – required)
@@ -266,6 +269,7 @@ Parent Steering Documents
 │   ├── Security Compliance Steering
 │   └── Security Audit Steering
 └── Workspace Governance Steering
+    ├── Commit Message Steering
     ├── Workspace Isolation Steering
     ├── Workspace Spec Steering
     ├── Workspace Sharing Steering

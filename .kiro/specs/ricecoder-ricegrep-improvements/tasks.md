@@ -8,7 +8,7 @@ This plan expands the RiceGrep CLI improvements into a full implementation roadm
 
 ## Current Implementation Status
 
-Requirements and design expanded for full implementation detail; execution completed.
+Requirements and design expanded for full implementation detail; execution and validation recorded.
 
 ---
 
@@ -313,7 +313,7 @@ Requirements and design expanded for full implementation detail; execution compl
 
 ### 9. Ripgrep and AI surface parity
 
-- [-] 9. Ripgrep and AI surface parity
+- [x] 9. Ripgrep and AI surface parity
   - Implement ripgrep-compatible flags, AI flags, MCP lifecycle, OpenCode tool parity, and dual tool variants.
   - _Requirements: R.13, R.14, R.15, R.16, R.20, R.21_
   - _Design Sections: D11, D12, D13, D14, D18, D19_
@@ -355,11 +355,12 @@ Requirements and design expanded for full implementation detail; execution compl
      - _Design Sections: D19_
      - **Exit Criteria**: Drop-in and NL tool variants are exposed and documented.
 
-   - [ ] 9.7 Implement MCP gateway option with stdout default
-     - Add `--gateway` option for MCP to proxy to gateway when configured; default to stdout/local behavior and fallback on gateway failure.
-     - _Requirements: R.22_
-     - _Design Sections: D13_
-     - **Exit Criteria**: MCP supports gateway option and local stdout default per R.22.
+   - [x] 9.7 Implement MCP gateway option with stdout default
+      - Add `--gateway` option for MCP to proxy to gateway when configured; default to stdout/local behavior and fallback on gateway failure.
+      - _Requirements: R.22_
+      - _Design Sections: D13_
+      - **Exit Criteria**: MCP supports gateway option and local stdout default per R.22.
+
  
  ---
 
@@ -404,21 +405,97 @@ Requirements and design expanded for full implementation detail; execution compl
 
 ### 11. Validation and trace updates
 
-- [ ] 11. Validation and trace updates
+- [x] 11. Validation and trace updates
   - Validate CLI changes, update status, and refresh traceability artifacts.
     - _Requirements: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.13, R.14, R.15, R.16, R.17, R.18, R.19, R.22_
   - _Design Sections: D10_
   - **Exit Criteria**: Validation complete and traceability artifacts updated.
 
-   - [ ] 11.1 Run CLI validation checks
+   - [x] 11.1 Run CLI validation checks
     - Validate help output, flags, config cascade, plugin flows, operational workflows, observability endpoints, and GPU/path search additions.
     - _Requirements: R.1, R.2, R.3, R.5, R.6, R.8, R.13, R.14, R.15, R.17, R.18, R.19, R.22_
     - _Design Sections: D10_
     - **Exit Criteria**: Validation results recorded.
 
-   - [ ] 11.2 Update spec status and traceability matrix
+   - [x] 11.2 Update spec status and traceability matrix
     - Record progress and validation in `status.md` and `traceability-matrix.md`.
   - _Requirements: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.13, R.14, R.15, R.16, R.17, R.18, R.19, R.22_
     - _Design Sections: D10_
+    - **Exit Criteria**: Status and traceability updated.
+
+---
+
+## Phase 12: Local-First Execution and E2E Harness
+
+**Priority**: HIGH
+**Milestone**: vNext
+**Dependencies**: Phase 4
+**Effort**: Medium (3-5 days)
+
+### 12. Local-first CLI and E2E harness
+
+- [x] 12. Local-first CLI and E2E harness
+  - Deliver local-first search/index behavior, feature-gated server mode, and a JSON-reporting E2E harness.
+  - _Requirements: R.23, R.24_
+  - _Design Sections: D20, D21_
+  - **Exit Criteria**: Local-first behavior enabled and E2E harness produces JSON reports.
+
+  - [x] 12.1 Implement local-first search and feature-gated server mode
+    - Add `--server` opt-in, gate server calls behind a build feature, and default to local search/index.
+    - _Requirements: R.23_
+    - _Design Sections: D20_
+    - **Exit Criteria**: CLI defaults to local, server mode is opt-in + feature-gated.
+
+  - [x] 12.2 Implement local index build/update/status/clear flows
+    - Wire index commands to local index storage and metadata capture for search.
+    - _Requirements: R.5, R.23_
+    - _Design Sections: D20, D4_
+    - **Exit Criteria**: Local index commands operate on the local index directory.
+
+  - [x] 12.3 Add plugin config root overrides
+    - Support user-supplied config roots for install/uninstall flows to enable isolated testing.
+    - _Requirements: R.6, R.24_
+    - _Design Sections: D5, D21_
+    - **Exit Criteria**: Install/uninstall accept override paths without touching user state.
+
+  - [x] 12.4 Implement E2E harness with JSON report
+    - Add a `ricegrep e2e` command or test binary that runs flows against a copied workspace.
+    - _Requirements: R.24_
+    - _Design Sections: D21_
+    - **Exit Criteria**: E2E harness emits JSON with expected vs actual outcomes.
+
+  - [x] 12.5 Document local-first server mode decision
+    - Update RiceGrep docs and add a crate-local note capturing server mode questions and rationale.
+    - _Requirements: R.9, R.23_
+    - _Design Sections: D8, D20_
+    - **Exit Criteria**: Docs clarify server mode is disabled by default and why.
+
+---
+
+## Phase 13: Validation and Trace Updates (Local-First)
+
+**Priority**: MEDIUM
+**Milestone**: vNext
+**Dependencies**: Phase 12
+**Effort**: Small (1-2 days)
+
+### 13. Validation and trace updates (local-first)
+
+- [x] 13. Validation and trace updates (local-first)
+  - Validate local-first flows and update traceability artifacts.
+  - _Requirements: R.23, R.24_
+  - _Design Sections: D10, D20, D21_
+  - **Exit Criteria**: Validation recorded and traceability refreshed for new requirements.
+
+  - [x] 13.1 Run local-first validation checks
+    - Validate local search/index flows, plugin overrides, E2E harness JSON output.
+    - _Requirements: R.23, R.24_
+    - _Design Sections: D10, D20, D21_
+    - **Exit Criteria**: Validation results recorded.
+
+  - [x] 13.2 Update spec status and traceability matrix
+    - Record progress in `status.md` and `traceability-matrix.md`.
+    - _Requirements: R.23, R.24_
+    - _Design Sections: D10, D20, D21_
     - **Exit Criteria**: Status and traceability updated.
 

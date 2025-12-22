@@ -564,6 +564,63 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 
 ---
 
+### Requirement R.23: Local-First Execution with Feature-Gated Server Mode (Functional)
+
+**ID**: R.23
+
+**Intent**: Keep RiceGrep local-first while allowing an explicit, feature-gated server mode when operators choose to enable it.
+
+**User Story**: As an operator, I want RiceGrep to search locally by default and only use a server when I explicitly enable it so I avoid accidental remote dependencies.
+
+**Acceptance Criteria**:
+1. THE RiceGrep_CLI SHALL execute local search and index operations by default without contacting a server endpoint.
+2. WHEN a server endpoint flag or config is supplied, THE RiceGrep_CLI SHALL only attempt remote requests if the server feature is enabled at build time.
+3. WHEN server mode is requested but the server feature is disabled, THE RiceGrep_CLI SHALL emit an actionable error message and exit non-zero without making remote requests.
+4. THE RiceGrep_CLI SHALL preserve local index usage even when server mode is enabled, unless explicitly overridden.
+
+**Dependencies**:
+- `context/legacy-operations.md`
+- `projects/ricecoder/crates/ricegrep/README.md`
+
+**Constraints**:
+- Server mode remains opt-in and feature-gated.
+- No new dependencies without approval; reuse existing crates.
+
+**Trace**:
+- `context/legacy-operations.md`
+- `projects/ricecoder/crates/ricegrep/README.md`
+
+---
+
+### Requirement R.24: Local E2E System Test Harness (Quality)
+
+**ID**: R.24
+
+**Intent**: Provide a repeatable, local end-to-end test that validates the RiceGrep CLI flows without a server dependency.
+
+**User Story**: As a developer, I want a local E2E test harness that runs the CLI end-to-end and reports JSON results so I can validate full workflows quickly.
+
+**Acceptance Criteria**:
+1. THE E2E harness SHALL clone or copy `projects/ricecoder` into an isolated test workspace before running flows.
+2. THE harness SHALL execute `index` (build/update/status/clear), `search`, `files`, `replace`, `watch`, and `mcp` flows against the test workspace using local mode.
+3. THE harness SHALL execute plugin `install`/`uninstall` flows using user-overridden config paths to avoid touching real user state.
+4. THE harness SHALL emit a single JSON report containing per-step status, expected vs actual output, and failure diagnostics when a step fails.
+5. THE harness SHALL exit non-zero when any step fails.
+
+**Dependencies**:
+- `projects/ricecoder/crates/ricegrep/src/bin/ricegrep.rs`
+- `projects/ricecoder/crates/ricegrep/src/bin/installer/mod.rs`
+
+**Constraints**:
+- Must not depend on a running server.
+- No new dependencies without approval; reuse existing crates.
+
+**Trace**:
+- `projects/ricecoder/crates/ricegrep/src/bin/ricegrep.rs`
+- `projects/ricecoder/crates/ricegrep/src/bin/installer/mod.rs`
+
+---
+
 ### Requirement R.16: Configuration Surface and Documentation Accuracy (Functional)
 
 **ID**: R.16

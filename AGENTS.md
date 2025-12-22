@@ -485,8 +485,15 @@ You MUST write tests first where possible, especially for new features, and refa
 - Stored `./plans/deferred-monitoring-dashboard-plan.md` to gate the Grafana/Prometheus dashboard import until real infrastructure is available.
 - Archived `./plans/archived/ops-alerting-dashboard-plan.md` once the alerting engine, notification channels, and dashboard templates were verified against the requirements and context notes.
 - Deferred plans (files under `plans/deferred-*.md`) may only be consulted after **all** tasks/design requirements in the active spec are complete **and** every first-level plan file inside `./plans/` has been marked done or archived; record that gating condition explicitly inside the deferred plan itself before referencing it.
-- Always normalize spelling in AGENTS and other docs (e.g., treat “deffered” as “deferred,” “teh” as “the,” and any similarly mangled file names) before publishing the text so the workspace only sees polished names and descriptions.
+- Always normalize spelling in AGENTS and other docs (e.g., treat “deferred” as “deferred,” “the” as “the,” and any similarly mangled file names) before publishing the text so the workspace only sees polished names and descriptions.
 - When the user misspells a word, silently correct it in the response and the ongoing text; do not repeat the misspelling verbatim unless quoting the user verbatim, and assume the workspace expects properly spelled documents thereafter.
+
+## Commit Messages
+
+- Commit message template: `learning/templates/documentation/commit-message-template.md`
+- Commit split standard: `learning/best-practices/version-control/commit-messaging-and-splitting.md`
+- New file rule: classify tracked vs ignored; add to nearest `.gitignore` if ignored; `git add` if tracked.
+- Steering: `.kiro/detailed-steering/commit-message-steering.md`
 
 ## Chat History Awareness
 Before starting the canonical prompt, inspect the available agent chat history for any preresolved decisions or captured context, record the relevant findings inside the current spec notes, and avoid rerunning the same discovery steps unless something has changed. This step is critical to prevent redundant work, honor previous resolutions, and coach the upcoming instructions with insights about why the current state already exists.

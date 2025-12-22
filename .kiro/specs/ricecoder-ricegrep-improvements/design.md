@@ -9,10 +9,10 @@ This design defines a complete implementation blueprint for standardizing the Ri
 ## Design Metadata
 
 - **Design ID**: ricegrep-cli-improvements
-- **Requirement Links**: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.21
+- **Requirement Links**: R.1, R.2, R.3, R.4, R.5, R.6, R.7, R.8, R.9, R.10, R.11, R.12, R.21, R.22, R.23, R.24
 - **Rationale**: Preserve legacy behaviors while aligning CLI ergonomics, plugin lifecycle flows, and documentation to best-practice guidance captured in the research notes.
-- **Architecture Semantics**: No new storage systems; existing CLI output contract remains (data on `stdout`, diagnostics on `stderr`); configuration cascade preserved.
-- **Testing Notes**: Validate CLI help output, option propagation, plugin flows, operational workflows, and observability endpoints through existing CLI and integration tests plus documentation review.
+- **Architecture Semantics**: No new storage systems; existing CLI output contract remains (data on `stdout`, diagnostics on `stderr`); configuration cascade preserved; local-first search requires explicit opt-in for server mode.
+- **Testing Notes**: Validate CLI help output, option propagation, plugin flows, operational workflows, observability endpoints, and local-first E2E harness results through CLI/integration tests plus documentation review.
 
 ---
 
@@ -179,6 +179,29 @@ Design details:
 - Add an explicit NL tool (e.g., `nl_search`, `semantic_search`) with fields for NL query and answer/rerank flags.
 - Require opt-in configuration before overriding built-in tools; defaults remain unchanged.
 - Document when to use each variant and explicitly mark performance claims as unverified without benchmark artifacts.
+
+---
+
+## D20. Local-First Execution with Feature-Gated Server Mode
+
+Make local indexing/search the default. Introduce an explicit `--server` (or config) opt-in that is only honored when the server feature is enabled at build time. Preserve local index usage even when server mode is available unless an explicit override selects remote execution.
+
+Design details:
+- Default to local index usage for `search`, `index`, `watch`, and MCP tools.
+- Gate any remote server calls behind a `server` feature flag and an explicit `--server` opt-in.
+- Emit clear errors when server mode is requested but disabled.
+- Continue to maintain local index state even when server mode is enabled.
+
+---
+
+## D21. Local E2E System Test Harness
+
+Provide a local system test that clones a fresh copy of `projects/ricecoder`, runs end-to-end CLI flows, and emits a single JSON report summarizing success or failure with expected vs actual outputs.
+
+Design details:
+- Build a `ricegrep e2e` command (or dedicated test binary) that executes index, search, files, replace, watch, MCP, and plugin install/uninstall flows.
+- Allow user-overridden config roots for plugin install/uninstall so the test never touches real user configs.
+- Output a JSON report containing per-step status, expected/actual data, and failure diagnostics; non-zero exit on failure.
 
 ---
 

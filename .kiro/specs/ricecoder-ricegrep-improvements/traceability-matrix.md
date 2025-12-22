@@ -23,5 +23,7 @@
 | R.19 | D17 | 10, 10.3 | Path search validation | File/folder search |
 | R.20 | D18 | 9, 9.5 | MCP tool parity validation | OpenCode tools |
 | R.21 | D19 | 9, 9.6 | Tool variant validation | Drop-in vs NL tools |
-| R.22 | D13 | 9, 9.7 | MCP gateway option validation | Stdout default + gateway proxy |
-| R.1-R.22 | D10 | 11, 11.1, 11.2 | Validation summary | Pending after R.22 implementation |
+| R.22 | D13 | 9, 9.7 | `cargo test -p ricegrep` (MCP tool tests) | Stdout default + gateway proxy |
+| R.23 | D20 | 12, 12.1, 12.2, 12.5 | Local-first E2E run (`ricegrep e2e`) | Local-first + server feature gating |
+| R.24 | D21 | 12, 12.3, 12.4, 12.5 | Local E2E run (`ricegrep e2e` JSON report) | Local E2E harness |
+| R.1-R.22 | D10 | 11, 11.1, 11.2 | `cargo test -p ricegrep`; CLI help review (`ricegrep --help`, `ricegrep mcp --help`) | Validation recorded after R.22 implementation |
