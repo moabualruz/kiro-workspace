@@ -493,6 +493,8 @@ You MUST write tests first where possible, especially for new features, and refa
 - Commit message template: `learning/templates/documentation/commit-message-template.md`
 - Commit split standard: `learning/best-practices/version-control/commit-messaging-and-splitting.md`
 - New file rule: classify tracked vs ignored; add to nearest `.gitignore` if ignored; `git add` if tracked.
+- Spec archiving rule: move completed specs to `.kiro/archived-specs/` using `git mv` when user confirms done.
+- No auto commit rule: never auto commit changes; requires explicit user instruction.
 - Steering: `.kiro/detailed-steering/commit-message-steering.md`
 
 ## Chat History Awareness
