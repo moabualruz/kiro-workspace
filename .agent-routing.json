@@ -1,12 +1,1 @@
-{
-  "entrypoint_spec": ".kiro/specs/ricecoder-ricegrep-improvements/",
-  "default_milestone": "vNext",
-  "default_feature": "12.1 Implement local-first search and feature-gated server mode (R.23)",
-  "parent_project": "projects/ricecoder/",
-  "target_project": "projects/ricecoder/",
-  "code_target_folder": "projects/ricecoder/crates/ricegrep/",
-  "tests_target_folder": "projects/ricecoder/crates/ricegrep/",
-  "context_folders": [
-    ".kiro/specs/ricecoder-ricegrep-improvements/context/"
-  ]
-}
+{}
