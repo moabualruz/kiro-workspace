@@ -42,12 +42,10 @@ This file sets the rules; detailed guidance lives in learning documents.
 
 ## Execution Rules (Mandatory)
 
-Codex MUST NOT create commits without referencing this steering file, the learning
-standard, and the template. STOP if commit scope is unclear.
+You MUST NOT perform any git actions. All file operations must be described as manual file system actions.
 
-Codex MUST classify every new file as tracked or ignored. If ignored, add it to the
-nearest git root `.gitignore`. If tracked, `git add` the file so IDEs show it as
-versioned.
+You MUST classify every new file as tracked or ignored. If ignored, add it to the
+nearest `.gitignore`. If tracked, add to version control so IDEs show it as versioned.
 
 ---
 

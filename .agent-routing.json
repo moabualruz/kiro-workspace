@@ -1,1 +1,12 @@
-{}
+{
+  "entrypoint_spec": ".kiro/specs/ricecoder-release-alpha/",
+  "default_milestone": "Milestone 2: Security & Performance",
+  "default_feature": "Monitor milestone progress and resource allocation",
+  "parent_project": "projects/ricecoder/",
+  "target_project": "projects/ricecoder/",
+  "code_target_folder": "projects/ricecoder/",
+  "tests_target_folder": "projects/ricecoder/",
+  "context_folders": [
+    ".kiro/specs/ricecoder-release-alpha/context/"
+  ]
+}

@@ -44,3 +44,5 @@ target
 # Local E2E reports
 ricegrep-e2e-report.json
 
+# ricegrep index
+/.ricecoder/.ricegrep/index/

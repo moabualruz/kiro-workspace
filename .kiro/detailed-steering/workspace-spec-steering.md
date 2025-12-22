@@ -39,12 +39,14 @@ Guidance for managing specifications in the workspace, including completion and 
 
 ## Execution Rules (Mandatory)
 
-Codex MUST move completed specs to `.kiro/archived-specs/` using `git mv` when the user
+You MUST move completed specs to `.kiro/archived-specs/` by moving the directory when the user
 confirms the spec is fully done. Use the same directory name.
 
-Codex MUST clear `.agent-routing.json` after archiving the spec.
+You MUST clear `.agent-routing.json` after archiving the spec.
 
-Codex MUST NOT auto commit changes. Commits require explicit user instruction.
+You MUST NOT execute any git commands. All file operations must be described as manual file system actions.
+
+You MUST NOT auto commit changes. Commits require explicit user instruction.
 
 ---
 

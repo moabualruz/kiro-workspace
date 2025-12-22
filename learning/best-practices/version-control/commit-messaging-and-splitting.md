@@ -34,14 +34,14 @@ Testing: <commands run or "not run (reason)">
    project's changes.
 2. If changes touch root-level specs/learning/steering or other shared assets, create a separate
    commit for those changes.
-3. If multiple projects are touched, create one commit per project plus one for root-level changes.
-4. Never mix project and root-level changes in the same commit.
+3. If multiple projects are touched, handle one project per operation plus one for root-level changes.
+4. Never mix project and root-level changes in the same operation.
 
 ## New File Tracking Rule
 
 1. Every new file must be explicitly classified as tracked or ignored.
-2. If ignored, add it to the nearest git root `.gitignore` (project root if under `projects/<name>/`, workspace root otherwise).
-3. If tracked, always `git add` the new file so IDEs show it as versioned.
+2. If ignored, add it to the nearest `.gitignore` (project root if under `projects/<name>/`, workspace root otherwise).
+3. If tracked, add to version control so IDEs show it as versioned.
 
 ## Examples
 

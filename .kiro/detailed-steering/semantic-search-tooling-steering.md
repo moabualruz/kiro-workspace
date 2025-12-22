@@ -42,13 +42,13 @@ Automatic loading triggers include keywords or activities such as:
 
 ## Execution Rules (Mandatory)
 
-Codex MUST NOT act in this topic area without referencing:
+You MUST NOT act in this topic area without referencing:
 
 - this steering file
 - the SSD phase
 - related learning material
 
-Codex MUST STOP IF:
+You MUST STOP IF:
 
 - performance claims lack evidence
 - tool replacement conflicts with user policy
@@ -66,7 +66,7 @@ This steering file MUST define:
 - path routing: `.kiro/specs/ricecoder-ricegrep-improvements/`
 - category classification: Development
 
-Codex output MUST show which rule from this file guided the action.
+You output MUST show which rule from this file guided the action.
 
 ---
 

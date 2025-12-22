@@ -13,68 +13,57 @@
 - _Implementation Details: milestones/milestone-1-research-core-foundation/_
 - _Status: IMPLEMENTED - Core crates exist and functional_
 
-### Milestone 2: ricegrep Development
-- [x] Monitor milestone progress and resource allocation
-- [x] Validate quality gates and integration points
-- [x] Manage dependencies with subsequent milestones
-- [x] Coordinate stakeholder reviews and approvals
-- [x] Generate milestone completion reports
-- _Requirements: R.2_
-- _Design Sections: 1, 3, 4, 5_
-- _Implementation Details: milestones/milestone-2-ricegrep-development/_
-- _Status: FULLY IMPLEMENTED - All core search features and enterprise capabilities fully operational. RiceGrep includes database storage, process management, monitoring/telemetry, MCP ecosystem, security/authentication, production deployment, and integration testing._
-
-### Milestone 3: Security & Performance
-- [x] Monitor milestone progress and resource allocation
-- [x] Validate quality gates and integration points
-- [x] Manage dependencies with subsequent milestones
-- [x] Coordinate stakeholder reviews and approvals
-- [x] Generate milestone completion reports
+### Milestone 2: Security & Performance
+- [ ] Monitor milestone progress and resource allocation
+- [ ] Validate quality gates and integration points
+- [ ] Manage dependencies with subsequent milestones
+- [ ] Coordinate stakeholder reviews and approvals
+- [ ] Generate milestone completion reports
 - _Requirements: R.3_
 - _Design Sections: 1, 3, 4, 5_
-- _Implementation Details: milestones/milestone-3-security-performance/_
-- _Status: IMPLEMENTED - ricecoder-security and ricecoder-performance crates exist_
+- _Implementation Details: milestones/milestone-2-security-performance/_
+- _Status: NOT STARTED_
 
-### Milestone 4: TUI/UX Development
-- [x] Monitor milestone progress and resource allocation
-- [x] Validate quality gates and integration points
-- [x] Manage dependencies with subsequent milestones
-- [x] Coordinate stakeholder reviews and approvals
-- [x] Generate milestone completion reports
+### Milestone 3: TUI/UX Development
+- [ ] Monitor milestone progress and resource allocation
+- [ ] Validate quality gates and integration points
+- [ ] Manage dependencies with subsequent milestones
+- [ ] Coordinate stakeholder reviews and approvals
+- [ ] Generate milestone completion reports
 - _Requirements: R.4_
 - _Design Sections: 1, 3, 4, 5_
-- _Implementation Details: milestones/milestone-4-tui-ux-development/_
-- _Status: IMPLEMENTED - ricecoder-tui crate exists with extensive implementation_
+- _Implementation Details: milestones/milestone-3-tui-ux-development/_
+- _Status: NOT STARTED_
 
-### Milestone 5: Integration & Code Reuse
-- [x] Monitor milestone progress and resource allocation
-- [x] Validate quality gates and integration points
-- [x] Manage dependencies with subsequent milestones
-- [x] Coordinate stakeholder reviews and approvals
-- [x] Generate milestone completion reports
+### Milestone 4: Integration & Code Reuse
+- [ ] Monitor milestone progress and resource allocation
+- [ ] Validate quality gates and integration points
+- [ ] Manage dependencies with subsequent milestones
+- [ ] Coordinate stakeholder reviews and approvals
+- [ ] Generate milestone completion reports
 - _Requirements: R.5_
 - _Design Sections: 1, 3, 4, 5_
-- _Implementation Details: milestones/milestone-5-integration-code-reuse/_
-- _Status: IMPLEMENTED - Multiple integration crates exist (workflows, monitoring, etc.)_
+- _Implementation Details: milestones/milestone-4-integration-code-reuse/_
+- _Status: NOT STARTED_
 
-### Milestone 6: Testing & QA
-- [x] Monitor milestone progress and resource allocation
-- [x] Validate quality gates and integration points
-- [x] Manage dependencies with subsequent milestones
-- [x] Coordinate stakeholder reviews and approvals
-- [x] Generate milestone completion reports
+### Milestone 5: Testing & QA
+- [ ] Monitor milestone progress and resource allocation
+- [ ] Validate quality gates and integration points
+- [ ] Manage dependencies with subsequent milestones
+- [ ] Coordinate stakeholder reviews and approvals
+- [ ] Generate milestone completion reports
+- _Requirements: R.2_
+- _Design Sections: 1, 3, 4, 5_
+- _Implementation Details: milestones/milestone-5-testing-qa/_
+- _Status: NOT STARTED_
+
+### Milestone 6: Alpha Release Preparation
+- [ ] Monitor milestone progress and resource allocation
+- [ ] Validate quality gates and integration points
+- [ ] Manage dependencies with subsequent milestones
+- [ ] Coordinate stakeholder reviews and approvals
+- [ ] Generate milestone completion reports
 - _Requirements: R.6_
 - _Design Sections: 1, 3, 4, 5_
-- _Implementation Details: milestones/milestone-6-testing-qa/_
-- _Status: IMPLEMENTED - Extensive test suites exist across all crates_
-
-### Milestone 7: Alpha Release Preparation
-- [x] Monitor milestone progress and resource allocation
-- [x] Validate quality gates and integration points
-- [x] Manage dependencies with subsequent milestones
-- [x] Coordinate stakeholder reviews and approvals
-- [x] Generate milestone completion reports
-- _Requirements: R.7_
-- _Design Sections: 1, 3, 4, 5_
-- _Implementation Details: milestones/milestone-7-alpha-release-preparation/_
-- _Status: IMPLEMENTED - Release process, documentation, and packaging exist_
+- _Implementation Details: milestones/milestone-6-alpha-release-preparation/_
+- _Status: NOT STARTED_

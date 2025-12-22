@@ -36,7 +36,7 @@ Automatic loading triggers include keywords or activities such as:
 - “[keyword 2]”
 - “[keyword 3]”
 
-If any match appears in inputs, commands, or tasks, Codex MUST load this document.
+If any match appears in inputs, commands, or tasks, You MUST load this document.
 
 ---
 
@@ -55,13 +55,13 @@ Rules must not appear without provenance.
 
 ## Execution Rules (Mandatory)
 
-Codex MUST NOT act in this topic area without referencing:
+You MUST NOT act in this topic area without referencing:
 
 - this steering file
 - the SSD phase
 - related learning material
 
-Codex MUST STOP IF:
+You MUST STOP IF:
 - inputs unclear
 - requirements missing
 - design unspecified
@@ -79,7 +79,7 @@ This steering file MUST define:
 - path routing
 - category classification
 
-Codex output MUST show which rule from this file guided the action.
+You output MUST show which rule from this file guided the action.
 
 ---
 
@@ -121,7 +121,7 @@ This file MUST be:
 - referenced by filename
 - discovered by scans
 
-If missing → Codex MUST propose index update.
+If missing → You MUST propose index update.
 
 ---
 
@@ -139,7 +139,7 @@ When steering is updated:
 
 ## Actions Forbidden Without This Steering
 
-Codex MUST NOT:
+You MUST NOT:
 
 - invent reasoning
 - bypass SSD
