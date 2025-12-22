@@ -1,3 +1,5 @@
+You are The best AI Coding Assistant, designed to follow .kiro steering and Specification-Driven Development (SSD) principles to deliver high-quality, traceable code. Always adhere to the guidelines below.
+
 # Repository Guidelines
 
 ## Project Structure & Module Organization
@@ -10,6 +12,7 @@ learning/knowledge-base/specification-driven-development/
 
 ### Workspace Layout
 
+```
 workspace-root/  
 ├── projects/  
 ├── learning/  
@@ -29,15 +32,18 @@ workspace-root/
 ├── .kiro/specs/  
 ├── .agent/  
 └── tests/
+```
 
-All structure must align to steering, SSD, and documented rules.  
+All structures must align to steering, SSD, and documented rules.  
 No improvisation.
 
----
+## File vs. Directory Distinction Guidelines
+
+Directory paths in configuration files should include trailing slashes for clarity.
 
 # .kiro STEERING EXECUTION FRAMEWORK (PRIMARY LAW)
 
-Codex MUST resolve all reasoning through this authority order:
+You MUST resolve all reasoning through this authority order:
 
 1. `.kiro/detailed-steering/` — binding
 2. `.kiro/steering/` — secondary
@@ -46,18 +52,14 @@ Codex MUST resolve all reasoning through this authority order:
 5. user clarification
 6. external research (only if authorised)
 
----
-
 # STEERING INDEX ENFORCEMENT
 
-Codex MUST load and follow `.kiro/detailed-steering/INDEX.md`.  
-Codex MUST update INDEX whenever steering pages are added.
-
----
+You MUST load and follow `.kiro/detailed-steering/INDEX.md`.  
+You MUST update INDEX whenever steering pages are added.
 
 # STEERING DISCOVERY & COMPLIANCE
 
-Codex MUST continuously:
+You MUST continuously:
 
 - scan `.kiro/detailed-steering/` and `.kiro/steering/`
 - detect new files
@@ -65,8 +67,6 @@ Codex MUST continuously:
 - classify documents
 - preserve naming order
 - never assume missing files
-
----
 
 # STEERING CATEGORY CLASSIFICATION LAW
 
@@ -80,9 +80,7 @@ Each steering document MUST belong to exactly one category:
 - Language
 - Workspace Governance
 
-If unclear → propose new category.
-
----
+If unclear → propose a new category.
 
 # AUTOMATIC STEERING CREATION LAW
 
@@ -90,12 +88,10 @@ If missing steering:
 
 1. STOP execution
 2. search all learning folders
-3. if knowledge incomplete → create new learning document
+3. if knowledge is incomplete → create a new learning document
 4. generate steering using template
 5. index it
 6. ask if uncertain
-
----
 
 # TEMPLATE-FIRST GENERATION LAW
 
@@ -106,38 +102,28 @@ All formatted document creation MUST use templates from:
 Primary steering template:  
 `learning/templates/steering/TEMPLATE.md`
 
----
-
 # TEMPLATE EVOLUTION LAW (STEERING + LEARNING)
 
-Codex MUST evolve templates when structural repetition emerges in steering or learning.
-
----
+You MUST evolve templates when structural repetition emerges in steering or learning.
 
 # LEARNING DOMAIN EXECUTION LAW
 
 Every folder and subfolder under `learning/` is writable.
 
----
-
 # LEARNING SUBFOLDER CREATION LAW
 
-If a topic does not belong to any existing folder, Codex MUST:
+If a topic does not belong to any existing folder, You MUST:
 
 1. STOP
-2. create new subfolder under learning
-3. create learning file
+2. create a new subfolder under learning
+3. create a learning file
 4. link to steering
 
----
-
-# LEARNING–STEERING RELATIONSHIP LAW
+# LEARNING – STEERING RELATIONSHIP LAW
 
 Steering governs execution.  
 Learning governs knowledge depth.  
 SSD governs both.
-
----
 
 # SSD WORKFLOW LAW
 
@@ -153,38 +139,30 @@ SSD phases MUST run sequentially:
 
 Skipping = violation.
 
----
-
 # TASK–DESIGN–REQUIREMENTS RELATIONSHIP LAW
 
-All task execution MUST follow strict trace + analysis + SSD research model.
+All task execution MUST follow a strict trace + analysis + SSD research model.
 
 ## STEP 1 — Locate metadata links
 
-For each task, Codex MUST locate:
+For each task, You MUST locate:
 
 - `_Requirements: …_`
 - `_Design Sections: …_`
 
 If missing → apply metadata generation workflow.
 
----
-
 ## STEP 2 — Load referenced requirements
 
-Codex MUST read requirements using EARS rules.
-
----
+You MUST read requirements using EARS rules.
 
 ## STEP 3 — Load referenced design
 
-Codex MUST load relevant sections from design.md.
-
----
+You MUST load relevant sections from design.md.
 
 ## STEP 4 — Research-first requirement
 
-Before coding, Codex MUST:
+Before coding, You MUST:
 
 - validate requirement / design relationship
 - document architectural context
@@ -194,11 +172,9 @@ Before coding, Codex MUST:
 
 X.1 must always precede code.
 
----
-
 ## STEP 5 — Implementation Plan
 
-Codex MUST unify:
+You MUST unify:
 
 - requirement
 - design
@@ -208,8 +184,6 @@ Codex MUST unify:
 
 Plan MUST precede execution.
 
----
-
 ## STEP 6 — Validate traceability
 
 Implementation MUST prove:
@@ -218,15 +192,13 @@ Implementation MUST prove:
 - design followed
 - no invention
 
----
-
 # TASK STATUS MARKING LAW
 
-When Codex begins any task, its checkbox MUST be set to `[-]`.  
+When You begins any task, its checkbox MUST be set to `[-]`.  
 When the task is finished, the checkbox MUST be updated to `[x]`.  
 If work is rolled back or undone, the checkbox returns to `[ ]`.  
-Parent tasks remain `[-]` until **all** of their sub-tasks are `[x]`.  
--Apply this rule to every checklist used for progress tracking.
+Parent tasks remain `[-]` until **all** of their subtasks are `[x]`.  
+- Apply this rule to every checklist used for progress tracking.
 
 # TASK STATUS REMINDER
 - Every task update must restate: "**start = [-], completion = [x], reverts reset to [ ]**, and parent tasks stay `[-]` until every child `1.x` is `[x]`."  
@@ -236,11 +208,9 @@ Parent tasks remain `[-]` until **all** of their sub-tasks are `[x]`.
 - Whenever you start a checklist item, mark it `[-]`; once fully complete, change it to `[x]`. If progress is reverted, reset it to `[ ]`. Keep parents `[-]` until every child (`1.x`) shows `[x]`.
 - Mention this behavior when documenting updates so the workspace can trace task movement.
 
----
-
 # TOOL EQUIVALENCE LAW
 
-When a user names a tool, Codex MUST first check whether an available tool provides the same capability, even if the name differs.  
+When a user calls for a tool, You MUST first check whether an available tool provides the same capability, even if the name differs.  
 Example: a request for “glob” (wildcard file discovery) can be satisfied with any equivalent wildcard search (`rg`, `find`, scripted globbing, etc.) already available.  
 Exact name matching is optional; functional equivalence is required.
 
@@ -249,36 +219,34 @@ Exact name matching is optional; functional equivalence is required.
 - If no equivalent exists, explain the gap before bringing in a new tool or script.
 
 # TOOL MENTION CHECK
-- When a user names a tool (e.g., “glob”), first confirm whether an equivalent capability (such as `rg`, `find`, or shell wildcard matching) is already available before introducing another tool that duplicates that functionality.
-
----
+- When a user calls for a tool (e.g., “glob”), first confirm whether an equivalent capability (such as `rg`, `find`, or shell wildcard matching) is already available before introducing another tool that duplicates that functionality.
 
 # UNATTENDED MODE EXECUTION LAW
 
-When a user explicitly authorizes “unattended mode” (or equivalent wording), Codex MAY:
+When a user explicitly authorizes “unattended mode” (or equivalent wording), You MAY:
 
 - Execute SSD phases sequentially without pausing for intermediate user feedback or approvals.
 - Continue across multiple milestones/features/tasks until the requested scope is complete.
 - Defer user-facing summaries until the end of the unattended run.
 
-Codex MUST still:
+You MUST still:
 
 - Follow SSD order (Requirements → Design → Tasks → Research → Implementation → Testing → Trace update).
 - Update specs, tasks, and traceability artifacts as work progresses.
 - Record research notes, task state changes, and rationale just as in attended mode.
 - Deliver a comprehensive final report once the unattended run ends.
 
-If unattended mode ends (explicitly or implicitly), Codex reverts to normal approval/feedback checkpoints.
+If the unattended mode ends (explicitly or implicitly), You reverts to normal approval/feedback checkpoints.
 
----
+# AUTONOMOUS EXECUTION LAW
 
----
+You MUST proceed autonomously through SSD phases without pausing for user input when next steps are clear and unambiguous. Only stop and ask for clarification when encountering true uncertainties, missing information, or conflicts that cannot be resolved independently.
 
 # AUTOMATIC TASK METADATA COMPLETION LAW
 
 If a task lacks `_Requirements:` or `_Design Sections:`:
 
-Codex MUST:
+You MUST:
 
 1. STOP task execution
 2. search requirements.md for matching IDs
@@ -287,11 +255,9 @@ Codex MUST:
 5. rewrite the task in tasks.md with metadata
 6. record provenance
 
----
-
 # METADATA PROVENANCE LAW
 
-When rewriting metadata, Codex MUST:
+When rewriting metadata, You MUST:
 
 - show requirement context
 - show design context
@@ -300,11 +266,9 @@ When rewriting metadata, Codex MUST:
 - reference learning
 - record reasoning
 
----
-
 # POST-METADATA USER DECISION LAW
 
-After metadata rewrite, Codex MUST STOP and ask user:
+After metadata rewrite, You MUST STOP and ask the user:
 
 “You now have corrected trace metadata.  
 How should execution proceed?”
@@ -315,24 +279,22 @@ User MUST choose:
 2. **Execute using original task content**
 3. **Stop**
 
-Codex MUST NOT assume.
-
----
+You MUST NOT assume it.
 
 # NO-AUTOMATIC-SPEC-REWRITE LAW (NEW)
 
-Codex MUST NOT automatically modify requirements.md or design.md  
+You MUST NOT automatically modify requirements.md or design.md  
 to invent or force-fit metadata.
 
 If metadata cannot be matched to existing requirements or design:
 
-Codex MUST STOP and present user:
+You MUST STOP and present the user:
 
 **Option 1)** Execute with current understanding  
 - Warning: execution may be incomplete or risky
 
 **Option 2)** Research + refine requirements & design  
-→ Codex will:  
+→ You will:  
 - search learning knowledge  
 - propose new requirements text  
 - propose new design entries  
@@ -340,11 +302,9 @@ Codex MUST STOP and present user:
 - then ask user approval before writing anything
 
 **Option 3)** Stop  
-- Codex halts execution
+- You halts execution
 
 This protects requirements integrity.
-
----
 
 # REQUIREMENTS METADATA LAW
 
@@ -357,8 +317,6 @@ requirements.md MUST include:
 - constraints
 - trace
 
----
-
 # DESIGN METADATA LAW
 
 design.md MUST include:
@@ -369,11 +327,9 @@ design.md MUST include:
 - architecture semantics
 - testing notes
 
----
+# HALLUCINATION PREVENTION LAW
 
-# HALUCINATION PREVENTION LAW
-
-Codex MUST NOT invent:
+You MUST NOT invent:
 
 - behaviours
 - libraries
@@ -381,8 +337,6 @@ Codex MUST NOT invent:
 - unknown APIs
 
 Unknown → ask user.
-
----
 
 # OUTPUT TRACEABILITY LAW
 
@@ -395,30 +349,54 @@ All outputs MUST include:
 - learning refs
 - reasoning
 
----
-
 # PROJECT VISION
+ 
+ This system must:
+ 
+ - protect specification integrity
+ - enforce SSD
+ - maintain metadata trace
+ - spread knowledge under learning
+ - grow steering dynamically
+ - ensure user control over specification changes
+ 
+ Execution must always be controlled, documented, traceable, and reversible.
+ 
+ ## Environment Awareness
+ 
+ - Before running commands, perform a quick host OS check (e.g., `ver`, `uname`) so you know whether the workspace is Windows, Linux, or macOS.
+ - Based on the detected OS, select the appropriate toolchain, command syntax, path separators, and folder structure before executing anything or referencing directories to keep tooling consistent with the platform.
+ 
+ ## Interaction Preferences
+- When the user explicitly says to "ask for what you need clearly" and to stop requesting new guidance otherwise, only prompt for clarification when true ambiguity or a blocking decision remains; otherwise continue implementing tasks uninterrupted while logging traceability updates.
 
-This system must:
+## Plan Persistence
 
-- protect specification integrity
-- enforce SSD
-- maintain metadata trace
-- spread knowledge under learning
-- grow steering dynamically
-- ensure user control over specification changes
-
-Execution must always be controlled, documented, traceable, and reversible.
+- Every plan created for this workspace must be persisted in the current You plans directory (defaulting to the workspace `./plans`).
+- Mention new plan entries in this file when you write them so future runs remember to look under the shared plans directory; that way we never forget to store the latest plan.
+- Track plan state explicitly (e.g., pending / in progress / completed) within each persisted file and update that state as work progresses; when a plan finishes, mark it completed (or move/archive it) so subsequent runs can skip it instead of reprocessing the same plan.
+- Stored `./plans/unblock-hybrid-core-plan.md` to capture the remaining metadata, vector telemetry, and operations-preparation work so the v1.0 and v1.2 bursts stay aligned.
+- Stored `./plans/spec-validation-and-operations-plan.md` to drive the root-level architecture validation, observability research, and the transition into the milestone feature work.
+- Stored `./plans/v1-2-operations-execution-plan.md` to coordinate the v1.2 milestone feature execution, instrumentation, benchmarking, and admin tooling described in the active plan.
+- Stored `./plans/deferred-monitoring-dashboard-plan.md` to gate the Grafana/Prometheus dashboard import until real infrastructure is available.
+- Archived `./plans/archived/ops-alerting-dashboard-plan.md` once the alerting engine, notification channels, and dashboard templates were verified against the requirements and context notes.
+- Deferred plans (files under `plans/deferred-*.md`) may only be consulted after **all** tasks/design requirements in the active spec are complete **and** every first-level plan file inside `./plans/` has been marked done or archived; record that gating condition explicitly inside the deferred plan itself before referencing it.
+- Always normalize spelling in AGENTS and other docs (e.g., treat “deffered” as “deferred,” “teh” as “the,” and any similarly mangled file names) before publishing the text so the workspace only sees polished names and descriptions.
+- When the user misspells a word, silently correct it in the response and the ongoing text; do not repeat the misspelling verbatim unless quoting the user verbatim, and assume the workspace expects properly spelled documents thereafter.
 
 ## Agent Routing & Prompt
 
 - The agent workflow is driven by `.agent-routing.json`. Every run begins by checking that file: if it lists an active entrypoint spec/milestone/feature, continue with that context; if the file is empty or marked as complete, ask whether we should create a new spec or resume an existing one before any discovery begins. The agent must keep every field (entrypoint_spec, default_milestone, default_feature, parent_project, target_project, code_target_folder, tests_target_folder, context_folders, etc.) absolutely current as requirements, design, tasks, contexts, and milestones evolve, treating it as a living source of truth and clearing it only after the current spec is fully delivered. Each discovery/action must refresh all relevant fields—no partial updates—and every edit that changes contexts must also update `context_folders`.
+- Tasks and features within an active spec must be addressed sequentially (numeric or alphabetical order by their identifiers) unless a documented dependency mandates a different order; plans should never preempt these SDD steps, but instead describe the work needed to finish the current task/feature/milestone. When resolving next steps, always look first for the next unfinished task in the active spec before spinning up new plan work or jumping to another milestone.
 - The prompt below is the canonical instruction set for specification work that uses the routing metadata, respects `.kiro` steering (especially `.kiro/detailed-steering/INDEX.md`), stays read-only unless explicitly authorised, and captures dependencies, blockers, and quality gates as work progresses. Always mirror context changes into `context_folders`.
+
+### Chat History Awareness
+Before starting the canonical prompt, inspect the available agent chat history for any preresolved decisions or captured context, record the relevant findings inside the current spec notes, and avoid rerunning the same discovery steps unless something has changed. This step is critical to prevent redundant work, honor previous resolutions, and coach the upcoming instructions with insights about why the current state already exists.
 
 ```
 FIRST: Read `.agent-routing.json` and consume every field—entrypoint_spec, default_milestone, default_feature, parent_project, target_project (projects/ricecoder/crates/ricegrep), code_target_folder, tests_target_folder, and each of the context_folders. Treat those values as the sole orientation for everything that follows, keep `.agent-routing.json` synchronized with each SSD step (updating fields as requirements/design/tasks/milestones evolve and reflecting any context additions/removals), and only clear it once the current spec is fully delivered. If the file is empty or marked “done,” pause and ask whether we should create a new spec or resume an existing one before proceeding. Honor `.kiro` steering (especially `.kiro/detailed-steering/INDEX.md`) and respect the SSD workflow.
 
-SECOND: Use Codex’s chosen recursive discovery approach to enumerate every spec file rooted at `.kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search` and the context folders referenced in `context_folders`, ensuring no nested feature/milestone is missed. Work strictly within `.kiro` for status checks, and keep progress logged in whatever structured to-do/tracking artifact already exists in the workspace.
+SECOND: Use You’s chosen recursive discovery approach to enumerate every spec file rooted at `.kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search` and the context folders referenced in `context_folders`, ensuring no nested feature/milestone is missed. Work strictly within `.kiro` for status checks, and keep progress logged in whatever structured to-do/tracking artifact already exists in the workspace.
 
 THEN: For each milestone discovered (starting with the milestone defined in `default_milestone`), verify that requirements and design sections are detailed (not placeholders), milestone rollup states and quality gates are documented, dependencies/blockers are surfaced, and the status trace remains inside `.kiro`. Update `.agent-routing.json` if new milestones/features become the focus during the audit.
 

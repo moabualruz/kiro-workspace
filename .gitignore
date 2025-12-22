@@ -34,4 +34,8 @@ target
 
 #ricegrep indicies
 **/*.idx
+
+# Temporary Files
 /temp/
+/.cargo-home/
+/projects/patches/
