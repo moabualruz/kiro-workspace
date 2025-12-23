@@ -1,12 +1,15 @@
 {
-  "entrypoint_spec": ".kiro/specs/ricecoder-release-alpha/",
-  "default_milestone": "Milestone 2: Security & Performance",
-  "default_feature": "Monitor milestone progress and resource allocation",
+  "entrypoint_spec": ".kiro/specs/ricecoder-ricegrep-fix-issues/",
+  "default_milestone": "Week 1: Critical Path",
+  "default_feature": "Task 1.1: Convert Edit Tool to Async Operations",
   "parent_project": "projects/ricecoder/",
-  "target_project": "projects/ricecoder/",
-  "code_target_folder": "projects/ricecoder/",
-  "tests_target_folder": "projects/ricecoder/",
+  "target_project": "projects/ricecoder/crates/ricegrep/",
+  "code_target_folder": "projects/ricecoder/crates/ricegrep/src/",
+  "tests_target_folder": "projects/ricecoder/crates/ricegrep/tests/",
   "context_folders": [
-    ".kiro/specs/ricecoder-release-alpha/context/"
+    ".kiro/specs/ricecoder-ricegrep-fix-issues/context/",
+    "projects/ricecoder/crates/ricegrep/src/bin/mcp/",
+    "projects/ricecoder/crates/ricegrep/src/bin/",
+    "projects/ricecoder/crates/ricegrep/src/"
   ]
 }
