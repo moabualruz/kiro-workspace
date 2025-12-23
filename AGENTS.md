@@ -287,9 +287,25 @@ Code: src/bin/mcp/mod.rs:877-910
 
 ### Tool Priority
 
-1. **RiceGrep tools** (if available) - fastest, most direct
-2. **MCP protocol tools** - standardized
-3. **CLI bash commands** - last resort, document everything
+**ALWAYS prefer MCP tools over application/OS tools if they cover the need:**
+
+1. **MCP tools with natural language support** - highest priority (NL understanding + standardization)
+2. **MCP tools (standard)** - preferred over application/OS tools
+3. **Application-specific tools** - if MCP doesn't cover the need
+4. **CLI bash commands** - last resort, document everything
+
+**Rationale:**
+- MCP tools are standardized and consistent
+- Natural language support tools reduce errors and improve understanding
+- Application/OS tools are more fragile and require manual parsing
+- Always use MCP if capability exists there, regardless of alternative tools
+
+**Example Priority:**
+```
+Natural Language MCP search > Standard MCP tool > bash grep
+Natural Language MCP file read > Standard MCP read > cat command
+Natural Language MCP glob > Standard glob pattern > bash find
+```
 
 ### Common Workflows
 
