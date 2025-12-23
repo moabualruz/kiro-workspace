@@ -83,6 +83,19 @@ Specialized steering provides detailed, enforceable implementation patterns.
 ### Workspace Governance
 - [Commit Message Steering](./commit-message-steering.md)
 - [Tool Usage Preferences Steering](./tool-usage-preferences-steering.md)
+- [Specification Completion Gates](./workspace-spec-completion-gates.md)
+- [Steering Discovery & Creation Workflow](./steering-discovery.md)
+- [Agent Execution Workflow](./agent-execution-workflow.md)
+- [Learning Management & Knowledge Organization](./learning-management.md)
+
+### Governance: Enforcement Documents (Focused & Specialized)
+- [SSD Workflow Law](./governance-ssd-workflow.md)
+- [Steering Authority Framework](./governance-steering-framework.md)
+- [Steering Discovery & Compliance Law](./governance-steering-compliance.md)
+- [Automatic Steering Creation Law](./governance-steering-creation.md)
+- [Template-First Generation Law](./governance-template-usage.md)
+- [Task-Design-Requirements Relationship Law](./governance-task-design-req.md)
+- [Code Quality & Design Enforcement Law](./governance-code-quality.md)
 
 ---
 
@@ -271,6 +284,18 @@ Parent Steering Documents
 │   └── Security Audit Steering
 └── Workspace Governance Steering
     ├── Commit Message Steering
+    ├── Tool Usage Preferences Steering
+    ├── Specification Completion Gates
+    ├── Steering Discovery & Creation Workflow
+    ├── Agent Execution Workflow
+    ├── Learning Management & Knowledge Organization
+    ├── SSD Workflow Law
+    ├── Steering Authority Framework
+    ├── Steering Discovery & Compliance Law
+    ├── Automatic Steering Creation Law
+    ├── Template-First Generation Law
+    ├── Task-Design-Requirements Relationship Law
+    ├── Code Quality & Design Enforcement Law
     ├── Workspace Isolation Steering
     ├── Workspace Spec Steering
     ├── Workspace Sharing Steering
