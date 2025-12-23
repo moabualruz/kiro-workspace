@@ -35,7 +35,6 @@ target
 #ricegrep indicies
 **/*.idx
 
-
 # Temporary Files
 /temp/
 /.cargo-home/
@@ -46,3 +45,7 @@ ricegrep-e2e-report.json
 
 # ricegrep index
 /.ricecoder/.ricegrep/index/
+
+# Cargo files.gitignore
+.cargo-home/
+**/.cargo-home/

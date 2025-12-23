@@ -1,0 +1,266 @@
+================================================================================
+RICEGREP INDEXING SYSTEM - QUICK REFERENCE
+================================================================================
+
+INDEXING ENTRY POINTS (High-Level to Low-Level)
+================================================
+
+CLI Commands (user-facing)
+  ↓
+ensure_local_index_for_root(admin.rs:828)
+  ↓
+AdminToolset::reindex_repository_with_metadata(admin.rs:130)
+  ↓
+LexicalIngestPipeline::ingest_repository_with_metadata(pipeline.rs:90)
+  ↓
+ChunkProducer::chunk_stream(chunker.rs:92)
+  ↓
+RepositoryScanner::scan(repository.rs:67)
+  ↓
+WalkDir (from walkdir crate) + ignore::WalkBuilder
+  ↓
+File Discovery Complete → Chunking → Tantivy Indexing → Metadata Storage
+
+================================================================================
+
+FILE DISCOVERY PIPELINE
+=======================
+
+1. SCAN PHASE (repository.rs:67-93)
+   - WalkDir walks entire directory tree recursively
+   - No depth limit
+   - Returns: Vec<FileEntry> with paths and sizes
+
+2. FILTER PHASE (repository.rs:95-110)
+   - should_exclude(): Checks exclude_patterns (glob patterns)
+   - matches_includes(): Checks include_patterns (default: empty = include all)
+   - File type check: Must be regular file (skip dirs, symlinks)
+
+3. SIZE CHECK (chunker.rs:105-107)
+   - Skip if > 10 MB (DEFAULT_MAX_FILE_SIZE_BYTES)
+   - Logs warning for skipped files
+
+4. READ PHASE (chunker.rs:110-112)
+   - Async read entire file content
+   - Skipped if read fails
+
+5. LANGUAGE DETECTION (language.rs:72-92)
+   - Extension lookup (case-insensitive)
+   - Shebang fallback
+   - Falls back to PlainText
+
+6. CHUNKING (chunker.rs:125-157)
+   - Semantic (via tree-sitter parser) OR line-based
+   - Max 512 tokens per chunk (DEFAULT_MAX_TOKENS)
+   - 50 token overlap (DEFAULT_CHUNK_OVERLAP)
+
+7. INDEXING (indexer.rs:81-96)
+   - Add to Tantivy index
+   - Write to metadata store
+
+================================================================================
+
+KEY CONFIGURATION VALUES
+========================
+
+Parameter                      Default Value     Location
+─────────────────────────────────────────────────────────────────
+DEFAULT_MAX_TOKENS             512               chunker.rs:20
+DEFAULT_CHUNK_OVERLAP          50                chunker.rs:21
+DEFAULT_MAX_FILE_SIZE_BYTES    10 MB             chunker.rs:22
+follow_symlinks                false             repository.rs:42
+include_patterns               empty             repository.rs:32
+exclude_patterns               empty             repository.rs:33
+batch_size                     256 chunks        admin.rs:74
+progress_interval              1000 chunks       admin.rs:75
+heap_bytes (Tantivy)           50 MB             admin.rs:73
+recv_timeout (watch)           100 ms            mcp/mod.rs:239
+batch_interval (watch)         1 sec             mcp/mod.rs:240
+MCP_AUTO_WATCH_DELAY_SECS      5 sec             mcp/mod.rs:55
+
+================================================================================
+
+WATCH MECHANISM (mcp/mod.rs)
+============================
+
+1. Watch Event Detection (notify crate)
+   - Monitors: CREATE, MODIFY, REMOVE events
+   - Path extracted from event
+
+2. Change Tracking (ChangeTracker struct)
+   - Accumulates changed paths
+   - Timestamp recorded (not used for versioning)
+
+3. Batching & Flushing
+   - Collect events for 1 second (batch_interval)
+   - OR flush immediately if > 100 file changes
+   - Deduplicate by path
+
+4. Index Update Strategy
+   - < 100 changes: Full re-index (incremental not impl.)
+   - ≥ 100 changes: Full re-index
+   - CURRENT LIMITATION: Always does full re-index
+
+5. Error Handling
+   - Continues watching even if update fails
+   - Errors logged but don't stop watch
+
+================================================================================
+
+POTENTIAL INDEXING ISSUES & SOLUTIONS
+======================================
+
+ISSUE 1: Files > 10 MB Skipped
+  Location: chunker.rs:105-107
+  Symptom: "Skipping oversized file" in logs
+  Solution: Increase DEFAULT_MAX_FILE_SIZE_BYTES (code change needed)
+
+ISSUE 2: Unsupported File Extensions Not Indexed
+  Location: language.rs:74-78
+  Symptom: Only 9 languages supported, others → PlainText
+  Solution: Still indexed as PlainText, but less semantic understanding
+
+ISSUE 3: Files with UTF-8 Decode Errors Skipped
+  Location: chunker.rs:110-112
+  Symptom: File silently skipped
+  Solution: Check file encoding, may need binary detection
+
+ISSUE 4: Symlink Directories Not Followed
+  Location: repository.rs:68, config.follow_symlinks = false
+  Symptom: Symlinked directories completely ignored
+  Solution: Set follow_symlinks = true (code change)
+
+ISSUE 5: No Incremental Indexing
+  Location: mcp/mod.rs:399-428
+  Symptom: Entire repository re-indexed even for 1 file change
+  Solution: Implement incremental API in AdminToolset
+
+ISSUE 6: Include/Exclude Patterns Don't Work (Empty by Default)
+  Location: repository.rs:32-33, 40-41
+  Symptom: Patterns not configured, all files included/none excluded
+  Solution: Pass configured RepositoryScannerConfig to ChunkProducerBuilder
+
+================================================================================
+
+IGNORE FILE SUPPORT (via ignore crate)
+=======================================
+
+Automatically Respected:
+  ✅ .gitignore files
+  ✅ .ignore files
+  ✅ .git/info/exclude
+  ✅ Recursive directory ignore rules
+
+Usage:
+  - Used in: bin/ricegrep.rs:538 (collect_glob_matches)
+  - Used in: bin/mcp/mod.rs (glob/list tools)
+  - NOT used in: RepositoryScanner (uses only Pattern config)
+
+IMPORTANT: The main indexing pipeline (RepositoryScanner) does NOT
+automatically respect .gitignore! It only respects explicitly configured
+include/exclude patterns.
+
+================================================================================
+
+STORAGE STRUCTURE
+=================
+
+Location: .ricecoder/.ricegrep/
+
+Directory Layout:
+  .ricecoder/
+  └── .ricegrep/
+      ├── index/                  (Tantivy index directory)
+      │   ├── meta.json           (Tantivy metadata)
+      │   └── segments/           (Index segments)
+      │       ├── _0.fieldnorm    (Field normalization)
+      │       ├── _0.idx          (Index)
+      │       ├── _0.pos          (Position info)
+      │       ├── _0.term         (Lexicon/terms)
+      │       └── ...
+      └── metadata.bin            (Optional metadata store)
+
+Metadata Binary Format:
+  - Version: u32
+  - Entry count: u64
+  - Records: ChunkRecord[entry_count] (40 bytes each)
+  - String table: Variable-length paths/languages
+  - Checksum: u64
+
+================================================================================
+
+STATISTICS COLLECTION
+=====================
+
+Tracked During Indexing (LexicalIngestStats):
+  - chunks_indexed: Total semantic/line chunks created
+  - files_indexed: Unique files processed
+  - errors: Files that failed during chunking
+  - duration: Total time elapsed
+
+Collection Point: lexical/pipeline.rs:100-146
+
+Logging Frequency:
+  - Every 1000 chunks (default progress_interval)
+  - Contains: chunks, files, current file path
+
+================================================================================
+
+DEBUGGING CHECKLIST
+===================
+
+□ Enable trace logging (RUST_LOG=debug or trace)
+□ Check for "Skipping oversized file" warnings in logs
+□ Verify include_patterns and exclude_patterns configuration
+□ Check .gitignore/ignore file presence in repository
+□ Test file discovery directly: RepositoryScanner::scan()
+□ Verify metadata.bin file exists and is readable
+□ Check file permissions (read access required)
+□ Verify UTF-8 encoding of source files
+□ Monitor watch event handling logs
+□ Check Tantivy index directory for corruption (index/meta.json)
+
+================================================================================
+
+REFERENCED FILES (Absolute Paths for Analysis)
+===============================================
+
+Core Discovery:
+  projects/ricecoder/crates/ricegrep/src/chunking/repository.rs
+  projects/ricecoder/crates/ricegrep/src/chunking/chunker.rs
+
+Indexing Pipeline:
+  projects/ricecoder/crates/ricegrep/src/lexical/pipeline.rs
+  projects/ricecoder/crates/ricegrep/src/lexical/indexer.rs
+  projects/ricecoder/crates/ricegrep/src/metadata/mod.rs
+
+Admin & CLI:
+  projects/ricecoder/crates/ricegrep/src/admin.rs
+  projects/ricecoder/crates/ricegrep/src/bin/ricegrep.rs
+
+Watch/Maintenance:
+  projects/ricecoder/crates/ricegrep/src/bin/mcp/mod.rs
+
+Search:
+  projects/ricecoder/crates/ricegrep/src/lexical/searcher.rs
+
+Language Support:
+  projects/ricecoder/crates/ricegrep/src/chunking/language.rs
+
+================================================================================
+
+ROOT CAUSE: MISSING GITIGNORE RESPECT IN INDEXING
+==================================================
+
+The core indexing pipeline uses RepositoryScanner which does NOT respect
+.gitignore files. The ignore crate IS used in the glob/list tools but NOT
+in the main indexing flow.
+
+If files that should be ignored are being indexed:
+  → Configure exclude_patterns in RepositoryScannerConfig, OR
+  → Use ignore crate in RepositoryScanner, OR
+  → Pre-filter files before passing to ChunkProducer
+
+Current workaround in watch mode: Not applicable (full re-index always)
+
+================================================================================

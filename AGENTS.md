@@ -173,6 +173,42 @@ This JSON file tells you:
 - **Status transitions:** `active` → `paused` (blocked) OR `active` → `complete` (after gap fixes)
 - **Only clear routing:** When spec is FULLY delivered AND post-review gap fixes are COMPLETE
 
+### ⚠️ Spec File Synchronization (MANDATORY)
+
+**ALWAYS keep `tasks.md` in sync with progress. Update IMMEDIATELY after completing any subtask or task.**
+
+| When | Action |
+|------|--------|
+| **Subtask started** | Mark `[-]` in tasks.md (in progress) |
+| **Subtask completed** | Mark `[x]` in tasks.md, add status note |
+| **Task completed** | Update task status to `✅ COMPLETE`, add completion date |
+| **Phase completed** | Update phase summary section |
+| **Tests added** | Update test counts in task notes |
+| **Files created/modified** | Document in "Files Modified" section |
+
+**Checkbox Convention:**
+- `[ ]` = Not started (pending)
+- `[-]` = In progress (started but incomplete)
+- `[x]` = Complete (done)
+
+**Update Pattern:**
+```markdown
+- [-] 2.2.1: Create FileRepository trait  ← IN PROGRESS
+  - **Status:** 🔄 Working - started `src/application/ports.rs`
+  
+- [x] 2.2.1: Create FileRepository trait  ← COMPLETE
+  - **Status:** ✅ DONE - `src/application/ports.rs`
+  - Methods: `read`, `write`, `exists`, `delete`
+```
+
+**Why This Matters:**
+- Enables session continuity (new sessions know exact state)
+- Provides traceability (what was done, when, where)
+- Prevents duplicate work (clear completion markers)
+- Supports team collaboration (shared understanding)
+
+**Failure to sync = broken spec state. Do NOT proceed to next task until tasks.md reflects current reality.**
+
 ### Task Execution Order
 
 - **Always sequential:** Work through spec tasks by ID (1.1, 1.2, 1.3...) or alphabetical
@@ -192,7 +228,10 @@ Follow these phases IN ORDER for each spec:
 4. **Research** → Load applicable steering + learning; if missing, run research workflow
 5. **Implementation** → Write code; document in files; maintain traceability
 6. **Testing** → Run full test suite; fix failures; verify zero warnings
-7. **Trace Update** → Update spec status files; refresh `.agent-routing.json`
+7. **Sync tasks.md** → Mark subtasks `[x]`, update status, document files created/modified
+8. **Trace Update** → Update spec status files; refresh `.agent-routing.json`
+
+**⚠️ CRITICAL:** Step 7 (Sync tasks.md) must happen IMMEDIATELY after each subtask/task completion, not batched at the end. This ensures session continuity and prevents duplicate work.
 
 ---
 
@@ -287,7 +326,7 @@ Code: src/bin/mcp/mod.rs:877-910
 
 ### Tool Priority
 
-**ALWAYS prefer MCP tools over application/OS tools if they cover the need:**
+/**ALWAYS prefer MCP tools over application/OS tools if they cover the need:**
 
 1. **MCP tools with natural language support** - highest priority (NL understanding + standardization)
 2. **MCP tools (standard)** - preferred over application/OS tools
@@ -323,7 +362,7 @@ Natural Language MCP glob > Standard glob pattern > bash find
 3. Load learning for supporting knowledge
 4. Implement with traceability comments
 5. Test until 100% passing
-6. Update task status to [x]
+6. **Update tasks.md IMMEDIATELY** (mark `[x]`, add status, files modified)
 7. Refresh `.agent-routing.json`
 
 **When stuck (no steering found):**

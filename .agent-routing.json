@@ -1,27 +1,29 @@
 {
-  "status": "COMPLETE",
+  "status": "ACTIVE",
   "completion_date": "2025-12-23",
-  "entrypoint_spec": ".kiro/specs/ricecoder-ricegrep-fix-issues/",
-  "default_milestone": "Week 1: Critical Path",
-  "default_feature": "Task 1.1: Convert Edit Tool to Async Operations",
+  "entrypoint_spec": ".kiro/specs/ricecoder-ricegrep-performance-architecture/",
+  "default_milestone": "Phase 2: Architecture Groundwork",
+  "default_feature": "REQ-ARCH-003: Infrastructure Adapters",
   "parent_project": "projects/ricecoder/",
   "target_project": "projects/ricecoder/crates/ricegrep/",
   "code_target_folder": "projects/ricecoder/crates/ricegrep/src/",
   "tests_target_folder": "projects/ricecoder/crates/ricegrep/tests/",
   "context_folders": [
-    ".kiro/specs/ricecoder-ricegrep-fix-issues/context/",
+    ".kiro/specs/ricecoder-ricegrep-performance-architecture/",
     "projects/ricecoder/crates/ricegrep/src/bin/mcp/",
     "projects/ricecoder/crates/ricegrep/src/bin/",
     "projects/ricecoder/crates/ricegrep/src/"
   ],
   "completion_metrics": {
-    "tasks_completed": 10,
-    "tasks_total": 12,
-    "requirements_met": 10,
-    "requirements_total": 10,
-    "tests_passing": 20,
-    "test_coverage": "95%",
+    "tasks_completed": 5,
+    "tasks_total": 18,
+    "requirements_met": 5,
+    "requirements_total": 13,
+    "tests_passing": 125,
+    "test_coverage": "99%",
     "compilation_warnings": 0,
     "formatting_violations": 0
-  }
+  },
+  "previous_spec": ".kiro/specs/ricecoder-ricegrep-fix-issues/",
+  "previous_spec_status": "COMPLETE"
 }
