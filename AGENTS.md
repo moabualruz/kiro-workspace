@@ -13,6 +13,24 @@
 
 User can override any of these laws by explicit instructions. But only if he says, "Ruzz says: <new instruction>".
 
+---
+
+## ⚠️ CRITICAL: Mandatory Post-Review Gap Fix Workflow
+
+**NO SPECIFICATION IS COMPLETE WITHOUT THIS WORKFLOW.**
+
+Before marking ANY specification as complete, you MUST execute the complete Post-Review Gap Fix Workflow:
+
+1. **Phase 1: Conduct Code Review** - Review all code against requirements and design
+2. **Phase 2: Implement Gap Fixes** - Fix all identified gaps systematically
+3. **Phase 3: Update Steering & Learning** - Create/update steering docs AND learning docs (BOTH required)
+4. **Phase 4: Update Specification Status** - Mark requirements, design, tasks as COMPLETE
+5. **Phase 5: Final Verification** - Complete ALL items in the verification checklist
+
+**Failure to complete ANY phase means the spec is NOT complete.**
+
+Detailed workflow instructions appear later in this document under "Mandatory Post-Implementation Code Review & Gap Fix Workflow".
+
 # Repository Guidelines
 
 ## Project Structure & Module Organization
@@ -505,9 +523,203 @@ You MUST write tests first where possible, especially for new features, and refa
 Before starting the canonical prompt, inspect the available agent chat history for any preresolved decisions or captured context, record the relevant findings inside the current spec notes, and avoid rerunning the same discovery steps unless something has changed. This step is critical to prevent redundant work, honor previous resolutions, and coach the upcoming instructions with insights about why the current state already exists.
 
 
+## Agent Routing & Coordination
+
+### `.agent-routing.json` – Living Specification State
+
+The `.agent-routing.json` file is the **single source of truth** for the current specification state and agent coordination. It maintains:
+
+```json
+{
+  "entrypoint_spec": "path/to/active/spec",
+  "default_milestone": "milestone-id",
+  "default_feature": "feature-id",
+  "parent_project": "parent-project-name",
+  "target_project": "ricecoder/crates/ricegrep",
+  "code_target_folder": "projects/ricecoder/crates/ricegrep/src",
+  "tests_target_folder": "projects/ricecoder/crates/ricegrep/tests",
+  "context_folders": ["folder1", "folder2"],
+  "status": "active" | "paused" | "complete"
+}
+```
+
+**Mandatory Synchronization Rules:**
+- **At EVERY step:** Refresh ALL fields after any changes
+- **Never partial updates:** Update all coordinates or none
+- **Context changes trigger mirror:** If code_target_folder changes, update context_folders immediately
+- **Status tracking:** Transitions must be explicit (active → complete only after gap fix review complete)
+- **Clear on delivery:** Only clear routing when spec is fully delivered AND post-review gap fixes are complete
+
+**Workflow:**
+1. **Start of session:** Read `.agent-routing.json` first—it is your orientation
+2. **During work:** Update routing as scope changes or new milestones emerge
+3. **After each task:** Refresh routing to track progress toward milestone/feature completion
+4. **Before marking complete:** Verify routing shows ALL remaining work addressed
+5. **After gap fixes:** Update status → "complete" only after traceability review passes
+
+---
+
+### Sequential Task Execution & Planning
+
+Tasks and features within an active spec **must be addressed sequentially** (numeric or alphabetical order by their identifiers) unless documented dependencies mandate otherwise:
+
+- **No skipping:** Always resolve tasks in order; do not cherry-pick based on convenience
+- **Plans support specs:** Plans never preempt SDD steps; they describe work needed to finish the current task
+- **Next steps priority:** When resolving next work, check the active spec's next unfinished task FIRST
+- **Only diverge for blocking:** Only jump to another milestone if the current path is blocked and blocking is documented
+
+---
+
+## Mandatory Post-Implementation Code Review & Gap Fix Workflow
+
+**This workflow is MANDATORY for all specifications before considering them complete.**
+
+### Phase 1: Code Review (After Initial Implementation)
+
+After completing all tasks in a specification:
+
+1. **Conduct comprehensive code review:**
+   - Review all implementation files against requirements
+   - Check design adherence
+   - Verify all acceptance criteria are met
+   - Look for gaps between specification and implementation
+
+2. **Document findings:**
+   - Create `.kiro/specs/<spec-id>/CODE_REVIEW_GAPS.md` with:
+     - Gap ID and requirement mapping
+     - Description of gap
+     - Impact on specification
+     - How the gap manifests in code
+     - Suggested fix approach
+
+3. **Categorize gaps:**
+   - **CRITICAL:** Spec functionality broken or missing entirely
+   - **HIGH:** Spec requirement partially implemented
+   - **MEDIUM:** Error handling or logging incomplete
+   - **LOW:** Documentation or minor improvements
+
+---
+
+### Phase 2: Gap Fix Implementation
+
+For each gap identified in Phase 1:
+
+1. **Create implementation plan:**
+   - Document in `.kiro/specs/<spec-id>/GAP_FIX_IMPLEMENTATION_PLAN.md`
+   - Include specific code locations and changes required
+   - Map each fix back to requirements
+
+2. **Implement fixes systematically:**
+   - Fix one gap at a time
+   - Compile and test after each fix
+   - Update task status in spec as you fix each gap
+
+3. **Test comprehensively:**
+   - Run full test suite after all gaps fixed
+   - Verify zero compilation errors
+   - Verify zero warnings
+   - Document test results
+
+4. **Document completion:**
+   - Create `.kiro/specs/<spec-id>/IMPLEMENTATION_COMPLETE.md` with:
+     - Summary of all gaps and fixes
+     - Test results (must be 100% passing)
+     - Code quality metrics
+     - Traceability matrix showing gaps → fixes → tests
+     - Verification checklist
+
+---
+
+### Phase 3: Update Steering & Learning
+
+**This step is MANDATORY and cannot be skipped.**
+
+#### Steering Documentation Updates
+
+If gaps revealed deficiencies in project standards or processes:
+
+1. **Check `.kiro/detailed-steering/` for applicable steering:**
+   - Does a steering document already cover this area?
+   - Is it current with the gap discovered?
+
+2. **If steering is missing or outdated:**
+   - Create new steering in `.kiro/detailed-steering/<category>-<topic>.md`
+   - Use template from `learning/templates/steering/TEMPLATE.md`
+   - Update `.kiro/detailed-steering/INDEX.md` with new/modified steering
+   - Reference the steering in the gap fix documentation
+
+**Example:**
+- Gap: Missing error message type discrimination
+- Steering created: `.kiro/detailed-steering/quality-error-handling-steering.md`
+- Documents: How all I/O errors must be type-discriminated with recovery hints
+
+#### Learning Documentation Updates
+
+Capture knowledge about why gaps occurred and how to prevent them:
+
+1. **Create learning document in `learning/` hierarchy:**
+   - Path: `learning/knowledge-base/<domain>/<topic>.md`
+   - Document the gap pattern discovered
+   - Why it happened (architectural, process, or design issue)
+   - How to recognize this gap type in future specs
+   - Preventive measures to implement in steering
+
+2. **Link learning to steering:**
+   - Reference learning docs in steering documents
+   - Create cross-references so future work can find both
+
+**Example:**
+- Learning created: `learning/knowledge-base/specification-driven-development/gap-prevention-patterns.md`
+- Documents: Pattern that watch mode needs index sync (REQ-WATCH-001)
+- Why: Integration point between multiple subsystems often missed in initial design
+
+---
+
+### Phase 4: Update Specification Status
+
+Update all spec status files to reflect completion:
+
+1. **requirements.md:** Status → `✅ COMPLETE (All requirements implemented, tested, and verified)`
+2. **design.md:** Add completion date and reference gap fixes
+3. **tasks.md:** 
+   - Mark all original tasks `[x]` complete
+   - Add new "Post-Review Gap Fixes" section
+   - Document all three gaps with subtasks
+   - Update revision history
+4. **IMPLEMENTATION_STATUS.md:** Update with:
+   - Phase 1 (initial) and Phase 2 (gap fixes) summaries
+   - All test results (must show 100% passing)
+   - Final verification checklist
+   - "READY FOR PRODUCTION" recommendation
+
+---
+
+### Phase 5: Final Verification Checklist
+
+Before marking a spec COMPLETE, verify:
+
+- [ ] All initial requirements implemented
+- [ ] All gaps from code review identified and fixed
+- [ ] All tests passing (100%)
+- [ ] Zero compilation errors
+- [ ] Zero code warnings
+- [ ] All gap fixes traced back to requirements
+- [ ] Steering documentation created/updated for gap prevention
+- [ ] Learning documentation created for gap patterns
+- [ ] Spec status files updated with "COMPLETE"
+- [ ] `.agent-routing.json` status → "complete"
+- [ ] Code review gap files created
+- [ ] Gap fix implementation plan created
+- [ ] Implementation complete report created
+- [ ] Requirements traceability verified
+
+**All items must be checked before considering the spec complete.**
+
+---
+
 ## Agent Routing & Prompt
 
-- The agent workflow is driven by `.agent-routing.json`. Every run begins by checking that file: if it lists an active entrypoint spec/milestone/feature, continue with that context; if the file is empty or marked as complete, ask whether we should create a new spec or resume an existing one before any discovery begins. The agent must keep every field (entrypoint_spec, default_milestone, default_feature, parent_project, target_project, code_target_folder, tests_target_folder, context_folders, etc.) absolutely current as requirements, design, tasks, contexts, and milestones evolve, treating it as a living source of truth and clearing it only after the current spec is fully delivered. Each discovery/action must refresh all relevant fields—no partial updates—and every edit that changes contexts must also update `context_folders`.
+- The agent workflow is driven by `.agent-routing.json`. Every run begins by checking that file: if it lists an active entrypoint spec/milestone/feature, continue with that context; if the file is empty or marked as complete, ask whether we should create a new spec or resume an existing one before any discovery begins. The agent must keep every field (entrypoint_spec, default_milestone, default_feature, parent_project, target_project, code_target_folder, tests_target_folder, context_folders, etc.) absolutely current as requirements, design, tasks, contexts, and milestones evolve, treating it as a living source of truth and clearing it only after the current spec is fully delivered **AND post-review gap fixes are complete**. Each discovery/action must refresh all relevant fields—no partial updates—and every edit that changes contexts must also update `context_folders`.
 - Tasks and features within an active spec must be addressed sequentially (numeric or alphabetical order by their identifiers) unless a documented dependency mandates a different order; plans should never preempt these SDD steps, but instead describe the work needed to finish the current task/feature/milestone. When resolving next steps, always look first for the next unfinished task in the active spec before spinning up new plan work or jumping to another milestone.
 - The prompt below is the canonical instruction set for specification work that uses the routing metadata, respects `.kiro` steering (especially `.kiro/detailed-steering/INDEX.md`), stays read-only unless explicitly authorised, and captures dependencies, blockers, and quality gates as work progresses. Always mirror context changes into `context_folders`.
 

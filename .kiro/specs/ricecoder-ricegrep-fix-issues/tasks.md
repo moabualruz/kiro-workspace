@@ -3,7 +3,7 @@
 **Spec ID:** `ricecoder-ricegrep-fix-issues`  
 **Version:** 1.0.0  
 **Date:** 2025-12-23  
-**Status:** Active
+**Status:** ✅ COMPLETE (All tasks completed and verified)
 
 ## Overview
 
@@ -763,11 +763,72 @@ _Design Sections:_ DES-FMT-001
 
 ---
 
+## Post-Review Gap Fixes (Completed 2025-12-23)
+
+### GAP Task 1: Index Update Integration
+
+**ID:** GAP-001  
+**Status:** [x] Complete  
+**Requirement:** REQ-WATCH-001 (ensure search index stays in sync)  
+**Priority:** CRITICAL  
+**Completed:** 2025-12-23
+
+#### Subtasks:
+- [x] Create `update_index_for_changes()` async function
+- [x] Integrate into watch loop via `process_tracked_changes()`
+- [x] Wrap AdminToolset in Arc for thread safety
+- [x] Handle full re-index for >100 files
+- [x] Handle incremental re-index for <100 files
+- [x] Store metadata at `root_path/.ricegrep/metadata.bin`
+- [x] Continue watching even if index update fails
+- [x] All tests passing (20/20)
+
+---
+
+### GAP Task 2: Enhanced Error Messages
+
+**ID:** GAP-002  
+**Status:** [x] Complete  
+**Requirement:** REQ-EDIT-003 (type-discriminated error messages)  
+**Priority:** HIGH  
+**Completed:** 2025-12-23
+
+#### Subtasks:
+- [x] Update `apply_edit_inner()` with error type matching
+- [x] Update `apply_write_inner()` with error type matching
+- [x] Add file not found messages with recovery hints
+- [x] Add permission denied messages
+- [x] Add UTF-8 encoding error messages
+- [x] Add file locked/inaccessible messages
+- [x] Add disk full detection
+- [x] Test file not found error passes
+- [x] All tests passing (20/20)
+
+---
+
+### GAP Task 3: Watch Error Logging with Context
+
+**ID:** GAP-003  
+**Status:** [x] Complete  
+**Requirement:** REQ-WATCH-004 (include file paths in error logs)  
+**Priority:** MEDIUM  
+**Completed:** 2025-12-23
+
+#### Subtasks:
+- [x] Add file paths to watch event error messages
+- [x] Add file context to index update error logs
+- [x] Show up to 3 files inline, or count for bulk changes
+- [x] Add repository path to reindex error messages
+- [x] Add file change count to error context
+- [x] All tests passing (20/20)
+
+---
+
 ## Approval
 
 **Tasks Author:** AI Agent (Rice)  
 **Date:** 2025-12-23  
-**Status:** Ready for Implementation
+**Status:** ✅ COMPLETE - All tasks and gap fixes implemented
 
 **Review Status:**
 - [ ] Technical Review
@@ -781,4 +842,5 @@ _Design Sections:_ DES-FMT-001
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1.0 | 2025-12-23 | AI Agent | Added post-review gap fixes (GAP-001, GAP-002, GAP-003) - all complete |
 | 1.0.0 | 2025-12-23 | AI Agent | Initial task breakdown based on requirements v1.1.0 and design v1.0.0 |
