@@ -66,15 +66,25 @@ Task → REQ-* ID → Design Section → Spec File Lines
 - [spec-02-domain-layer.md Lines 511-625](spec-02-domain-layer.md) - Specification aggregate
 
 **Subtasks**:
-- [ ] 1.1.1: Create `ricecoder-domain` crate with zero infrastructure dependencies
+- [x] 1.1.1: Create `ricecoder-domain` crate with zero infrastructure dependencies
   - **AC**: [AC-ARCH-001.2](requirements.md#requirement-ar1-ddd-layer-architecture) - Domain layer has NO dependencies on other layers
   - **Files**: `projects/ricecoder/crates/ricecoder-domain/Cargo.toml`, `src/lib.rs`
   - **Validation**: `cargo tree --invert ricecoder-domain` shows only value-object crates
+  - **Status**: ✅ COMPLETE (2025-12-24) - Verified zero infrastructure dependencies (only serde, uuid, chrono, regex, url, mime_guess, thiserror, async-trait)
 
-- [ ] 1.1.2: Implement Project aggregate with SRP (single responsibility per entity)
+- [x] 1.1.2: Implement Project aggregate with SRP (single responsibility per entity)
   - **AC**: [AC-DOMAIN-001.1 through AC-DOMAIN-001.10](requirements.md#requirement-dm1-project-aggregate)
   - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/project/mod.rs`
   - **Validation**: Property tests pass, no direct external access to internal entities
+  - **Status**: ✅ COMPLETE (2025-12-24)
+  - **Implementation**:
+    - Created DDD aggregate with immutable ProjectId identity
+    - Invariant enforcement (name 1-100 chars, path security)
+    - Domain event emission for all state changes
+    - Lifecycle management (Active/Archived/Deleted status)
+    - Metadata operations (key-value storage)
+    - 12 unit tests covering creation, validation, lifecycle
+  - **Tests**: 16 tests passing (12 project + 4 pre-existing event tests), zero clippy warnings
 
 - [ ] 1.1.3: Implement Session aggregate with domain event support
   - **AC**: [AC-DOMAIN-002.1 through AC-DOMAIN-002.10](requirements.md#requirement-dm2-session-aggregate)
@@ -96,15 +106,38 @@ Task → REQ-* ID → Design Section → Spec File Lines
   - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/services/`
   - **Spec**: [spec-02-domain-layer.md Lines 629-673](spec-02-domain-layer.md) - Domain services
 
-- [ ] 1.1.7: Create domain events and event handler interfaces
+- [x] 1.1.7: Create domain events and event handler interfaces
   - **AC**: [AC-DOMAIN-001.5](requirements.md#requirement-dm1-project-aggregate) - Aggregates emit domain events
   - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/events/`
   - **Spec**: [spec-02-domain-layer.md Lines 282-317](spec-02-domain-layer.md) - Domain events
+  - **Status**: ✅ COMPLETE (2025-12-24)
+  - **Files Created**:
+    - `src/events/mod.rs` - Base DomainEvent trait, EventMetadata
+    - `src/events/project.rs` - 5 project events (Created, Updated, Archived, Deleted, Restored)
+    - `src/events/session.rs` - 6 session events (Started, MessageAdded, Paused, Resumed, Completed, Archived)
+    - `src/events/specification.rs` - 9 specification events
+  - **Files Modified**:
+    - `src/lib.rs` - Added events module export
+    - `src/errors.rs` - Added 5 event-related error types
+    - `src/entities.rs` - Fixed pre-existing borrow bug in add_breach()
+  - **Tests**: 27 tests passing, zero clippy warnings
 
-- [ ] 1.1.8: Write property-based tests for all value objects
+- [x] 1.1.8: Write property-based tests for all value objects
   - **AC**: [AC-ARCH-002.15 through AC-ARCH-002.17](requirements.md#requirement-ar4-solid-compliance---liskov-substitution-principle) - LSP validation
   - **Files**: `projects/ricecoder/crates/ricecoder-domain/tests/property_tests.rs`
   - **Spec**: [spec-05-testing-strategy.md Lines 64-91](spec-05-testing-strategy.md) - Property-based testing
+  - **Status**: ✅ COMPLETE (2025-12-24)
+  - **Tests**: 31 property tests passing
+  - **Value Objects Tested**:
+    - ProjectId - roundtrip, deterministic serialization, JSON
+    - SessionId - roundtrip, deterministic serialization, JSON
+    - FileId - path preservation, equality properties, JSON
+    - ProgrammingLanguage - extension roundtrip, non-empty extensions, JSON
+    - SemanticVersion - parse roundtrip, format consistency, invalid rejection, JSON
+    - ValidUrl - HTTP/HTTPS acceptance, invalid rejection, JSON
+    - MimeType - deterministic behavior, JSON
+    - UserRole - permission non-empty, Admin has all, JSON
+    - Permission - reflexive implication, Admin implies all, Write/Delete implications, JSON
 
 **Acceptance Criteria**:
 - [ ] Zero dependencies on infrastructure crates (verify with `cargo tree`)
