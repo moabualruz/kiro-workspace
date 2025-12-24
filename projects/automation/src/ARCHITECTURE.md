@@ -399,6 +399,6 @@ cargo tree --depth 1
 
 ## Related Documentation
 
-- [Rust Module Organization](../../.kiro/steering/rust-module-organization.md)
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md)
-- [Quality Standards](../../.kiro/steering/quality-standards.md)
+- [Rust Module Organization](../../.ai/steering/rust-module-organization.md)
+- [Architecture Standards](../../.ai/steering/architecture-standards.md)
+- [Quality Standards](../../.ai/steering/quality-standards.md)

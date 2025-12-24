@@ -45,7 +45,7 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let context_dir = temp_dir
             .path()
-            .join(".kiro/specs/project-1/context/business");
+            .join(".ai/specs/project-1/context/business");
         fs::create_dir_all(&context_dir).unwrap();
 
         let file_path = context_dir.join("requirements.md");
@@ -67,7 +67,7 @@ mod tests {
         // Create business context
         let business_dir = temp_dir
             .path()
-            .join(".kiro/specs/project-1/context/business");
+            .join(".ai/specs/project-1/context/business");
         fs::create_dir_all(&business_dir).unwrap();
         fs::write(
             business_dir.join("requirements.md"),
@@ -76,7 +76,7 @@ mod tests {
         .unwrap();
 
         // Create domain context
-        let domain_dir = temp_dir.path().join(".kiro/specs/project-1/context/domain");
+        let domain_dir = temp_dir.path().join(".ai/specs/project-1/context/domain");
         fs::create_dir_all(&domain_dir).unwrap();
         fs::write(domain_dir.join("glossary.md"), "Domain glossary").unwrap();
 

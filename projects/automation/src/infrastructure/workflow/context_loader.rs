@@ -22,7 +22,7 @@ impl FileSystemContextLoader {
     /// Get context directory for a project
     fn get_context_dir(&self, project_id: &str) -> PathBuf {
         self.workspace_root
-            .join(".kiro")
+            .join(".ai")
             .join("specs")
             .join(project_id)
             .join("context")

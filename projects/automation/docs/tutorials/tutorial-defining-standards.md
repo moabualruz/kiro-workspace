@@ -119,11 +119,11 @@ For each standard, define:
 
 ### Step 1: Create the Configuration File
 
-Create a `.kiro/standards.yaml` file in your project root:
+Create a `.ai/standards.yaml` file in your project root:
 
 ```bash
-mkdir -p .kiro
-touch .kiro/standards.yaml
+mkdir -p .ai
+touch .ai/standards.yaml
 ```
 
 ### Step 2: Add the Enforcement Policy
@@ -131,7 +131,7 @@ touch .kiro/standards.yaml
 Start with the enforcement policy that defines how violations are handled:
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 enforcement:
   critical_violations: block      # Block generation on critical violations
   warnings: warn                  # Warn on warnings
@@ -144,7 +144,7 @@ enforcement:
 Add a standard for naming conventions:
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 enforcement:
   critical_violations: block
   warnings: warn
@@ -176,7 +176,7 @@ standards:
 Validate that your configuration is correct:
 
 ```bash
-wst standards validate .kiro/standards.yaml
+wst standards validate .ai/standards.yaml
 ```
 
 **Expected Output**:
@@ -260,7 +260,7 @@ wst validate
 Add a standard for code formatting:
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 standards:
   # ... existing naming-conventions standard ...
 
@@ -291,7 +291,7 @@ standards:
 Add a standard for documentation:
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 standards:
   # ... existing standards ...
 
@@ -323,7 +323,7 @@ standards:
 ### Step 3: Validate Your Updated Configuration
 
 ```bash
-wst standards validate .kiro/standards.yaml
+wst standards validate .ai/standards.yaml
 ```
 
 **Expected Output**:
@@ -463,7 +463,7 @@ rm test-standards.ts
 Review your final configuration:
 
 ```bash
-cat .kiro/standards.yaml
+cat .ai/standards.yaml
 ```
 
 ### Step 2: Adjust Enforcement Policy
@@ -551,7 +551,7 @@ Share your standards configuration with your team:
 
 ```bash
 # Commit to version control
-git add .kiro/standards.yaml
+git add .ai/standards.yaml
 git commit -m "Add coding standards"
 ```
 
@@ -619,7 +619,7 @@ wst standards report compliance
 - Verify all required fields are present
 
 ```bash
-wst standards validate .kiro/standards.yaml --verbose
+wst standards validate .ai/standards.yaml --verbose
 ```
 
 ### Problem: "No violations found" (but I expected some)

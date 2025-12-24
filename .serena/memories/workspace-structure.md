@@ -3,7 +3,7 @@
 ## Root Level
 ```
 F:\work\kiro-workspace\
-├── .kiro/                 # Kiro AI configuration
+├── .ai/                 # Kiro AI configuration
 ├── .agent-routing.json    # Current agent state
 ├── projects/              # All project code
 ├── learning/              # Knowledge base
@@ -12,9 +12,9 @@ F:\work\kiro-workspace\
 └── README.md              # Workspace overview
 ```
 
-## .kiro/ Directory
+## .ai/ Directory
 ```
-.kiro/
+.ai/
 ├── steering/              # Core AI guidance
 │   ├── product.md         # Vision and principles
 │   ├── structure.md       # Organization rules

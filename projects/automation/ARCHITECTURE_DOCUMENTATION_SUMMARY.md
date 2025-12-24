@@ -345,10 +345,10 @@ cargo check --lib
 
 ## Related Documentation
 
-- [Rust Module Organization](../.kiro/steering/rust-module-organization.md)
-- [Architecture Standards](../.kiro/steering/architecture-standards.md)
-- [Quality Standards](../.kiro/steering/quality-standards.md)
-- [Specification Process](../.kiro/steering/specification-process.md)
+- [Rust Module Organization](../.ai/steering/rust-module-organization.md)
+- [Architecture Standards](../.ai/steering/architecture-standards.md)
+- [Quality Standards](../.ai/steering/quality-standards.md)
+- [Specification Process](../.ai/steering/specification-process.md)
 
 ## Document Maintenance
 

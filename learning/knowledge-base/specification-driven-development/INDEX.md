@@ -237,14 +237,14 @@ learning/knowledge-base/specification-driven-development/
 ## 🔗 Related Documentation (Internal)
 
 ### Workspace Governance
-- **[Product Vision](../../.kiro/steering/product.md)** - Workspace philosophy and AI assistant guidelines
-- **[Structure](../../.kiro/steering/structure.md)** - Workspace organization and project isolation
-- **[Technology](../../.kiro/steering/tech.md)** - Technology standards and platform support
+- **[Product Vision](../../.ai/steering/product.md)** - Workspace philosophy and AI assistant guidelines
+- **[Structure](../../.ai/steering/structure.md)** - Workspace organization and project isolation
+- **[Technology](../../.ai/steering/tech.md)** - Technology standards and platform support
 
 ### Development Process
-- **[Specification Process](../../.kiro/detailed-steering/specification-process.md)** - Complete development workflow integration
-- **[Quality Steering](../../.kiro/detailed-steering/quality-steering.md)** - Code quality standards and enforcement
-- **[Architecture Steering](../../.kiro/detailed-steering/architecture-steering.md)** - System design patterns and principles
+- **[Specification Process](../../.ai/detailed-steering/specification-process.md)** - Complete development workflow integration
+- **[Quality Steering](../../.ai/detailed-steering/quality-steering.md)** - Code quality standards and enforcement
+- **[Architecture Steering](../../.ai/detailed-steering/architecture-steering.md)** - System design patterns and principles
 
 ### Real Examples
 - **`specs/workspace-automation-workflows/`** - Complete production spec (35 reqs, 60+ design sections, 80+ tasks)

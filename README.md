@@ -17,7 +17,7 @@ This workspace supports multiple isolated projects with comprehensive AI-driven 
 │   ├── shared/            # Shared resources (opt-in only)
 │   ├── style-guides/      # Coding standards
 │   └── templates/         # Code and documentation templates
-├── .kiro/                 # Kiro AI configuration
+├── .ai/                 # Kiro AI configuration
 │   ├── steering/          # AI guidance rules
 │   ├── specs/             # Feature specifications
 │   ├── config/            # Configuration files
@@ -77,7 +77,7 @@ Projects can be created at two levels:
 Each project gets its own spec directory:
 
 ```
-.kiro/specs/
+.ai/specs/
   └── my-project/
       ├── requirements.md
       ├── design.md
@@ -96,15 +96,15 @@ The `/learning/shared/` directory is opt-in:
 
 ### Kiro AI
 
-- **Core Steering**: `.kiro/steering/*.md` - Core AI behavior guidance
-- **Detailed Steering**: `.kiro/detailed-steering/*.md` - Language and domain specific rules
-- **Specs**: `.kiro/specs/<project>/` - Feature specifications per project
+- **Core Steering**: `.ai/steering/*.md` - Core AI behavior guidance
+- **Detailed Steering**: `.ai/detailed-steering/*.md` - Language and domain specific rules
+- **Specs**: `.ai/specs/<project>/` - Feature specifications per project
 - **Learning**: `learning/` - Accumulated knowledge and best practices
 
 ### AI Agent Configuration
 
 - **Agent Guidelines**: `.agent/` - AI agent behavior standards
-- **Workspace Config**: `.kiro/config/` - Workspace-specific AI settings
+- **Workspace Config**: `.ai/config/` - Workspace-specific AI settings
 
 ## Best Practices
 
@@ -121,7 +121,7 @@ The `/learning/shared/` directory is opt-in:
 3. Execute tasks one at a time
 4. Keep context focused on the current project
 
-For more details, see the steering files in `.kiro/steering/`.
+For more details, see the steering files in `.ai/steering/`.
 
 ## Documentation
 

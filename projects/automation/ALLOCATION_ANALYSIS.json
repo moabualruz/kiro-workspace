@@ -8696,7 +8696,7 @@
       "column": 26,
       "allocation_type": "to_string",
       "context": "expression",
-      "code_snippet": "            \".kiro/specs/\".to_string(),"
+      "code_snippet": "            \".ai/specs/\".to_string(),"
     },
     {
       "file": "src\\commands\\dataset_builder\\config.rs",
@@ -8744,7 +8744,7 @@
       "column": 8,
       "allocation_type": "vec!",
       "context": "expression",
-      "code_snippet": "        vec![\".kiro/hooks/\".to_string(), \"projects/\".to_string()]"
+      "code_snippet": "        vec![\".ai/hooks/\".to_string(), \"projects/\".to_string()]"
     },
     {
       "file": "src\\commands\\dataset_builder\\config.rs",
@@ -8752,7 +8752,7 @@
       "column": 27,
       "allocation_type": "to_string",
       "context": "expression",
-      "code_snippet": "        vec![\".kiro/hooks/\".to_string(), \"projects/\".to_string()]"
+      "code_snippet": "        vec![\".ai/hooks/\".to_string(), \"projects/\".to_string()]"
     },
     {
       "file": "src\\commands\\dataset_builder\\config.rs",
@@ -8920,7 +8920,7 @@
       "column": 40,
       "allocation_type": "to_string",
       "context": "expression",
-      "code_snippet": "                pattern: \"/.kiro/specs/\".to_string(),"
+      "code_snippet": "                pattern: \"/.ai/specs/\".to_string(),"
     },
     {
       "file": "src\\commands\\dataset_builder\\config.rs",
@@ -59496,7 +59496,7 @@
       "column": 28,
       "allocation_type": "vec!",
       "context": "expression",
-      "code_snippet": "        let required_dirs = vec![\"projects\", \"boilerplates\", \"templates\", \".kiro\"];"
+      "code_snippet": "        let required_dirs = vec![\"projects\", \"boilerplates\", \"templates\", \".ai\"];"
     },
     {
       "file": "src\\infrastructure\\workflow\\health_check.rs",
@@ -59544,7 +59544,7 @@
       "column": 29,
       "allocation_type": "vec!",
       "context": "expression",
-      "code_snippet": "        let required_files = vec![\".kiro/settings/mcp.json\"];"
+      "code_snippet": "        let required_files = vec![\".ai/settings/mcp.json\"];"
     },
     {
       "file": "src\\infrastructure\\workflow\\health_check.rs",

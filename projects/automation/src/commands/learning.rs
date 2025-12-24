@@ -128,7 +128,7 @@ pub async fn learn(workspace_type: Option<String>, dry_run: bool) -> Result<()> 
 
     // Validate workspace exists
     let workspace_dir = PathBuf::from(".");
-    if !workspace_dir.join(".kiro").exists() {
+    if !workspace_dir.join(".ai").exists() {
         return Err(anyhow!(
             "Workspace not initialized. Run 'wst workspace init' first."
         ));
@@ -165,7 +165,7 @@ pub async fn learn(workspace_type: Option<String>, dry_run: bool) -> Result<()> 
     };
 
     // Save learning session
-    let sessions_dir = PathBuf::from(".kiro/learning");
+    let sessions_dir = PathBuf::from(".ai/learning");
     fs::create_dir_all(&sessions_dir)?;
     let session_file = sessions_dir.join(format!("{}.json", session_id));
     let session_json = serde_json::to_string_pretty(&session)?;
@@ -201,7 +201,7 @@ pub async fn learn_review(session_id: &str, detailed: bool) -> Result<()> {
     println!("Reviewing learning session: {}", session_id);
 
     // Load learning session
-    let session_file = PathBuf::from(".kiro/learning").join(format!("{}.json", session_id));
+    let session_file = PathBuf::from(".ai/learning").join(format!("{}.json", session_id));
     if !session_file.exists() {
         return Err(anyhow!("Learning session not found: {}", session_id));
     }
@@ -289,7 +289,7 @@ pub async fn learn_approve(
     );
 
     // Load learning session
-    let session_file = PathBuf::from(".kiro/learning").join(format!("{}.json", session_id));
+    let session_file = PathBuf::from(".ai/learning").join(format!("{}.json", session_id));
     if !session_file.exists() {
         return Err(anyhow!("Learning session not found: {}", session_id));
     }
@@ -353,7 +353,7 @@ pub async fn learn_apply(session_id: &str, force: bool) -> Result<()> {
     println!("Applying learning improvements for session: {}", session_id);
 
     // Load learning session
-    let session_file = PathBuf::from(".kiro/learning").join(format!("{}.json", session_id));
+    let session_file = PathBuf::from(".ai/learning").join(format!("{}.json", session_id));
     if !session_file.exists() {
         return Err(anyhow!("Learning session not found: {}", session_id));
     }
@@ -430,7 +430,7 @@ pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()>
     println!("Learning history:\n");
 
     // Load all learning sessions
-    let sessions_dir = PathBuf::from(".kiro/learning");
+    let sessions_dir = PathBuf::from(".ai/learning");
     if !sessions_dir.exists() {
         println!("No learning sessions found");
         return Ok(());

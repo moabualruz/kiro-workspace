@@ -46,8 +46,8 @@ mod cli_prompts_tests {
             let project_path = self.path(&format!("projects/{}", name));
             fs::create_dir_all(&project_path).expect("Failed to create project dir");
 
-            // Create .kiro directory structure
-            fs::create_dir_all(project_path.join(".kiro/entities"))
+            // Create .ai directory structure
+            fs::create_dir_all(project_path.join(".ai/entities"))
                 .expect("Failed to create entities dir");
 
             project_path
@@ -89,7 +89,7 @@ mod cli_prompts_tests {
             "modified_at": "2024-01-01T00:00:00Z",
         });
 
-        let metadata_path = project_path.join(".kiro/project.json");
+        let metadata_path = project_path.join(".ai/project.json");
         fs::write(
             &metadata_path,
             serde_json::to_string_pretty(&metadata).unwrap(),
@@ -99,7 +99,7 @@ mod cli_prompts_tests {
         assert!(metadata_path.exists(), "Metadata file should exist");
 
         // Verify metadata can be read
-        let content = workspace.read_file(&format!("projects/{project_name}/.kiro/project.json"));
+        let content = workspace.read_file(&format!("projects/{project_name}/.ai/project.json"));
         assert!(
             content.contains("microservices"),
             "Metadata should contain architecture"
@@ -148,7 +148,7 @@ mod cli_prompts_tests {
             "modified_at": "2024-01-01T00:00:00Z",
         });
 
-        let entity_path = project_path.join(".kiro/entities/User.json");
+        let entity_path = project_path.join(".ai/entities/User.json");
         fs::write(
             &entity_path,
             serde_json::to_string_pretty(&entity_metadata).unwrap(),
@@ -159,7 +159,7 @@ mod cli_prompts_tests {
 
         // Verify entity metadata can be read
         let content =
-            workspace.read_file(&format!("projects/{project_name}/.kiro/entities/User.json"));
+            workspace.read_file(&format!("projects/{project_name}/.ai/entities/User.json"));
         assert!(
             content.contains("User"),
             "Metadata should contain entity name"
@@ -209,7 +209,7 @@ mod cli_prompts_tests {
             "modified_at": "2024-01-01T00:00:00Z",
         });
 
-        let entity_path = project_path.join(".kiro/entities/Order.json");
+        let entity_path = project_path.join(".ai/entities/Order.json");
         fs::write(
             &entity_path,
             serde_json::to_string_pretty(&entity_metadata).unwrap(),
@@ -218,7 +218,7 @@ mod cli_prompts_tests {
 
         // Verify relationships are stored
         let content = workspace.read_file(&format!(
-            "projects/{project_name}/.kiro/entities/Order.json"
+            "projects/{project_name}/.ai/entities/Order.json"
         ));
         assert!(
             content.contains("many-to-one"),
@@ -261,7 +261,7 @@ mod cli_prompts_tests {
                 "modified_at": "2024-01-01T00:00:00Z",
             });
 
-            let entity_path = project_path.join(format!(".kiro/entities/{}.json", entity_name));
+            let entity_path = project_path.join(format!(".ai/entities/{}.json", entity_name));
             fs::write(
                 &entity_path,
                 serde_json::to_string_pretty(&entity_metadata).unwrap(),
@@ -271,7 +271,7 @@ mod cli_prompts_tests {
 
         // Verify all entities exist
         for entity_name in &entities {
-            let entity_path = format!("projects/{project_name}/.kiro/entities/{entity_name}.json");
+            let entity_path = format!("projects/{project_name}/.ai/entities/{entity_name}.json");
             assert!(
                 workspace.file_exists(&entity_path),
                 "Entity {} should exist",
@@ -301,7 +301,7 @@ mod cli_prompts_tests {
             "modified_at": "2024-01-01T00:00:00Z",
         });
 
-        let metadata_path = project_path.join(".kiro/project.json");
+        let metadata_path = project_path.join(".ai/project.json");
         fs::write(
             &metadata_path,
             serde_json::to_string_pretty(&metadata).unwrap(),
@@ -309,7 +309,7 @@ mod cli_prompts_tests {
         .expect("Failed to write metadata");
 
         // Verify initial state
-        let content = workspace.read_file(&format!("projects/{project_name}/.kiro/project.json"));
+        let content = workspace.read_file(&format!("projects/{project_name}/.ai/project.json"));
         assert!(
             content.contains("\"state\": \"Creation\"")
                 || content.contains("\"state\":\"Creation\""),
@@ -325,7 +325,7 @@ mod cli_prompts_tests {
         .expect("Failed to update metadata");
 
         // Verify state transition
-        let content = workspace.read_file(&format!("projects/{project_name}/.kiro/project.json"));
+        let content = workspace.read_file(&format!("projects/{project_name}/.ai/project.json"));
         assert!(
             content.contains("\"state\": \"Active\"") || content.contains("\"state\":\"Active\""),
             "State should be Active after transition"
@@ -353,7 +353,7 @@ mod cli_prompts_tests {
             "modified_at": "2024-01-01T00:00:00Z",
         });
 
-        let metadata_path = project_path.join(".kiro/project.json");
+        let metadata_path = project_path.join(".ai/project.json");
         fs::write(
             &metadata_path,
             serde_json::to_string_pretty(&metadata).unwrap(),
@@ -361,7 +361,7 @@ mod cli_prompts_tests {
         .expect("Failed to write metadata");
 
         // Verify compliance requirements are stored
-        let content = workspace.read_file(&format!("projects/{project_name}/.kiro/project.json"));
+        let content = workspace.read_file(&format!("projects/{project_name}/.ai/project.json"));
         assert!(
             content.contains("hipaa"),
             "Metadata should contain hipaa compliance"
@@ -395,7 +395,7 @@ mod cli_prompts_tests {
             "modified_at": "2024-01-01T00:00:00Z",
         });
 
-        let entity_path = project_path.join(".kiro/entities/TestEntity.json");
+        let entity_path = project_path.join(".ai/entities/TestEntity.json");
         fs::write(
             &entity_path,
             serde_json::to_string_pretty(&entity_metadata).unwrap(),
@@ -403,7 +403,7 @@ mod cli_prompts_tests {
         .expect("Failed to write entity metadata");
 
         // Verify all field types are stored
-        let content = workspace.read_file("projects/test-project/.kiro/entities/TestEntity.json");
+        let content = workspace.read_file("projects/test-project/.ai/entities/TestEntity.json");
         assert!(
             content.contains("string"),
             "Should contain string field type"
@@ -490,7 +490,7 @@ mod cli_prompts_tests {
             "modified_at": "2024-01-01T00:00:00Z",
         });
 
-        let entity_path = project_path.join(".kiro/entities/User.json");
+        let entity_path = project_path.join(".ai/entities/User.json");
         fs::write(
             &entity_path,
             serde_json::to_string_pretty(&entity_metadata).unwrap(),

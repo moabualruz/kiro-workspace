@@ -334,7 +334,7 @@ mod tests {
                 name: "Restore Metadata".to_string(),
                 description: Some("Restore workspace metadata".to_string()),
                 step_type: RecoveryStepType::RestoreMetadata,
-                target_components: vec![".kiro".to_string()],
+                target_components: vec![".ai".to_string()],
                 estimated_duration_seconds: 60,
                 requires_validation: true,
                 rollback_available: true,

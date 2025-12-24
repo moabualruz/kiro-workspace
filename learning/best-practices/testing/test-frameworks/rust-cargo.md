@@ -83,7 +83,7 @@ use std::fs;
 use std::path::Path;
 
 fn load_quarantine_registry() -> Vec<String> {
-    let registry_path = ".kiro/test-quarantine-registry.yaml";
+    let registry_path = ".ai/test-quarantine-registry.yaml";
     
     if !Path::new(registry_path).exists() {
         return Vec::new();
@@ -290,8 +290,8 @@ jobs:
       - name: Run tests (skip quarantined)
         run: |
           # Load quarantine registry and set env var
-          if [ -f .kiro/test-quarantine-registry.yaml ]; then
-            SKIP_TESTS=$(grep "test_location:" .kiro/test-quarantine-registry.yaml | \
+          if [ -f .ai/test-quarantine-registry.yaml ]; then
+            SKIP_TESTS=$(grep "test_location:" .ai/test-quarantine-registry.yaml | \
               sed 's/.*test_location: "\(.*\)".*/\1/' | tr '\n' ',')
             export QUARANTINE_SKIP_TESTS="$SKIP_TESTS"
           fi

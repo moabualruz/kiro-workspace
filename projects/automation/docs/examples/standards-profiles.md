@@ -38,7 +38,7 @@ This profile is designed for React projects using TypeScript.
 **Profile Definition**:
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 profiles:
   - id: react-typescript-frontend
     name: "React/TypeScript Frontend"
@@ -756,10 +756,10 @@ wst standards profile apply react-typescript-frontend
 Profile applied successfully
 Profile: react-typescript-frontend
 Standards Applied: 5
-Configuration File: .kiro/standards.yaml
+Configuration File: .ai/standards.yaml
 
 Next steps:
-1. Review the configuration: cat .kiro/standards.yaml
+1. Review the configuration: cat .ai/standards.yaml
 2. Validate your code: wst validate
 3. Adjust standards as needed for your project
 ```
@@ -769,7 +769,7 @@ Next steps:
 After applying a profile, you can customize it for your specific needs:
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 # Customize the applied profile
 
 # Adjust enforcement policy

@@ -37,7 +37,7 @@ pub async fn create(project: &str, force: bool) -> Result<()> {
     }
 
     // Create spec directory structure
-    let spec_dir = PathBuf::from(".kiro/specs").join(project);
+    let spec_dir = PathBuf::from(".ai/specs").join(project);
     let context_dir = spec_dir.join("context");
 
     // Check if spec already exists
@@ -160,7 +160,7 @@ pub async fn review(project: &str, detailed: bool) -> Result<()> {
     }
 
     // Check if spec exists
-    let spec_dir = PathBuf::from(".kiro/specs").join(project);
+    let spec_dir = PathBuf::from(".ai/specs").join(project);
     if !spec_dir.exists() {
         return Err(anyhow!("Specification not found for project: {}", project));
     }
@@ -254,7 +254,7 @@ pub async fn approve(project: &str, force: bool) -> Result<()> {
     }
 
     // Check if spec exists
-    let spec_dir = PathBuf::from(".kiro/specs").join(project);
+    let spec_dir = PathBuf::from(".ai/specs").join(project);
     if !spec_dir.exists() {
         return Err(anyhow!("Specification not found for project: {}", project));
     }
@@ -306,7 +306,7 @@ pub async fn workflow_status(project: Option<String>, detailed: bool) -> Result<
         }
 
         // Check spec status
-        let spec_dir = PathBuf::from(".kiro/specs").join(&proj);
+        let spec_dir = PathBuf::from(".ai/specs").join(&proj);
         let has_spec = spec_dir.exists();
         let is_approved = spec_dir.join(".approved").exists();
 
@@ -349,7 +349,7 @@ pub async fn workflow_status(project: Option<String>, detailed: bool) -> Result<
             let path = entry.path();
             if path.is_dir() {
                 if let Some(project_name) = path.file_name().and_then(|n| n.to_str()) {
-                    let spec_dir = PathBuf::from(".kiro/specs").join(project_name);
+                    let spec_dir = PathBuf::from(".ai/specs").join(project_name);
                     let has_spec = spec_dir.exists();
                     let is_approved = spec_dir.join(".approved").exists();
 
@@ -392,7 +392,7 @@ pub async fn workflow_reset(project: &str, force: bool) -> Result<()> {
     }
 
     // Check if spec exists
-    let spec_dir = PathBuf::from(".kiro/specs").join(project);
+    let spec_dir = PathBuf::from(".ai/specs").join(project);
     if !spec_dir.exists() {
         println!("No workflow to reset for project: {}", project);
         return Ok(());

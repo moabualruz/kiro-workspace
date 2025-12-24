@@ -417,8 +417,8 @@ The Business Document Collection feature enables workspace administrators to col
 
 ### Architecture and Design
 
-- [Design Document](../../../.kiro/specs/automation-completion/milestones/m7-enterprise-features/features/business-document-collection/design.md)
-- [Requirements Document](../../../.kiro/specs/automation-completion/milestones/m7-enterprise-features/features/business-document-collection/requirements.md)
+- [Design Document](../../../.ai/specs/automation-completion/milestones/m7-enterprise-features/features/business-document-collection/design.md)
+- [Requirements Document](../../../.ai/specs/automation-completion/milestones/m7-enterprise-features/features/business-document-collection/requirements.md)
 
 ### Implementation
 

@@ -1,7 +1,7 @@
 //! Steering rule loader for loading and caching steering rules from the file system
 //!
 //! The loader handles:
-//! - Loading steering rules from `.kiro/steering/` directory
+//! - Loading steering rules from `.ai/steering/` directory
 //! - Parsing YAML front-matter and Markdown content
 //! - Caching rules in memory for performance
 //! - Invalidating cache when files change
@@ -81,7 +81,7 @@ impl SteeringRuleLoader {
 
     /// Load workspace-level steering rules
     pub async fn load_workspace_rules(&self) -> SteeringRuleResult<Vec<SteeringRule>> {
-        let steering_dir = self.workspace_path.join(".kiro").join("steering");
+        let steering_dir = self.workspace_path.join(".ai").join("steering");
         self.load_rules_from_directory(&steering_dir).await
     }
 
@@ -92,7 +92,7 @@ impl SteeringRuleLoader {
     ) -> SteeringRuleResult<Vec<SteeringRule>> {
         let project_context_dir = self
             .workspace_path
-            .join(".kiro")
+            .join(".ai")
             .join("specs")
             .join(project_name)
             .join("context");

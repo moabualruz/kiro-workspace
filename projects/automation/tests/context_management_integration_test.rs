@@ -18,7 +18,7 @@ fn test_context_loading_from_filesystem() {
     // Create context directory structure
     let business_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/business");
+        .join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
 
     // Create a business context file
@@ -48,11 +48,11 @@ fn test_load_all_context_types() {
     // Create multiple context types
     let business_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/business");
-    let domain_dir = temp_dir.path().join(".kiro/specs/project-1/context/domain");
+        .join(".ai/specs/project-1/context/business");
+    let domain_dir = temp_dir.path().join(".ai/specs/project-1/context/domain");
     let technical_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/technical");
+        .join(".ai/specs/project-1/context/technical");
 
     fs::create_dir_all(&business_dir).unwrap();
     fs::create_dir_all(&domain_dir).unwrap();
@@ -89,7 +89,7 @@ fn test_context_validation() {
     // Create context
     let business_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/business");
+        .join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
@@ -119,7 +119,7 @@ fn test_context_validation_empty_content() {
     // Create empty context file
     let business_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/business");
+        .join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(business_dir.join("empty.md"), "").unwrap();
 
@@ -145,7 +145,7 @@ fn test_context_validation_sensitive_data() {
     // Create context with sensitive data
     let compliance_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/compliance");
+        .join(".ai/specs/project-1/context/compliance");
     fs::create_dir_all(&compliance_dir).unwrap();
     fs::write(
         compliance_dir.join("security.md"),
@@ -175,7 +175,7 @@ fn test_context_application_to_workflow() {
     // Create context
     let business_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/business");
+        .join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
@@ -215,7 +215,7 @@ fn test_context_application_to_generation() {
     // Create technical context
     let technical_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/technical");
+        .join(".ai/specs/project-1/context/technical");
     fs::create_dir_all(&technical_dir).unwrap();
     fs::write(
         technical_dir.join("constraints.md"),
@@ -255,7 +255,7 @@ fn test_context_constraint_application() {
     // Create technical context
     let technical_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/technical");
+        .join(".ai/specs/project-1/context/technical");
     fs::create_dir_all(&technical_dir).unwrap();
     fs::write(
         technical_dir.join("constraints.md"),
@@ -298,7 +298,7 @@ fn test_context_workflow_integration() {
     // Create context
     let business_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/business");
+        .join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
@@ -333,11 +333,11 @@ fn test_context_completeness_score() {
     // Create multiple context types
     let business_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/business");
-    let domain_dir = temp_dir.path().join(".kiro/specs/project-1/context/domain");
+        .join(".ai/specs/project-1/context/business");
+    let domain_dir = temp_dir.path().join(".ai/specs/project-1/context/domain");
     let technical_dir = temp_dir
         .path()
-        .join(".kiro/specs/project-1/context/technical");
+        .join(".ai/specs/project-1/context/technical");
 
     fs::create_dir_all(&business_dir).unwrap();
     fs::create_dir_all(&domain_dir).unwrap();

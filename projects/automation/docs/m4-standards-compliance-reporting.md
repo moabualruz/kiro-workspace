@@ -781,13 +781,13 @@ wst standards goals status
 
 ```bash
 # Archive old logs
-find .kiro/audit-logs -mtime +90 -exec gzip {} \;
+find .ai/audit-logs -mtime +90 -exec gzip {} \;
 
 # Verify integrity
 wst standards audit verify
 
 # Backup audit logs
-cp -r .kiro/audit-logs .kiro/audit-logs.backup
+cp -r .ai/audit-logs .ai/audit-logs.backup
 ```
 
 ### 7. Performance Optimization

@@ -106,7 +106,7 @@ mod tests {
         let config = Arc::new(DatasetConfig::default());
         let classifier = FileClassifier::new(config);
 
-        let file = create_test_file(".kiro/specs/feature/design.md", "# Design");
+        let file = create_test_file(".ai/specs/feature/design.md", "# Design");
         let classified = classifier.classify_file(file);
 
         assert_eq!(classified.file_type, FileType::DesignAnalysisExample);
@@ -215,8 +215,8 @@ mod tests {
         let classifier = FileClassifier::new(config);
 
         // If a path matches multiple patterns, the first one should win
-        // In this case, .kiro/specs/ should match before any other pattern
-        let file_type = classifier.determine_type(".kiro/specs/feature/design.md");
+        // In this case, .ai/specs/ should match before any other pattern
+        let file_type = classifier.determine_type(".ai/specs/feature/design.md");
         assert_eq!(file_type, FileType::DesignAnalysisExample);
     }
 }

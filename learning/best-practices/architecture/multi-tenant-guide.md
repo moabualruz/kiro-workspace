@@ -633,8 +633,8 @@ async fn get_users(
 
 ## Related Documents
 
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md) - Architectural guidance
+- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
 - [Database Standards](../databases/unified-standards.md) - Database patterns
-- [Security Compliance](../../.kiro/steering/security-compliance.md) - Security requirements
-- [Observability Standards](../../.kiro/steering/observability.md) - Monitoring guidance
-- [White-Labeling Standards](../../.kiro/steering/white-labeling-standards.md) - Branding guidance
+- [Security Compliance](../../.ai/steering/security-compliance.md) - Security requirements
+- [Observability Standards](../../.ai/steering/observability.md) - Monitoring guidance
+- [White-Labeling Standards](../../.ai/steering/white-labeling-standards.md) - Branding guidance

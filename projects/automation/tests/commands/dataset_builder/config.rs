@@ -8,14 +8,14 @@ mod tests {
         let config = DatasetConfig::default();
         assert!(config.allowlist.contains(&"boilerplates/".to_string()));
         assert!(config.allowlist.contains(&"best-practices/".to_string()));
-        assert!(config.allowlist.contains(&".kiro/specs/".to_string()));
+        assert!(config.allowlist.contains(&".ai/specs/".to_string()));
         assert_eq!(config.allowlist.len(), 10);
     }
 
     #[test]
     fn test_default_blocklist() {
         let config = DatasetConfig::default();
-        assert!(config.blocklist.contains(&".kiro/hooks/".to_string()));
+        assert!(config.blocklist.contains(&".ai/hooks/".to_string()));
         assert!(config.blocklist.contains(&"projects/".to_string()));
         assert_eq!(config.blocklist.len(), 2);
     }
@@ -59,7 +59,7 @@ mod tests {
     fn test_is_blocked() {
         let config = DatasetConfig::default();
 
-        assert!(config.is_blocked(&PathBuf::from(".kiro/hooks/test.sh")));
+        assert!(config.is_blocked(&PathBuf::from(".ai/hooks/test.sh")));
         assert!(config.is_blocked(&PathBuf::from("projects/my-app/src/main.rs")));
         assert!(!config.is_blocked(&PathBuf::from("boilerplates/rust/main.rs")));
     }

@@ -182,9 +182,9 @@ The following issues were identified but require further investigation or archit
 
 All quality improvements follow these workspace standards:
 
-- **[rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)**: Code quality standards and clippy configuration
+- **[rust-code-quality.md](../../.ai/steering/rust-code-quality.md)**: Code quality standards and clippy configuration
 - **[style-guides/rust.md](../../style-guides/rust.md)**: Rust naming conventions and code style
-- **[quality-standards.md](../../.kiro/steering/quality-standards.md)**: Zero warnings in production code
+- **[quality-standards.md](../../.ai/steering/quality-standards.md)**: Zero warnings in production code
 
 ---
 
@@ -239,10 +239,10 @@ To complete Milestone 2 and achieve full clippy compliance:
 
 ## References
 
-- **Rust Code Quality Standards**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
+- **Rust Code Quality Standards**: [rust-code-quality.md](../../.ai/steering/rust-code-quality.md)
 - **Rust Style Guide**: [style-guides/rust.md](../../style-guides/rust.md)
-- **Quality Standards**: [quality-standards.md](../../.kiro/steering/quality-standards.md)
-- **Milestone 2 Tasks**: [.kiro/specs/automation-refactor/tasks.md](.kiro/specs/automation-refactor/tasks.md)
+- **Quality Standards**: [quality-standards.md](../../.ai/steering/quality-standards.md)
+- **Milestone 2 Tasks**: [.ai/specs/automation-refactor/tasks.md](.ai/specs/automation-refactor/tasks.md)
 
 ---
 

@@ -494,7 +494,7 @@ fn process_message(message: &Message) -> Result<(), ProtocolError> {
 
 ## Related Documentation
 
-- **Requirements**: See `.kiro/specs/automation-completion/milestones/m2-ai-integration/features/ai-automation-protocol/requirements.md`
-- **Design**: See `.kiro/specs/automation-completion/milestones/m2-ai-integration/features/ai-automation-protocol/design.md`
+- **Requirements**: See `.ai/specs/automation-completion/milestones/m2-ai-integration/features/ai-automation-protocol/requirements.md`
+- **Design**: See `.ai/specs/automation-completion/milestones/m2-ai-integration/features/ai-automation-protocol/design.md`
 - **Tests**: See `tests/protocol_e2e_tests.rs`
 - **Examples**: See `src/protocol/examples.rs`

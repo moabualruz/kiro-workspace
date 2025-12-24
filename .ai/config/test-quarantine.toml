@@ -1,0 +1,132 @@
+# Test Quarantine Configuration
+# 
+# This file configures the behavior of the test failure handling system.
+# Adjust these values to match your project's needs.
+
+[quarantine]
+# Maximum number of meaningful fix attempts before a test is quarantined
+# Valid range: 1-10
+# Default: 3
+attempt_threshold = 3
+
+# Duration before a quarantined test expires and is retried (in days)
+# Valid range: 1-30
+# Default: 7
+expiration_duration_days = 7
+
+# Maximum number of quarantine cycles before escalation to human review
+# After this many cycles, the test will not be automatically quarantined again
+# Valid range: 1-10
+# Default: 3
+max_cycles_before_escalation = 3
+
+# Path to the quarantine registry file (relative to workspace root)
+# This file tracks all quarantined tests and their metadata
+registry_path = ".ai/test-quarantine-registry.yaml"
+
+# Whether to automatically skip quarantined tests in default test runs
+# When true: default runs skip quarantined tests
+# When false: all tests run regardless of quarantine status
+auto_skip_in_default_runs = true
+
+# Whether to include quarantined tests in full test runs
+# When true: full runs include quarantined tests for visibility
+# When false: full runs also skip quarantined tests
+include_in_full_runs = true
+
+[logging]
+# Log level for test quarantine operations
+# Valid values: "debug", "info", "warn", "error"
+log_level = "info"
+
+# Path to quarantine operation logs (relative to workspace root)
+log_path = ".ai/logs/test-quarantine.log"
+
+# Whether to include detailed stack traces in logs
+include_stack_traces = true
+
+[notifications]
+# Whether to send notifications when tests are quarantined
+enabled = false
+
+# Notification channels (can be multiple)
+# Valid values: "console", "file", "email", "slack"
+channels = ["console"]
+
+# Email configuration (if email channel is enabled)
+[notifications.email]
+enabled = false
+# smtp_server = "smtp.example.com"
+# smtp_port = 587
+# from_address = "test-quarantine@example.com"
+# to_addresses = ["team@example.com"]
+
+# Slack configuration (if slack channel is enabled)
+[notifications.slack]
+enabled = false
+# webhook_url = "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+# channel = "#test-failures"
+# mention_on_escalation = true
+
+[frameworks]
+# Framework-specific configurations
+
+[frameworks.rust]
+# Rust/Cargo test framework settings
+enabled = true
+# Test runner command
+test_command = "cargo test"
+# Full test run command (includes all tests)
+full_test_command = "cargo test -- --include-ignored"
+# How to filter tests (options: "env_var", "test_name_pattern", "custom")
+filter_method = "env_var"
+# Environment variable to set for filtering
+filter_env_var = "QUARANTINE_SKIP_TESTS"
+
+[frameworks.typescript]
+# TypeScript/Node.js test framework settings (Jest/Vitest)
+enabled = true
+test_command = "npm test"
+full_test_command = "npm test -- --run"
+filter_method = "test_name_pattern"
+
+[frameworks.python]
+# Python test framework settings (pytest)
+enabled = true
+test_command = "pytest"
+full_test_command = "pytest --run-all"
+filter_method = "test_name_pattern"
+
+[cleanup]
+# Automatic cleanup settings
+
+# Whether to automatically remove expired quarantines from the registry
+auto_cleanup_expired = true
+
+# How often to run cleanup (in days)
+# Set to 0 to disable automatic cleanup
+cleanup_interval_days = 7
+
+# Whether to archive old quarantine records before removing them
+archive_before_cleanup = true
+
+# Path to archive directory (relative to workspace root)
+archive_path = ".ai/archives/test-quarantine"
+
+[reporting]
+# Reporting and audit settings
+
+# Whether to generate quarantine reports
+enabled = true
+
+# Report format (options: "markdown", "json", "html")
+format = "markdown"
+
+# Path to store reports (relative to workspace root)
+report_path = ".ai/reports/test-quarantine"
+
+# Whether to include historical data in reports
+include_history = true
+
+# Maximum number of historical records to include
+history_limit = 100

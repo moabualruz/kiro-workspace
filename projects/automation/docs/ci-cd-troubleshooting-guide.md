@@ -591,7 +591,7 @@ cargo bench benchmark_name
 
 ### Internal Resources
 
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md)
-- [Quality Standards](../../.kiro/steering/quality-standards.md)
-- [Rust Code Quality](../../.kiro/steering/rust-code-quality.md)
+- [Architecture Standards](../../.ai/steering/architecture-standards.md)
+- [Quality Standards](../../.ai/steering/quality-standards.md)
+- [Rust Code Quality](../../.ai/steering/rust-code-quality.md)
 - [Testing Best Practices](../../best-practices/testing/)

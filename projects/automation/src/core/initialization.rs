@@ -146,7 +146,7 @@ impl WorkspaceInitializer {
 
     /// Check if workspace is already initialized
     async fn is_initialized<FS: FileSystem>(&self, fs: &FS) -> CoreResult<bool> {
-        let workspace_file = self.config.root_dir.join(".kiro/settings/workspace.yaml");
+        let workspace_file = self.config.root_dir.join(".ai/settings/workspace.yaml");
         Ok(fs.exists(&workspace_file).await?)
     }
 
@@ -181,10 +181,10 @@ impl WorkspaceInitializer {
             "operations",
             "checklists",
             "style-guides",
-            ".kiro",
-            ".kiro/specs",
-            ".kiro/steering",
-            ".kiro/settings",
+            ".ai",
+            ".ai/specs",
+            ".ai/steering",
+            ".ai/settings",
         ];
 
         for dir in dirs {
@@ -207,7 +207,7 @@ impl WorkspaceInitializer {
         let mut created = Vec::new();
 
         // Create workspace.yaml
-        let workspace_file = self.config.root_dir.join(".kiro/settings/workspace.yaml");
+        let workspace_file = self.config.root_dir.join(".ai/settings/workspace.yaml");
         if !fs.exists(&workspace_file).await? {
             let workspace_config = self.create_workspace_config(identity);
             let yaml = serde_yaml::to_string(&workspace_config)
@@ -220,7 +220,7 @@ impl WorkspaceInitializer {
         let matrix_file = self
             .config
             .root_dir
-            .join(".kiro/settings/compatibility-matrix.yaml");
+            .join(".ai/settings/compatibility-matrix.yaml");
         if !fs.exists(&matrix_file).await? {
             let matrix = self.create_compatibility_matrix();
             let yaml = serde_yaml::to_string(&matrix)
@@ -233,7 +233,7 @@ impl WorkspaceInitializer {
         let registry_file = self
             .config
             .root_dir
-            .join(".kiro/settings/namespace-registry.yaml");
+            .join(".ai/settings/namespace-registry.yaml");
         if !fs.exists(&registry_file).await? {
             let registry = self.create_namespace_registry_config();
             let yaml = serde_yaml::to_string(&registry)
@@ -506,7 +506,7 @@ This is a personal workspace. Contributions are welcome from the owner.
 
 ## Workflow
 
-1. Create a feature spec in `.kiro/specs/`
+1. Create a feature spec in `.ai/specs/`
 2. Implement the feature
 3. Test the implementation
 4. Update documentation
@@ -533,7 +533,7 @@ Thank you for contributing to our workspace. Please follow these guidelines.
 
 ## Workflow
 
-1. Create a feature spec in `.kiro/specs/`
+1. Create a feature spec in `.ai/specs/`
 2. Get architectural approval
 3. Implement the feature
 4. Pass code review
@@ -574,7 +574,7 @@ We welcome contributions from the community! Please follow these guidelines.
 
 ## Workflow
 
-1. Create a feature spec in `.kiro/specs/`
+1. Create a feature spec in `.ai/specs/`
 2. Discuss with maintainers
 3. Implement the feature
 4. Pass code review

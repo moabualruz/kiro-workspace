@@ -256,7 +256,7 @@ rules:
 ## Resources
 
 ### Steering Guidance
-- [Language Steering Guide](../../.kiro/steering/language-steering.md) - Kotlin conventions
+- [Language Steering Guide](../../.ai/steering/language-steering.md) - Kotlin conventions
 
 ### Style Guide
 - [Kotlin Style Guide](../../style-guides/kotlin.md)

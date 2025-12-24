@@ -450,7 +450,7 @@ go list -json -m all | nancy sleuth
 ## Resources
 
 ### Steering Guidance
-- [Security and Compliance](.kiro/steering/security-compliance.md)
+- [Security and Compliance](.ai/steering/security-compliance.md)
 
 ### Best Practices
 - [Authentication/Authorization](./authentication-authorization.md)

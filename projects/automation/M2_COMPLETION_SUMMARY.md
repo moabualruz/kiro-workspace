@@ -194,4 +194,4 @@ Milestone 2 is complete. Ready to proceed to:
 - [M2_CODE_QUALITY_FIXES_SUMMARY.md](./M2_CODE_QUALITY_FIXES_SUMMARY.md) - Detailed code quality fixes
 - [M2_CHECKPOINT_VALIDATION_REPORT.md](./M2_CHECKPOINT_VALIDATION_REPORT.md) - Initial checkpoint validation
 - [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md) - Error handling patterns
-- [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md) - Code quality standards
+- [rust-code-quality.md](../../.ai/steering/rust-code-quality.md) - Code quality standards

@@ -557,8 +557,8 @@ If you encounter issues not covered in this guide:
 
 1. **Check the API Reference**: `automation/docs/m2-api-reference.md`
 2. **Review Usage Examples**: `automation/docs/m2-usage-examples.md`
-3. **Check the Design Document**: `.kiro/specs/automation-completion/milestones/m2-ai-integration/design.md`
-4. **Review Requirements**: `.kiro/specs/automation-completion/milestones/m2-ai-integration/requirements.md`
+3. **Check the Design Document**: `.ai/specs/automation-completion/milestones/m2-ai-integration/design.md`
+4. **Review Requirements**: `.ai/specs/automation-completion/milestones/m2-ai-integration/requirements.md`
 5. **Enable Debug Logging**: Set `RUST_LOG=debug` environment variable
 6. **Check LLM Logs**: Review logs from Ollama or LM Studio
 

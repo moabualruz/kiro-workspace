@@ -428,9 +428,9 @@ Milestone 7 can now begin.
 
 ## References
 
-- [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md) - Code quality standards
+- [rust-code-quality.md](../../.ai/steering/rust-code-quality.md) - Code quality standards
 - [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md) - CI/CD pipeline guidance
-- [testing-strategies.md](../../.kiro/steering/testing-strategies.md) - Testing strategies
+- [testing-strategies.md](../../.ai/steering/testing-strategies.md) - Testing strategies
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [Rust Toolchain Documentation](https://rust-lang.github.io/rustup/)
 - [Cargo Documentation](https://doc.rust-lang.org/cargo/)

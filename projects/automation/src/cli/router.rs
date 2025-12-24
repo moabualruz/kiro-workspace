@@ -385,7 +385,7 @@ impl CommandRouter {
         let engine = HealthCheckEngine::new("1.0.0".to_string());
 
         // Load workspace metadata
-        let metadata_path = workspace_root.join(".kiro/settings/workspace.json");
+        let metadata_path = workspace_root.join(".ai/settings/workspace.json");
         let metadata = if metadata_path.exists() {
             let content = std::fs::read_to_string(&metadata_path)?;
             serde_json::from_str(&content).unwrap_or_default()
@@ -1899,7 +1899,7 @@ impl CommandRouter {
         println!("     $ structure-validate validate --format github\n");
 
         println!("  9. Use custom configuration file:");
-        println!("     $ structure-validate validate --config .kiro/structure-validation.yaml\n");
+        println!("     $ structure-validate validate --config .ai/structure-validation.yaml\n");
 
         println!("  10. Combine multiple options:");
         println!("      $ structure-validate validate /path/to/project \\");

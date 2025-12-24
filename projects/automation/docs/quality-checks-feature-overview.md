@@ -381,5 +381,5 @@ The quality checks CLI uses standard exit codes:
 - [CLI Usage Guide](./quality-checks-cli-guide.md)
 - [CI/CD Integration Guide](./quality-checks-cicd-guide.md)
 - [Troubleshooting Guide](./quality-checks-troubleshooting.md)
-- [Requirements](../../.kiro/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/requirements.md)
-- [Design](../../.kiro/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/design.md)
+- [Requirements](../../.ai/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/requirements.md)
+- [Design](../../.ai/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/design.md)

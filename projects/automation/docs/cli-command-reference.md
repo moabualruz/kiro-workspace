@@ -123,7 +123,7 @@ wst scaffold --name my-api --verbose
 
 Creates:
 - Project directory structure
-- `.kiro/specs/<project-name>/` directory
+- `.ai/specs/<project-name>/` directory
 - `README.md` (if not present)
 - Git repository (if not present)
 - Installs dependencies (unless `--skip-deps`)

@@ -15,8 +15,8 @@ Use this checklist when initializing a new project to ensure all essential compo
 
 - [ ] Copy appropriate boilerplate from `/boilerplates/<technology>/`
 - [ ] Place project in `/projects/<project-name>/` or `/projects/<product-name>/<app-name>/`
-- [ ] Create `.kiro/specs/<project-name>/` directory structure
-- [ ] Create `.kiro/specs/<project-name>/context/` for project-specific AI guidance
+- [ ] Create `.ai/specs/<project-name>/` directory structure
+- [ ] Create `.ai/specs/<project-name>/context/` for project-specific AI guidance
 - [ ] Replace placeholder names with actual project name
 - [ ] Update package/module names and identifiers
 - [ ] Remove example code if not needed

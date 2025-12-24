@@ -635,6 +635,6 @@ describe('User API', () => {
 
 ## Related Documents
 
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md) - Architectural guidance
-- [Quality Standards](../../.kiro/steering/quality-standards.md) - Quality and testing requirements
-- [Templates and Boilerplates](../../.kiro/steering/templates-boilerplates.md) - Project templates
+- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
+- [Quality Standards](../../.ai/steering/quality-standards.md) - Quality and testing requirements
+- [Templates and Boilerplates](../../.ai/steering/templates-boilerplates.md) - Project templates

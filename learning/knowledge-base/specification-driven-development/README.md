@@ -414,14 +414,14 @@ The methodology scales from individual developers to large enterprise teams, int
 ## Related Documentation
 
 ### Core Workspace
-- [Product Vision](../../.kiro/steering/product.md) - Workspace philosophy and goals
-- [Structure](../../.kiro/steering/structure.md) - Workspace organization
-- [Technology](../../.kiro/steering/tech.md) - Technology standards
+- [Product Vision](../../.ai/steering/product.md) - Workspace philosophy and goals
+- [Structure](../../.ai/steering/structure.md) - Workspace organization
+- [Technology](../../.ai/steering/tech.md) - Technology standards
 
 ### Development Process
-- [Specification Process](../../.kiro/detailed-steering/specification-process.md) - Complete development workflow
-- [Quality Steering](../../.kiro/detailed-steering/quality-steering.md) - Code quality standards
-- [Architecture Steering](../../.kiro/detailed-steering/architecture-steering.md) - System design guidance
+- [Specification Process](../../.ai/detailed-steering/specification-process.md) - Complete development workflow
+- [Quality Steering](../../.ai/detailed-steering/quality-steering.md) - Code quality standards
+- [Architecture Steering](../../.ai/detailed-steering/architecture-steering.md) - System design guidance
 
 ### Learning Resources
 - [Best Practices](../best-practices/) - Implementation guides by domain

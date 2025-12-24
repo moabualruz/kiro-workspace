@@ -377,7 +377,7 @@ parameters:
 ## Resources
 
 ### Steering Guidance
-- [Language Steering Guide](../../.kiro/steering/language-steering.md) - PHP conventions
+- [Language Steering Guide](../../.ai/steering/language-steering.md) - PHP conventions
 
 ### Style Guide
 - [PHP Style Guide](../../style-guides/php.md)

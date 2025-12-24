@@ -544,7 +544,7 @@ package:
 
 ## Related Documentation
 
-- [Requirements: M8.F26 - Distribution Packaging](../../.kiro/specs/automation-refactor/milestones/m8-distribution/features/f26-packaging/requirements.md)
-- [Design: M8.F26 - Distribution Packaging](../../.kiro/specs/automation-refactor/milestones/m8-distribution/features/f26-packaging/design.md)
+- [Requirements: M8.F26 - Distribution Packaging](../../.ai/specs/automation-refactor/milestones/m8-distribution/features/f26-packaging/requirements.md)
+- [Design: M8.F26 - Distribution Packaging](../../.ai/specs/automation-refactor/milestones/m8-distribution/features/f26-packaging/design.md)
 - [Cross-Platform Builds Guide](./cross-platform-builds-guide.md)
 - [CI/CD Integration Guide](./ci-cd-integration-guide.md)

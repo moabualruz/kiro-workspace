@@ -638,6 +638,6 @@ Before considering the architecture complete:
 - [ARCHITECTURE.md](./src/ARCHITECTURE.md) - Dependency rules and enforcement
 - [MODULE_INTERFACES.md](./src/MODULE_INTERFACES.md) - Public API documentation
 - [SEPARATION_OF_CONCERNS.md](./src/SEPARATION_OF_CONCERNS.md) - Module responsibilities
-- [Rust Module Organization](../.kiro/steering/rust-module-organization.md)
-- [Architecture Standards](../.kiro/steering/architecture-standards.md)
+- [Rust Module Organization](../.ai/steering/rust-module-organization.md)
+- [Architecture Standards](../.ai/steering/architecture-standards.md)
 

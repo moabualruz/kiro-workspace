@@ -59,7 +59,7 @@ rg "bench" projects/mgrep
 **Step 3**: Record findings in spec context and learning notes
 
 ```bash
-# Update .kiro/specs/.../context/*.md with findings
+# Update .ai/specs/.../context/*.md with findings
 ```
 
 ### Basic Setup
@@ -353,7 +353,7 @@ Collect token usage and success rate across 50 tasks
 ## Related Documentation
 
 - [mgrep README](../../../../projects/mgrep/README.md)
-- [RiceGrep spec context](../../../../.kiro/specs/ricecoder-ricegrep-improvements/context/plugin-best-practices.md)
+- [RiceGrep spec context](../../../../.ai/specs/ricecoder-ricegrep-improvements/context/plugin-best-practices.md)
 - [OpenCode tools docs](https://opencode.ai/docs/tools/)
 
 ---

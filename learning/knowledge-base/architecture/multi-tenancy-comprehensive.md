@@ -860,13 +860,13 @@ Key libraries:
 ## Related Resources
 
 ### Workspace Steering Rules
-- [architecture-standards.md](../../.kiro/steering/architecture-standards.md) - General architecture guidance
-- [security-compliance.md](../../.kiro/steering/security-compliance.md) - Security best practices
-- [observability.md](../../.kiro/steering/observability.md) - Monitoring multi-tenant systems
+- [architecture-standards.md](../../.ai/steering/architecture-standards.md) - General architecture guidance
+- [security-compliance.md](../../.ai/steering/security-compliance.md) - Security best practices
+- [observability.md](../../.ai/steering/observability.md) - Monitoring multi-tenant systems
 
 ### Workspace Specs
-- [enterprise-workspace-enhancement](.kiro/specs/enterprise-workspace-enhancement/requirements.md) - Enterprise SaaS patterns
-- [workspace-automation-workflows](.kiro/specs/workspace-automation-workflows/requirements.md) - Project isolation patterns
+- [enterprise-workspace-enhancement](.ai/specs/enterprise-workspace-enhancement/requirements.md) - Enterprise SaaS patterns
+- [workspace-automation-workflows](.ai/specs/workspace-automation-workflows/requirements.md) - Project isolation patterns
 
 ### External Resources
 - [Azure SaaS Tenancy Patterns](https://learn.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns)

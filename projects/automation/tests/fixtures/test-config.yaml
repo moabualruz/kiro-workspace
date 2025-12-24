@@ -7,11 +7,11 @@ allowlist:
   - best-practices/
   - examples/
   - templates/
-  - .kiro/specs/
+  - .ai/specs/
   - docs/analysis/
 
 blocklist:
-  - .kiro/hooks/
+  - .ai/hooks/
   - projects/
   - temp/
 
@@ -31,7 +31,7 @@ classification_rules:
     type: example
   - pattern: /templates/
     type: template
-  - pattern: /.kiro/specs/
+  - pattern: /.ai/specs/
     type: design_analysis_example
   - pattern: /docs/analysis/
     type: design_analysis

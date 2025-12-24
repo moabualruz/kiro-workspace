@@ -60,7 +60,7 @@ debug = true
 
 # Quality Checks Configuration
 # This section configures the behavior of quality checks (formatting, linting, compilation, security)
-# See: .kiro/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/
+# See: .ai/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/
 
 [quality-checks]
 # Formatting check configuration (rustfmt)

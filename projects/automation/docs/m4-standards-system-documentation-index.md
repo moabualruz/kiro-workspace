@@ -83,7 +83,7 @@ Manages standards exceptions with approval workflow.
 1. Start with: `m4-standards-configuration-examples.md`
    - Choose language-specific examples
    - Customize for your workspace
-   - Create `.kiro/standards.yaml`
+   - Create `.ai/standards.yaml`
 
 2. Review: `m4-standards-enforcement-api.md`
    - Understand configuration options
@@ -300,8 +300,8 @@ A record of all standards enforcement actions with full context.
 1. Read: `m4-standards-configuration-examples.md`
 2. Choose language-specific example
 3. Customize for your workspace
-4. Create `.kiro/standards.yaml`
-5. Validate: `wst standards check .kiro/standards.yaml`
+4. Create `.ai/standards.yaml`
+5. Validate: `wst standards check .ai/standards.yaml`
 
 ### Validate Code Against Standards
 
@@ -372,7 +372,7 @@ wst standards list
 wst standards show naming-conventions
 
 # Check configuration
-wst standards check .kiro/standards.yaml
+wst standards check .ai/standards.yaml
 
 # Generate report
 wst standards report generate --format html
@@ -619,9 +619,9 @@ let report = service.generate_report(filters).await?;
 
 ### Specification Documents
 
-- Requirements: `.kiro/specs/automation-completion/milestones/m4-standards-system/requirements.md`
-- Design: `.kiro/specs/automation-completion/milestones/m4-standards-system/design.md`
-- Tasks: `.kiro/specs/automation-completion/milestones/m4-standards-system/tasks.md`
+- Requirements: `.ai/specs/automation-completion/milestones/m4-standards-system/requirements.md`
+- Design: `.ai/specs/automation-completion/milestones/m4-standards-system/design.md`
+- Tasks: `.ai/specs/automation-completion/milestones/m4-standards-system/tasks.md`
 
 ### Implementation Code
 

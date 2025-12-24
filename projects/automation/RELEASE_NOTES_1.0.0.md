@@ -228,9 +228,9 @@ wst health check
 
 ## Documentation
 
-- **Requirements**: `.kiro/specs/workspace-automation-workflows/requirements.md`
-- **Design**: `.kiro/specs/workspace-automation-workflows/design.md`
-- **Tasks**: `.kiro/specs/workspace-automation-workflows/tasks.md`
+- **Requirements**: `.ai/specs/workspace-automation-workflows/requirements.md`
+- **Design**: `.ai/specs/workspace-automation-workflows/design.md`
+- **Tasks**: `.ai/specs/workspace-automation-workflows/tasks.md`
 - **Architecture**: `automation/ARCHITECTURE.md`
 - **Troubleshooting**: `automation/TROUBLESHOOTING.md`
 

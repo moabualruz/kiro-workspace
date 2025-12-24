@@ -5,7 +5,7 @@ mod tests {
 
     #[test]
     fn test_spec_paths() {
-        let spec_dir = PathBuf::from(".kiro/specs").join("test-project");
+        let spec_dir = PathBuf::from(".ai/specs").join("test-project");
         assert_eq!(
             spec_dir.join("requirements.md").file_name().unwrap(),
             "requirements.md"

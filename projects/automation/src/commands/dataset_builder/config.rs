@@ -82,7 +82,7 @@ impl DatasetConfig {
             "language_ecosystem_boilerplate_templates/".to_string(),
             "best-practices/".to_string(),
             "automated_workspace_population/".to_string(),
-            ".kiro/specs/".to_string(),
+            ".ai/specs/".to_string(),
             "rust-auto-correction/".to_string(),
             "examples/".to_string(),
             "templates/".to_string(),
@@ -93,7 +93,7 @@ impl DatasetConfig {
 
     /// Default blocklist directories (Requirement 12.2)
     fn default_blocklist() -> Vec<String> {
-        vec![".kiro/hooks/".to_string(), "projects/".to_string()]
+        vec![".ai/hooks/".to_string(), "projects/".to_string()]
     }
 
     /// Default ignored file extensions (Requirement 12.3)
@@ -145,7 +145,7 @@ impl DatasetConfig {
                 file_type: FileType::WorkspacePopulationRule,
             },
             ClassificationRule {
-                pattern: "/.kiro/specs/".to_string(),
+                pattern: "/.ai/specs/".to_string(),
                 file_type: FileType::DesignAnalysisExample,
             },
             ClassificationRule {

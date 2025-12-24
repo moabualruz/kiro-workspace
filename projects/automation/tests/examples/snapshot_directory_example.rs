@@ -93,17 +93,17 @@ mod directory_snapshot_examples {
         let root = temp_dir.path();
 
         // Create a typical generated project structure
-        fs::create_dir_all(root.join(".kiro/specs")).expect("Failed to create dirs");
+        fs::create_dir_all(root.join(".ai/specs")).expect("Failed to create dirs");
         fs::create_dir_all(root.join("src/handlers")).expect("Failed to create dirs");
         fs::create_dir_all(root.join("src/models")).expect("Failed to create dirs");
         fs::create_dir_all(root.join("migrations")).expect("Failed to create dirs");
 
         // Project metadata
-        fs::write(root.join(".kiro/project.json"), r#"{"name": "test-api", "type": "microservice"}"#).expect("Failed to write");
+        fs::write(root.join(".ai/project.json"), r#"{"name": "test-api", "type": "microservice"}"#).expect("Failed to write");
 
         // Specifications
-        fs::write(root.join(".kiro/specs/requirements.md"), "# Requirements").expect("Failed to write");
-        fs::write(root.join(".kiro/specs/design.md"), "# Design").expect("Failed to write");
+        fs::write(root.join(".ai/specs/requirements.md"), "# Requirements").expect("Failed to write");
+        fs::write(root.join(".ai/specs/design.md"), "# Design").expect("Failed to write");
 
         // Source code
         fs::write(root.join("src/main.rs"), "fn main() {}").expect("Failed to write");
@@ -118,7 +118,7 @@ mod directory_snapshot_examples {
         fs::write(root.join("README.md"), "# Test API").expect("Failed to write");
 
         // Verify the complete structure
-        assert!(root.join(".kiro/project.json").exists());
+        assert!(root.join(".ai/project.json").exists());
         assert!(root.join("src/handlers/user.rs").exists());
         assert!(root.join("migrations/001_create_users.sql").exists());
     }

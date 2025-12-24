@@ -107,7 +107,7 @@ fn discover_projects_recursive(path: &Path, projects: &mut Vec<Project>) -> Resu
                         .and_then(|n| n.to_str())
                         .unwrap_or("");
 
-                    if !["node_modules", "target", "dist", "build", ".git", ".kiro"]
+                    if !["node_modules", "target", "dist", "build", ".git", ".ai"]
                         .contains(&dir_name)
                     {
                         discover_projects_recursive(&entry_path, projects)?;

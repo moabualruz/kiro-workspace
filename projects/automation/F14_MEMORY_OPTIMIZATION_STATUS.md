@@ -150,7 +150,7 @@
 ### For Implementation
 - Reference: **ALLOCATION_ANALYSIS.md** (optimization priorities)
 - Guide: **INFRASTRUCTURE_CLONING_ANALYSIS.md** (specific opportunities)
-- Follow: Task descriptions in `.kiro/specs/automation-refactor/milestones/m4-performance/features/f14-memory-optimization/tasks.md`
+- Follow: Task descriptions in `.ai/specs/automation-refactor/milestones/m4-performance/features/f14-memory-optimization/tasks.md`
 
 ## Questions or Issues?
 

@@ -234,7 +234,7 @@
 4. `automation/M6_IMPLEMENTATION_SUMMARY.md` (this file)
 
 ### Modified Files
-1. `.kiro/specs/automation-refactor/tasks.md` - Updated M6 status to COMPLETE
+1. `.ai/specs/automation-refactor/tasks.md` - Updated M6 status to COMPLETE
 
 ### Existing Workflows (Verified)
 1. `automation/.github/workflows/ci.yml` - ✅ Operational

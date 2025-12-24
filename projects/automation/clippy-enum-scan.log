@@ -2580,9 +2580,9 @@ warning: useless use of `vec!`
     |
 490 |       let possible_paths = vec![
     |  __________________________^
-491 | |         PathBuf::from(".kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
-492 | |         PathBuf::from("../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
-493 | |         PathBuf::from("../../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+491 | |         PathBuf::from(".ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+492 | |         PathBuf::from("../.ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+493 | |         PathBuf::from("../../.ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
 494 | |     ];
     | |_____^
     |
@@ -2590,9 +2590,9 @@ warning: useless use of `vec!`
     = note: `#[warn(clippy::useless_vec)]` on by default
 help: you can use an array directly
     |
-490 ~     let possible_paths = [PathBuf::from(".kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
-491 +         PathBuf::from("../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
-492 ~         PathBuf::from("../../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md")];
+490 ~     let possible_paths = [PathBuf::from(".ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+491 +         PathBuf::from("../.ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
+492 ~         PathBuf::from("../../.ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md")];
     |
 
 warning: unnecessary `if let` since only the `Ok` variant of the iterator element is used

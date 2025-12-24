@@ -25,7 +25,7 @@ This document provides solutions for common issues and problems encountered when
 **Error Message**:
 
 ```
-Error: Configuration file not found: .kiro/standards.yaml
+Error: Configuration file not found: .ai/standards.yaml
 ```
 
 **Causes**:
@@ -39,7 +39,7 @@ Error: Configuration file not found: .kiro/standards.yaml
 1. **Check file exists**:
 
    ```bash
-   ls -la .kiro/standards.yaml
+   ls -la .ai/standards.yaml
    ```
 
 2. **Create default configuration**:
@@ -67,7 +67,7 @@ Error: Configuration file not found: .kiro/standards.yaml
 **Error Message**:
 
 ```
-Error: Invalid YAML syntax in .kiro/standards.yaml
+Error: Invalid YAML syntax in .ai/standards.yaml
   Line 15: Expected mapping value
 ```
 
@@ -83,7 +83,7 @@ Error: Invalid YAML syntax in .kiro/standards.yaml
 1. **Validate YAML syntax**:
 
    ```bash
-   wst standards check .kiro/standards.yaml --verbose
+   wst standards check .ai/standards.yaml --verbose
    ```
 
 2. **Check indentation**:
@@ -119,7 +119,7 @@ Error: Invalid YAML syntax in .kiro/standards.yaml
    ```bash
    # Online: https://www.yamllint.com/
    # Or use yamllint tool
-   yamllint .kiro/standards.yaml
+   yamllint .ai/standards.yaml
    ```
 
 ---
@@ -929,7 +929,7 @@ wst standards validate src/main.ts --format json --output report.json
 **A**: Use the `check` command:
 
 ```bash
-wst standards check .kiro/standards.yaml
+wst standards check .ai/standards.yaml
 ```
 
 ---
@@ -973,7 +973,7 @@ wst standards config disable ts-line-length
 wst standards validate src/main.ts --debug
 
 # Output includes:
-# - Configuration loaded from: .kiro/standards.yaml
+# - Configuration loaded from: .ai/standards.yaml
 # - Language detected: typescript
 # - Validators applied: SyntaxValidator, StyleValidator, ComplexityValidator
 # - Parsing time: 45ms
@@ -997,10 +997,10 @@ wst standards validate src/main.ts --verbose
 
 ```bash
 # View validation logs
-tail -f .kiro/logs/standards-validation.log
+tail -f .ai/logs/standards-validation.log
 
 # View error logs
-tail -f .kiro/logs/standards-validation-errors.log
+tail -f .ai/logs/standards-validation-errors.log
 ```
 
 ### Set Log Level

@@ -54,7 +54,7 @@ fn test_project_creation_workflow() {
   }
 }"#;
     workspace.create_file(
-        &format!("{}/.kiro/project.json", project_path),
+        &format!("{}/.ai/project.json", project_path),
         project_metadata,
     );
 
@@ -71,7 +71,7 @@ fn test_project_creation_workflow() {
 3. THE system SHALL support user deletion
 "#;
     workspace.create_file(
-        &format!(".kiro/specs/{}/requirements.md", project_name),
+        &format!(".ai/specs/{}/requirements.md", project_name),
         requirements,
     );
 
@@ -92,7 +92,7 @@ The system uses a microservice architecture with:
 - email: String
 - created_at: DateTime
 "#;
-    workspace.create_file(&format!(".kiro/specs/{}/design.md", project_name), design);
+    workspace.create_file(&format!(".ai/specs/{}/design.md", project_name), design);
 
     // Step 5: Create tasks
     let tasks = r#"# Implementation Plan
@@ -102,14 +102,14 @@ The system uses a microservice architecture with:
 - [ ] 3. Add validation
 - [ ] 4. Write tests
 "#;
-    workspace.create_file(&format!(".kiro/specs/{}/tasks.md", project_name), tasks);
+    workspace.create_file(&format!(".ai/specs/{}/tasks.md", project_name), tasks);
 
     // Snapshot the generated project structure
     // This captures all files and directories created during the workflow
     assert_dir_snapshot!("test_project_creation_workflow_structure", workspace.path(&project_path));
 
     // Snapshot the specification documents
-    assert_dir_snapshot!("test_project_creation_workflow_specs", workspace.path(&format!(".kiro/specs/{}", project_name)));
+    assert_dir_snapshot!("test_project_creation_workflow_specs", workspace.path(&format!(".ai/specs/{}", project_name)));
 }
 
 // ============================================================================
@@ -143,7 +143,7 @@ fn test_entity_addition_workflow() {
   }
 }"#;
     workspace.create_file(
-        &format!("{}/.kiro/project.json", project_path),
+        &format!("{}/.ai/project.json", project_path),
         project_metadata,
     );
 
@@ -159,7 +159,7 @@ fn test_entity_addition_workflow() {
   }
 }"#;
     workspace.create_file(
-        &format!(".kiro/specs/{}/entities/user.json", project_name),
+        &format!(".ai/specs/{}/entities/user.json", project_name),
         entity_metadata,
     );
 
@@ -261,7 +261,7 @@ mod tests {
     // Snapshot the entity metadata (JSON validation)
     assert_dir_snapshot!(
         "test_entity_addition_workflow_metadata",
-        workspace.path(&format!(".kiro/specs/{}/entities", project_name))
+        workspace.path(&format!(".ai/specs/{}/entities", project_name))
     );
 
     // Snapshot the generated CRUD endpoints
@@ -336,7 +336,7 @@ impl {{EntityName}} {
     "output": "projects/test-api/src/entities/product.rs"
   }
 }"#;
-    workspace.create_file(".kiro/generation-config.json", config);
+    workspace.create_file(".ai/generation-config.json", config);
 
     // Step 3: Perform placeholder substitution
     let template_content = workspace.read_file("templates/entity.template.rs");
@@ -402,7 +402,7 @@ fn test_learning_workflow() {
 }}"#,
             project_name
         );
-        workspace.create_file(&format!("{}/.kiro/project.json", project_path), &metadata);
+        workspace.create_file(&format!("{}/.ai/project.json", project_path), &metadata);
     }
 
     // Step 1: Analyze projects for patterns
@@ -410,7 +410,7 @@ fn test_learning_workflow() {
 
     for i in 1..=3 {
         let project_name = format!("project-{}", i);
-        let metadata_path = format!("projects/{}/.kiro/project.json", project_name);
+        let metadata_path = format!("projects/{}/.ai/project.json", project_name);
         let content = workspace.read_file(&metadata_path);
 
         if content.contains("User") {
@@ -450,7 +450,7 @@ fn test_learning_workflow() {
 }}"#
     );
 
-    workspace.create_file(".kiro/learning-report.json", &learning_report);
+    workspace.create_file(".ai/learning-report.json", &learning_report);
 
     // Step 4: Propose improvements
     let improvements = r#"{
@@ -467,7 +467,7 @@ fn test_learning_workflow() {
     }
   ]
 }"#;
-    workspace.create_file(".kiro/proposed-improvements.json", improvements);
+    workspace.create_file(".ai/proposed-improvements.json", improvements);
 
     // Step 5: Document learning results
     let learning_doc = r#"# Workspace Learning Results
@@ -505,19 +505,19 @@ fn test_learning_workflow() {
 3. Apply approved improvements
 4. Test with new projects
 "#;
-    workspace.create_file(".kiro/learning-results.md", learning_doc);
+    workspace.create_file(".ai/learning-results.md", learning_doc);
 
     // Verify workflow completion
-    assert!(workspace.file_exists(".kiro/learning-report.json"));
-    assert!(workspace.file_exists(".kiro/proposed-improvements.json"));
-    assert!(workspace.file_exists(".kiro/learning-results.md"));
+    assert!(workspace.file_exists(".ai/learning-report.json"));
+    assert!(workspace.file_exists(".ai/proposed-improvements.json"));
+    assert!(workspace.file_exists(".ai/learning-results.md"));
 
     // Verify learning results
-    let report = workspace.read_file(".kiro/learning-report.json");
+    let report = workspace.read_file(".ai/learning-report.json");
     assert!(report.contains("learning_session"));
     assert!(report.contains("patterns_discovered"));
 
-    let improvements = workspace.read_file(".kiro/proposed-improvements.json");
+    let improvements = workspace.read_file(".ai/proposed-improvements.json");
     assert!(improvements.contains("improvements"));
     assert!(improvements.contains("template"));
     
@@ -556,7 +556,7 @@ fn test_complete_workspace_workflow() {
   }
 }"#;
     workspace.create_file(
-        &format!("{}/.kiro/project.json", project_path),
+        &format!("{}/.ai/project.json", project_path),
         project_metadata,
     );
 
@@ -576,7 +576,7 @@ fn test_complete_workspace_workflow() {
         );
         workspace.create_file(
             &format!(
-                ".kiro/specs/{}/entities/{}.json",
+                ".ai/specs/{}/entities/{}.json",
                 project_name,
                 entity.to_lowercase()
             ),
@@ -606,16 +606,16 @@ pub struct {} {{
   "patterns": ["User", "Product", "Order"],
   "improvements": ["Add standard fields", "Add validation"]
 }"#;
-    workspace.create_file(".kiro/learning-report.json", learning_report);
+    workspace.create_file(".ai/learning-report.json", learning_report);
 
     // Verify complete workflow
-    assert!(workspace.file_exists(&format!("{}/.kiro/project.json", project_path)));
-    assert!(workspace.file_exists(&format!(".kiro/specs/{}/entities/user.json", project_name)));
+    assert!(workspace.file_exists(&format!("{}/.ai/project.json", project_path)));
+    assert!(workspace.file_exists(&format!(".ai/specs/{}/entities/user.json", project_name)));
     assert!(workspace.file_exists(&format!("{}/src/entities/user.rs", project_path)));
-    assert!(workspace.file_exists(".kiro/learning-report.json"));
+    assert!(workspace.file_exists(".ai/learning-report.json"));
 
     // Verify all phases completed
-    let project_meta = workspace.read_file(&format!("{}/.kiro/project.json", project_path));
+    let project_meta = workspace.read_file(&format!("{}/.ai/project.json", project_path));
     assert!(project_meta.contains("complete-test"));
 
     let user_entity = workspace.read_file(&format!("{}/src/entities/user.rs", project_path));

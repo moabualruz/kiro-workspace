@@ -670,7 +670,7 @@ Creating specifications for my-api...
 ✓ Design document generated
 ✓ Task list generated
 
-Specifications created at: .kiro/specs/my-api/
+Specifications created at: .ai/specs/my-api/
 
 Next steps:
   1. Review requirements: wst spec review my-api
@@ -1217,7 +1217,7 @@ allowlist:
   - templates/
 
 blocklist:
-  - .kiro/hooks/
+  - .ai/hooks/
   - projects/
   - node_modules/
   - target/

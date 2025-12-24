@@ -88,10 +88,10 @@ async fn test_directory_structure_created() {
         "operations",
         "checklists",
         "style-guides",
-        ".kiro",
-        ".kiro/specs",
-        ".kiro/steering",
-        ".kiro/settings",
+        ".ai",
+        ".ai/specs",
+        ".ai/steering",
+        ".ai/settings",
     ];
 
     for dir in required_dirs {
@@ -118,9 +118,9 @@ async fn test_metadata_files_created() {
 
     // Verify metadata files exist
     let metadata_files = vec![
-        ".kiro/settings/workspace.yaml",
-        ".kiro/settings/compatibility-matrix.yaml",
-        ".kiro/settings/namespace-registry.yaml",
+        ".ai/settings/workspace.yaml",
+        ".ai/settings/compatibility-matrix.yaml",
+        ".ai/settings/namespace-registry.yaml",
     ];
 
     for file in metadata_files {
@@ -171,7 +171,7 @@ async fn test_workspace_metadata_content() {
     let _result = initializer.initialize(&fs).await.unwrap();
 
     // Read and verify workspace.yaml content
-    let workspace_file = root_dir.join(".kiro/settings/workspace.yaml");
+    let workspace_file = root_dir.join(".ai/settings/workspace.yaml");
     let bytes = fs.read(&workspace_file).await.unwrap();
     let content = String::from_utf8(bytes).unwrap();
 
@@ -250,7 +250,7 @@ async fn test_idempotent_initialization() {
     assert!(!result2.is_new);
 
     // Verify files still exist
-    let workspace_file = root_dir.join(".kiro/settings/workspace.yaml");
+    let workspace_file = root_dir.join(".ai/settings/workspace.yaml");
     assert!(fs.exists(&workspace_file).await.unwrap());
 }
 

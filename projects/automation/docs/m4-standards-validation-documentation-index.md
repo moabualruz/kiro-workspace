@@ -213,7 +213,7 @@ Best practices for implementing and using Standards Validation.
 1. **Start with Configuration Examples** (`m4-standards-validation-configuration-examples.md`)
    - Choose a language-specific example
    - Customize for your workspace
-   - Create `.kiro/standards.yaml`
+   - Create `.ai/standards.yaml`
 
 2. **Review API Documentation** (`m4-standards-validation-api.md`)
    - Understand the core interfaces
@@ -223,7 +223,7 @@ Best practices for implementing and using Standards Validation.
 3. **Learn CLI Commands** (`m4-standards-validation-cli-commands.md`)
    - Validate code: `wst standards validate src/main.ts`
    - List standards: `wst standards list`
-   - Check configuration: `wst standards check .kiro/standards.yaml`
+   - Check configuration: `wst standards check .ai/standards.yaml`
 
 4. **Review Best Practices** (`m4-standards-validation-best-practices.md`)
    - Understand configuration best practices
@@ -315,8 +315,8 @@ Best practices for implementing and using Standards Validation.
 1. Open `m4-standards-validation-configuration-examples.md`
 2. Choose appropriate example for your language
 3. Customize rules and severity levels
-4. Create `.kiro/standards.yaml`
-5. Validate configuration: `wst standards check .kiro/standards.yaml`
+4. Create `.ai/standards.yaml`
+5. Validate configuration: `wst standards check .ai/standards.yaml`
 
 ### Validate Code
 
@@ -369,15 +369,15 @@ automation/docs/
 
 ### Requirements
 
-- `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/requirements.md`
+- `.ai/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/requirements.md`
 
 ### Design
 
-- `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/design.md`
+- `.ai/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/design.md`
 
 ### Implementation Tasks
 
-- `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/tasks.md`
+- `.ai/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/tasks.md`
 
 ### Related Features
 
@@ -460,10 +460,10 @@ wst standards list
 wst standards show naming-conventions
 
 # Check configuration
-wst standards check .kiro/standards.yaml
+wst standards check .ai/standards.yaml
 
 # Validate with custom config
-wst standards validate src/main.ts --config .kiro/standards.yaml
+wst standards validate src/main.ts --config .ai/standards.yaml
 ```
 
 ### API Usage

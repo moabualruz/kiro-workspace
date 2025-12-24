@@ -305,6 +305,6 @@ structure_validation:
 
 ## See Also
 
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md)
-- [Quality Standards](../../.kiro/steering/quality-standards.md)
-- [Workspace Governance](../../.kiro/steering/workspace-governance.md)
+- [Architecture Standards](../../.ai/steering/architecture-standards.md)
+- [Quality Standards](../../.ai/steering/quality-standards.md)
+- [Workspace Governance](../../.ai/steering/workspace-governance.md)

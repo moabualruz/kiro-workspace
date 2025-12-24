@@ -74,9 +74,9 @@ impl MigrationExecutor {
         analysis: &CodebaseAnalysis,
         options: &MigrationOptions,
     ) -> MigrationResult<()> {
-        // Create .kiro/specs directory
+        // Create .ai/specs directory
         let specs_path = project_path
-            .join(".kiro")
+            .join(".ai")
             .join("specs")
             .join(&options.project_name);
         std::fs::create_dir_all(&specs_path).map_err(|e| {
@@ -195,7 +195,7 @@ impl MigrationExecutor {
         options: &MigrationOptions,
     ) -> MigrationResult<()> {
         let specs_path = project_path
-            .join(".kiro")
+            .join(".ai")
             .join("specs")
             .join(&options.project_name);
 

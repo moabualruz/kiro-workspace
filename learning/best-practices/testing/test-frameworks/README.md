@@ -142,9 +142,9 @@ pytest -m "not slow"
 
 Test failure handling is configured in:
 
-- **Policy**: [.kiro/steering/quality-standards.md](../../steering/quality-standards.md)
-- **Configuration**: [.kiro/config/test-quarantine.toml](../../config/test-quarantine.toml)
-- **Registry**: [.kiro/test-quarantine-registry.yaml](../../test-quarantine-registry.yaml)
+- **Policy**: [.ai/steering/quality-standards.md](../../steering/quality-standards.md)
+- **Configuration**: [.ai/config/test-quarantine.toml](../../config/test-quarantine.toml)
+- **Registry**: [.ai/test-quarantine-registry.yaml](../../test-quarantine-registry.yaml)
 
 ## Common Tasks
 
@@ -308,9 +308,9 @@ flutter test --verbose
 
 ## Related Documentation
 
-- **Test Failure Handling Policy**: [.kiro/steering/quality-standards.md](../../steering/quality-standards.md)
-- **Testing Strategies**: [.kiro/steering/quality-standards.md](../../steering/quality-standards.md)
-- **Code Quality Standards**: [.kiro/steering/quality-standards.md](../../steering/quality-standards.md)
+- **Test Failure Handling Policy**: [.ai/steering/quality-standards.md](../../steering/quality-standards.md)
+- **Testing Strategies**: [.ai/steering/quality-standards.md](../../steering/quality-standards.md)
+- **Code Quality Standards**: [.ai/steering/quality-standards.md](../../steering/quality-standards.md)
 
 ## Contributing
 

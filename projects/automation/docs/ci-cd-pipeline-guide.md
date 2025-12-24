@@ -482,6 +482,6 @@ cargo bench --no-run
 
 - [Rust Code Quality Guide](../../best-practices/code-quality/)
 - [Testing Best Practices](../../best-practices/testing/)
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md)
-- [Quality Standards](../../.kiro/steering/quality-standards.md)
-- [Specification Process](../../.kiro/steering/specification-process.md)
+- [Architecture Standards](../../.ai/steering/architecture-standards.md)
+- [Quality Standards](../../.ai/steering/quality-standards.md)
+- [Specification Process](../../.ai/steering/specification-process.md)

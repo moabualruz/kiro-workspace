@@ -128,7 +128,7 @@ impl ConfigurationManager {
 
 ```rust
 // Load configuration from file
-let config = ConfigurationManager::load_from_file(".kiro/standards.yaml").await?;
+let config = ConfigurationManager::load_from_file(".ai/standards.yaml").await?;
 
 // Validate configuration
 let validation_result = ConfigurationManager::validate(&config)?;
@@ -613,7 +613,7 @@ use standards_validation::*;
 #[tokio::main]
 async fn main() -> Result<()> {
     // Load configuration
-    let config = ConfigurationManager::load_from_file(".kiro/standards.yaml").await?;
+    let config = ConfigurationManager::load_from_file(".ai/standards.yaml").await?;
     
     // Create validation service
     let service = StandardsValidationService::new(config)?;

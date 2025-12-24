@@ -68,7 +68,7 @@ class QuarantineExtension : ExecutionCondition {
     
     private fun loadQuarantineRegistry(): List<String> {
         return try {
-            val content = String(Files.readAllBytes(Paths.get(".kiro/test-quarantine-registry.yaml")))
+            val content = String(Files.readAllBytes(Paths.get(".ai/test-quarantine-registry.yaml")))
             content.split("\n")
                 .filter { it.contains("test_location:") }
                 .mapNotNull { line ->

@@ -126,7 +126,7 @@ tests/                         # NEW: All test code extracted
 
 All modules now use the re-export pattern to simplify imports. This is documented in:
 - `automation/REEXPORT_STRATEGY.md` - Comprehensive re-export strategy
-- `.kiro/steering/rust-module-organization.md` - Best practices and guidelines
+- `.ai/steering/rust-module-organization.md` - Best practices and guidelines
 
 ### Import Path Simplification
 
@@ -319,7 +319,7 @@ tests/
 | `automation/DIRECTORY_STRUCTURE.md` | Final directory structure | ✅ Created |
 | `automation/RESTRUCTURING_SUMMARY.md` | This file - summary of changes | ✅ Created |
 | `automation/MIGRATION_GUIDE.md` | How to work with new structure | ✅ Created |
-| `.kiro/steering/rust-module-organization.md` | Re-export pattern best practices | ✅ Created |
+| `.ai/steering/rust-module-organization.md` | Re-export pattern best practices | ✅ Created |
 
 ### Updated Documentation Files
 
@@ -421,7 +421,7 @@ tests/
 2. **Learn New Structure**
    - Read `automation/DIRECTORY_STRUCTURE.md`
    - Read `automation/MIGRATION_GUIDE.md`
-   - Review `.kiro/steering/rust-module-organization.md`
+   - Review `.ai/steering/rust-module-organization.md`
 
 3. **Update Import Paths**
    - Use re-exported paths in new code
@@ -443,7 +443,7 @@ tests/
 3. **Keep Documentation Updated**
    - Update `DIRECTORY_STRUCTURE.md` for new directories
    - Update `MIGRATION_GUIDE.md` for new patterns
-   - Update `.kiro/steering/rust-module-organization.md` for best practices
+   - Update `.ai/steering/rust-module-organization.md` for best practices
 
 ## Conclusion
 
@@ -463,6 +463,6 @@ The project is now better organized, easier to maintain, and ready for future de
 - [DIRECTORY_STRUCTURE.md](./DIRECTORY_STRUCTURE.md) - Final directory structure
 - [MIGRATION_GUIDE.md](./MIGRATION_GUIDE.md) - How to work with new structure
 - [REEXPORT_STRATEGY.md](./REEXPORT_STRATEGY.md) - Re-export strategy details
-- [.kiro/steering/rust-module-organization.md](../.kiro/steering/rust-module-organization.md) - Best practices
+- [.ai/steering/rust-module-organization.md](../.ai/steering/rust-module-organization.md) - Best practices
 - [TEST_EXTRACTION_ANALYSIS.md](./TEST_EXTRACTION_ANALYSIS.md) - Test extraction details
 - [RELOCATION_MAPPING.md](./RELOCATION_MAPPING.md) - File relocation details

@@ -50,7 +50,7 @@ mod tests {
         let workspace_root = temp_dir.path().to_path_buf();
 
         // Create test standard
-        let steering_dir = workspace_root.join(".kiro/steering");
+        let steering_dir = workspace_root.join(".ai/steering");
         fs::create_dir_all(&steering_dir).unwrap();
         fs::write(steering_dir.join("rust-code-quality.md"), "# Rust Code Quality").unwrap();
 

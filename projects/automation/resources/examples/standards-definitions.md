@@ -21,7 +21,7 @@ This document provides practical examples of standards definitions that can be u
 
 This example shows a minimal but effective standards configuration for a TypeScript project.
 
-**File**: `.kiro/standards.yaml`
+**File**: `.ai/standards.yaml`
 
 ```yaml
 enforcement:
@@ -114,7 +114,7 @@ standards:
 **Usage**:
 
 ```bash
-# Place this file in your project root as .kiro/standards.yaml
+# Place this file in your project root as .ai/standards.yaml
 # Then validate your code:
 wst validate
 
@@ -645,11 +645,11 @@ Select an example that matches your project type and requirements:
 
 ### Step 2: Copy the Configuration
 
-Copy the YAML configuration from the example to your `.kiro/standards.yaml` file:
+Copy the YAML configuration from the example to your `.ai/standards.yaml` file:
 
 ```bash
 # Create the standards configuration file
-cat > .kiro/standards.yaml << 'EOF'
+cat > .ai/standards.yaml << 'EOF'
 # Paste the example configuration here
 EOF
 ```
@@ -668,7 +668,7 @@ Modify the configuration to match your project's needs:
 Validate that your configuration is correct:
 
 ```bash
-wst standards validate .kiro/standards.yaml
+wst standards validate .ai/standards.yaml
 ```
 
 ### Step 5: Test Against Existing Code

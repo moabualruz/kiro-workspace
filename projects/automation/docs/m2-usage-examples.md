@@ -796,7 +796,7 @@ cargo run --example m2_sending_analysis_request -- --nocapture
 
 - **API Reference**: `automation/docs/m2-api-reference.md`
 - **Troubleshooting Guide**: `automation/docs/m2-troubleshooting.md`
-- **Design Document**: `.kiro/specs/automation-completion/milestones/m2-ai-integration/design.md`
+- **Design Document**: `.ai/specs/automation-completion/milestones/m2-ai-integration/design.md`
 
 ---
 

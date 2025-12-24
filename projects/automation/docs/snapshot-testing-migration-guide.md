@@ -887,8 +887,8 @@ Follow this guide to:
 
 For questions or issues, refer to:
 
-- Design document: `.kiro/specs/regression-testing-system/design.md`
-- Requirements: `.kiro/specs/regression-testing-system/requirements.md`
+- Design document: `.ai/specs/regression-testing-system/design.md`
+- Requirements: `.ai/specs/regression-testing-system/requirements.md`
 - Examples: `automation/tests/snapshot_conversion_examples.rs`
 
 ---
@@ -996,9 +996,9 @@ fn test_project_creation() {
     workspace.run_command(&["create", "project", "test-api"]);
     
     // Manual verification
-    assert!(workspace.file_exists("projects/test-api/.kiro/project.json"));
+    assert!(workspace.file_exists("projects/test-api/.ai/project.json"));
     assert!(workspace.file_exists("projects/test-api/src/main.rs"));
-    assert!(workspace.file_exists(".kiro/specs/test-api/requirements.md"));
+    assert!(workspace.file_exists(".ai/specs/test-api/requirements.md"));
 }
 ```
 
@@ -1019,7 +1019,7 @@ fn test_project_creation() {
     assert_dir_snapshot!("created_project_structure", workspace.path("projects/test-api"));
     
     // Snapshot the specifications
-    assert_dir_snapshot!("created_project_specs", workspace.path(".kiro/specs/test-api"));
+    assert_dir_snapshot!("created_project_specs", workspace.path(".ai/specs/test-api"));
 }
 ```
 
@@ -1027,7 +1027,7 @@ fn test_project_creation() {
 
 ```
 📁 projects/test-api/
-  📁 .kiro/
+  📁 .ai/
     📄 project.json (245 bytes)
       | {
       |   "project": {
@@ -1209,7 +1209,7 @@ assert_dir_snapshot!("entire_project", workspace.path("projects/test-api"));
 
 // Capture specific directories
 assert_dir_snapshot!("project_src", workspace.path("projects/test-api/src"));
-assert_dir_snapshot!("project_specs", workspace.path(".kiro/specs/test-api"));
+assert_dir_snapshot!("project_specs", workspace.path(".ai/specs/test-api"));
 ```
 
 #### Issue: Validation Errors in Snapshot
@@ -1276,8 +1276,8 @@ assert_dir_snapshot!("entire_project", workspace.path("."));
 
 // ✅ Better: Snapshot by component
 assert_dir_snapshot!("generated_code", workspace.path("src"));
-assert_dir_snapshot!("generated_specs", workspace.path(".kiro/specs"));
-assert_dir_snapshot!("generated_config", workspace.path(".kiro"));
+assert_dir_snapshot!("generated_specs", workspace.path(".ai/specs"));
+assert_dir_snapshot!("generated_config", workspace.path(".ai"));
 ```
 
 #### 2. Use Descriptive Names
@@ -1298,7 +1298,7 @@ Ensure generated files are valid:
 ```rust
 // Validation happens automatically during snapshot capture
 // Check snapshot output for validation results
-assert_dir_snapshot!("generated_config", workspace.path(".kiro"));
+assert_dir_snapshot!("generated_config", workspace.path(".ai"));
 // If validation errors appear, fix the generator
 ```
 
@@ -1366,7 +1366,7 @@ fn test_entity_addition_workflow() {
     workspace.run_command(&["generate", "entity", "User"]);
     
     // Snapshot generated files
-    assert_dir_snapshot!("entity_metadata", workspace.path(".kiro/specs/test-api/entities"));
+    assert_dir_snapshot!("entity_metadata", workspace.path(".ai/specs/test-api/entities"));
     assert_dir_snapshot!("entity_handlers", workspace.path("src/handlers"));
     assert_dir_snapshot!("entity_schema", workspace.path("schema"));
     assert_dir_snapshot!("entity_migrations", workspace.path("migrations"));
@@ -1390,7 +1390,7 @@ fn test_project_creation_workflow() {
     
     // Snapshot project structure
     assert_dir_snapshot!("project_structure", workspace.path("projects/test-api"));
-    assert_dir_snapshot!("project_specs", workspace.path(".kiro/specs/test-api"));
+    assert_dir_snapshot!("project_specs", workspace.path(".ai/specs/test-api"));
 }
 ```
 
@@ -1446,8 +1446,8 @@ assert_dir_snapshot!("everything", workspace.path("."));
 
 // ✅ Multiple focused snapshots
 assert_dir_snapshot!("code", workspace.path("src"));
-assert_dir_snapshot!("specs", workspace.path(".kiro/specs"));
-assert_dir_snapshot!("config", workspace.path(".kiro"));
+assert_dir_snapshot!("specs", workspace.path(".ai/specs"));
+assert_dir_snapshot!("config", workspace.path(".ai"));
 ```
 
 #### 3. Exclude Large Files

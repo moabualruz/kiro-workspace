@@ -174,7 +174,7 @@ impl DefaultStorageIntegration {
         match resource_type {
             ResourceType::Boilerplate => self.workspace_root.join("boilerplates"),
             ResourceType::Template => self.workspace_root.join("templates"),
-            ResourceType::Standard => self.workspace_root.join(".kiro/steering"),
+            ResourceType::Standard => self.workspace_root.join(".ai/steering"),
         }
     }
 

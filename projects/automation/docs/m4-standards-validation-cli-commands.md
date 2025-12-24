@@ -52,7 +52,7 @@ wst standards validate <file> [OPTIONS]
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
 | `--language` | `-l` | Programming language | Auto-detect from extension |
-| `--config` | `-c` | Path to standards configuration file | `.kiro/standards.yaml` |
+| `--config` | `-c` | Path to standards configuration file | `.ai/standards.yaml` |
 | `--format` | `-f` | Output format (text, json, html, markdown) | `text` |
 | `--severity` | `-s` | Minimum severity to report (error, warning, info) | `info` |
 | `--rules` | `-r` | Comma-separated list of rules to check | All enabled rules |
@@ -96,7 +96,7 @@ wst standards validate src/main.ts
 
 ```bash
 # Use custom standards configuration
-wst standards validate src/main.ts --config .kiro/standards-strict.yaml
+wst standards validate src/main.ts --config .ai/standards-strict.yaml
 
 # Use specific language
 wst standards validate src/main.ts --language typescript
@@ -166,7 +166,7 @@ wst standards validate src/main.ts --fix
 wst standards validate src/main.ts --verbose
 
 # Output includes:
-# - Configuration loaded from: .kiro/standards.yaml
+# - Configuration loaded from: .ai/standards.yaml
 # - Language detected: typescript
 # - Validators applied: SyntaxValidator, StyleValidator, ComplexityValidator
 # - Parsing time: 45ms
@@ -466,7 +466,7 @@ wst standards config show
 # Output:
 # Current Standards Configuration
 # 
-# File: .kiro/standards.yaml
+# File: .ai/standards.yaml
 # Version: 1.0
 # 
 # Enabled Languages:
@@ -489,7 +489,7 @@ wst standards config show
 
 ```bash
 # Load configuration from file
-wst standards config load --file .kiro/standards-strict.yaml
+wst standards config load --file .ai/standards-strict.yaml
 
 # Output:
 # ✓ Configuration loaded successfully
@@ -501,10 +501,10 @@ wst standards config load --file .kiro/standards-strict.yaml
 
 ```bash
 # Save current configuration to file
-wst standards config save --file .kiro/standards-backup.yaml
+wst standards config save --file .ai/standards-backup.yaml
 
 # Output:
-# ✓ Configuration saved to .kiro/standards-backup.yaml
+# ✓ Configuration saved to .ai/standards-backup.yaml
 ```
 
 #### Reset to Default
@@ -574,7 +574,7 @@ wst standards check <config-file> [OPTIONS]
 
 ```bash
 # Check configuration validity
-wst standards check .kiro/standards.yaml
+wst standards check .ai/standards.yaml
 
 # Output:
 # ✓ Configuration is valid
@@ -588,13 +588,13 @@ wst standards check .kiro/standards.yaml
 
 ```bash
 # Check with detailed information
-wst standards check .kiro/standards.yaml --verbose
+wst standards check .ai/standards.yaml --verbose
 
 # Output:
 # ✓ Configuration is valid
 #
 # Details:
-#   - File: .kiro/standards.yaml
+#   - File: .ai/standards.yaml
 #   - Format: YAML
 #   - Version: 1.0
 #   - Languages: 3 (typescript, rust, python)
@@ -625,7 +625,7 @@ wst standards check .kiro/standards.yaml --verbose
 
 ```bash
 # Check invalid configuration
-wst standards check .kiro/standards-invalid.yaml
+wst standards check .ai/standards-invalid.yaml
 
 # Output:
 # ✗ Configuration is invalid
@@ -652,7 +652,7 @@ wst standards check .kiro/standards-invalid.yaml
 
 ```bash
 # Attempt to fix configuration issues
-wst standards check .kiro/standards.yaml --fix
+wst standards check .ai/standards.yaml --fix
 
 # Output:
 # ✓ Configuration fixed
@@ -756,10 +756,10 @@ wst standards validate src/**/*.ts
 
 ```bash
 # Use strict configuration for critical files
-wst standards validate src/security/auth.ts --config .kiro/standards-strict.yaml
+wst standards validate src/security/auth.ts --config .ai/standards-strict.yaml
 
 # Use lenient configuration for generated code
-wst standards validate src/generated/api.ts --config .kiro/standards-lenient.yaml
+wst standards validate src/generated/api.ts --config .ai/standards-lenient.yaml
 ```
 
 ### Generate Reports
@@ -792,10 +792,10 @@ wst standards validate src/main.ts
 
 ```bash
 # Validate configuration file
-wst standards check .kiro/standards.yaml
+wst standards check .ai/standards.yaml
 
 # Fix configuration issues
-wst standards check .kiro/standards.yaml --fix
+wst standards check .ai/standards.yaml --fix
 
 # Show configuration details
 wst standards config show
@@ -898,10 +898,10 @@ export PATH="$PATH:$(pwd)/automation/target/release"
 ### Configuration File Not Found
 
 ```bash
-# Error: Configuration file not found: .kiro/standards.yaml
+# Error: Configuration file not found: .ai/standards.yaml
 
 # Solution: Specify configuration file path
-wst standards validate src/main.ts --config .kiro/standards.yaml
+wst standards validate src/main.ts --config .ai/standards.yaml
 
 # Or create default configuration
 wst standards config reset

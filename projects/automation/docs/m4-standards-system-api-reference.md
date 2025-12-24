@@ -811,7 +811,7 @@ async fn handle_validate_command(args: ValidateArgs) -> Result<()> {
 #[tokio::main]
 async fn main() -> Result<()> {
     // Initialize service
-    let config = StandardsConfig::load(".kiro/standards.yaml").await?;
+    let config = StandardsConfig::load(".ai/standards.yaml").await?;
     let service = StandardsValidationService::new(config).await?;
     
     // Validate code

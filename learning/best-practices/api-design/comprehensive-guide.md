@@ -463,7 +463,7 @@ paths:
 ## Resources
 
 ### Steering Guidance
-- [Architecture Standards](.kiro/steering/architecture-standards.md)
+- [Architecture Standards](.ai/steering/architecture-standards.md)
 
 ### Best Practices
 - [REST API Design](./rest-api-design.md)

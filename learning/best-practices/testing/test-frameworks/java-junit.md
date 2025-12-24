@@ -70,7 +70,7 @@ public class QuarantineExtension implements ExecutionCondition {
     private List<String> loadQuarantineRegistry() {
         try {
             String content = new String(Files.readAllBytes(
-                Paths.get(".kiro/test-quarantine-registry.yaml")));
+                Paths.get(".ai/test-quarantine-registry.yaml")));
             List<String> quarantined = new java.util.ArrayList<>();
             for (String line : content.split("\n")) {
                 if (line.contains("test_location:")) {

@@ -88,7 +88,7 @@ workspace/
 ├── checklists/            # Development checklists
 ├── automation/            # AutoHelper implementation
 │   └── src/              # Rust source code
-└── .kiro/                # Kiro configuration
+└── .ai/                # Kiro configuration
     ├── steering/         # AI guidance files
     └── specs/            # Feature specifications
 ```
@@ -189,7 +189,7 @@ workspace/
 
 **What**: Workspace rules and governance
 
-**Where**: `.kiro/steering/` directory
+**Where**: `.ai/steering/` directory
 
 **Examples**:
 - Naming convention rules

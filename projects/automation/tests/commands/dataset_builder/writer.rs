@@ -124,7 +124,7 @@ mod tests {
             create_test_entry("best-practices/coding.md", FileType::BestPractice),
             create_test_entry("examples/api.rs", FileType::Example),
             create_test_entry(
-                ".kiro/specs/feature/design.md",
+                ".ai/specs/feature/design.md",
                 FileType::DesignAnalysisExample,
             ),
         ];

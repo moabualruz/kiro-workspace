@@ -3,7 +3,7 @@
 
 # Add automation and .git to blocklist
 blocklist:
-  - ".kiro/hooks/"
+  - ".ai/hooks/"
   - "projects/"
   - "automation/"
   - ".git/"
@@ -14,8 +14,8 @@ allowlist:
   - "language_ecosystem_boilerplate_templates/"
   - "best-practices/"
   - "automated_workspace_population/"
-  - ".kiro/specs/"
-  - ".kiro/steering/"
+  - ".ai/specs/"
+  - ".ai/steering/"
   - "rust-auto-correction/"
   - "examples/"
   - "templates/"
@@ -57,7 +57,7 @@ classification_rules:
     type: "auto_correction_logic"
   - pattern: "/automated_workspace_population/"
     type: "workspace_population_rule"
-  - pattern: "/.kiro/specs/"
+  - pattern: "/.ai/specs/"
     type: "design_analysis_example"
   - pattern: "/docs/analysis/"
     type: "design_analysis"
@@ -65,7 +65,7 @@ classification_rules:
     type: "example"
   - pattern: "/operations/"
     type: "best_practice"
-  - pattern: "/.kiro/steering/"
+  - pattern: "/.ai/steering/"
     type: "best_practice"
   - pattern: "/checklists/"
     type: "best_practice"

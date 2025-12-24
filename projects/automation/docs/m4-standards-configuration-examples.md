@@ -22,22 +22,22 @@ This document provides comprehensive examples of standards configuration for the
 
 Standards configuration files are loaded in the following order (later files override earlier ones):
 
-1. **Workspace Level**: `.kiro/standards.yaml` - Applies to all projects
-2. **Project Level**: `project/.kiro/standards.yaml` - Overrides workspace standards
+1. **Workspace Level**: `.ai/standards.yaml` - Applies to all projects
+2. **Project Level**: `project/.ai/standards.yaml` - Overrides workspace standards
 3. **Environment Variable**: `STANDARDS_CONFIG_PATH` - Custom configuration path
 
 ### Example Directory Structure
 
 ```
 workspace/
-├── .kiro/
+├── .ai/
 │   └── standards.yaml              # Workspace-level standards
 ├── projects/
 │   ├── project-a/
-│   │   └── .kiro/
+│   │   └── .ai/
 │   │       └── standards.yaml      # Project-specific overrides
 │   └── project-b/
-│       └── .kiro/
+│       └── .ai/
 │           └── standards.yaml      # Project-specific overrides
 ```
 
@@ -48,7 +48,7 @@ workspace/
 ### Minimal Configuration
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 standards:
   - id: naming-conventions
     name: "Naming Conventions"
@@ -71,7 +71,7 @@ standards:
 ### Configuration with Enforcement Policy
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 enforcement:
   critical_violations: block      # block | warn | report
   warnings: warn                  # block | warn | report
@@ -600,7 +600,7 @@ standards:
 ### Complete TypeScript Configuration
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 enforcement:
   critical_violations: block
   warnings: warn
@@ -675,7 +675,7 @@ standards:
 ### Complete Rust Configuration
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 enforcement:
   critical_violations: block
   warnings: warn
@@ -743,7 +743,7 @@ standards:
 ### Complete Python Configuration
 
 ```yaml
-# .kiro/standards.yaml
+# .ai/standards.yaml
 enforcement:
   critical_violations: block
   warnings: warn
@@ -868,7 +868,7 @@ enforcement:
 ### Multi-Project Workspace Configuration
 
 ```yaml
-# .kiro/standards.yaml (Workspace level)
+# .ai/standards.yaml (Workspace level)
 enforcement:
   critical_violations: block
   warnings: warn
@@ -936,7 +936,7 @@ standards:
 ### Project-Specific Override
 
 ```yaml
-# projects/my-api/.kiro/standards.yaml (Project level)
+# projects/my-api/.ai/standards.yaml (Project level)
 # This overrides workspace standards for this project only
 
 enforcement:
@@ -986,13 +986,13 @@ standards:
 
 ```bash
 # Validate workspace standards configuration
-wst standards validate .kiro/standards.yaml
+wst standards validate .ai/standards.yaml
 
 # Validate project-specific configuration
-wst standards validate projects/my-api/.kiro/standards.yaml
+wst standards validate projects/my-api/.ai/standards.yaml
 
 # Validate and show detailed report
-wst standards validate --verbose .kiro/standards.yaml
+wst standards validate --verbose .ai/standards.yaml
 ```
 
 ### Configuration Errors

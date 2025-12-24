@@ -628,13 +628,13 @@ tracer := otel.Tracer("my-service")
 ## Related Resources
 
 ### Workspace Steering Rules
-- [observability.md](.kiro/steering/observability.md) - Observability guidance
-- [security-compliance.md](.kiro/steering/security-compliance.md) - Secure observability
-- [architecture-standards.md](.kiro/steering/architecture-standards.md) - Architecture considerations
+- [observability.md](.ai/steering/observability.md) - Observability guidance
+- [security-compliance.md](.ai/steering/security-compliance.md) - Secure observability
+- [architecture-standards.md](.ai/steering/architecture-standards.md) - Architecture considerations
 
 ### Workspace Specs
-- [enterprise-workspace-enhancement](.kiro/specs/enterprise-workspace-enhancement/requirements.md) - Enterprise observability
-- [rust-cli-guide](.kiro/specs/rust-cli-guide/requirements.md) - CLI observability
+- [enterprise-workspace-enhancement](.ai/specs/enterprise-workspace-enhancement/requirements.md) - Enterprise observability
+- [rust-cli-guide](.ai/specs/rust-cli-guide/requirements.md) - CLI observability
 
 ### External Resources
 - [OpenTelemetry Documentation](https://opentelemetry.io/docs/)

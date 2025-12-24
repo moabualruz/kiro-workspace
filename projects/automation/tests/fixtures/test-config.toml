@@ -7,12 +7,12 @@ allowlist = [
   "best-practices/",
   "examples/",
   "templates/",
-  ".kiro/specs/",
+  ".ai/specs/",
   "docs/analysis/"
 ]
 
 blocklist = [
-  ".kiro/hooks/",
+  ".ai/hooks/",
   "projects/",
   "temp/"
 ]
@@ -42,7 +42,7 @@ pattern = "/templates/"
 type = "template"
 
 [[classification_rules]]
-pattern = "/.kiro/specs/"
+pattern = "/.ai/specs/"
 type = "design_analysis_example"
 
 [[classification_rules]]

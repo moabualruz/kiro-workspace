@@ -23,7 +23,7 @@ This guide provides solutions for common issues encountered when using the Stand
 **Error Message**:
 
 ```
-Configuration error: Standards configuration file not found at .kiro/standards.yaml
+Configuration error: Standards configuration file not found at .ai/standards.yaml
 ```
 
 **Root Causes**:
@@ -38,7 +38,7 @@ Configuration error: Standards configuration file not found at .kiro/standards.y
 1. **Verify file exists**:
 
    ```bash
-   ls -la .kiro/standards.yaml
+   ls -la .ai/standards.yaml
    ```
 
 2. **Check file path**:
@@ -47,15 +47,15 @@ Configuration error: Standards configuration file not found at .kiro/standards.y
    # Verify you're in the workspace root
    pwd
    
-   # Check if .kiro directory exists
-   ls -la .kiro/
+   # Check if .ai directory exists
+   ls -la .ai/
    ```
 
 3. **Create configuration file if missing**:
 
    ```bash
-   mkdir -p .kiro
-   cat > .kiro/standards.yaml << 'EOF'
+   mkdir -p .ai
+   cat > .ai/standards.yaml << 'EOF'
    enforcement:
      critical_violations: block
      warnings: warn
@@ -81,14 +81,14 @@ Configuration error: Standards configuration file not found at .kiro/standards.y
 
    ```bash
    # Ensure file is readable
-   chmod 644 .kiro/standards.yaml
+   chmod 644 .ai/standards.yaml
    ```
 
 5. **Verify configuration path**:
 
    ```bash
    # Set explicit path if needed
-   export STANDARDS_CONFIG_PATH=/path/to/.kiro/standards.yaml
+   export STANDARDS_CONFIG_PATH=/path/to/.ai/standards.yaml
    ```
 
 ---
@@ -114,7 +114,7 @@ Configuration error: Failed to parse standards configuration: invalid YAML synta
 
    ```bash
    # Using yamllint (if installed)
-   yamllint .kiro/standards.yaml
+   yamllint .ai/standards.yaml
    
    # Or use online YAML validator
    # https://www.yamllint.com/
@@ -169,7 +169,7 @@ Configuration error: Failed to parse standards configuration: invalid YAML synta
 5. **Validate configuration**:
 
    ```bash
-   wst standards validate .kiro/standards.yaml
+   wst standards validate .ai/standards.yaml
    ```
 
 ---
@@ -276,17 +276,17 @@ Standards not updated after configuration file change
 
    ```bash
    # Remove cache directory
-   rm -rf .kiro/.standards-cache
+   rm -rf .ai/.standards-cache
    ```
 
 5. **Verify file was saved**:
 
    ```bash
    # Check file modification time
-   stat .kiro/standards.yaml
+   stat .ai/standards.yaml
    
    # Ensure file is not locked
-   lsof .kiro/standards.yaml
+   lsof .ai/standards.yaml
    ```
 
 ---
@@ -482,7 +482,7 @@ Expected violation not detected in code
 5. **Validate configuration**:
 
    ```bash
-   wst standards validate --verbose .kiro/standards.yaml
+   wst standards validate --verbose .ai/standards.yaml
    ```
 
 ---
@@ -693,7 +693,7 @@ Audit log query timeout: Query exceeded 30 seconds
 
    ```bash
    # Archive logs older than 90 days
-   find .kiro/audit-logs -mtime +90 -exec gzip {} \;
+   find .ai/audit-logs -mtime +90 -exec gzip {} \;
    ```
 
 2. **Reduce query scope**:
@@ -755,16 +755,16 @@ Audit logging failed: Cannot write to audit log directory
 2. **Create audit log directory**:
 
    ```bash
-   mkdir -p .kiro/audit-logs
-   chmod 755 .kiro/audit-logs
+   mkdir -p .ai/audit-logs
+   chmod 755 .ai/audit-logs
    ```
 
 3. **Check permissions**:
 
    ```bash
    # Verify directory is writable
-   touch .kiro/audit-logs/test.txt
-   rm .kiro/audit-logs/test.txt
+   touch .ai/audit-logs/test.txt
+   rm .ai/audit-logs/test.txt
    ```
 
 4. **Check disk space**:
@@ -774,14 +774,14 @@ Audit logging failed: Cannot write to audit log directory
    df -h
    
    # If full, archive old logs
-   find .kiro/audit-logs -mtime +90 -delete
+   find .ai/audit-logs -mtime +90 -delete
    ```
 
 5. **Check audit log path**:
 
    ```rust
    let config = StandardsEngineConfig {
-       audit_log_path: PathBuf::from(".kiro/audit-logs"),
+       audit_log_path: PathBuf::from(".ai/audit-logs"),
        ..Default::default()
    };
    ```
@@ -809,17 +809,17 @@ Audit log corruption detected: Invalid JSON format
 
    ```bash
    # Check JSON validity
-   jq . .kiro/audit-logs/*.json > /dev/null
+   jq . .ai/audit-logs/*.json > /dev/null
    ```
 
 2. **Repair corrupted logs**:
 
    ```bash
    # Backup corrupted logs
-   cp .kiro/audit-logs .kiro/audit-logs.backup
+   cp .ai/audit-logs .ai/audit-logs.backup
    
    # Remove corrupted entries
-   jq -s 'map(select(.timestamp != null))' .kiro/audit-logs/*.json > repaired.json
+   jq -s 'map(select(.timestamp != null))' .ai/audit-logs/*.json > repaired.json
    ```
 
 3. **Enable audit log verification**:
@@ -846,7 +846,7 @@ Audit log corruption detected: Invalid JSON format
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| `Configuration file not found` | File doesn't exist | Create `.kiro/standards.yaml` |
+| `Configuration file not found` | File doesn't exist | Create `.ai/standards.yaml` |
 | `Invalid YAML syntax` | YAML parsing error | Fix indentation and syntax |
 | `Unknown rule type` | Unsupported rule type | Use supported rule types |
 | `Missing required field` | Required field missing | Add required field to config |
@@ -890,7 +890,7 @@ Audit log corruption detected: Invalid JSON format
 wst standards disable naming-conventions
 
 # Option 2: Change enforcement policy
-# Edit .kiro/standards.yaml:
+# Edit .ai/standards.yaml:
 enforcement:
   critical_violations: warn  # Changed from block
 
@@ -904,7 +904,7 @@ wst generate --skip-standards src/main.ts
 
 ```bash
 # Create project-specific standards
-projects/my-api/.kiro/standards.yaml
+projects/my-api/.ai/standards.yaml
 
 # Project standards override workspace standards
 ```
@@ -995,7 +995,7 @@ If you encounter issues not covered in this guide:
 1. **Check the logs**:
 
    ```bash
-   tail -f .kiro/audit-logs/*.json
+   tail -f .ai/audit-logs/*.json
    ```
 
 2. **Enable debug logging**:
@@ -1007,7 +1007,7 @@ If you encounter issues not covered in this guide:
 3. **Validate configuration**:
 
    ```bash
-   wst standards validate --verbose .kiro/standards.yaml
+   wst standards validate --verbose .ai/standards.yaml
    ```
 
 4. **Report issue**:

@@ -296,12 +296,12 @@ cargo test --doc
 ## Related Resources
 
 ### Workspace Steering Rules
-- [specification-process.md](.kiro/steering/specification-process.md)
-- [quality-standards.md](.kiro/steering/quality-standards.md)
+- [specification-process.md](.ai/steering/specification-process.md)
+- [quality-standards.md](.ai/steering/quality-standards.md)
 
 ### Workspace Specs
-- [automation-refactor/F4](.kiro/specs/automation-refactor/milestones/m1-restructuring/features/f4-documentation-updates/tasks.md)
-- [rust-cli-guide](.kiro/specs/rust-cli-guide/requirements.md)
+- [automation-refactor/F4](.ai/specs/automation-refactor/milestones/m1-restructuring/features/f4-documentation-updates/tasks.md)
+- [rust-cli-guide](.ai/specs/rust-cli-guide/requirements.md)
 
 ---
 

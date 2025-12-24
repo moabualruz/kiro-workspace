@@ -8,10 +8,10 @@ Allowlisted files:
   best-practices/rust/error-handling.md
   examples/rust/hello-world.rs
   templates/rust/service.rs
-  .kiro/specs/feature-a/requirements.md
+  .ai/specs/feature-a/requirements.md
   docs/analysis/architecture.md
 Blocklisted files:
-  .kiro/hooks/pre-commit.sh
+  .ai/hooks/pre-commit.sh
   projects/my-app/src/main.rs
 Unknown files:
   unknown-dir/file.txt

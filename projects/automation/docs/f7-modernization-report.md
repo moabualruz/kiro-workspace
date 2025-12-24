@@ -815,8 +815,8 @@ The codebase now represents modern Rust best practices and is positioned for:
 
 ### Workspace Resources
 - [style-guides/rust.md](../../../../style-guides/rust.md)
-- [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
-- [.kiro/steering/rust-module-organization.md](../../../../.kiro/steering/rust-module-organization.md)
+- [.ai/steering/rust-code-quality.md](../../../../.ai/steering/rust-code-quality.md)
+- [.ai/steering/rust-module-organization.md](../../../../.ai/steering/rust-module-organization.md)
 - [knowledge-base/rust/](../../../../knowledge-base/rust/)
 
 ### Related Documents

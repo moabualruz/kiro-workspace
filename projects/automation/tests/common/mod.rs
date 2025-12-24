@@ -31,8 +31,8 @@ impl E2ETestWorkspace {
     /// Initialize workspace structure
     pub fn init(&self) {
         // Create workspace directories
-        fs::create_dir_all(self.root.join(".kiro/specs")).expect("Failed to create specs dir");
-        fs::create_dir_all(self.root.join(".kiro/steering"))
+        fs::create_dir_all(self.root.join(".ai/specs")).expect("Failed to create specs dir");
+        fs::create_dir_all(self.root.join(".ai/steering"))
             .expect("Failed to create steering dir");
         fs::create_dir_all(self.root.join("projects")).expect("Failed to create projects dir");
         fs::create_dir_all(self.root.join("templates")).expect("Failed to create templates dir");
@@ -49,7 +49,7 @@ impl E2ETestWorkspace {
     }
   }
 }"#;
-        fs::write(self.root.join(".kiro/workspace.json"), metadata)
+        fs::write(self.root.join(".ai/workspace.json"), metadata)
             .expect("Failed to write workspace metadata");
     }
 
@@ -210,10 +210,10 @@ mod tests {
         workspace.init();
 
         // Verify workspace structure was created
-        assert!(workspace.file_exists(".kiro/specs"));
-        assert!(workspace.file_exists(".kiro/steering"));
+        assert!(workspace.file_exists(".ai/specs"));
+        assert!(workspace.file_exists(".ai/steering"));
         assert!(workspace.file_exists("projects"));
-        assert!(workspace.file_exists(".kiro/workspace.json"));
+        assert!(workspace.file_exists(".ai/workspace.json"));
     }
 
     #[test]

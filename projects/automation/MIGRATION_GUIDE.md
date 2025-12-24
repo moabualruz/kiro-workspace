@@ -198,7 +198,7 @@ cat config/clippy.toml
 
 All modules use re-exports to simplify imports. This is documented in:
 - `automation/REEXPORT_STRATEGY.md` - Comprehensive strategy
-- `.kiro/steering/rust-module-organization.md` - Best practices
+- `.ai/steering/rust-module-organization.md` - Best practices
 
 ### Import Examples
 
@@ -738,7 +738,7 @@ LOG_LEVEL=info
 - [DIRECTORY_STRUCTURE.md](./DIRECTORY_STRUCTURE.md) - Final directory structure
 - [RESTRUCTURING_SUMMARY.md](./RESTRUCTURING_SUMMARY.md) - Summary of changes
 - [REEXPORT_STRATEGY.md](./REEXPORT_STRATEGY.md) - Re-export strategy details
-- [.kiro/steering/rust-module-organization.md](../.kiro/steering/rust-module-organization.md) - Best practices
+- [.ai/steering/rust-module-organization.md](../.ai/steering/rust-module-organization.md) - Best practices
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - Architecture documentation
 - [MODULES.md](./MODULES.md) - Module documentation
 

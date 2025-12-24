@@ -539,12 +539,12 @@ func TestCreateUser(t *testing.T) {
 ## Related Resources
 
 ### Workspace Steering Rules
-- [quality-standards.md](.kiro/steering/quality-standards.md) - Quality standards and testing guidance
+- [quality-standards.md](.ai/steering/quality-standards.md) - Quality standards and testing guidance
 
 ### Workspace Specs
-- [automation-refactor/F1](.kiro/specs/automation-refactor/milestones/m1-restructuring/features/f1-test-extraction/tasks.md) - Test extraction
-- [regression-testing-system](.kiro/specs/regression-testing-system/requirements.md) - Snapshot testing
-- [rust-cli-guide](.kiro/specs/rust-cli-guide/requirements.md) - CLI testing
+- [automation-refactor/F1](.ai/specs/automation-refactor/milestones/m1-restructuring/features/f1-test-extraction/tasks.md) - Test extraction
+- [regression-testing-system](.ai/specs/regression-testing-system/requirements.md) - Snapshot testing
+- [rust-cli-guide](.ai/specs/rust-cli-guide/requirements.md) - CLI testing
 
 ### External Resources
 - [Jest Documentation](https://jestjs.io/docs/snapshot-testing)

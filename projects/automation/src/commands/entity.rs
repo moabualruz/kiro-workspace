@@ -188,7 +188,7 @@ impl EntityCommandHandler {
             return Err(anyhow!("Project '{}' not found", project));
         }
 
-        let entities_dir = project_path.join(".kiro/entities");
+        let entities_dir = project_path.join(".ai/entities");
         if !entities_dir.exists() {
             println!("  No entities found.");
             return Ok(());
@@ -253,7 +253,7 @@ impl EntityCommandHandler {
         }
 
         let entity_path = project_path
-            .join(".kiro/entities")
+            .join(".ai/entities")
             .join(format!("{}.json", entity));
         if !entity_path.exists() {
             return Err(anyhow!(
@@ -320,7 +320,7 @@ impl EntityCommandHandler {
         }
 
         let entity_path = project_path
-            .join(".kiro/entities")
+            .join(".ai/entities")
             .join(format!("{}.json", entity));
         if !entity_path.exists() {
             return Err(anyhow!(
@@ -521,13 +521,13 @@ impl EntityCommandHandler {
 
     fn entity_exists(&self, project_path: &Path, entity_name: &str) -> Result<bool> {
         let entity_path = project_path
-            .join(".kiro/entities")
+            .join(".ai/entities")
             .join(format!("{}.json", entity_name));
         Ok(entity_path.exists())
     }
 
     fn save_entity_metadata(&self, project_path: &Path, metadata: &EntityMetadata) -> Result<()> {
-        let entities_dir = project_path.join(".kiro/entities");
+        let entities_dir = project_path.join(".ai/entities");
         fs::create_dir_all(&entities_dir)?;
 
         let entity_path = entities_dir.join(format!("{}.json", metadata.name));

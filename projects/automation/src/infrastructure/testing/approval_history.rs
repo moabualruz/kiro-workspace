@@ -73,9 +73,9 @@ impl ApprovalHistoryManager {
 
     /// Create a default approval history manager
     ///
-    /// Uses `.kiro/approval-history.json` as the default location
+    /// Uses `.ai/approval-history.json` as the default location
     pub fn default() -> Self {
-        Self::new(".kiro/approval-history.json")
+        Self::new(".ai/approval-history.json")
     }
 
     /// Load all approval records from history file

@@ -17,11 +17,8 @@ languages:
 - rust
 - typescript
 - bash
-- dart
-- cpp
 - powershell
 - go
-- vue
 - python
 encoding: "utf-8"
 

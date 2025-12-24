@@ -96,12 +96,12 @@ pub fn create_standard_test_workspace() -> TestWorkspace {
     );
 
     workspace.create_file(
-        ".kiro/specs/feature-a/requirements.md",
+        ".ai/specs/feature-a/requirements.md",
         "# Requirements\n\n## User Story\nAs a user, I want...\n",
     );
 
     workspace.create_file(
-        ".kiro/specs/feature-a/design.md",
+        ".ai/specs/feature-a/design.md",
         "# Design\n\n## Architecture\nThe system will...\n",
     );
 
@@ -112,7 +112,7 @@ pub fn create_standard_test_workspace() -> TestWorkspace {
 
     // Create blocklisted directories (should be ignored)
     workspace.create_file(
-        ".kiro/hooks/pre-commit.sh",
+        ".ai/hooks/pre-commit.sh",
         "#!/bin/bash\necho 'Running pre-commit hook'\n",
     );
 
@@ -201,11 +201,11 @@ mod fixture_tests {
         assert!(workspace.file_exists("best-practices/rust/error-handling.md"));
         assert!(workspace.file_exists("examples/rust/hello-world.rs"));
         assert!(workspace.file_exists("templates/rust/service.rs"));
-        assert!(workspace.file_exists(".kiro/specs/feature-a/requirements.md"));
+        assert!(workspace.file_exists(".ai/specs/feature-a/requirements.md"));
         assert!(workspace.file_exists("docs/analysis/architecture.md"));
 
         // Check blocklisted directories exist (but should be ignored by scanner)
-        assert!(workspace.file_exists(".kiro/hooks/pre-commit.sh"));
+        assert!(workspace.file_exists(".ai/hooks/pre-commit.sh"));
         assert!(workspace.file_exists("projects/my-app/src/main.rs"));
 
         // Check unknown directories exist
@@ -219,9 +219,9 @@ mod fixture_tests {
             "best-practices/rust/error-handling.md",
             "examples/rust/hello-world.rs",
             "templates/rust/service.rs",
-            ".kiro/specs/feature-a/requirements.md",
+            ".ai/specs/feature-a/requirements.md",
             "docs/analysis/architecture.md",
-            ".kiro/hooks/pre-commit.sh",
+            ".ai/hooks/pre-commit.sh",
             "projects/my-app/src/main.rs",
             "unknown-dir/file.txt",
             "drafts/notes.md"
@@ -360,8 +360,8 @@ mod integration_tests {
             let entry: serde_json::Value = serde_json::from_str(line).unwrap();
             let path = entry["path"].as_str().unwrap();
             assert!(
-                !path.contains(".kiro/hooks/"),
-                "Blocklisted .kiro/hooks/ should not be in dataset"
+                !path.contains(".ai/hooks/"),
+                "Blocklisted .ai/hooks/ should not be in dataset"
             );
             assert!(
                 !path.contains("projects/"),

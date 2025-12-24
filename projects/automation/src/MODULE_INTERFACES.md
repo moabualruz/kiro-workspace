@@ -477,5 +477,5 @@ let workspace = Workspace::new("ws-1".to_string(), "Default Workspace".to_string
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - Overall architecture and dependency rules
 - [SEPARATION_OF_CONCERNS.md](./SEPARATION_OF_CONCERNS.md) - Module responsibilities
-- [Rust Module Organization](../../.kiro/steering/rust-module-organization.md)
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md)
+- [Rust Module Organization](../../.ai/steering/rust-module-organization.md)
+- [Architecture Standards](../../.ai/steering/architecture-standards.md)

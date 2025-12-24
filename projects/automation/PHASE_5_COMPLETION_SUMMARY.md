@@ -329,5 +329,5 @@ The system is ready for Phase 6: Integration and Validation.
 - [ARCHITECTURE.md](./src/ARCHITECTURE.md) - Overall architecture
 - [SEPARATION_OF_CONCERNS.md](./src/SEPARATION_OF_CONCERNS.md) - Module responsibilities
 - [MODULE_INTERFACES.md](./src/MODULE_INTERFACES.md) - Public API documentation
-- [Rust Module Organization](../.kiro/steering/rust-module-organization.md)
-- [Architecture Standards](../.kiro/steering/architecture-standards.md)
+- [Rust Module Organization](../.ai/steering/rust-module-organization.md)
+- [Architecture Standards](../.ai/steering/architecture-standards.md)

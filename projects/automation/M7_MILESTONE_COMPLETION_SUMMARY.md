@@ -243,7 +243,7 @@ ls -la docs/
 
 ### Modified Files
 - `.cargo/config.toml` - Added cross-compilation targets
-- `.kiro/specs/automation-refactor/tasks.md` - Updated task status
+- `.ai/specs/automation-refactor/tasks.md` - Updated task status
 
 ## Metrics
 

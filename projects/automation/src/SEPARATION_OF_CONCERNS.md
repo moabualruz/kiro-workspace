@@ -485,5 +485,5 @@ Merge modules when:
 ## Related Documentation
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - Overall architecture and dependency rules
-- [Rust Module Organization](../../.kiro/steering/rust-module-organization.md)
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md)
+- [Rust Module Organization](../../.ai/steering/rust-module-organization.md)
+- [Architecture Standards](../../.ai/steering/architecture-standards.md)

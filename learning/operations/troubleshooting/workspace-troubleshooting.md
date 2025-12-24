@@ -907,6 +907,6 @@ groups:
 ## Related Documents
 
 - [Workspace Governance](./workspace-governance.md) - Governance procedures
-- [Quality Standards](../../.kiro/steering/quality-standards.md) - Quality requirements and testing approaches
-- [Observability Standards](../../.kiro/steering/observability.md) - Monitoring guidance
-- [Security Compliance](../../.kiro/steering/security-compliance.md) - Security requirements
+- [Quality Standards](../../.ai/steering/quality-standards.md) - Quality requirements and testing approaches
+- [Observability Standards](../../.ai/steering/observability.md) - Monitoring guidance
+- [Security Compliance](../../.ai/steering/security-compliance.md) - Security requirements

@@ -407,7 +407,7 @@ The performance measurement infrastructure is now ready for use:
 **Modified**:
 - `automation/src/infrastructure/profiling/mod.rs`
 - `automation/src/infrastructure/profiling/tests/mod.rs`
-- `.kiro/specs/automation-refactor/milestones/m4-performance/features/f15-io-optimization/tasks.md`
+- `.ai/specs/automation-refactor/milestones/m4-performance/features/f15-io-optimization/tasks.md`
 
 ## Conclusion
 

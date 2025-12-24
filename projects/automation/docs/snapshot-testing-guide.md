@@ -569,7 +569,7 @@ assert_dir_snapshot!("entire_project", workspace.path("."));
 
 // Snapshot specific directories
 assert_dir_snapshot!("src_files", workspace.path("src"));
-assert_dir_snapshot!("config_files", workspace.path(".kiro"));
+assert_dir_snapshot!("config_files", workspace.path(".ai"));
 ```
 
 ### Q: Can I use snapshot testing in CI/CD?

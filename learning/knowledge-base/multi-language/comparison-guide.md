@@ -597,7 +597,7 @@ Thread.ofVirtual().start(() -> {
 
 ## Related Documents
 
-- [Architecture Standards](../../.kiro/steering/architecture-standards.md) - Architectural guidance
-- [Rust Code Quality](../../.kiro/steering/rust-code-quality.md) - Rust-specific standards
-- [Quality Standards](../../.kiro/steering/quality-standards.md) - Naming standards and testing approaches
-- [Templates and Boilerplates](../../.kiro/steering/templates-boilerplates.md) - Project templates
+- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
+- [Rust Code Quality](../../.ai/steering/rust-code-quality.md) - Rust-specific standards
+- [Quality Standards](../../.ai/steering/quality-standards.md) - Naming standards and testing approaches
+- [Templates and Boilerplates](../../.ai/steering/templates-boilerplates.md) - Project templates

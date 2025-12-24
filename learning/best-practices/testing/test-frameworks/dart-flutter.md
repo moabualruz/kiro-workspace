@@ -34,7 +34,7 @@ import 'dart:io';
 import 'package:yaml/yaml.dart';
 
 Future<List<String>> loadQuarantineRegistry() async {
-  final registryPath = '.kiro/test-quarantine-registry.yaml';
+  final registryPath = '.ai/test-quarantine-registry.yaml';
   final file = File(registryPath);
   
   if (!await file.exists()) {

@@ -18,13 +18,13 @@ This document provides comprehensive examples of standards validation configurat
 
 ## Configuration File Structure
 
-Standards validation configuration is stored in `.kiro/standards.yaml` or `.kiro/standards.json` at the workspace root.
+Standards validation configuration is stored in `.ai/standards.yaml` or `.ai/standards.json` at the workspace root.
 
 ### File Locations
 
 ```
 workspace/
-├── .kiro/
+├── .ai/
 │   ├── standards.yaml              # Main standards configuration
 │   ├── standards/
 │   │   ├── typescript.yaml         # TypeScript-specific standards
@@ -811,7 +811,7 @@ standards:
 
 ```bash
 # Check configuration validity
-wst standards check .kiro/standards.yaml
+wst standards check .ai/standards.yaml
 
 # Output
 ✓ Configuration is valid

@@ -477,11 +477,11 @@ class SecurityConfig {
 ## Related Resources
 
 ### Workspace Steering Rules
-- [security-compliance.md](.kiro/steering/security-compliance.md)
-- [observability.md](.kiro/steering/observability.md)
+- [security-compliance.md](.ai/steering/security-compliance.md)
+- [observability.md](.ai/steering/observability.md)
 
 ### Workspace Specs
-- [enterprise-workspace-enhancement](.kiro/specs/enterprise-workspace-enhancement/requirements.md)
+- [enterprise-workspace-enhancement](.ai/specs/enterprise-workspace-enhancement/requirements.md)
 
 ### External Resources
 - [HIPAA Compliance Guide](https://www.hhs.gov/hipaa/)

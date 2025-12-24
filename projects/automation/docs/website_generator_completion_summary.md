@@ -243,5 +243,5 @@ The feature is ready for deployment and use in the M9 release.
 ---
 
 **Implementation Team:** Kiro AI Assistant  
-**Specification:** `.kiro/specs/automation-refactor/milestones/m9-release/features/f31-website/`  
+**Specification:** `.ai/specs/automation-refactor/milestones/m9-release/features/f31-website/`  
 **Status:** ✅ COMPLETE AND READY FOR RELEASE

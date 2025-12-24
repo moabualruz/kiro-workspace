@@ -4,7 +4,7 @@
  * Documentation Link Validation Script
  * 
  * Validates all markdown links in documentation directories:
- * - .kiro/steering/
+ * - .ai/steering/
  * - best-practices/
  * - knowledge-base/
  * - templates/
@@ -67,7 +67,7 @@ interface ValidationReport {
 }
 
 const DOCUMENTATION_DIRS = [
-  '.kiro/steering',
+  '.ai/steering',
   'best-practices',
   'knowledge-base',
   'templates',
@@ -525,7 +525,7 @@ async function validateDocumentation(): Promise<void> {
   console.log(reportMarkdown);
 
   // Save report to file
-  const reportPath = path.join(WORKSPACE_ROOT, '.kiro', 'validation-report.md');
+  const reportPath = path.join(WORKSPACE_ROOT, '.ai', 'validation-report.md');
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
   fs.writeFileSync(reportPath, reportMarkdown);
   console.log(`\nValidation report saved to: ${reportPath}`);
@@ -533,7 +533,7 @@ async function validateDocumentation(): Promise<void> {
   // Save JSON report
   const jsonReportPath = path.join(
     WORKSPACE_ROOT,
-    '.kiro',
+    '.ai',
     'validation-report.json'
   );
   fs.writeFileSync(jsonReportPath, JSON.stringify(report, null, 2));

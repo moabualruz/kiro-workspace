@@ -501,21 +501,21 @@ impl ProjectCommandHandler {
         fs::create_dir_all(project_path.join("src"))?;
         fs::create_dir_all(project_path.join("tests"))?;
         fs::create_dir_all(project_path.join("docs"))?;
-        fs::create_dir_all(project_path.join(".kiro/specs"))?;
-        fs::create_dir_all(project_path.join(".kiro/context"))?;
+        fs::create_dir_all(project_path.join(".ai/specs"))?;
+        fs::create_dir_all(project_path.join(".ai/context"))?;
 
         Ok(())
     }
 
     fn save_project_metadata(&self, metadata: &ProjectMetadata) -> Result<()> {
-        let metadata_path = metadata.path.join(".kiro/project.json");
+        let metadata_path = metadata.path.join(".ai/project.json");
         let json = serde_json::to_string_pretty(metadata)?;
         fs::write(metadata_path, json)?;
         Ok(())
     }
 
     fn load_project_metadata(&self, project_path: &Path) -> Result<ProjectMetadata> {
-        let metadata_path = project_path.join(".kiro/project.json");
+        let metadata_path = project_path.join(".ai/project.json");
 
         if !metadata_path.exists() {
             return Err(anyhow!(

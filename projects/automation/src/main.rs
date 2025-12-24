@@ -480,7 +480,7 @@ enum Commands {
     ///     - best-practices/
     ///     - examples/
     ///   blocklist:
-    ///     - .kiro/hooks/
+    ///     - .ai/hooks/
     ///     - projects/
     ///   ignore_extensions:
     ///     - .log
@@ -489,7 +489,7 @@ enum Commands {
     ///
     ///   # dataset-config.toml
     ///   allowlist = ["boilerplates/", "best-practices/", "examples/"]
-    ///   blocklist = [".kiro/hooks/", "projects/"]
+    ///   blocklist = [".ai/hooks/", "projects/"]
     ///   ignore_extensions = [".log", ".lock"]
     ///   split_mode = false
     ///

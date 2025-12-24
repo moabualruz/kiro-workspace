@@ -100,7 +100,7 @@ cargo build --release
 ## Adherence to Standards
 
 This work adheres to:
-- [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
+- [rust-code-quality.md](../../.ai/steering/rust-code-quality.md)
 - [style-guides/rust.md](../../style-guides/rust.md)
 - [best-practices/rust/](../../best-practices/rust/)
 

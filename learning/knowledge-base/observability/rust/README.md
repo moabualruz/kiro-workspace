@@ -186,10 +186,10 @@ info!(duration_ms = elapsed.as_millis(), "Operation completed");
 
 ## Related Documentation
 
-- **[Specification Process](../../.kiro/steering/specification-process.md)** - Feature specification process
-- **[Quality Standards](../../.kiro/steering/quality-standards.md)** - Testing guidance
-- **[Security & Compliance](../../.kiro/steering/security-compliance.md)** - Security best practices
-- **[Observability Steering](../../.kiro/steering/observability.md)** - Workspace observability guidance
+- **[Specification Process](../../.ai/steering/specification-process.md)** - Feature specification process
+- **[Quality Standards](../../.ai/steering/quality-standards.md)** - Testing guidance
+- **[Security & Compliance](../../.ai/steering/security-compliance.md)** - Security best practices
+- **[Observability Steering](../../.ai/steering/observability.md)** - Workspace observability guidance
 
 ## Next Steps
 

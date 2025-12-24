@@ -158,7 +158,7 @@ Comprehensive guide to tracking and reporting compliance metrics.
 1. **Start with Configuration Examples** (`m4-standards-configuration-examples.md`)
    - Choose a language-specific example
    - Customize for your workspace
-   - Create `.kiro/standards.yaml`
+   - Create `.ai/standards.yaml`
 
 2. **Review API Documentation** (`m4-standards-enforcement-api.md`)
    - Understand the core interfaces
@@ -242,8 +242,8 @@ Comprehensive guide to tracking and reporting compliance metrics.
 1. Open `m4-standards-configuration-examples.md`
 2. Choose appropriate example for your language
 3. Customize rules and severity levels
-4. Create `.kiro/standards.yaml`
-5. Validate configuration: `wst standards validate .kiro/standards.yaml`
+4. Create `.ai/standards.yaml`
+5. Validate configuration: `wst standards validate .ai/standards.yaml`
 
 ### Query Audit Logs
 
@@ -294,15 +294,15 @@ automation/docs/
 
 ### Requirements
 
-- `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/requirements.md`
+- `.ai/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/requirements.md`
 
 ### Design
 
-- `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/design.md`
+- `.ai/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/design.md`
 
 ### Implementation Tasks
 
-- `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/tasks.md`
+- `.ai/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/tasks.md`
 
 ---
 
@@ -360,7 +360,7 @@ A record of all enforcement actions with full context and violation details.
 
 ```bash
 # Validate configuration
-wst standards validate .kiro/standards.yaml
+wst standards validate .ai/standards.yaml
 
 # List standards
 wst standards list

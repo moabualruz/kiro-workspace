@@ -102,7 +102,7 @@ All changes have been applied to the following files:
 
 All fixes adhere to:
 - **[style-guides/rust.md](../../style-guides/rust.md)** - Rust naming and style conventions
-- **[rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)** - Code quality standards
+- **[rust-code-quality.md](../../.ai/steering/rust-code-quality.md)** - Code quality standards
 - **Clippy best practices** - Following clippy recommendations for idiomatic Rust
 
 ## Next Steps
@@ -124,7 +124,7 @@ All fixes adhere to:
 
 ## Related Documentation
 
-- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
+- **Rust Code Quality**: [.ai/steering/rust-code-quality.md](../../.ai/steering/rust-code-quality.md)
 - **Rust Style Guide**: [style-guides/rust.md](../../style-guides/rust.md)
 - **Clippy Lints**: https://rust-lang.github.io/rust-clippy/
 - **Rust Idioms**: https://doc.rust-lang.org/1.0.0/style/

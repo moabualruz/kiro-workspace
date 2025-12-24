@@ -28,7 +28,7 @@ pub async fn generate(project: &str, skip_validation: bool, skip_approval: bool)
     info(&format!("Generating code for project: {}", project));
 
     // Load project metadata
-    let metadata_path = project_path.join(".kiro").join("metadata.json");
+    let metadata_path = project_path.join(".ai").join("metadata.json");
     if !metadata_path.exists() {
         error("Project metadata not found");
         return Err(anyhow!("Metadata not found for project '{}'", project));
@@ -222,7 +222,7 @@ fn get_workspace_root() -> Result<PathBuf> {
     let mut path = current_dir.clone();
 
     loop {
-        if path.join(".kiro").exists() {
+        if path.join(".ai").exists() {
             return Ok(path);
         }
 

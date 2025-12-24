@@ -140,7 +140,7 @@ workspace/
 ├── operations/                  # Operational procedures
 ├── checklists/                  # Development checklists
 ├── style-guides/                # Coding standards
-└── .kiro/                       # Kiro configuration
+└── .ai/                       # Kiro configuration
     ├── specs/                  # Feature specifications (per-project)
     ├── steering/               # AI guidance
     └── settings/               # Configuration
@@ -386,13 +386,13 @@ workspace/
 │   │   ├── src/
 │   │   ├── tests/
 │   │   ├── package.json
-│   │   └── .kiro/
+│   │   └── .ai/
 │   │       └── specs/
 │   │           ├── requirements.md
 │   │           ├── design.md
 │   │           └── tasks.md
 │   └── project-b/
-├── .kiro/
+├── .ai/
 │   ├── specs/
 │   │   └── workspace-automation-workflows/
 │   │       ├── requirements.md
@@ -1585,6 +1585,6 @@ flowchart TD
 - **Author**: AutoHelper Architecture Team
 - **Status**: Active
 - **Related Documents**:
-  - `.kiro/specs/workspace-automation-workflows/requirements.md`
-  - `.kiro/specs/workspace-automation-workflows/design.md`
-  - `.kiro/specs/workspace-automation-workflows/tasks.md`
+  - `.ai/specs/workspace-automation-workflows/requirements.md`
+  - `.ai/specs/workspace-automation-workflows/design.md`
+  - `.ai/specs/workspace-automation-workflows/tasks.md`

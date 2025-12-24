@@ -44,7 +44,7 @@ AI-driven multi-project development workspace with:
 .
 ├── projects/              # Isolated project code
 ├── learning/              # Knowledge base and best practices
-├── .kiro/                 # Kiro AI configuration
+├── .ai/                 # Kiro AI configuration
 │   ├── steering/          # Core AI guidance
 │   ├── detailed-steering/ # Domain-specific rules
 │   └── specs/             # Feature specifications
@@ -53,7 +53,7 @@ AI-driven multi-project development workspace with:
 
 ## Current Active Spec
 Per `.agent-routing.json`:
-- **Spec**: `.kiro/specs/ricecoder-ricegrep-performance-architecture/`
+- **Spec**: `.ai/specs/ricecoder-ricegrep-performance-architecture/`
 - **Milestone**: Phase 4: Validation & Library
 - **Feature**: Task 4.3: Create ricegrep-core Library
 - **Status**: ACTIVE (12/18 tasks completed)

@@ -726,8 +726,8 @@ if response.confidence < CONFIDENCE_THRESHOLD {
 
 ## Related Documentation
 
-- **Design Document**: `.kiro/specs/automation-completion/milestones/m2-ai-integration/design.md`
-- **Requirements**: `.kiro/specs/automation-completion/milestones/m2-ai-integration/requirements.md`
+- **Design Document**: `.ai/specs/automation-completion/milestones/m2-ai-integration/design.md`
+- **Requirements**: `.ai/specs/automation-completion/milestones/m2-ai-integration/requirements.md`
 - **Usage Examples**: `automation/docs/m2-usage-examples.md`
 - **Troubleshooting Guide**: `automation/docs/m2-troubleshooting.md`
 

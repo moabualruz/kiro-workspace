@@ -9,9 +9,9 @@ use walkdir::WalkDir;
 pub fn get_workspace_root() -> Result<PathBuf> {
     let mut current = std::env::current_dir()?;
 
-    // Look for .kiro directory
+    // Look for .ai directory
     loop {
-        if current.join(".kiro").exists() {
+        if current.join(".ai").exists() {
             return Ok(current);
         }
 

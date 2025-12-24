@@ -51,7 +51,7 @@ type QuarantineRegistry struct {
 }
 
 func LoadQuarantineRegistry() []string {
-    registryPath := ".kiro/test-quarantine-registry.yaml"
+    registryPath := ".ai/test-quarantine-registry.yaml"
     
     data, err := ioutil.ReadFile(registryPath)
     if err != nil {

@@ -18,7 +18,7 @@ mod tests {
         fs::create_dir_all(root.join("templates")).unwrap();
 
         // Create blocklisted directories
-        fs::create_dir_all(root.join(".kiro/hooks")).unwrap();
+        fs::create_dir_all(root.join(".ai/hooks")).unwrap();
         fs::create_dir_all(root.join("projects/my-app")).unwrap();
 
         // Create unknown directory
@@ -34,7 +34,7 @@ mod tests {
         fs::write(root.join("templates/template.txt"), "Template content").unwrap();
 
         // Create files in blocklisted directories (should be ignored)
-        fs::write(root.join(".kiro/hooks/hook.sh"), "#!/bin/bash").unwrap();
+        fs::write(root.join(".ai/hooks/hook.sh"), "#!/bin/bash").unwrap();
         fs::write(root.join("projects/my-app/main.rs"), "fn main() {}").unwrap();
 
         // Create files in unknown directory
@@ -82,7 +82,7 @@ mod tests {
         assert!(!result
             .files
             .iter()
-            .any(|f| f.relative_path.contains(".kiro/hooks")));
+            .any(|f| f.relative_path.contains(".ai/hooks")));
         assert!(!result
             .files
             .iter()
@@ -162,7 +162,7 @@ mod tests {
         let config = create_test_config();
         let scanner = FileScanner::new(config, PathBuf::from("/tmp"));
 
-        let decision = scanner.should_scan_dir(&PathBuf::from(".kiro/hooks/test"));
+        let decision = scanner.should_scan_dir(&PathBuf::from(".ai/hooks/test"));
         assert_eq!(decision, ScanDecision::Block);
 
         let decision = scanner.should_scan_dir(&PathBuf::from("projects/my-app"));

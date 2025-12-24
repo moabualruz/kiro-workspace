@@ -592,7 +592,7 @@ impl SecurityEnforcer {
             "/templates/",
             "/boilerplates/",
             "/best-practices/",
-            ".kiro/",
+            ".ai/",
         ];
 
         Ok(ALLOWED_PREFIXES

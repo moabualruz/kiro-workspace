@@ -1,0 +1,12 @@
+# RiceCoder Project Configuration Example File
+# This file configures ricecoder for your project (Example)
+
+[project]
+name = "My Project"
+description = "A ricecoder project"
+
+[providers]
+default = "openai"
+
+[storage]
+mode = "merged"

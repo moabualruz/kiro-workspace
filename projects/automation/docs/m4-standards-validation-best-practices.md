@@ -187,7 +187,7 @@ standards:
 **Example**:
 
 ```
-.kiro/
+.ai/
 ├── standards.yaml              # Default configuration
 ├── standards-strict.yaml       # For security-critical code
 ├── standards-lenient.yaml      # For generated code

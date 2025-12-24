@@ -141,8 +141,8 @@ pub fn run(
     let count = replace_placeholders_in_dir(&target_path, &placeholders)?;
     success(&format!("✓ Replaced placeholders in {} files", count));
 
-    // Create .kiro/specs/<project-name>/ directory
-    let specs_dir = workspace_root.join(".kiro/specs").join(&project_name);
+    // Create .ai/specs/<project-name>/ directory
+    let specs_dir = workspace_root.join(".ai/specs").join(&project_name);
     fs::create_dir_all(specs_dir.join("context"))?;
 
     fs::write(
@@ -166,7 +166,7 @@ pub fn run(
     )?;
 
     success(&format!(
-        "✓ Created .kiro/specs/{}/ directory",
+        "✓ Created .ai/specs/{}/ directory",
         project_name
     ));
 
@@ -220,7 +220,7 @@ pub fn run(
     info("  2. Review the README.md");
     info("  3. Start developing!");
     info(&format!(
-        "\nSpecs directory: .kiro/specs/{}/\n",
+        "\nSpecs directory: .ai/specs/{}/\n",
         project_name
     ));
 

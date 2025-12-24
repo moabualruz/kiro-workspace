@@ -115,7 +115,7 @@ Steering documents MUST point to:
 
 This file MUST be:
 
-- indexed in `.kiro/detailed-steering/INDEX.md`
+- indexed in `.ai/detailed-steering/INDEX.md`
 - placed under correct category
 - alphabetically listed
 - referenced by filename

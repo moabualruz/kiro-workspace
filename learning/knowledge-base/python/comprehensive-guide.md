@@ -294,7 +294,7 @@ disallow_untyped_defs = True
 ## Resources
 
 ### Steering Guidance
-- [Language Steering Guide](../../.kiro/steering/language-steering.md) - Python conventions
+- [Language Steering Guide](../../.ai/steering/language-steering.md) - Python conventions
 
 ### Style Guide
 - [Python Style Guide](../../style-guides/python.md)

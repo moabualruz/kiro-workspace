@@ -148,7 +148,7 @@ use automation::standards::prelude::*;
 
 // Create registry
 let mut registry = InMemoryRegistry::from_config(
-    Path::new(".kiro/standards.yaml")
+    Path::new(".ai/standards.yaml")
 ).await?;
 
 // Get all standards
@@ -675,11 +675,11 @@ pub struct StandardsEngineConfig {
 impl Default for StandardsEngineConfig {
     fn default() -> Self {
         Self {
-            config_path: PathBuf::from(".kiro/standards.yaml"),
+            config_path: PathBuf::from(".ai/standards.yaml"),
             enable_hot_reload: true,
             hot_reload_interval: Duration::from_secs(5),
             enable_audit_logging: true,
-            audit_log_path: PathBuf::from(".kiro/audit-logs"),
+            audit_log_path: PathBuf::from(".ai/audit-logs"),
             audit_retention_days: 90,
             enable_caching: true,
             cache_size: 1000,
@@ -692,11 +692,11 @@ impl Default for StandardsEngineConfig {
 
 ```rust
 let config = StandardsEngineConfig {
-    config_path: PathBuf::from(".kiro/standards.yaml"),
+    config_path: PathBuf::from(".ai/standards.yaml"),
     enable_hot_reload: true,
     hot_reload_interval: Duration::from_secs(5),
     enable_audit_logging: true,
-    audit_log_path: PathBuf::from(".kiro/audit-logs"),
+    audit_log_path: PathBuf::from(".ai/audit-logs"),
     audit_retention_days: 90,
     enable_caching: true,
     cache_size: 1000,

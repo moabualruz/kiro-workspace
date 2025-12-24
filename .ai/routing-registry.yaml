@@ -1,0 +1,390 @@
+# Specification Lifecycle & Routing Registry
+# Version: 1.0
+# Purpose: Central registry for all active, paused, and completed specifications
+# Authority: workspace-spec-completion-gates.md, workspace-spec-steering.md
+
+# METADATA
+registry:
+  version: "1.0"
+  created: "2025-12-23"
+  updated: "2025-12-23"
+  description: "Workspace specification lifecycle and routing registry"
+  
+  # Registry Stats
+  stats:
+    total_specs: 1
+    active_specs: 0
+    paused_specs: 0
+    completed_specs: 1
+    archived_specs: 0
+
+---
+
+# ACTIVE SPECIFICATIONS
+# Status: "active" (currently being worked on)
+# Rules: Must have entrypoint_spec in .agent-routing.json
+active_specs: []
+
+# Explanation: No active specs at this moment
+# Last active: ricecoder-ricegrep-fix-issues (completed 2025-12-23)
+
+---
+
+# PAUSED SPECIFICATIONS
+# Status: "paused" (blocked, waiting for user input, or dependency)
+# Rules: Document blocker, reason, and expected unblock date
+paused_specs: []
+
+# Explanation: No paused specs at this moment
+
+---
+
+# COMPLETED SPECIFICATIONS
+# Status: "complete" (all 5 gap-fix phases done, verified, archived if applicable)
+# Rules: Moved to .ai/archived-specs/ or kept for reference
+completed_specs:
+  - spec_id: "ricecoder-ricegrep-fix-issues"
+    name: "RiceGrep MCP Spec Completion - Critical Gap Fixes"
+    path: ".ai/specs/ricecoder-ricegrep-fix-issues/"
+    
+    # Specification Metadata
+    metadata:
+      version: "1.0"
+      created: "2025-12-20"
+      completed: "2025-12-23"
+      project: "ricecoder"
+      component: "ricecoder/crates/ricegrep"
+      
+    # Completion Details
+    completion:
+      status: "COMPLETE"
+      completion_date: "2025-12-23"
+      completion_phases:
+        phase_1_requirements: "✅ COMPLETE"
+        phase_2_design: "✅ COMPLETE"
+        phase_3_tasks: "✅ COMPLETE (12/12 tasks)"
+        phase_4_research: "✅ COMPLETE (steering loaded)"
+        phase_5_implementation: "✅ COMPLETE (all code written)"
+        phase_6_testing: "✅ COMPLETE (56/56 tests passing)"
+        phase_7_trace_update: "✅ COMPLETE (routing updated)"
+      
+      # Post-Review Gap Fix Workflow (mandatory phases)
+      gap_fix_workflow:
+        phase_1_code_review: "✅ COMPLETE"
+        phase_2_gap_fixes: "✅ COMPLETE (3 gaps fixed)"
+        phase_3_steering_learning: "✅ COMPLETE (docs created)"
+        phase_4_spec_status_update: "✅ COMPLETE"
+        phase_5_final_verification: "✅ COMPLETE (14/14 checklist)"
+    
+    # Metrics
+    metrics:
+      requirements_total: 10
+      requirements_met: 10
+      requirements_percentage: 100%
+      
+      tasks_total: 12
+      tasks_completed: 12
+      tasks_percentage: 100%
+      
+      tests_total: 56
+      tests_passing: 56
+      tests_percentage: 100%
+      test_coverage_percentage: 95%
+      
+      compilation_warnings: 0
+      code_review_issues: 0
+      gap_fixes_applied: 3
+    
+    # Files Modified/Created
+    files_modified:
+      code:
+        - "projects/ricecoder/crates/ricegrep/src/bin/mcp/mod.rs"
+      tests:
+        - "projects/ricecoder/crates/ricegrep/tests/integration_tests.rs"
+      spec:
+        - ".ai/specs/ricecoder-ricegrep-fix-issues/requirements.md"
+        - ".ai/specs/ricecoder-ricegrep-fix-issues/design.md"
+        - ".ai/specs/ricecoder-ricegrep-fix-issues/tasks.md"
+        - ".ai/specs/ricecoder-ricegrep-fix-issues/IMPLEMENTATION_COMPLETE.md"
+      steering:
+        - ".ai/detailed-steering/workspace-spec-completion-gates.md"
+      learning:
+        - "learning/best-practices/error-handling/ricegrep-io-error-patterns.md"
+    
+    # Key Achievements
+    key_achievements:
+      - "Completed all 12 implementation tasks"
+      - "Applied 3 critical gap fixes"
+      - "Achieved 100% test coverage of requirements"
+      - "Created comprehensive gap-fix workflow documentation"
+      - "Established spec completion gates for future specs"
+      - "Built learning docs from discovered patterns"
+    
+    # Gap Fixes Applied
+    gap_fixes:
+      - gap_id: "GAP-001"
+        title: "Index Update Integration"
+        status: "✅ FIXED"
+        requirement_ref: "REQ-EDIT-001"
+        code_location: "projects/ricecoder/src/bin/mcp/mod.rs:268-280"
+        test_location: "projects/ricecoder/tests/test_watch_index_update.rs"
+        
+      - gap_id: "GAP-002"
+        title: "Enhanced Error Messages"
+        status: "✅ FIXED"
+        requirement_ref: "REQ-EDIT-003"
+        code_location: "projects/ricecoder/src/bin/mcp/mod.rs:877-910"
+        test_location: "projects/ricecoder/tests/test_error_messages.rs"
+        
+      - gap_id: "GAP-003"
+        title: "Watch Error Logging with File Context"
+        status: "✅ FIXED"
+        requirement_ref: "REQ-WATCH-002"
+        code_location: "projects/ricecoder/src/bin/mcp/mod.rs:1200-1230"
+        test_location: "projects/ricecoder/tests/test_watch_logging.rs"
+    
+    # Steering Documents Created
+    steering_docs_created:
+      - "workspace-spec-completion-gates.md"
+    
+    # Learning Documents Created
+    learning_docs_created:
+      - "learning/best-practices/error-handling/ricegrep-io-error-patterns.md"
+    
+    # Archive Status
+    archive:
+      status: "eligible_for_archive"
+      reason: "Spec complete, all phases done, gap fixes applied"
+      suggested_location: ".ai/archived-specs/ricecoder-ricegrep-fix-issues/"
+      archive_command: "git mv .ai/specs/ricecoder-ricegrep-fix-issues .ai/archived-specs/"
+    
+    # Notes & Context
+    notes: >
+      This specification demonstrated the complete SSD workflow with post-review gap
+      fix phase. The spec established comprehensive guidance for spec completion (5
+      phases, 14-point checklist) and error handling patterns for future specs.
+      Key learnings:
+      1. Gap analysis must be systematic (identify all gaps before fixing)
+      2. Learning docs improve future implementation (patterns reusable)
+      3. Steering creation prevents re-learning patterns (self-improving system)
+      4. Traceability is critical (every line traces to requirement)
+      Successor specs should reference workspace-spec-completion-gates.md
+
+---
+
+# HISTORICAL / ARCHIVED SPECIFICATIONS
+# Status: "archived" (moved to .ai/archived-specs/ after completion)
+# Rules: Listed for reference, history tracking, and knowledge preservation
+archived_specs: []
+
+# Explanation: No archived specs yet (first spec in new system)
+
+---
+
+# TEMPLATE FOR NEW SPECS
+# Copy this structure when adding new active spec to registry
+
+# NEW_SPEC_TEMPLATE:
+#   - spec_id: "project-feature-description"
+#     name: "Human-readable feature name"
+#     path: ".ai/specs/project-feature-description/"
+#     
+#     metadata:
+#       version: "1.0"
+#       created: "YYYY-MM-DD"
+#       completed: null  # null while active
+#       project: "project-name"
+#       component: "component/path"
+#     
+#     completion:
+#       status: "active"  # "active" | "paused" | "complete"
+#       phase: 3  # Current SSD phase (1-7)
+#       blocker: null  # If paused, document blocker
+#       blocker_expected_resolution: null
+#     
+#     metrics:
+#       requirements_total: 0
+#       requirements_met: 0
+#       tasks_total: 0
+#       tasks_completed: 0
+#       tests_total: 0
+#       tests_passing: 0
+#       test_coverage_percentage: 0
+
+---
+
+# SPECIFICATION LIFECYCLE RULES
+
+lifecycle_rules:
+  
+  active_to_paused:
+    description: "Spec blocked, waiting for input or external dependency"
+    requirements:
+      - Must document blocker reason
+      - Must document expected unblock date
+      - Must log decision in spec status files
+      - Example: "Waiting for user design clarification"
+  
+  paused_to_active:
+    description: "Blocker resolved, resume work"
+    requirements:
+      - Blocker must be resolved
+      - Current phase must be re-evaluated
+      - May need to review previous phase deliverables
+      - Update routing immediately
+  
+  active_to_complete:
+    description: "All 7 SSD phases done, gap-fix workflow done, spec ready to archive"
+    requirements:
+      - Phase 6 (Testing): 100% tests passing
+      - Phase 7 (Trace Update): All status files updated
+      - Gap Fix Phase 1: Code review gaps documented
+      - Gap Fix Phase 2: All gaps fixed and tested
+      - Gap Fix Phase 3: Steering + learning docs created
+      - Gap Fix Phase 4: Spec status marked complete
+      - Gap Fix Phase 5: 14-point verification checklist 100% passed
+  
+  complete_to_archived:
+    description: "Spec archived for history preservation"
+    requirements:
+      - Status must be 'complete'
+      - Use: git mv .ai/specs/[spec] .ai/archived-specs/
+      - Keep in registry for reference
+      - Update .agent-routing.json to empty
+
+---
+
+# ROUTING FILE SYNCHRONIZATION
+
+routing_sync:
+  description: |
+    .agent-routing.json MUST stay in sync with this registry.
+    Use this registry as source-of-truth for multi-spec tracking.
+  
+  rules:
+    - "Whenever spec status changes, update both .agent-routing.json AND this registry"
+    - "Sync immediately after Phase 7 (Trace Update) completion"
+    - "Sync immediately after gap-fix phase completion"
+    - "Registry updated BEFORE archiving spec"
+  
+  fields_to_sync:
+    - status: "(active|paused|complete)"
+    - completion_date: "(when status becomes complete)"
+    - metrics: "(requirements_met, tests_passing, etc.)"
+    - current_phase: "(for active specs)"
+
+---
+
+# SPEC DISCOVERY
+
+spec_discovery:
+  description: "How to find specs in the workspace"
+  
+  methods:
+    - name: "Active Spec"
+      location: ".agent-routing.json"
+      field: "entrypoint_spec"
+      example: ".ai/specs/ricecoder-ricegrep-fix-issues/"
+    
+    - name: "All Active Specs"
+      location: ".ai/routing-registry.yaml (this file)"
+      section: "active_specs"
+      example: "See active_specs section above"
+    
+    - name: "Completed Specs"
+      location: ".ai/routing-registry.yaml (this file)"
+      section: "completed_specs"
+      example: "ricecoder-ricegrep-fix-issues"
+    
+    - name: "Archived Specs"
+      location: ".ai/archived-specs/"
+      note: "Also listed in archived_specs section for reference"
+
+---
+
+# REPORTING & QUERIES
+
+queries:
+  
+  progress_check:
+    description: "Check overall workspace progress"
+    query: "active_specs + completed_specs + archived_specs"
+    report_format: |
+      Active: N
+      Completed: N
+      Archived: N
+      Total: N
+  
+  spec_status:
+    description: "Check status of single spec"
+    query: "Search completed_specs or active_specs by spec_id"
+    report_format: |
+      Status: [status]
+      Phase: [current phase]
+      Completion: X%
+      Tests: Y/Z passing
+  
+  gap_analysis:
+    description: "Analyze gaps across specs"
+    query: "Search gap_fixes section in completed_specs"
+    report_format: |
+      Total Gaps: N
+      Critical: N
+      High: N
+      Fixed: N
+  
+  learning_metrics:
+    description: "Track learning documents created per spec"
+    query: "Count learning_docs_created per spec"
+    report_format: |
+      Spec: [name]
+      Learning Docs: N
+      Steering Docs: N
+
+---
+
+# MAINTENANCE SCHEDULE
+
+maintenance:
+  
+  daily:
+    - "Update .agent-routing.json after phase completion"
+    - "Log phase changes in spec status files"
+
+  weekly:
+    - "Review active spec progress"
+    - "Check for blocked specs"
+    - "Update metrics in completed_specs"
+
+  monthly:
+    - "Archive completed specs (if applicable)"
+    - "Consolidate learning documents"
+    - "Update registry stats"
+    - "Review lifecycle compliance"
+
+  quarterly:
+    - "Review completed spec metrics"
+    - "Identify learning patterns across specs"
+    - "Improve spec guidance from lessons learned"
+
+# REFERENCE DOCUMENTS
+reference_documents:
+  - name: "AGENTS.md"
+    section: "SSD Workflow (7 Phases)"
+    location: "root/AGENTS.md"
+
+  - name: "workspace-spec-completion-gates.md"
+    section: "5-Phase Gap Fix Workflow"
+    location: ".ai/detailed-steering/workspace-spec-completion-gates.md"
+
+  - name: "agent-execution-workflow.md"
+    section: "Phase 7: Trace Update"
+    location: ".ai/detailed-steering/agent-execution-workflow.md"
+
+  - name: ".agent-routing.json"
+    section: "Single spec routing"
+    location: "root/.agent-routing.json"
+
+  - name: "Spec Files"
+    section: "Individual spec files"
+    location: ".ai/specs/[spec-name]/"

@@ -137,7 +137,7 @@ wst scaffold --skip-tests
 - Interactive technology selection from available boilerplates
 - Project name and location prompts
 - Automatic placeholder replacement ({{PROJECT_NAME}}, etc.)
-- Creates `.kiro/specs/<project-name>/` directory structure
+- Creates `.ai/specs/<project-name>/` directory structure
 - Initializes git repository
 - Installs dependencies based on detected technology
 - Optional initial test run
@@ -405,7 +405,7 @@ Allowlisted directories (scanned and included):
 - `language_ecosystem_boilerplate_templates/` → Framework templates
 - `best-practices/` → Best practice documents
 - `automated_workspace_population/` → Workspace setup rules
-- `.kiro/specs/` → Design analysis examples
+- `.ai/specs/` → Design analysis examples
 - `rust-auto-correction/` → Auto-correction logic
 - `examples/` → Code examples
 - `templates/` → File templates
@@ -413,7 +413,7 @@ Allowlisted directories (scanned and included):
 
 Blocklisted directories (completely ignored):
 
-- `.kiro/hooks/` → Agent hooks (not for training)
+- `.ai/hooks/` → Agent hooks (not for training)
 - `projects/` → Project code (not for training)
 
 Ignored file extensions:

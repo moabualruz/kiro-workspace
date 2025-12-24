@@ -277,7 +277,7 @@ pub struct FileStructureValidator;
 impl FileStructureValidator {
     /// Check if required directories exist
     pub fn validate_directory_structure(workspace_root: &Path) -> HealthCheckResult {
-        let required_dirs = vec!["projects", "boilerplates", "templates", ".kiro"];
+        let required_dirs = vec!["projects", "boilerplates", "templates", ".ai"];
 
         let mut missing_dirs = Vec::new();
         for dir in &required_dirs {
@@ -317,7 +317,7 @@ impl FileStructureValidator {
 
     /// Check if required configuration files exist
     pub fn validate_configuration_files(workspace_root: &Path) -> HealthCheckResult {
-        let required_files = vec![".kiro/settings/mcp.json"];
+        let required_files = vec![".ai/settings/mcp.json"];
 
         let mut missing_files = Vec::new();
         for file in &required_files {

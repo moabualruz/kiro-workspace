@@ -373,7 +373,7 @@ f }turn [];
   }
     retuh)) {PatregistrystsSync( if (!fs.exi
  );
-  gistry.yaml'ine-reest-quarant(), '.kiro/t(process.cwd.join pathistryPath =egnst r) {
+  gistry.yaml'ine-reest-quarant(), '.ai/t(process.cwd.join pathistryPath =egnst r) {
   coRegistry(ntineadQuaralo
 function ml';
 s-yaaml from 'jort yh';

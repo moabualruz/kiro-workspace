@@ -398,9 +398,9 @@ Quality checks are optimized for speed:
 ## Related Documentation
 
 - [Rust Code Quality Guide](../../best-practices/rust/)
-- [Rust CLI Patterns](../../.kiro/steering/rust-cli-patterns.md)
-- [Quality Standards](../../.kiro/steering/quality-standards.md)
-- [Feature Specification](../../.kiro/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/)
+- [Rust CLI Patterns](../../.ai/steering/rust-cli-patterns.md)
+- [Quality Standards](../../.ai/steering/quality-standards.md)
+- [Feature Specification](../../.ai/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/)
 
 ## Support
 
