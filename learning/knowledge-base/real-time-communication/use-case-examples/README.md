@@ -366,7 +366,7 @@ When adding new use cases:
 - [MQTT Patterns](../mqtt-patterns.md)
 - [Scaling & High Availability](../scaling-high-availability.md)
 - [Security Patterns](../security-patterns.md)
-- [Quality Standards](../../../.ai/steering/quality-standards.md)
+- [Quality Standards](../../../.ai/control-sack/quality-standards.md)
 
 ---
 

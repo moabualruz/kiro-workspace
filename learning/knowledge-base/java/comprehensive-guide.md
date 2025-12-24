@@ -302,7 +302,7 @@ public class UserResource {
 ## Resources
 
 ### Steering Guidance
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - Java conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - Java conventions
 
 ### Style Guide
 - [Java Style Guide](../../style-guides/java.md)

@@ -58,8 +58,8 @@
 ### Mandatory Standards
 
 **All Projects Must Follow**:
-- [Quality Standards](../../.ai/steering/quality-standards.md)
-- [Security Compliance](../../.ai/steering/security-compliance.md)
+- [Quality Standards](../../.ai/control-sack/quality-standards.md)
+- [Security Compliance](../../.ai/control-sack/security-compliance.md)
 - [API Design Standards](../../best-practices/api-design/unified-standards.md)
 
 **Enforcement**:
@@ -173,7 +173,7 @@
 - Document rationale
 
 **Architecture Decisions**:
-- Consult [Architecture Standards](../../.ai/steering/architecture-standards.md)
+- Consult [Architecture Standards](../../.ai/control-sack/architecture-standards.md)
 - Steering committee reviews
 - Document decision
 
@@ -584,7 +584,7 @@
 
 ## Related Documents
 
-- [Workspace Governance](../../.ai/steering/workspace-governance.md) - Project isolation, organization, and communication standards
-- [Quality Standards](../../.ai/steering/quality-standards.md) - Quality requirements and testing approaches
-- [Security Compliance](../../.ai/steering/security-compliance.md) - Security requirements
-- [Observability Standards](../../.ai/steering/observability.md) - Monitoring guidance
+- [Workspace Governance](../../.ai/control-sack/workspace-governance.md) - Project isolation, organization, and communication standards
+- [Quality Standards](../../.ai/control-sack/quality-standards.md) - Quality requirements and testing approaches
+- [Security Compliance](../../.ai/control-sack/security-compliance.md) - Security requirements
+- [Observability Standards](../../.ai/control-sack/observability.md) - Monitoring guidance

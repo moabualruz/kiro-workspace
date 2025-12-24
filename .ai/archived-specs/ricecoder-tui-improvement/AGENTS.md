@@ -6,14 +6,14 @@
 
 Load these files to understand the development standards and guidelines:
 
-- [Specification Process](../../detailed-steering/specification-process.md) - Spec-driven development workflow
-- [RiceCoder Code Reuse](../../detailed-steering/ricecoder-reuse.md) - Reuse strategies from automation crate
-- [RiceCoder Wiki Documentation](../../detailed-steering/ricecoder-wiki-documentation.md) - Documentation requirements
-- [Rust Code Quality](../../detailed-steering/rust-code-quality.md) - Rust standards and patterns
-- [Rust CLI Patterns](../../detailed-steering/rust-cli-patterns.md) - TUI and CLI design patterns
-- [Quality Standards](../../detailed-steering/quality-standards.md) - Testing and linting standards
-- [Code Review Standards](../../detailed-steering/code-review-standards.md) - Review guidelines
-- [Architecture Standards](../../detailed-steering/architecture-standards.md) - Architecture and layering
+- [Specification Process](../../grains/specification-process.md) - Spec-driven development workflow
+- [RiceCoder Code Reuse](../../grains/ricecoder-reuse.md) - Reuse strategies from automation crate
+- [RiceCoder Wiki Documentation](../../grains/ricecoder-wiki-documentation.md) - Documentation requirements
+- [Rust Code Quality](../../grains/rust-code-quality.md) - Rust standards and patterns
+- [Rust CLI Patterns](../../grains/rust-cli-patterns.md) - TUI and CLI design patterns
+- [Quality Standards](../../grains/quality-standards.md) - Testing and linting standards
+- [Code Review Standards](../../grains/code-review-standards.md) - Review guidelines
+- [Architecture Standards](../../grains/architecture-standards.md) - Architecture and layering
 
 ## Feature Specifications
 
@@ -104,14 +104,14 @@ For the current scroll management enhancement, ensure:
 To load all necessary context for this feature, use the following paths:
 
 ```
-.ai/detailed-steering/specification-process.md
-.ai/detailed-steering/ricecoder-reuse.md
-.ai/detailed-steering/ricecoder-wiki-documentation.md
-.ai/detailed-steering/rust-code-quality.md
-.ai/detailed-steering/rust-cli-patterns.md
-.ai/detailed-steering/quality-standards.md
-.ai/detailed-steering/code-review-standards.md
-.ai/detailed-steering/architecture-standards.md
+.ai/grains/specification-process.md
+.ai/grains/ricecoder-reuse.md
+.ai/grains/ricecoder-wiki-documentation.md
+.ai/grains/rust-code-quality.md
+.ai/grains/rust-cli-patterns.md
+.ai/grains/quality-standards.md
+.ai/grains/code-review-standards.md
+.ai/grains/architecture-standards.md
 .ai/specs/ricecoder-tui-improvement/tasks.md
 .ai/specs/ricecoder-tui-improvement/requirements.md
 .ai/specs/ricecoder-tui-improvement/design.md

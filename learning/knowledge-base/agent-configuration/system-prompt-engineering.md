@@ -213,7 +213,7 @@ learning/AGENTS.md (knowledge management)
 - **Root AGENTS.md:** `AGENTS.md` - Core identity, operating rules, examples
 - **.ai/AGENTS.md:** `.ai/AGENTS.md` - SSD workflow, spec management
 - **learning/AGENTS.md:** `learning/AGENTS.md` - Research workflow, knowledge organization
-- **Agent behaviors:** `.ai/detailed-steering/agent-behavior/` - Specialized agent roles
+- **Agent behaviors:** `.ai/control-sack/grains/agent-behavior/` - Specialized agent roles
 
 ### Industry Examples
 

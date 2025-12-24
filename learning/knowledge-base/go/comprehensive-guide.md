@@ -359,7 +359,7 @@ linters-settings:
 ## Resources
 
 ### Steering Guidance
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - Go conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - Go conventions
 
 ### Style Guide
 - [Go Style Guide](../../style-guides/go.md)

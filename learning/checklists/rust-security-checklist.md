@@ -280,7 +280,7 @@ This checklist ensures comprehensive security review of Rust projects. Use this 
 ## Related Documentation
 
 - **Best Practices**: [best-practices/rust/security.md](../../best-practices/rust/security.md)
-- **Security Compliance**: [.ai/steering/security-compliance.md](../../.ai/steering/security-compliance.md)
+- **Security Compliance**: [.ai/control-sack/security-compliance.md](../../.ai/control-sack/security-compliance.md)
 - **OWASP Top 10**: https://owasp.org/www-project-top-ten/
 - **Rust Security Guidelines**: https://anssi-fr.github.io/rust-guide/
 

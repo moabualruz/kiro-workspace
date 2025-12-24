@@ -12,28 +12,28 @@ governance:
     path: steering/
 
   Global-Details:
-    path: detailed-steering/
+    path: grains/
 
   # Wildcard project governance. The {project} value comes from the Context Contract.
   Project:ricecoder:
-    path: detailed-steering/
+    path: grains/
 
 # ============================================================
 # AGENT BEHAVIOR CONVENTION (BINDING)
 # ============================================================
 # Agent behavior files are authoritative and MUST be loaded explicitly by prompts.
 # Location (relative to {ai-control-folder}):
-#   detailed-steering/agent-behavior/{agent-behavior-file}
+#   grains/agent-behavior/{agent-behavior-file}
 #
 # Example:
-#   detailed-steering/agent-behavior/main-agent.md
-#   detailed-steering/agent-behavior/requirements-synthesizer.md
+#   grains/agent-behavior/main-agent.md
+#   grains/agent-behavior/requirements-synthesizer.md
 #
 # Rules:
 # - If required=true and the requested agent behavior file is missing: STOP.
 
 agent_behavior:
-  base_path: detailed-steering/agent-behavior/
+  base_path: grains/agent-behavior/
   required: true
 
 # ============================================================

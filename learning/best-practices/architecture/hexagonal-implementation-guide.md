@@ -635,6 +635,6 @@ describe('User API', () => {
 
 ## Related Documents
 
-- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
-- [Quality Standards](../../.ai/steering/quality-standards.md) - Quality and testing requirements
-- [Templates and Boilerplates](../../.ai/steering/templates-boilerplates.md) - Project templates
+- [Architecture Standards](../../.ai/control-sack/architecture-standards.md) - Architectural guidance
+- [Quality Standards](../../.ai/control-sack/quality-standards.md) - Quality and testing requirements
+- [Templates and Boilerplates](../../.ai/control-sack/templates-boilerplates.md) - Project templates

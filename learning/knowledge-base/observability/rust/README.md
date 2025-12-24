@@ -186,10 +186,10 @@ info!(duration_ms = elapsed.as_millis(), "Operation completed");
 
 ## Related Documentation
 
-- **[Specification Process](../../.ai/steering/specification-process.md)** - Feature specification process
-- **[Quality Standards](../../.ai/steering/quality-standards.md)** - Testing guidance
-- **[Security & Compliance](../../.ai/steering/security-compliance.md)** - Security best practices
-- **[Observability Steering](../../.ai/steering/observability.md)** - Workspace observability guidance
+- **[Specification Process](../../.ai/control-sack/specification-process.md)** - Feature specification process
+- **[Quality Standards](../../.ai/control-sack/quality-standards.md)** - Testing guidance
+- **[Security & Compliance](../../.ai/control-sack/security-compliance.md)** - Security best practices
+- **[Observability Steering](../../.ai/control-sack/observability.md)** - Workspace observability guidance
 
 ## Next Steps
 

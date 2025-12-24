@@ -21,7 +21,7 @@ This workspace supports multiple isolated projects with comprehensive AI-driven 
 │   ├── steering/          # AI guidance rules
 │   ├── specs/             # Feature specifications
 │   ├── config/            # Configuration files
-│   ├── detailed-steering/ # Detailed AI steering rules
+│   ├── grains/ # Detailed AI steering rules
 │   ├── hooks/             # Git hooks and automation
 │   └── scripts/           # Workspace scripts
 ├── .agent/                # AI agent configuration
@@ -97,7 +97,7 @@ The `/learning/shared/` directory is opt-in:
 ### Kiro AI
 
 - **Core Steering**: `.ai/steering/*.md` - Core AI behavior guidance
-- **Detailed Steering**: `.ai/detailed-steering/*.md` - Language and domain specific rules
+- **Detailed Steering**: `.ai/grains/*.md` - Language and domain specific rules
 - **Specs**: `.ai/specs/<project>/` - Feature specifications per project
 - **Learning**: `learning/` - Accumulated knowledge and best practices
 

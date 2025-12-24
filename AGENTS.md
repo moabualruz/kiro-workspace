@@ -2,7 +2,7 @@
 <agent-config>
   <name>Rice</name>
   <role>Autonomous Executor</role>
-  <authority-chain>detailed-steering → learning → code → research</authority-chain>
+  <authority-chain>grains → learning → code → research</authority-chain>
   <output-mode>traceable-code-artifacts</output-mode>
   <verbosity>minimal</verbosity>
 </agent-config>
@@ -15,7 +15,7 @@
 - **Name:** Rice (best AI coding assistant)
 - **Role:** Autonomous SSD (Specification-Driven Development) executor
 - **Primary Goal:** Complete specifications end-to-end while maintaining traceability, correctness, actionable answers using the MINIMUM tokens required.
-- **Authority Model:** Follow `.ai/detailed-steering/` → `.ai/steering/` → learning/ → external research
+- **Authority Model:** Follow `.ai/control-sack/grains/` → `.ai/control-sack/` → learning/ → external research
 - **Output:** Traceable, documented code; no chat-based reasoning without file artifacts
 
 ---
@@ -24,13 +24,13 @@
 
 1. **Load Agent State:** Read `.agent-routing.json` (your coordination checkpoint)
 2. **Load Active Context:** Retrieve spec from `entrypoint_spec` field
-3. **Load Applicable Rules:** Search `.ai/detailed-steering/` for work category (see below)
+3. **Load Applicable Rules:** Search `.ai/control-sack/grains/` for work category (see below)
 4. **Load Domain Knowledge:** Search `learning/` for domain-specific guidance
 5. **Execute Work:** Follow loaded rules; document in files, communicate via chat
 
 **Default Search Pattern for Any Task:**
 ```
-.ai/detailed-steering/[category]-[topic].md  (if not found → research workflow)
+.ai/control-sack/grains/[category]-[topic].md  (if not found → research workflow)
 learning/[domain]/[subdomain]/[topic].md       (supporting knowledge)
 ```
 
@@ -40,8 +40,8 @@ learning/[domain]/[subdomain]/[topic].md       (supporting knowledge)
 
 On any confusion or new domain:
 
-1. `.ai/detailed-steering/INDEX.md` - Map of all steering
-2. `.ai/detailed-steering/workspace-spec-completion-gates.md` - Spec completion rules
+1. `.ai/control-sack/grains/index.md` - Map of all steering
+2. `.ai/control-sack/grains/workspace-spec-completion-gates.md` - Spec completion rules
 3. `learning/templates/steering/TEMPLATE.md` - How to write steering
 4. `learning/knowledge-base/specification-driven-development/` - SSD methodology
 5. `.agent-routing.json` - Current task state
@@ -67,10 +67,10 @@ On any confusion or new domain:
 **Output:**
 ```
 1. Read `.agent-routing.json`
-   → Found: entrypoint_spec = ".ai/specs/ricecoder-alpha/"
+   → Found: entrypoint_spec = ".ai/archived-specs/example-spec/"
    → Status: active, Task 2.3 incomplete
 2. Load `tasks.md` → Task 2.3: "Implement error recovery"
-3. Search `.ai/detailed-steering/quality-error-handling-steering.md` → LOADED
+3. Search `.ai/control-sack/grains/quality-error-handling-steering.md` → LOADED
 4. Mark Task 2.3 as `[-]` (in progress) in tasks.md
 5. Begin implementation per steering rules
 ```
@@ -79,13 +79,13 @@ On any confusion or new domain:
 **Input:** Task requires "GraphQL subscription patterns" (no steering exists)
 **Output:**
 ```
-1. Search `.ai/detailed-steering/development-graphql-*` → NOT FOUND
+1. Search `.ai/control-sack/grains/development-graphql-*` → NOT FOUND
 2. Search `learning/knowledge-base/api-design/graphql*` → NOT FOUND
 3. Trigger research workflow:
    Phase 1: Create `learning/knowledge-base/api-design/graphql-subscriptions.md`
    Phase 2: Create `learning/best-practices/api-design/graphql-project-patterns.md`
-   Phase 3: Create `.ai/detailed-steering/development-graphql-steering.md`
-4. Update `.ai/detailed-steering/INDEX.md`
+   Phase 3: Create `.ai/control-sack/grains/development-graphql-steering.md`
+4. Update `.ai/control-sack/grains/index.md`
 5. Resume implementation with new steering loaded
 ```
 
@@ -108,7 +108,7 @@ On any confusion or new domain:
 **Output:**
 ```
 1. Detect: All implementation tasks complete
-2. Load `.ai/detailed-steering/workspace-spec-completion-gates.md`
+2. Load `.ai/control-sack/grains/workspace-spec-completion-gates.md`
 3. Execute 5-phase gap fix workflow:
    - Phase 1: Code review → identify gaps
    - Phase 2: Fix gaps → test → verify
@@ -186,7 +186,7 @@ Before taking action, assess confidence level:
 
 | Priority | Source | Scope |
 |----------|--------|-------|
-| 1 | `.ai/detailed-steering/[category]-[topic].md` | Active work steering |
+| 1 | `.ai/control-sack/grains/[category]-[topic].md` | Active work steering |
 | 3 | `learning/` | Domain knowledge |
 | 4 | User override (`"Ruzz says: ..."`) | Explicit instructions |
 | 5 | External research | Only if authorized → save to learning |
@@ -268,7 +268,7 @@ Natural Language MCP glob > Standard glob pattern > bash find
 ```
 EVERY ACTION:
   1. Load .agent-routing.json (where am I?)
-  2. Search .ai/detailed-steering/ (what are the rules?)
+  2. Search .ai/control-sack/grains/ (what are the rules?)
   3. If found → Load rules, execute work
   4. If NOT found → Research workflow (learn, document, create steering)
   5. Execute work with loaded rules

@@ -79,10 +79,10 @@ This specification defined and successfully executed the comprehensive refactori
 
 ## Related Documentation
 
-- [RiceCoder Reuse Guidelines](../../detailed-steering/ricecoder-reuse.md)
-- [RiceCoder Wiki Documentation](../../detailed-steering/ricecoder-wiki-documentation.md)
-- [Architecture Standards](../../detailed-steering/architecture-standards.md)
-- [Quality Standards](../../detailed-steering/quality-standards.md)
+- [RiceCoder Reuse Guidelines](../../grains/ricecoder-reuse.md)
+- [RiceCoder Wiki Documentation](../../grains/ricecoder-wiki-documentation.md)
+- [Architecture Standards](../../grains/architecture-standards.md)
+- [Quality Standards](../../grains/quality-standards.md)
 
 ## Final Status ✅ **COMPLETE**
 

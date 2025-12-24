@@ -655,8 +655,8 @@ class UserCreatedEventHandler(
 
 ## Related Documents
 
-- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
+- [Architecture Standards](../../.ai/control-sack/architecture-standards.md) - Architectural guidance
 - [API Design Standards](./unified-standards.md) - REST API patterns
 - [Database Standards](../databases/unified-standards.md) - Database patterns
-- [Observability Standards](../../.ai/steering/observability.md) - Monitoring guidance
-- [Quality Standards](../../.ai/steering/quality-standards.md) - Testing and quality approaches
+- [Observability Standards](../../.ai/control-sack/observability.md) - Monitoring guidance
+- [Quality Standards](../../.ai/control-sack/quality-standards.md) - Testing and quality approaches

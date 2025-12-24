@@ -4,7 +4,7 @@
  * Documentation Link Validation Script
  * 
  * Validates all markdown links in documentation directories:
- * - .ai/steering/
+ * - .ai/control-sack/
  * - best-practices/
  * - knowledge-base/
  * - templates/

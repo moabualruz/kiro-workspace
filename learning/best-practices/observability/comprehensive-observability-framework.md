@@ -628,9 +628,9 @@ tracer := otel.Tracer("my-service")
 ## Related Resources
 
 ### Workspace Steering Rules
-- [observability.md](.ai/steering/observability.md) - Observability guidance
-- [security-compliance.md](.ai/steering/security-compliance.md) - Secure observability
-- [architecture-standards.md](.ai/steering/architecture-standards.md) - Architecture considerations
+- [observability.md](.ai/control-sack/observability.md) - Observability guidance
+- [security-compliance.md](.ai/control-sack/security-compliance.md) - Secure observability
+- [architecture-standards.md](.ai/control-sack/architecture-standards.md) - Architecture considerations
 
 ### Workspace Specs
 - [enterprise-workspace-enhancement](.ai/specs/enterprise-workspace-enhancement/requirements.md) - Enterprise observability

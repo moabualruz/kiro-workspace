@@ -67,6 +67,6 @@ RiceCoder is a multi-crate Rust workspace with 35+ individual crates under `crat
 
 ## Related Specifications
 
-- **Architecture Standards**: [.ai/detailed-steering/architecture-standards.md](../detailed-steering/architecture-standards.md)
-- **Quality Standards**: [.ai/detailed-steering/quality-standards.md](../detailed-steering/quality-standards.md)
-- **RiceCoder Reuse**: [.ai/detailed-steering/ricecoder-reuse.md](../detailed-steering/ricecoder-reuse.md)
+- **Architecture Standards**: [.ai/grains/architecture-standards.md](../grains/architecture-standards.md)
+- **Quality Standards**: [.ai/grains/quality-standards.md](../grains/quality-standards.md)
+- **RiceCoder Reuse**: [.ai/grains/ricecoder-reuse.md](../grains/ricecoder-reuse.md)

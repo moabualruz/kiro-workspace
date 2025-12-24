@@ -539,7 +539,7 @@ func TestCreateUser(t *testing.T) {
 ## Related Resources
 
 ### Workspace Steering Rules
-- [quality-standards.md](.ai/steering/quality-standards.md) - Quality standards and testing guidance
+- [quality-standards.md](.ai/control-sack/quality-standards.md) - Quality standards and testing guidance
 
 ### Workspace Specs
 - [automation-refactor/F1](.ai/specs/automation-refactor/milestones/m1-restructuring/features/f1-test-extraction/tasks.md) - Test extraction

@@ -218,7 +218,7 @@ pub fn process(items: Vec<Item>) -> Vec<Result> {
 - **Best Practices**: [best-practices/rust/](../../best-practices/rust/)
 - **Knowledge Base**: [knowledge-base/rust/](../../knowledge-base/rust/)
 - **Testing**: [testing/rust/](../../testing/rust/)
-- **Steering**: [.ai/steering/architecture-standards.md](../../.ai/steering/architecture-standards.md)
+- **Steering**: [.ai/control-sack/architecture-standards.md](../../.ai/control-sack/architecture-standards.md)
 
 ## Further Reading
 

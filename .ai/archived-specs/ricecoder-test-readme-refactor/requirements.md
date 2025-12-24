@@ -117,7 +117,7 @@ Reorganize all tests into dedicated test files and ensure every crate has proper
 
 **DEP-INT-2**: Documentation standards
 - **Description**: Follow established documentation patterns
-- **Reference**: [.ai/detailed-steering/ricecoder-wiki-documentation.md](../detailed-steering/ricecoder-wiki-documentation.md)
+- **Reference**: [.ai/grains/ricecoder-wiki-documentation.md](../grains/ricecoder-wiki-documentation.md)
 
 ## Acceptance Criteria
 

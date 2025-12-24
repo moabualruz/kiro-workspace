@@ -477,8 +477,8 @@ class SecurityConfig {
 ## Related Resources
 
 ### Workspace Steering Rules
-- [security-compliance.md](.ai/steering/security-compliance.md)
-- [observability.md](.ai/steering/observability.md)
+- [security-compliance.md](.ai/control-sack/security-compliance.md)
+- [observability.md](.ai/control-sack/observability.md)
 
 ### Workspace Specs
 - [enterprise-workspace-enhancement](.ai/specs/enterprise-workspace-enhancement/requirements.md)

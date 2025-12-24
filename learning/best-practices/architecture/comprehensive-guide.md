@@ -429,7 +429,7 @@ struct EventBus {
 ## Resources
 
 ### Steering Guidance
-- [Architecture Standards](.ai/steering/architecture-standards.md)
+- [Architecture Standards](.ai/control-sack/architecture-standards.md)
 
 ### Best Practices
 - [DDD Tactical Patterns](./ddd-tactical-patterns.md)

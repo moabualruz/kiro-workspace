@@ -558,10 +558,10 @@ pub fn new(email: &str, name: &str) -> Result<User, UserError> {
 ## Resources
 
 ### Steering Guidance
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - Rust conventions
-- [Rust Code Quality](../../.ai/steering/rust-code-quality.md)
-- [Rust Module Organization](../../.ai/steering/rust-module-organization.md)
-- [Rust CLI Patterns](../../.ai/steering/rust-cli-patterns.md)
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - Rust conventions
+- [Rust Code Quality](../../.ai/control-sack/rust-code-quality.md)
+- [Rust Module Organization](../../.ai/control-sack/rust-module-organization.md)
+- [Rust CLI Patterns](../../.ai/control-sack/rust-cli-patterns.md)
 
 ### Checklists
 - [Rust Security Checklist](../../checklists/rust-security-checklist.md)

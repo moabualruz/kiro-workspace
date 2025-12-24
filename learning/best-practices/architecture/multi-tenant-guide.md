@@ -633,8 +633,8 @@ async fn get_users(
 
 ## Related Documents
 
-- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
+- [Architecture Standards](../../.ai/control-sack/architecture-standards.md) - Architectural guidance
 - [Database Standards](../databases/unified-standards.md) - Database patterns
-- [Security Compliance](../../.ai/steering/security-compliance.md) - Security requirements
-- [Observability Standards](../../.ai/steering/observability.md) - Monitoring guidance
-- [White-Labeling Standards](../../.ai/steering/white-labeling-standards.md) - Branding guidance
+- [Security Compliance](../../.ai/control-sack/security-compliance.md) - Security requirements
+- [Observability Standards](../../.ai/control-sack/observability.md) - Monitoring guidance
+- [White-Labeling Standards](../../.ai/control-sack/white-labeling-standards.md) - Branding guidance

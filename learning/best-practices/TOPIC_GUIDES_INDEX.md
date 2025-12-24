@@ -35,7 +35,7 @@ This index provides quick access to comprehensive guides for major topics across
 - Documentation standards
 
 **Related Resources**:
-- [Architecture Standards](.ai/steering/architecture-standards.md)
+- [Architecture Standards](.ai/control-sack/architecture-standards.md)
 - [REST API Best Practices](./api-design/rest-api-design.md)
 - [GraphQL Best Practices](./api-design/graphql-design.md)
 - [Deprecation Templates](./api-design/deprecation-templates/)
@@ -61,7 +61,7 @@ This index provides quick access to comprehensive guides for major topics across
 - Design patterns
 
 **Related Resources**:
-- [Architecture Standards](.ai/steering/architecture-standards.md)
+- [Architecture Standards](.ai/control-sack/architecture-standards.md)
 - [DDD Tactical Patterns](./architecture/ddd-tactical-patterns.md)
 - [Hexagonal Architecture](./architecture/hexagonal-architecture.md)
 - [CQRS and Event-Driven](./architecture/cqrs-event-driven.md)
@@ -94,7 +94,7 @@ This index provides quick access to comprehensive guides for major topics across
 - Flaky test handling
 
 **Related Resources**:
-- [Quality Standards](.ai/steering/quality-standards.md)
+- [Quality Standards](.ai/control-sack/quality-standards.md)
 - [Testing Checklists](../../checklists/)
 
 **Knowledge Base**:
@@ -119,7 +119,7 @@ This index provides quick access to comprehensive guides for major topics across
 - HIPAA compliance
 
 **Related Resources**:
-- [Security and Compliance](.ai/steering/security-compliance.md)
+- [Security and Compliance](.ai/control-sack/security-compliance.md)
 - [Authentication/Authorization](./security/authentication-authorization.md)
 - [Data Protection](./security/data-protection.md)
 - [HIPAA Compliance](../../checklists/hipaa-compliance.md)
@@ -146,7 +146,7 @@ This index provides quick access to comprehensive guides for major topics across
 - Performance monitoring
 
 **Related Resources**:
-- [Observability](.ai/steering/observability.md)
+- [Observability](.ai/control-sack/observability.md)
 - [Comprehensive Observability Framework](./observability/comprehensive-observability-framework.md)
 - [Loki Logging](../../knowledge-base/observability/loki-logging.md)
 - [Prometheus Metrics](../../knowledge-base/observability/prometheus-metrics.md)
@@ -168,7 +168,7 @@ This index provides quick access to comprehensive guides for major topics across
 - Quality metrics
 
 **Related Resources**:
-- [Quality Standards](.ai/steering/quality-standards.md)
+- [Quality Standards](.ai/control-sack/quality-standards.md)
 
 ---
 
@@ -186,7 +186,7 @@ This index provides quick access to comprehensive guides for major topics across
 - Custom domain mapping
 
 **Related Resources**:
-- [White-Labeling Standards](.ai/steering/white-labeling-standards.md)
+- [White-Labeling Standards](.ai/control-sack/white-labeling-standards.md)
 - [Design Tokens](./white-labeling/design-tokens.md)
 - [Component Theming](./white-labeling/component-theming.md)
 - [CSS Custom Properties](./white-labeling/css-custom-properties.md)

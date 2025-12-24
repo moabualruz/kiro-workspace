@@ -536,6 +536,6 @@ data class User(
 ## Related Documents
 
 - [API Design Standards](./unified-standards.md) - REST API patterns
-- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
-- [Security Compliance](../../.ai/steering/security-compliance.md) - Security requirements
-- [Observability Standards](../../.ai/steering/observability.md) - Monitoring guidance
+- [Architecture Standards](../../.ai/control-sack/architecture-standards.md) - Architectural guidance
+- [Security Compliance](../../.ai/control-sack/security-compliance.md) - Security requirements
+- [Observability Standards](../../.ai/control-sack/observability.md) - Monitoring guidance

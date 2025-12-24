@@ -715,7 +715,7 @@ class SyncMonitor {
 
 ## Related Documents
 
-- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
-- [Quality Standards](../../.ai/steering/quality-standards.md) - Testing approaches
+- [Architecture Standards](../../.ai/control-sack/architecture-standards.md) - Architectural guidance
+- [Quality Standards](../../.ai/control-sack/quality-standards.md) - Testing approaches
 - [Real-Time Communication](../real-time-communication/unified-standards.md) - Real-time patterns
 - [Database Standards](../databases/unified-standards.md) - Database patterns

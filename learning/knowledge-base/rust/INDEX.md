@@ -30,7 +30,7 @@ This is the master index for the comprehensive Rust programming standards and CL
 1. Start: [Security Best Practices](../best-practices/rust/security.md)
 2. Reference: [Security Checklist](../checklists/rust-security-checklist.md)
 3. Learn: [Secure String Handling](../best-practices/rust/security.md#secure-string-handling)
-4. Reference: [Workspace Security Guide](../../.ai/steering/security-compliance.md)
+4. Reference: [Workspace Security Guide](../../.ai/control-sack/security-compliance.md)
 
 ### For DevOps/Release Engineers
 1. Start: [Build Configuration](../operations/rust/build-configuration.md)
@@ -256,8 +256,8 @@ This is the master index for the comprehensive Rust programming standards and CL
 
 ### Steering Documents
 
-- [Rust Code Quality](../../.ai/steering/rust-code-quality.md) - Code quality standards and clippy configuration
-- [Rust CLI Patterns](../../.ai/steering/rust-cli-patterns.md) - CLI-specific patterns and best practices
+- [Rust Code Quality](../../.ai/control-sack/rust-code-quality.md) - Code quality standards and clippy configuration
+- [Rust CLI Patterns](../../.ai/control-sack/rust-cli-patterns.md) - CLI-specific patterns and best practices
 
 ## Learning Paths
 
@@ -384,13 +384,13 @@ When adding new resources to this guide:
 
 ## Related Workspace Resources
 
-- [Workspace Governance](../../.ai/steering/workspace-governance.md)
-- [Architecture Standards Steering](../../.ai/steering/architecture-standards.md)
-- [Quality Standards Steering](../../.ai/steering/quality-standards.md)
-- [Security Compliance Steering](../../.ai/steering/security-compliance.md)
-- [Observability Steering](../../.ai/steering/observability.md)
-- [Rust Code Quality Steering](../../.ai/steering/rust-code-quality.md)
-- [Rust CLI Patterns Steering](../../.ai/steering/rust-cli-patterns.md)
+- [Workspace Governance](../../.ai/control-sack/workspace-governance.md)
+- [Architecture Standards Steering](../../.ai/control-sack/architecture-standards.md)
+- [Quality Standards Steering](../../.ai/control-sack/quality-standards.md)
+- [Security Compliance Steering](../../.ai/control-sack/security-compliance.md)
+- [Observability Steering](../../.ai/control-sack/observability.md)
+- [Rust Code Quality Steering](../../.ai/control-sack/rust-code-quality.md)
+- [Rust CLI Patterns Steering](../../.ai/control-sack/rust-cli-patterns.md)
 
 ---
 

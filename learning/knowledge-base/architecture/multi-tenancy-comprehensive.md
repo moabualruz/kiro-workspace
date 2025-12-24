@@ -860,9 +860,9 @@ Key libraries:
 ## Related Resources
 
 ### Workspace Steering Rules
-- [architecture-standards.md](../../.ai/steering/architecture-standards.md) - General architecture guidance
-- [security-compliance.md](../../.ai/steering/security-compliance.md) - Security best practices
-- [observability.md](../../.ai/steering/observability.md) - Monitoring multi-tenant systems
+- [architecture-standards.md](../../.ai/control-sack/architecture-standards.md) - General architecture guidance
+- [security-compliance.md](../../.ai/control-sack/security-compliance.md) - Security best practices
+- [observability.md](../../.ai/control-sack/observability.md) - Monitoring multi-tenant systems
 
 ### Workspace Specs
 - [enterprise-workspace-enhancement](.ai/specs/enterprise-workspace-enhancement/requirements.md) - Enterprise SaaS patterns

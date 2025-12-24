@@ -45,7 +45,7 @@ paused_specs: []
 completed_specs:
   - spec_id: "ricecoder-ricegrep-fix-issues"
     name: "RiceGrep MCP Spec Completion - Critical Gap Fixes"
-    path: ".ai/specs/ricecoder-ricegrep-fix-issues/"
+    path: ".ai/archived-specs/ricecoder-ricegrep-fix-issues/"  # Archived/Deleted
     
     # Specification Metadata
     metadata:
@@ -107,7 +107,7 @@ completed_specs:
         - ".ai/specs/ricecoder-ricegrep-fix-issues/tasks.md"
         - ".ai/specs/ricecoder-ricegrep-fix-issues/IMPLEMENTATION_COMPLETE.md"
       steering:
-        - ".ai/detailed-steering/workspace-spec-completion-gates.md"
+        - ".ai/grains/workspace-spec-completion-gates.md"
       learning:
         - "learning/best-practices/error-handling/ricegrep-io-error-patterns.md"
     
@@ -375,11 +375,11 @@ reference_documents:
 
   - name: "workspace-spec-completion-gates.md"
     section: "5-Phase Gap Fix Workflow"
-    location: ".ai/detailed-steering/workspace-spec-completion-gates.md"
+    location: ".ai/grains/workspace-spec-completion-gates.md"
 
   - name: "agent-execution-workflow.md"
     section: "Phase 7: Trace Update"
-    location: ".ai/detailed-steering/agent-execution-workflow.md"
+    location: ".ai/grains/agent-execution-workflow.md"
 
   - name: ".agent-routing.json"
     section: "Single spec routing"

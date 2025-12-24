@@ -38,10 +38,10 @@ This index provides quick access to comprehensive guides for all supported langu
 - Performance optimization
 
 **Related Resources**:
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - Rust conventions
-- [Rust Code Quality](../../.ai/steering/rust-code-quality.md)
-- [Rust Module Organization](../../.ai/steering/rust-module-organization.md)
-- [Rust CLI Patterns](../../.ai/steering/rust-cli-patterns.md)
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - Rust conventions
+- [Rust Code Quality](../../.ai/control-sack/rust-code-quality.md)
+- [Rust Module Organization](../../.ai/control-sack/rust-module-organization.md)
+- [Rust CLI Patterns](../../.ai/control-sack/rust-cli-patterns.md)
 - [Rust Style Guide](../style-guides/rust.md)
 - [Rust Knowledge Base](./rust/README.md)
 
@@ -71,7 +71,7 @@ This index provides quick access to comprehensive guides for all supported langu
 - Code quality (ESLint, Prettier)
 
 **Related Resources**:
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - TypeScript conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - TypeScript conventions
 - [TypeScript Style Guide](../style-guides/typescript.md)
 
 **Boilerplates**:
@@ -93,7 +93,7 @@ This index provides quick access to comprehensive guides for all supported langu
 - Code quality (Black, Pylint, mypy)
 
 **Related Resources**:
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - Python conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - Python conventions
 - [Python Style Guide](../style-guides/python.md)
 
 **Boilerplates**:
@@ -114,7 +114,7 @@ This index provides quick access to comprehensive guides for all supported langu
 - Code quality (Ktlint, Detekt)
 
 **Related Resources**:
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - Kotlin conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - Kotlin conventions
 - [Kotlin Style Guide](../style-guides/kotlin.md)
 
 **Boilerplates**:
@@ -137,7 +137,7 @@ This index provides quick access to comprehensive guides for all supported langu
 - Code quality (gofmt, golangci-lint)
 
 **Related Resources**:
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - Go conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - Go conventions
 - [Go Style Guide](../style-guides/go.md)
 
 **Boilerplates**:
@@ -160,7 +160,7 @@ This index provides quick access to comprehensive guides for all supported langu
 - Code quality (Checkstyle)
 
 **Related Resources**:
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - Java conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - Java conventions
 - [Java Style Guide](../style-guides/java.md)
 
 **Boilerplates**:
@@ -182,7 +182,7 @@ This index provides quick access to comprehensive guides for all supported langu
 - Code quality (PHP-CS-Fixer, PHPStan)
 
 **Related Resources**:
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - PHP conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - PHP conventions
 - [PHP Style Guide](../style-guides/php.md)
 
 **Boilerplates**:
@@ -250,8 +250,8 @@ All languages support concurrent operations:
 ## Related Documentation
 
 ### Workspace-Wide Standards
-- [Quality Standards](../../.ai/steering/quality-standards.md)
-- [Architecture Standards](../../.ai/steering/architecture-standards.md)
+- [Quality Standards](../../.ai/control-sack/quality-standards.md)
+- [Architecture Standards](../../.ai/control-sack/architecture-standards.md)
 
 ### Best Practices
 - [API Design](../best-practices/api-design/)

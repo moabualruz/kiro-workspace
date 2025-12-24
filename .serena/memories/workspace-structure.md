@@ -19,7 +19,7 @@ F:\work\kiro-workspace\
 │   ├── product.md         # Vision and principles
 │   ├── structure.md       # Organization rules
 │   └── tech.md            # Technology standards
-├── detailed-steering/     # Domain-specific rules (68 files)
+├── grains/     # Domain-specific rules (68 files)
 │   ├── agent-*.md         # Agent behavior
 │   ├── development-*.md   # Development process
 │   ├── quality-*.md       # Quality standards

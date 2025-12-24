@@ -142,7 +142,7 @@ pytest -m "not slow"
 
 Test failure handling is configured in:
 
-- **Policy**: [.ai/steering/quality-standards.md](../../steering/quality-standards.md)
+- **Policy**: [.ai/control-sack/quality-standards.md](../../steering/quality-standards.md)
 - **Configuration**: [.ai/config/test-quarantine.toml](../../config/test-quarantine.toml)
 - **Registry**: [.ai/test-quarantine-registry.yaml](../../test-quarantine-registry.yaml)
 
@@ -308,9 +308,9 @@ flutter test --verbose
 
 ## Related Documentation
 
-- **Test Failure Handling Policy**: [.ai/steering/quality-standards.md](../../steering/quality-standards.md)
-- **Testing Strategies**: [.ai/steering/quality-standards.md](../../steering/quality-standards.md)
-- **Code Quality Standards**: [.ai/steering/quality-standards.md](../../steering/quality-standards.md)
+- **Test Failure Handling Policy**: [.ai/control-sack/quality-standards.md](../../steering/quality-standards.md)
+- **Testing Strategies**: [.ai/control-sack/quality-standards.md](../../steering/quality-standards.md)
+- **Code Quality Standards**: [.ai/control-sack/quality-standards.md](../../steering/quality-standards.md)
 
 ## Contributing
 

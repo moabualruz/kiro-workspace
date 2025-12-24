@@ -353,7 +353,7 @@ export const UserComponent: React.FC<UserProps> = ({ userId }) => {
 ## Resources
 
 ### Steering Guidance
-- [Language Steering Guide](../../.ai/steering/language-steering.md) - TypeScript conventions
+- [Language Steering Guide](../../.ai/control-sack/language-steering.md) - TypeScript conventions
 
 ### Style Guide
 - [TypeScript Style Guide](../../style-guides/typescript.md)

@@ -46,7 +46,7 @@ AI-driven multi-project development workspace with:
 ├── learning/              # Knowledge base and best practices
 ├── .ai/                 # Kiro AI configuration
 │   ├── steering/          # Core AI guidance
-│   ├── detailed-steering/ # Domain-specific rules
+│   ├── grains/ # Domain-specific rules
 │   └── specs/             # Feature specifications
 └── .agent-routing.json    # Current agent state
 ```

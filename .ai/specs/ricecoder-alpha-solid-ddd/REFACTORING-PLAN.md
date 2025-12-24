@@ -1146,19 +1146,19 @@ All events implement `DomainEvent` trait with:
 - `learning/knowledge-base/ddd/aggregate-pattern.md` - DDD aggregate pattern
 - `learning/knowledge-base/ddd/domain-events.md` - Domain events pattern
 - `learning/best-practices/rust/aggregate-implementation.md` - Rust-specific aggregate patterns
-- `.ai/detailed-steering/development-ddd-aggregates.md` - Aggregate implementation steering
-- `.ai/detailed-steering/quality-property-testing.md` - Property-based testing steering
+- `.ai/grains/development-ddd-aggregates.md` - Aggregate implementation steering
+- `.ai/grains/quality-property-testing.md` - Property-based testing steering
 
 ### Referenced
 - `learning/knowledge-base/specification-driven-development/` - SSD methodology (existing)
-- `.ai/detailed-steering/workspace-spec-completion-gates.md` - Completion workflow (existing)
+- `.ai/grains/workspace-spec-completion-gates.md` - Completion workflow (existing)
 
 ---
 
 ## Next Steps After This Plan
 
 1. **Review this plan** with team/stakeholders
-2. **Load applicable steering** from `.ai/detailed-steering/development-*.md`
+2. **Load applicable steering** from `.ai/grains/development-*.md`
 3. **Begin Phase A1** (Events Infrastructure) - Task 1.1.2
 4. **Update tasks.md** - mark subtasks [x] as completed
 5. **Create learning docs** as patterns discovered

@@ -414,7 +414,7 @@ assert_eq!(user.name(), "John");  // But code returns "Jane"
 ## Resources
 
 ### Steering Guidance
-- [Quality Standards](.ai/steering/quality-standards.md)
+- [Quality Standards](.ai/control-sack/quality-standards.md)
 
 ### Best Practices
 - [Testing Framework Guides](./test-frameworks/)

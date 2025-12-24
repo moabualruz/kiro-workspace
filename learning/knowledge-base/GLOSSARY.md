@@ -194,7 +194,7 @@ Create, Read, Update, Delete operations. CRUD operations are the basic operation
 ## Governance Concepts
 
 ### Steering Rules
-AI guidance files that influence workspace behavior and conventions. Steering rules are stored in `.ai/steering/` and applied project-by-project.
+AI guidance files that influence workspace behavior and conventions. Steering rules are stored in `.ai/control-sack/` and applied project-by-project.
 
 **Example**: Steering rules specify naming conventions, folder structures, and coding standards.
 

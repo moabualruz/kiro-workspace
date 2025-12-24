@@ -437,6 +437,6 @@ Proposed / Approved / Implemented / Deprecated
 ## Related Documents
 
 - [Multi-Language Comparison Guide](../../knowledge-base/multi-language/comparison-guide.md) - Language comparison
-- [Architecture Standards](../../.ai/steering/architecture-standards.md) - Architectural guidance
+- [Architecture Standards](../../.ai/control-sack/architecture-standards.md) - Architectural guidance
 - [Workspace Governance](./workspace-governance.md) - Governance procedures
-- [Templates and Boilerplates](../../.ai/steering/templates-boilerplates.md) - Project templates
+- [Templates and Boilerplates](../../.ai/control-sack/templates-boilerplates.md) - Project templates

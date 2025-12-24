@@ -25,7 +25,7 @@ Search `learning/` using these domains:
 
 ## Smart Research & Steering Creation Workflow
 
-**Trigger:** You search for `[category]-[topic].md` in detailed-steering and find NOTHING.
+**Trigger:** You search for `[category]-[topic].md` in grains and find NOTHING.
 
 ### Phase 1: Generalized Research → Learning
 
@@ -68,7 +68,7 @@ learning/best-practices/error-handling/ricegrep-io-error-patterns.md
 ### Phase 3: Specialized Steering → Detailed Steering
 
 1. **Synthesize research** into actionable guidelines for THIS project
-2. **Create steering doc** at `.ai/detailed-steering/[category]-[specialized-topic].md`
+2. **Create steering doc** at `.ai/control-sack/grains/[category]-[specialized-topic].md`
    - Link to both generalized AND specialized learning docs
    - Document project-specific rules
    - Include rationale from learning
@@ -76,7 +76,7 @@ learning/best-practices/error-handling/ricegrep-io-error-patterns.md
 
 **Example:**
 ```markdown
-# .ai/detailed-steering/quality-error-handling-steering.md
+# .ai/control-sack/grains/quality-error-handling-steering.md
 
 **References:**
 - Learning (Generalized): learning/knowledge-base/code-quality/error-type-discrimination.md
@@ -91,7 +91,7 @@ learning/best-practices/error-handling/ricegrep-io-error-patterns.md
 - Format: "Watch error for files: path1, path2"
 ```
 
-3. **Update INDEX:** Add entry to `.ai/detailed-steering/INDEX.md`
+3. **Update INDEX:** Add entry to `.ai/control-sack/grains/INDEX.md`
 4. **Use immediately** for your current task
 
 ---
@@ -218,5 +218,5 @@ learning/
 
 - **Root AGENTS.md** - Core identity, operating rules, examples
 - **.ai/AGENTS.md** - SSD workflow, spec management
-- **detailed-steering/INDEX.md** - Full steering catalog
-- **detailed-steering/learning-management.md** - Detailed organization rules
+- **grains/INDEX.md** - Full steering catalog
+- **grains/learning-management.md** - Detailed organization rules

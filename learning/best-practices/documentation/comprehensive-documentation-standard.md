@@ -296,8 +296,8 @@ cargo test --doc
 ## Related Resources
 
 ### Workspace Steering Rules
-- [specification-process.md](.ai/steering/specification-process.md)
-- [quality-standards.md](.ai/steering/quality-standards.md)
+- [specification-process.md](.ai/control-sack/specification-process.md)
+- [quality-standards.md](.ai/control-sack/quality-standards.md)
 
 ### Workspace Specs
 - [automation-refactor/F4](.ai/specs/automation-refactor/milestones/m1-restructuring/features/f4-documentation-updates/tasks.md)
