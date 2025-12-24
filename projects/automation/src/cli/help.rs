@@ -2,7 +2,6 @@ use crate::cli::registry::CommandRegistry;
 /// Help System Module
 ///
 /// Provides comprehensive help formatting and documentation.
-/// Implements Requirements REQ-F6-1-2.1, REQ-F6-1-2.2, REQ-F6-1-2.3
 /// for the Complete CLI Commands feature.
 use std::fmt;
 use std::sync::Arc;

@@ -3,8 +3,8 @@
 # =========================================
 
 $WorkspaceRoot = "F:\work\kiro-workspace"
-$ProjectsDir   = Join-Path $WorkspaceRoot "projects"
-$CratesDir     = Join-Path $ProjectsDir "ricecoder\crates"
+$ProjectsDir = Join-Path $WorkspaceRoot "projects"
+$CratesDir = Join-Path $ProjectsDir "ricecoder\crates"
 
 $Prompt = @"
 You are a local automation agent running on my machine.
@@ -28,13 +28,15 @@ $projectPaths = @()
 $projectPaths += $WorkspaceRoot
 
 # 2. Add all projects under /projects
-if (Test-Path $ProjectsDir) {
+if (Test-Path $ProjectsDir)
+{
     $projectPaths += Get-ChildItem $ProjectsDir -Directory |
             Select-Object -ExpandProperty FullName
 }
 
 # 3. Add all crates under ricecoder/crates
-if (Test-Path $CratesDir) {
+if (Test-Path $CratesDir)
+{
     $projectPaths += Get-ChildItem $CratesDir -Directory |
             Select-Object -ExpandProperty FullName
 }
@@ -46,8 +48,15 @@ $projectPaths = $projectPaths | Sort-Object -Unique
 # Processing loop (unchanged)
 # -----------------------------
 
-foreach ($project in $projectPaths) {
+foreach ($project in $projectPaths)
+{
     $projectName = Split-Path $project -Leaf
+
+    if ($projectName -eq 'refact' -or $projectName -eq 'refact-lsp')
+    {
+        Write-Host "Skipping refact project(s): $projectName"
+        continue
+    }
 
     Write-Host ""
     Write-Host "===================================="
@@ -56,12 +65,15 @@ foreach ($project in $projectPaths) {
     Write-Host "===================================="
 
     Push-Location $project
-    try {
+    try
+    {
         $serenaMemories = Join-Path $project ".serena\memories"
 
-        if (Test-Path $serenaMemories) {
+        if (Test-Path $serenaMemories)
+        {
             $memoryFiles = Get-ChildItem $serenaMemories -File -Recurse -ErrorAction SilentlyContinue
-            if ($memoryFiles.Count -gt 0) {
+            if ($memoryFiles.Count -gt 0)
+            {
                 Write-Host "Project has existing Serena memories. Skipping OpenCode run."
                 continue
             }
@@ -71,7 +83,8 @@ foreach ($project in $projectPaths) {
 
         uvx --from "F:\work\kiro-workspace\projects\serena" serena project index
 
-        if ($LASTEXITCODE -ne 0) {
+        if ($LASTEXITCODE -ne 0)
+        {
             Write-Error "Serena indexing failed for project: $project"
             exit 1
         }
@@ -82,12 +95,14 @@ foreach ($project in $projectPaths) {
             -m opencode/grok-code `
             "$Prompt"
 
-        if ($LASTEXITCODE -ne 0) {
+        if ($LASTEXITCODE -ne 0)
+        {
             Write-Error "OpenCode failed for project: $project"
             exit 1
         }
     }
-    finally {
+    finally
+    {
         Pop-Location
     }
 }

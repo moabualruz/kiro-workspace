@@ -20,9 +20,9 @@ languages:
 - dart
 - cpp
 - powershell
-- python
 - go
 - vue
+- python
 encoding: "utf-8"
 
 # whether to use the project's gitignore file to ignore files

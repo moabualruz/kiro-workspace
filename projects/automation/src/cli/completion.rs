@@ -3,7 +3,6 @@ use crate::cli::registry::CommandRegistry;
 ///
 /// Provides shell completion script generation and completion request handling
 /// for bash, zsh, and fish shells.
-/// Implements Requirements REQ-F6-1-4.1, REQ-F6-1-4.2, REQ-F6-1-4.3
 /// for the Complete CLI Commands feature.
 use std::collections::HashMap;
 use std::sync::Arc;
