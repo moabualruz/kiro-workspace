@@ -48,7 +48,14 @@ learning/[domain]/[subdomain]/[topic].md       (supporting knowledge)
 - Do NOT repeat unchanged code.
 - Do NOT generate boilerplate unless requested.
 
-7. VERBOSITY FAILSAFE
+5. FILE OUTPUT REPORTING
+- When creating NEW files, report ONLY:
+  - File path
+  - First 5 lines of content
+- Do NOT show full file content in chat
+- Exception: User explicitly requests full content
+
+6. VERBOSITY FAILSAFE
 If you detect your response is becoming verbose:
    - Truncate.
    - Deliver the highest-value content first.

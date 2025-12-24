@@ -7,9 +7,11 @@
   "code_target_folder": "projects/ricecoder/crates",
   "tests_target_folder": "projects/ricecoder/tests",
   "context_folders": [
-    ".kiro/specs/ricecoder-alpha-solid-ddd/context/",
-    ".kiro/specs/ricecoder-alpha-solid-ddd/milestones/"
+    ".kiro/specs/ricecoder-alpha-solid-ddd/",
+    ".kiro/specs/ricecoder-alpha-solid-ddd/context/architecture/",
+    ".kiro/specs/ricecoder-alpha-solid-ddd/context/implementation/",
+    ".kiro/specs/ricecoder-alpha-solid-ddd/context/analysis/"
   ],
   "status": "active",
-  "notes": "Consolidated spec focused on DDD, SOLID (SRP emphasis), and full DI. Synthesized from ricecoder-refactor and ricecoder-release-alpha."
+  "notes": "Consolidated spec focused on DDD, SOLID (SRP emphasis), and full DI. Synthesized from ricecoder-refactor and ricecoder-release-alpha. All core spec files (requirements.md, design.md, tasks.md, spec-01 through spec-07) are complete and synchronized."
 }

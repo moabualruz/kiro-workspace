@@ -1,402 +1,336 @@
-# RiceCoder Alpha Release — DDD/SOLID/SRP/DI Design
+# RiceCoder Alpha — DDD/SOLID/SRP/DI Design
 
-## Overview
+**Version**: 1.0.0  
+**Status**: Final Draft  
+**Last Updated**: 2025-12-24
 
-RiceCoder Alpha implements a terminal-first AI coding assistant with rigorous DDD layering, SOLID compliance (emphasizing SRP), and comprehensive Dependency Injection using Rust best practices.
+---
 
-## Architecture
+## Document Purpose
 
-### System Architecture (DDD Layers)
+This document provides comprehensive design decisions for RiceCoder Alpha, mapping each design to specific requirements and detailed specifications. All designs enforce Domain-Driven Design (DDD), SOLID principles (emphasizing SRP), and comprehensive Dependency Injection.
+
+**Navigation**: [Requirements](requirements.md) | [Spec Index](spec.md) | [Tasks](tasks.md)
+
+---
+
+## Table of Contents
+
+1. [Architectural Foundation Design](#architectural-foundation-design)
+   - [REQ-ARCH-001: DDD Layer Architecture](#req-arch-001-ddd-layer-architecture)
+   - [REQ-ARCH-002: SOLID Compliance](#req-arch-002-solid-compliance)
+   - [REQ-ARCH-003: Dependency Injection](#req-arch-003-dependency-injection)
+2. [Domain Layer Design](#domain-layer-design)
+   - [REQ-DOMAIN-001: Project Aggregate](#req-domain-001-project-aggregate)
+   - [REQ-DOMAIN-002: Session Aggregate](#req-domain-002-session-aggregate)
+   - [REQ-DOMAIN-003: Specification Aggregate](#req-domain-003-specification-aggregate)
+3. [Application Layer Design](#application-layer-design)
+   - [REQ-APP-010: ProjectService](#req-app-010-projectservice)
+   - [REQ-APP-020: SessionService](#req-app-020-sessionservice)
+   - [REQ-APP-030: SpecService](#req-app-030-specservice)
+4. [Infrastructure Layer Design](#infrastructure-layer-design)
+   - [REQ-INFRA-001: SurrealDB Repositories](#req-infra-001-surrealdb-repositories)
+   - [REQ-INFRA-002: AI Provider Implementations](#req-infra-002-ai-provider-implementations)
+5. [Testing Strategy Design](#testing-strategy-design)
+   - [REQ-TEST-001: Testability Architecture](#req-test-001-testability-architecture)
+   - [REQ-TEST-002: Property-Based Testing](#req-test-002-property-based-testing)
+6. [Rollout Phase Design](#rollout-phase-design)
+
+---
+
+## Architectural Foundation Design
+
+### REQ-ARCH-001: DDD Layer Architecture
+
+> **Requirement**: [requirements.md#REQ-ARCH-001](requirements.md#requirement-ar1-ddd-layer-architecture)  
+> **Detailed Spec**: [spec-01-architectural-foundation.md Lines 28-131](spec-01-architectural-foundation.md#design)
+
+**Design Decision**: Implement strict 4-layer DDD architecture with compile-time enforcement via Cargo workspace.
+
+#### Layer Structure
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                           PRESENTATION LAYER                             │
+│                        PRESENTATION LAYER                                │
 │  ┌─────────────┬─────────────┬─────────────┬─────────────┐             │
 │  │ CLI         │ TUI         │ API (Future)│ MCP Server  │             │
-│  │ (ricecoder- │ (ricecoder- │ (ricecoder- │ (ricegrep)  │             │
-│  │  cli)       │  tui)       │  api)       │             │             │
+│  │ ricecoder-  │ ricecoder-  │ ricecoder-  │ (ricegrep)  │             │
+│  │ cli         │ tui         │ api         │             │             │
 │  └─────────────┴─────────────┴─────────────┴─────────────┘             │
 │                              ↓ depends on ↓                              │
 └─────────────────────────────────────────────────────────────────────────┘
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                          APPLICATION LAYER                               │
+│                         APPLICATION LAYER                                │
 │  ┌─────────────────────────────────────────────────────────────────────┐│
-│  │                      Application Services                            ││
+│  │                     Application Services                             ││
 │  │  ┌────────────┬────────────┬────────────┬────────────┐             ││
 │  │  │ Project    │ Session    │ Spec       │ Code       │             ││
 │  │  │ Service    │ Service    │ Service    │ Service    │             ││
 │  │  └────────────┴────────────┴────────────┴────────────┘             ││
 │  └─────────────────────────────────────────────────────────────────────┘│
-│  ┌─────────────────────────────────────────────────────────────────────┐│
-│  │                         Use Cases                                    ││
-│  │  ┌────────────┬────────────┬────────────┬────────────┐             ││
-│  │  │ Analyze    │ Generate   │ Refactor   │ Complete   │             ││
-│  │  │ Project    │ Code       │ Code       │ Code       │             ││
-│  │  └────────────┴────────────┴────────────┴────────────┘             ││
-│  └─────────────────────────────────────────────────────────────────────┘│
 │                              ↓ depends on ↓                              │
 └─────────────────────────────────────────────────────────────────────────┘
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                            DOMAIN LAYER                                  │
+│                           DOMAIN LAYER                                   │
 │  ┌─────────────────────────────────────────────────────────────────────┐│
-│  │                         Aggregates                                   ││
-│  │  ┌────────────┬────────────┬────────────┬────────────┐             ││
-│  │  │ Project    │ Session    │ Spec       │ Code       │             ││
-│  │  │ Aggregate  │ Aggregate  │ Aggregate  │ Aggregate  │             ││
-│  │  └────────────┴────────────┴────────────┴────────────┘             ││
-│  └─────────────────────────────────────────────────────────────────────┘│
-│  ┌─────────────────────────────────────────────────────────────────────┐│
-│  │                      Domain Services                                 ││
-│  │  ┌────────────┬────────────┬────────────┬────────────┐             ││
-│  │  │ Validation │ Analysis   │ Diff       │ Pattern    │             ││
-│  │  │ Service    │ Service    │ Service    │ Detection  │             ││
-│  │  └────────────┴────────────┴────────────┴────────────┘             ││
-│  └─────────────────────────────────────────────────────────────────────┘│
-│  ┌─────────────────────────────────────────────────────────────────────┐│
-│  │                    Repository Interfaces                             ││
-│  │  (Defined in domain, implemented in infrastructure)                  ││
+│  │  Aggregates | Domain Services | Repository Interfaces | Events      ││
 │  └─────────────────────────────────────────────────────────────────────┘│
 │                              ↑ implements ↑                              │
 └─────────────────────────────────────────────────────────────────────────┘
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                        INFRASTRUCTURE LAYER                              │
+│                       INFRASTRUCTURE LAYER                               │
 │  ┌─────────────────────────────────────────────────────────────────────┐│
-│  │                    Repository Implementations                        ││
-│  │  ┌────────────┬────────────┬────────────┬────────────┐             ││
-│  │  │ SQLite     │ InMemory   │ File       │ Cache      │             ││
-│  │  │ Repos      │ Repos      │ Repos      │ Repos      │             ││
-│  │  └────────────┴────────────┴────────────┴────────────┘             ││
-│  └─────────────────────────────────────────────────────────────────────┘│
-│  ┌─────────────────────────────────────────────────────────────────────┐│
-│  │                      External Providers                              ││
-│  │  ┌────────────┬────────────┬────────────┬────────────┐             ││
-│  │  │ OpenAI     │ Claude     │ Gemini     │ Local      │             ││
-│  │  │ Provider   │ Provider   │ Provider   │ LLM        │             ││
-│  │  └────────────┴────────────┴────────────┴────────────┘             ││
+│  │  Repositories | Providers | File System | Cache | External APIs     ││
 │  └─────────────────────────────────────────────────────────────────────┘│
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
+#### Workspace Structure
+
+```toml
+# Cargo.toml (workspace root)
+[workspace]
+members = [
+    # Domain Layer (NO dependencies on other layers)
+    "crates/ricecoder-domain",
+    
+    # Application Layer (domain only)
+    "crates/ricecoder-application",
+    
+    # Infrastructure Layer (implements domain interfaces)
+    "crates/ricecoder-persistence",
+    "crates/ricecoder-providers",
+    "crates/ricecoder-files",
+    "crates/ricecoder-cache",
+    
+    # Presentation Layer (application only)
+    "crates/ricecoder-cli",
+    "crates/ricecoder-tui",
+]
+```
+
+#### Compile-Time Enforcement
+
+**Domain Crate** (NO infrastructure):
+```toml
+# crates/ricecoder-domain/Cargo.toml
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+# ONLY value-object dependencies, NO infrastructure
+```
+
+**Application Crate** (domain only):
+```toml
+# crates/ricecoder-application/Cargo.toml
+[dependencies]
+ricecoder-domain = { path = "../ricecoder-domain" }
+# NO infrastructure dependencies allowed
+```
+
+**Infrastructure Crate** (implements domain):
+```toml
+# crates/ricecoder-persistence/Cargo.toml
+[dependencies]
+ricecoder-domain = { path = "../ricecoder-domain" }
+surrealdb = { workspace = true }
+```
+
+#### Validation
+
+- **AC-ARCH-001.7**: Cargo build fails if layer violations introduced
+- **AC-ARCH-001.8**: CI/CD runs `cargo tree` to verify dependency graph
+- **AC-ARCH-001.9**: Pre-commit hook checks layer boundary compliance
+
+**Rationale**: Compile-time enforcement prevents accidental layer violations, ensuring domain remains pure business logic.
+
 ---
 
-## Component Architecture
+### REQ-ARCH-002: SOLID Compliance
 
-### Domain Layer (ricecoder-domain)
+> **Requirement**: [requirements.md#REQ-ARCH-002.SRP](requirements.md#requirement-ar2-solid-compliance---single-responsibility-principle)  
+> **Detailed Spec**: [spec-01-architectural-foundation.md Lines 173-368](spec-01-architectural-foundation.md#design)
 
-**Responsibility**: Core business logic, entities, value objects, domain services (SRP)
+**Design Decision**: Enforce all SOLID principles through code structure, type system, and automated tooling.
 
-#### Core Aggregates
+#### Single Responsibility Principle (SRP)
 
-**Project Aggregate**:
+**One Reason to Change per Component**:
+
 ```rust
-// Aggregate Root
+// GOOD: Single responsibility - Project aggregate
+// crates/ricecoder-domain/src/aggregates/project.rs (max 500 lines)
 pub struct Project {
-    id: ProjectId,                    // Value object
-    name: ProjectName,                // Value object
-    path: ProjectPath,                // Value object
-    metadata: ProjectMetadata,        // Entity
-    analysis: Option<ProjectAnalysis>, // Entity
+    id: ProjectId,
+    name: ProjectName,
+    path: ProjectPath,
+    metadata: ProjectMetadata,
 }
 
 impl Project {
-    // Invariant enforcement
+    // ONLY project creation logic
     pub fn create(name: ProjectName, path: ProjectPath) -> Result<Self, DomainError> {
-        // Validate name uniqueness (through repository)
-        // Validate path existence
-        // Create with initial state
+        // Validation delegated to value objects
     }
-
-    // Domain operations
-    pub fn analyze(&mut self, analyzer: &dyn AnalysisService) -> Result<(), DomainError> {
-        // Business logic for analysis
-        // Emits ProjectAnalyzed domain event
+    
+    // ONLY renaming logic
+    pub fn rename(&mut self, new_name: ProjectName) -> Result<(), DomainError> {
+        // Business rule: Name must be different
     }
 }
 
-// Value Objects
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct ProjectId(Uuid);
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ProjectName(String);
-
-impl ProjectName {
-    pub fn new(name: String) -> Result<Self, ValidationError> {
-        if name.is_empty() { return Err(ValidationError::EmptyName); }
-        if name.len() > 255 { return Err(ValidationError::NameTooLong); }
-        Ok(Self(name))
-    }
+// GOOD: Single responsibility - Analysis service
+// crates/ricecoder-domain/src/services/analysis_service.rs
+pub trait AnalysisService {
+    async fn analyze(&self, project: &Project) -> Result<AnalysisResult, DomainError>;
 }
 ```
 
-**Session Aggregate**:
+**Enforcement Metrics**:
+- Max 500 lines per file
+- Max 10 public functions per module
+- Max 10 cyclomatic complexity per function
+
+#### Open/Closed Principle (OCP)
+
+**Extension via Trait Implementation**:
+
 ```rust
-pub struct Session {
-    id: SessionId,
-    project_id: ProjectId,              // Reference to other aggregate
-    messages: Vec<Message>,             // Entities
-    context: SessionContext,            // Entity
-    state: SessionState,                // Value object
-    created_at: Timestamp,
-    updated_at: Timestamp,
+// Base trait (closed for modification)
+pub trait AiProvider: Send + Sync {
+    async fn complete(&self, request: CompletionRequest) 
+        -> Result<CompletionResponse, ProviderError>;
 }
 
-impl Session {
-    pub fn add_message(&mut self, content: MessageContent) -> Result<MessageId, DomainError> {
-        // Validate message
-        // Add to messages list
-        // Update timestamp
-        // Emit MessageAdded event
+// Extension via implementation (open for extension)
+pub struct OpenAIProvider { /* ... */ }
+pub struct ClaudeProvider { /* ... */ }
+pub struct GeminiProvider { /* ... */ }
+
+// Decorator pattern for composable behavior
+pub struct RetryProvider<T: AiProvider> {
+    inner: T,
+    max_retries: u32,
+}
+
+impl<T: AiProvider> AiProvider for RetryProvider<T> {
+    async fn complete(&self, request: CompletionRequest) 
+        -> Result<CompletionResponse, ProviderError> {
+        // Retry logic without modifying base provider
     }
 }
 ```
 
-#### Repository Interfaces (Traits)
+#### Liskov Substitution Principle (LSP)
+
+**Contract Enforcement via Property Tests**:
 
 ```rust
 #[async_trait]
 pub trait ProjectRepository {
+    /// Postcondition: find_by_id(project.id()) == Some(project) after save
     async fn save(&self, project: &Project) -> Result<(), RepositoryError>;
+    
+    /// Returns None if not found, never Err for missing project
     async fn find_by_id(&self, id: &ProjectId) -> Result<Option<Project>, RepositoryError>;
-    async fn find_by_name(&self, name: &ProjectName) -> Result<Option<Project>, RepositoryError>;
-    async fn delete(&self, id: &ProjectId) -> Result<(), RepositoryError>;
 }
 
-#[async_trait]
-pub trait SessionRepository {
-    async fn save(&self, session: &Session) -> Result<(), RepositoryError>;
-    async fn find_by_id(&self, id: &SessionId) -> Result<Option<Session>, RepositoryError>;
-    async fn find_by_project(&self, project_id: &ProjectId) -> Result<Vec<Session>, RepositoryError>;
-}
-```
-
-#### Domain Services
-
-```rust
-pub trait ValidationService {
-    fn validate_project_structure(&self, path: &ProjectPath) -> Result<ValidationResult, DomainError>;
-    fn validate_specification(&self, spec: &Specification) -> Result<ValidationResult, DomainError>;
-}
-
-pub trait AnalysisService {
-    async fn analyze_codebase(&self, project: &Project) -> Result<AnalysisResult, DomainError>;
+// Property-based test enforcing LSP
+#[cfg(test)]
+proptest! {
+    #[test]
+    fn test_save_find_roundtrip(project: Project) {
+        // For ALL implementations of ProjectRepository
+        let repo = create_test_repository();
+        repo.save(&project).await.unwrap();
+        let found = repo.find_by_id(project.id()).await.unwrap();
+        prop_assert_eq!(Some(project), found);
+    }
 }
 ```
 
-#### Domain Events
+#### Interface Segregation Principle (ISP)
+
+**Role-Based, Minimal Interfaces**:
 
 ```rust
-pub enum DomainEvent {
-    ProjectCreated { id: ProjectId, name: ProjectName, timestamp: Timestamp },
-    ProjectAnalyzed { id: ProjectId, result: AnalysisResult, timestamp: Timestamp },
-    SessionStarted { id: SessionId, project_id: ProjectId, timestamp: Timestamp },
-    MessageAdded { session_id: SessionId, message_id: MessageId, timestamp: Timestamp },
+// GOOD: Segregated interfaces (5 methods max each)
+pub trait ProjectCreator {
+    fn create(&self, name: ProjectName, path: ProjectPath) -> Result<Project, DomainError>;
 }
 
-pub trait DomainEventHandler {
-    fn handle(&self, event: DomainEvent);
+pub trait ProjectPersistence {
+    async fn save(&self, project: &Project) -> Result<(), RepositoryError>;
+    async fn find(&self, id: &ProjectId) -> Result<Option<Project>, RepositoryError>;
+}
+
+pub trait ProjectAnalyzer {
+    async fn analyze(&self, project: &Project) -> Result<AnalysisResult, DomainError>;
+}
+
+// Client depends only on what it needs
+pub struct AnalyzeProjectUseCase<A: ProjectAnalyzer, P: ProjectPersistence> {
+    analyzer: A,
+    persistence: P,
 }
 ```
 
----
+#### Dependency Inversion Principle (DIP)
 
-### Application Layer (ricecoder-application)
-
-**Responsibility**: Orchestrate domain objects, implement use cases, manage transactions (SRP)
-
-#### Application Services
+**All Dependencies via Abstractions**:
 
 ```rust
+// Application service depends on trait, NOT concrete implementation
 pub struct ProjectService {
-    repository: Arc<dyn ProjectRepository>,
-    validation_service: Arc<dyn ValidationService>,
-    analysis_service: Arc<dyn AnalysisService>,
-    event_publisher: Arc<dyn EventPublisher>,
+    repository: Arc<dyn ProjectRepository>,      // Abstraction
+    validation: Arc<dyn ValidationService>,       // Abstraction
+    analyzer: Arc<dyn AnalysisService>,          // Abstraction
 }
 
-impl ProjectService {
-    // Constructor injection (DI)
-    pub fn new(
-        repository: Arc<dyn ProjectRepository>,
-        validation_service: Arc<dyn ValidationService>,
-        analysis_service: Arc<dyn AnalysisService>,
-        event_publisher: Arc<dyn EventPublisher>,
-    ) -> Self {
-        Self { repository, validation_service, analysis_service, event_publisher }
-    }
+// Infrastructure provides concrete implementations
+pub struct SurrealProjectRepository { /* ... */ }
+impl ProjectRepository for SurrealProjectRepository { /* ... */ }
 
-    pub async fn create_project(&self, cmd: CreateProjectCommand) -> Result<ProjectId, ApplicationError> {
-        // 1. Validate command
-        let name = ProjectName::new(cmd.name)?;
-        let path = ProjectPath::new(cmd.path)?;
-
-        // 2. Check uniqueness (through repository)
-        if self.repository.find_by_name(&name).await?.is_some() {
-            return Err(ApplicationError::ProjectAlreadyExists);
-        }
-
-        // 3. Create domain aggregate
-        let project = Project::create(name, path)?;
-
-        // 4. Persist
-        self.repository.save(&project).await?;
-
-        // 5. Publish event
-        self.event_publisher.publish(DomainEvent::ProjectCreated {
-            id: project.id().clone(),
-            name: project.name().clone(),
-            timestamp: Timestamp::now(),
-        });
-
-        Ok(project.id().clone())
-    }
-
-    pub async fn analyze_project(&self, id: ProjectId) -> Result<AnalysisResult, ApplicationError> {
-        // 1. Load aggregate
-        let mut project = self.repository.find_by_id(&id).await?
-            .ok_or(ApplicationError::ProjectNotFound)?;
-
-        // 2. Execute domain operation
-        project.analyze(self.analysis_service.as_ref()).await?;
-
-        // 3. Persist updated state
-        self.repository.save(&project).await?;
-
-        // 4. Publish event
-        self.event_publisher.publish(DomainEvent::ProjectAnalyzed {
-            id: project.id().clone(),
-            result: project.analysis().clone().unwrap(),
-            timestamp: Timestamp::now(),
-        });
-
-        Ok(project.analysis().clone().unwrap())
-    }
-}
+// DI container wires everything together
+container.register_singleton(
+    Arc::new(SurrealProjectRepository::new(db)) as Arc<dyn ProjectRepository>
+);
 ```
 
-#### Use Cases
+#### Automated Enforcement
 
-```rust
-pub struct AnalyzeProjectUseCase {
-    project_service: Arc<ProjectService>,
-}
+```toml
+# clippy.toml
+cognitive-complexity-threshold = 10
+too-many-lines-threshold = 500
+type-complexity-threshold = 250
 
-impl AnalyzeProjectUseCase {
-    pub fn new(project_service: Arc<ProjectService>) -> Self {
-        Self { project_service }
-    }
-
-    pub async fn execute(&self, input: AnalyzeProjectInput) -> Result<AnalyzeProjectOutput, UseCaseError> {
-        let analysis = self.project_service.analyze_project(input.project_id).await?;
-
-        Ok(AnalyzeProjectOutput {
-            summary: analysis.summary,
-            patterns: analysis.patterns,
-            suggestions: analysis.suggestions,
-        })
-    }
-}
+# .cargo/config.toml
+[build]
+rustflags = ["-D", "warnings"]
 ```
+
+**Rationale**: Type system + automation prevents SOLID violations at compile time, reducing runtime bugs.
 
 ---
 
-### Infrastructure Layer
+### REQ-ARCH-003: Dependency Injection
 
-**Responsibility**: Implement domain interfaces, external integrations (SRP per implementation)
+> **Requirement**: [requirements.md#REQ-ARCH-003](requirements.md#requirement-ar3-dependency-injection-architecture)  
+> **Detailed Spec**: [spec-01-architectural-foundation.md Lines 387-580](spec-01-architectural-foundation.md#design)
 
-#### Repository Implementations
+**Design Decision**: Custom DI container with three lifetime scopes (Singleton, Scoped, Transient) using Rust's type system.
 
-**SQLite Repository**:
-```rust
-pub struct SqliteProjectRepository {
-    pool: SqlitePool,
-}
-
-#[async_trait]
-impl ProjectRepository for SqliteProjectRepository {
-    async fn save(&self, project: &Project) -> Result<(), RepositoryError> {
-        sqlx::query("INSERT INTO projects (id, name, path, metadata) VALUES (?, ?, ?, ?)")
-            .bind(project.id().as_ref())
-            .bind(project.name().as_ref())
-            .bind(project.path().as_ref())
-            .bind(serde_json::to_string(project.metadata())?)
-            .execute(&self.pool)
-            .await
-            .map_err(|e| RepositoryError::DatabaseError(e.to_string()))?;
-
-        Ok(())
-    }
-
-    async fn find_by_id(&self, id: &ProjectId) -> Result<Option<Project>, RepositoryError> {
-        let row = sqlx::query_as::<_, ProjectRow>("SELECT * FROM projects WHERE id = ?")
-            .bind(id.as_ref())
-            .fetch_optional(&self.pool)
-            .await?;
-
-        Ok(row.map(|r| r.into_domain()))
-    }
-}
-```
-
-**InMemory Repository** (for testing):
-```rust
-pub struct InMemoryProjectRepository {
-    projects: Arc<RwLock<HashMap<ProjectId, Project>>>,
-}
-
-#[async_trait]
-impl ProjectRepository for InMemoryProjectRepository {
-    async fn save(&self, project: &Project) -> Result<(), RepositoryError> {
-        let mut projects = self.projects.write().await;
-        projects.insert(project.id().clone(), project.clone());
-        Ok(())
-    }
-
-    async fn find_by_id(&self, id: &ProjectId) -> Result<Option<Project>, RepositoryError> {
-        let projects = self.projects.read().await;
-        Ok(projects.get(id).cloned())
-    }
-}
-```
-
-#### Provider Implementations
+#### Container Implementation
 
 ```rust
-pub struct OpenAIProvider {
-    client: reqwest::Client,
-    api_key: SecretString,
-    config: ProviderConfig,
-}
+// crates/ricecoder-application/src/di/container.rs
 
-#[async_trait]
-impl AiProvider for OpenAIProvider {
-    async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse, ProviderError> {
-        // Map domain request to OpenAI API format
-        let api_request = self.to_api_request(request)?;
+use std::any::{Any, TypeId};
+use std::collections::HashMap;
+use std::sync::Arc;
 
-        // Execute API call with retry logic
-        let response = self.client
-            .post("https://api.openai.com/v1/completions")
-            .bearer_auth(self.api_key.as_str())
-            .json(&api_request)
-            .send()
-            .await
-            .map_err(|e| ProviderError::NetworkError(e.to_string()))?;
-
-        // Map API response to domain response
-        let api_response: OpenAIResponse = response.json().await?;
-        Ok(self.from_api_response(api_response))
-    }
-}
-```
-
----
-
-## Dependency Injection Architecture
-
-### DI Container Design
-
-```rust
 pub struct ServiceContainer {
     singletons: HashMap<TypeId, Arc<dyn Any + Send + Sync>>,
     scoped_factories: HashMap<TypeId, Arc<dyn Fn() -> Arc<dyn Any + Send + Sync> + Send + Sync>>,
@@ -412,218 +346,604 @@ impl ServiceContainer {
         }
     }
 
-    // Register singleton (created once, shared forever)
+    /// Register singleton (created once, shared for application lifetime)
     pub fn register_singleton<T: 'static + Send + Sync>(&mut self, instance: T) {
         self.singletons.insert(TypeId::of::<T>(), Arc::new(instance));
     }
 
-    // Register scoped (created per scope/request)
-    pub fn register_scoped<T: 'static + Send + Sync, F>(&mut self, factory: F)
+    /// Register scoped (created once per scope/request)
+    pub fn register_scoped<T, F>(&mut self, factory: F)
     where
+        T: 'static + Send + Sync,
         F: Fn() -> T + 'static + Send + Sync,
     {
         let factory = Arc::new(move || Arc::new(factory()) as Arc<dyn Any + Send + Sync>);
         self.scoped_factories.insert(TypeId::of::<T>(), factory);
     }
 
-    // Register transient (created every time)
-    pub fn register_transient<T: 'static + Send + Sync, F>(&mut self, factory: F)
+    /// Register transient (created every time resolved)
+    pub fn register_transient<T, F>(&mut self, factory: F)
     where
+        T: 'static + Send + Sync,
         F: Fn() -> T + 'static + Send + Sync,
     {
         let factory = Arc::new(move || Arc::new(factory()) as Arc<dyn Any + Send + Sync>);
         self.transient_factories.insert(TypeId::of::<T>(), factory);
     }
 
-    // Resolve service
-    pub fn resolve<T: 'static>(&self) -> Option<Arc<T>> {
-        // Try singleton first
+    /// Resolve service by type
+    pub fn resolve<T: 'static>(&self) -> Result<Arc<T>, ContainerError> {
+        // Try singleton → scoped → transient
         if let Some(instance) = self.singletons.get(&TypeId::of::<T>()) {
-            return instance.clone().downcast::<T>().ok();
+            return instance.clone().downcast::<T>()
+                .map_err(|_| ContainerError::TypeMismatch(std::any::type_name::<T>()));
         }
 
-        // Try scoped factory
         if let Some(factory) = self.scoped_factories.get(&TypeId::of::<T>()) {
-            return factory().downcast::<T>().ok();
+            return factory().downcast::<T>()
+                .map_err(|_| ContainerError::TypeMismatch(std::any::type_name::<T>()));
         }
 
-        // Try transient factory
         if let Some(factory) = self.transient_factories.get(&TypeId::of::<T>()) {
-            return factory().downcast::<T>().ok();
+            return factory().downcast::<T>()
+                .map_err(|_| ContainerError::TypeMismatch(std::any::type_name::<T>()));
         }
 
-        None
+        Err(ContainerError::ServiceNotRegistered(std::any::type_name::<T>()))
     }
 }
 ```
 
-### Container Setup
+#### Lifetime Semantics
+
+| Lifetime | Created | Scope | Use Cases |
+|----------|---------|-------|-----------|
+| **Singleton** | Once at registration | Application lifetime | DB pools, config, stateless services |
+| **Scoped** | Once per scope | Request/session | Request handlers, transaction contexts |
+| **Transient** | Every resolution | Per-resolution | Lightweight factories, builders |
+
+#### Container Configuration
 
 ```rust
-pub fn configure_container() -> ServiceContainer {
+pub async fn configure_container() -> ServiceContainer {
     let mut container = ServiceContainer::new();
 
     // Infrastructure - Singletons
-    let db_pool = create_database_pool();
-    container.register_singleton(db_pool.clone());
+    let db = initialize_database("./data/ricecoder.db").await?;
+    container.register_singleton(db);
 
-    // Repositories - Singletons
+    // Repositories - Singletons (stateless)
+    let db_ref = container.resolve::<Surreal<RocksDb>>().unwrap();
     container.register_singleton(
-        SqliteProjectRepository::new(db_pool.clone()) as Arc<dyn ProjectRepository>
-    );
-    container.register_singleton(
-        SqliteSessionRepository::new(db_pool.clone()) as Arc<dyn SessionRepository>
+        Arc::new(SurrealProjectRepository::new(db_ref)) as Arc<dyn ProjectRepository>
     );
 
     // Providers - Singletons
     container.register_singleton(
-        OpenAIProvider::new(api_key) as Arc<dyn AiProvider>
+        Arc::new(OpenAIProvider::new(openai_config)) as Arc<dyn AiProvider>
     );
 
     // Domain Services - Singletons (stateless)
     container.register_singleton(
-        ValidationServiceImpl::new() as Arc<dyn ValidationService>
+        Arc::new(ValidationServiceImpl::new()) as Arc<dyn ValidationService>
     );
 
-    // Application Services - Scoped
+    // Application Services - Scoped (per-request state)
     container.register_scoped(|| {
         let repo = container.resolve::<dyn ProjectRepository>().unwrap();
         let validator = container.resolve::<dyn ValidationService>().unwrap();
-        let analyzer = container.resolve::<dyn AnalysisService>().unwrap();
-        let publisher = container.resolve::<dyn EventPublisher>().unwrap();
-
-        ProjectService::new(repo, validator, analyzer, publisher)
+        ProjectService::new(repo, validator)
     });
 
     container
 }
 ```
 
+**Rationale**: Custom container avoids heavy framework dependencies while providing type-safe DI with clear lifetimes.
+
 ---
 
-## SOLID Compliance Patterns
+## Domain Layer Design
 
-### Single Responsibility Principle (SRP)
+### REQ-DOMAIN-001: Project Aggregate
 
-**One Reason to Change per Component**:
+> **Requirement**: [requirements.md#REQ-DOMAIN-001](requirements.md#requirement-dm1-project-aggregate)  
+> **Detailed Spec**: [spec-02-domain-layer.md Lines 29-320](spec-02-domain-layer.md#design)
 
-- `ProjectRepository` → Changes only if project persistence strategy changes
-- `ProjectService` → Changes only if project orchestration logic changes
-- `Project` (aggregate) → Changes only if project business rules change
-- `OpenAIProvider` → Changes only if OpenAI API integration changes
+**Design Decision**: Project as aggregate root with value objects for identity/attributes, entities for complex data, and domain events for state changes.
 
-**Enforcement**:
-- Maximum file size: 500 lines
-- Maximum function complexity: 10 cyclomatic complexity
-- Automated linting for responsibility violations
-
-### Open/Closed Principle (OCP)
-
-**Extension via Composition**:
+#### Aggregate Structure
 
 ```rust
-// Base provider trait
-pub trait AiProvider {
-    async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse, ProviderError>;
+// crates/ricecoder-domain/src/aggregates/project.rs
+
+pub struct Project {
+    // Identity (immutable)
+    id: ProjectId,
+    
+    // Value Objects
+    name: ProjectName,
+    path: ProjectPath,
+    
+    // Entities
+    metadata: ProjectMetadata,
+    analysis: Option<AnalysisResult>,
+    
+    // Lifecycle
+    created_at: Timestamp,
+    updated_at: Timestamp,
 }
 
-// Extensible through implementation
-pub struct OpenAIProvider { /* ... */ }
-pub struct ClaudeProvider { /* ... */ }
-pub struct LocalLLMProvider { /* ... */ }
+impl Project {
+    /// Create new project with invariant enforcement
+    ///
+    /// # Invariants
+    /// - Name must be non-empty and unique (repository check)
+    /// - Path must exist and be accessible
+    /// - Metadata must be initialized
+    pub fn create(
+        name: ProjectName,
+        path: ProjectPath,
+        metadata: ProjectMetadata,
+    ) -> Result<(Self, Vec<DomainEvent>), DomainError> {
+        let id = ProjectId::new();
+        let now = Timestamp::now();
+        
+        let project = Self {
+            id, name, path, metadata,
+            analysis: None,
+            created_at: now,
+            updated_at: now,
+        };
+        
+        let event = DomainEvent::ProjectCreated {
+            id: project.id.clone(),
+            name: project.name.clone(),
+            timestamp: now,
+        };
+        
+        Ok((project, vec![event]))
+    }
+    
+    /// Rename with validation
+    pub fn rename(&mut self, new_name: ProjectName) -> Result<Vec<DomainEvent>, DomainError> {
+        if self.name == new_name {
+            return Err(DomainError::InvalidOperation("Name unchanged".into()));
+        }
+        
+        let old_name = self.name.clone();
+        self.name = new_name.clone();
+        self.updated_at = Timestamp::now();
+        
+        Ok(vec![DomainEvent::ProjectRenamed {
+            id: self.id.clone(),
+            old_name,
+            new_name,
+            timestamp: self.updated_at,
+        }])
+    }
+    
+    // Read-only accessors
+    pub fn id(&self) -> &ProjectId { &self.id }
+    pub fn name(&self) -> &ProjectName { &self.name }
+    pub fn path(&self) -> &ProjectPath { &self.path }
+}
+```
 
-// Composable behavior
-pub struct RetryProvider<T: AiProvider> {
-    inner: T,
-    max_retries: u32,
+#### Value Objects
+
+```rust
+// ProjectId - Identity value object
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct ProjectId(Uuid);
+
+impl ProjectId {
+    pub fn new() -> Self { Self(Uuid::new_v4()) }
+    pub fn from_string(s: &str) -> Result<Self, DomainError> {
+        Uuid::parse_str(s).map(Self)
+            .map_err(|_| DomainError::InvalidProjectId(s.to_string()))
+    }
 }
 
-impl<T: AiProvider> AiProvider for RetryProvider<T> {
-    async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse, ProviderError> {
-        // Add retry logic around inner provider
+// ProjectName - Validated name
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProjectName(String);
+
+impl ProjectName {
+    pub fn new(name: String) -> Result<Self, DomainError> {
+        if name.trim().is_empty() {
+            return Err(DomainError::Validation("Name cannot be empty".into()));
+        }
+        if name.len() > 255 {
+            return Err(DomainError::Validation("Name too long (max 255)".into()));
+        }
+        if !name.chars().all(|c| c.is_alphanumeric() || c == '-' || c == '_' || c == ' ') {
+            return Err(DomainError::Validation("Invalid characters in name".into()));
+        }
+        Ok(Self(name))
+    }
+}
+
+// ProjectPath - Validated file path
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProjectPath(PathBuf);
+
+impl ProjectPath {
+    pub fn new(path: String) -> Result<Self, DomainError> {
+        let path_buf = PathBuf::from(path);
+        
+        if !path_buf.exists() {
+            return Err(DomainError::Validation(
+                format!("Path does not exist: {}", path_buf.display())
+            ));
+        }
+        
+        if !path_buf.is_dir() {
+            return Err(DomainError::Validation("Path must be a directory".into()));
+        }
+        
+        Ok(Self(path_buf))
     }
 }
 ```
 
-### Liskov Substitution Principle (LSP)
-
-**Contract Compliance**:
-
-```rust
-// All implementations MUST honor this contract
-#[async_trait]
-pub trait ProjectRepository {
-    /// Returns Ok(()) if save succeeds, Err if fails
-    /// Postcondition: find_by_id(project.id()) == Some(project)
-    async fn save(&self, project: &Project) -> Result<(), RepositoryError>;
-
-    /// Returns Some(project) if found, None otherwise
-    /// Never returns Err for non-existent ID
-    async fn find_by_id(&self, id: &ProjectId) -> Result<Option<Project>, RepositoryError>;
-}
-
-// Property-based test for LSP
-#[test]
-fn test_repository_save_find_roundtrip() {
-    // For ALL repository implementations
-    // save(p) -> find_by_id(p.id) MUST return Some(p)
-}
-```
-
-### Interface Segregation Principle (ISP)
-
-**Minimal, Role-Based Interfaces**:
-
-```rust
-// BAD: Fat interface
-trait ProjectManager {
-    fn create(&self) -> Project;
-    fn save(&self) -> Result<()>;
-    fn find(&self, id: ProjectId) -> Option<Project>;
-    fn analyze(&self) -> AnalysisResult;
-    fn validate(&self) -> ValidationResult;
-}
-
-// GOOD: Segregated interfaces
-trait ProjectCreator {
-    fn create(&self) -> Project;
-}
-
-trait ProjectPersister {
-    fn save(&self) -> Result<()>;
-    fn find(&self, id: ProjectId) -> Option<Project>;
-}
-
-trait ProjectAnalyzer {
-    fn analyze(&self) -> AnalysisResult;
-}
-
-trait ProjectValidator {
-    fn validate(&self) -> ValidationResult;
-}
-```
-
-### Dependency Inversion Principle (DIP)
-
-**All Dependencies via Abstractions**:
-
-```rust
-// Application service depends on trait, NOT concrete implementation
-pub struct ProjectService {
-    repository: Arc<dyn ProjectRepository>,    // Trait object
-    validator: Arc<dyn ValidationService>,     // Trait object
-    analyzer: Arc<dyn AnalysisService>,        // Trait object
-}
-
-// DI container provides concrete implementations
-let service = container.resolve::<ProjectService>().unwrap();
-```
+**Rationale**: Value objects encapsulate validation, making invariant violations impossible at construction time.
 
 ---
 
-## Testing Strategy
+### REQ-DOMAIN-002: Session Aggregate
 
-### Unit Tests (Domain Layer)
+> **Requirement**: [requirements.md#REQ-DOMAIN-002](requirements.md#requirement-dm2-session-aggregate)  
+> **Detailed Spec**: [spec-02-domain-layer.md Lines 322-509](spec-02-domain-layer.md#design)
+
+**Design Decision**: Session aggregate manages conversation history with AI, enforcing message ordering and context limits.
+
+#### Aggregate Structure
+
+```rust
+pub struct Session {
+    id: SessionId,
+    project_id: ProjectId,              // Reference to Project aggregate
+    messages: Vec<Message>,             // Ordered message entities
+    context: SessionContext,            // Current context snapshot
+    state: SessionState,                // Active/Paused/Complete
+    created_at: Timestamp,
+    updated_at: Timestamp,
+}
+
+impl Session {
+    pub fn start(project_id: ProjectId, initial_context: SessionContext) 
+        -> Result<(Self, Vec<DomainEvent>), DomainError> 
+    {
+        let id = SessionId::new();
+        let now = Timestamp::now();
+        
+        let session = Self {
+            id, project_id,
+            messages: Vec::new(),
+            context: initial_context,
+            state: SessionState::Active,
+            created_at: now,
+            updated_at: now,
+        };
+        
+        let event = DomainEvent::SessionStarted {
+            id: session.id.clone(),
+            project_id,
+            timestamp: now,
+        };
+        
+        Ok((session, vec![event]))
+    }
+    
+    pub fn add_message(&mut self, content: MessageContent, role: MessageRole) 
+        -> Result<Vec<DomainEvent>, DomainError> 
+    {
+        // Invariant: Session must be active
+        if self.state != SessionState::Active {
+            return Err(DomainError::InvalidOperation("Session not active".into()));
+        }
+        
+        let message = Message::new(
+            MessageId::new(),
+            content,
+            role,
+            Timestamp::now(),
+        );
+        
+        self.messages.push(message.clone());
+        self.updated_at = Timestamp::now();
+        
+        Ok(vec![DomainEvent::MessageAdded {
+            session_id: self.id.clone(),
+            message_id: message.id().clone(),
+            timestamp: self.updated_at,
+        }])
+    }
+}
+```
+
+**Rationale**: Session aggregate ensures conversation consistency and prevents invalid state transitions.
+
+---
+
+### REQ-DOMAIN-003: Specification Aggregate
+
+> **Requirement**: [requirements.md#REQ-DOMAIN-003](requirements.md#requirement-dm3-specification-aggregate)  
+> **Detailed Spec**: [spec-02-domain-layer.md Lines 511-672](spec-02-domain-layer.md#design)
+
+**Design Decision**: Specification aggregate tracks feature requirements and tasks with completion status.
+
+```rust
+pub struct Specification {
+    id: SpecId,
+    project_id: ProjectId,
+    title: SpecTitle,
+    requirements: Vec<Requirement>,    // Ordered requirements
+    tasks: Vec<Task>,                  // Implementation tasks
+    status: SpecStatus,                // Draft/InProgress/Complete
+    created_at: Timestamp,
+    updated_at: Timestamp,
+}
+
+impl Specification {
+    pub fn add_requirement(&mut self, req: Requirement) -> Result<Vec<DomainEvent>, DomainError> {
+        // Invariant: No duplicate requirement IDs
+        if self.requirements.iter().any(|r| r.id() == req.id()) {
+            return Err(DomainError::InvalidOperation("Duplicate requirement ID".into()));
+        }
+        
+        self.requirements.push(req.clone());
+        self.updated_at = Timestamp::now();
+        
+        Ok(vec![DomainEvent::RequirementAdded {
+            spec_id: self.id.clone(),
+            requirement_id: req.id().clone(),
+            timestamp: self.updated_at,
+        }])
+    }
+}
+```
+
+**Rationale**: Spec aggregate enforces traceability between requirements and tasks.
+
+---
+
+## Application Layer Design
+
+### REQ-APP-010: ProjectService
+
+> **Requirement**: [requirements.md#REQ-APP-010](requirements.md#requirement-as1-project-service)  
+> **Detailed Spec**: [spec-03-application-layer.md Lines 63-190](spec-03-application-layer.md#design)
+
+**Design Decision**: ProjectService orchestrates Project aggregate operations with repository and domain services.
+
+```rust
+pub struct ProjectService {
+    repository: Arc<dyn ProjectRepository>,
+    validation: Arc<dyn ValidationService>,
+    analyzer: Arc<dyn AnalysisService>,
+    event_publisher: Arc<dyn EventPublisher>,
+}
+
+impl ProjectService {
+    pub fn new(
+        repository: Arc<dyn ProjectRepository>,
+        validation: Arc<dyn ValidationService>,
+        analyzer: Arc<dyn AnalysisService>,
+        event_publisher: Arc<dyn EventPublisher>,
+    ) -> Self {
+        Self { repository, validation, analyzer, event_publisher }
+    }
+
+    pub async fn create_project(&self, cmd: CreateProjectCommand) 
+        -> Result<ProjectId, ApplicationError> 
+    {
+        // 1. Validate command
+        let name = ProjectName::new(cmd.name)?;
+        let path = ProjectPath::new(cmd.path)?;
+        
+        // 2. Check uniqueness
+        if self.repository.find_by_name(&name).await?.is_some() {
+            return Err(ApplicationError::ProjectAlreadyExists);
+        }
+        
+        // 3. Create aggregate
+        let (project, events) = Project::create(name, path, ProjectMetadata::default())?;
+        
+        // 4. Persist
+        self.repository.save(&project).await?;
+        
+        // 5. Publish events
+        for event in events {
+            self.event_publisher.publish(event);
+        }
+        
+        Ok(project.id().clone())
+    }
+}
+```
+
+**Rationale**: Service layer keeps domain pure by handling orchestration, transactions, and event publishing.
+
+---
+
+### REQ-APP-020: SessionService
+
+> **Requirement**: [requirements.md#REQ-APP-020](requirements.md#requirement-as2-session-service)  
+> **Detailed Spec**: [spec-03-application-layer.md Lines 63-190](spec-03-application-layer.md#design)
+
+```rust
+pub struct SessionService {
+    repository: Arc<dyn SessionRepository>,
+    project_repository: Arc<dyn ProjectRepository>,
+    event_publisher: Arc<dyn EventPublisher>,
+}
+
+impl SessionService {
+    pub async fn start_session(&self, cmd: StartSessionCommand) 
+        -> Result<SessionId, ApplicationError> 
+    {
+        // Validate project exists
+        self.project_repository.find_by_id(&cmd.project_id).await?
+            .ok_or(ApplicationError::ProjectNotFound)?;
+        
+        let (session, events) = Session::start(cmd.project_id, cmd.initial_context)?;
+        
+        self.repository.save(&session).await?;
+        
+        for event in events {
+            self.event_publisher.publish(event);
+        }
+        
+        Ok(session.id().clone())
+    }
+}
+```
+
+**Rationale**: SessionService ensures project exists before creating session (cross-aggregate validation).
+
+---
+
+### REQ-APP-030: SpecService
+
+> **Requirement**: [requirements.md#REQ-APP-030](requirements.md#requirement-as3-spec-service)  
+> **Detailed Spec**: [spec-03-application-layer.md Lines 63-190](spec-03-application-layer.md#design)
+
+```rust
+pub struct SpecService {
+    repository: Arc<dyn SpecRepository>,
+    validation: Arc<dyn ValidationService>,
+    event_publisher: Arc<dyn EventPublisher>,
+}
+
+impl SpecService {
+    pub async fn create_spec(&self, cmd: CreateSpecCommand) 
+        -> Result<SpecId, ApplicationError> 
+    {
+        let title = SpecTitle::new(cmd.title)?;
+        
+        let (spec, events) = Specification::create(cmd.project_id, title)?;
+        
+        self.repository.save(&spec).await?;
+        
+        for event in events {
+            self.event_publisher.publish(event);
+        }
+        
+        Ok(spec.id().clone())
+    }
+}
+```
+
+**Rationale**: SpecService manages specification lifecycle and requirement traceability.
+
+---
+
+## Infrastructure Layer Design
+
+### REQ-INFRA-001: SurrealDB Repositories
+
+> **Requirement**: [requirements.md#REQ-INFRA-001](requirements.md#requirement-if1-surrealdb-repository-implementation)  
+> **Detailed Spec**: [spec-04-infrastructure-layer.md Lines 29-258](spec-04-infrastructure-layer.md#design)
+
+**Design Decision**: SurrealDB with RocksDB backend for embedded persistence.
+
+```rust
+use surrealdb::{Surreal, engine::local::RocksDb, sql::Thing};
+
+pub struct SurrealProjectRepository {
+    db: Arc<Surreal<RocksDb>>,
+    table: String,
+}
+
+#[async_trait]
+impl ProjectRepository for SurrealProjectRepository {
+    async fn save(&self, project: &Project) -> Result<(), RepositoryError> {
+        let record_id = Thing::from((self.table.as_str(), project.id().as_str()));
+        let doc = ProjectDocument::from(project);
+        
+        let _: Option<ProjectDocument> = self.db
+            .upsert(&record_id)
+            .content(doc)
+            .await
+            .map_err(|e| RepositoryError::DatabaseError(e.to_string()))?;
+
+        Ok(())
+    }
+
+    async fn find_by_id(&self, id: &ProjectId) -> Result<Option<Project>, RepositoryError> {
+        let record_id = Thing::from((self.table.as_str(), id.as_str()));
+        
+        let doc: Option<ProjectDocument> = self.db
+            .select(&record_id)
+            .await
+            .map_err(|e| RepositoryError::DatabaseError(e.to_string()))?;
+
+        Ok(doc.map(|d| d.into_domain()))
+    }
+}
+```
+
+**Rationale**: SurrealDB provides embedded database with SQL-like queries and schema flexibility.
+
+---
+
+### REQ-INFRA-002: AI Provider Implementations
+
+> **Requirement**: [requirements.md#REQ-INFRA-002](requirements.md#requirement-if2-ai-provider-implementation)  
+> **Detailed Spec**: [spec-04-infrastructure-layer.md Lines 260-439](spec-04-infrastructure-layer.md#design)
+
+**Design Decision**: Trait-based provider abstraction with OpenAI, Claude, Gemini implementations.
+
+```rust
+#[async_trait]
+pub trait AiProvider: Send + Sync {
+    async fn complete(&self, request: CompletionRequest) 
+        -> Result<CompletionResponse, ProviderError>;
+}
+
+pub struct OpenAIProvider {
+    client: reqwest::Client,
+    api_key: SecretString,
+    config: ProviderConfig,
+}
+
+#[async_trait]
+impl AiProvider for OpenAIProvider {
+    async fn complete(&self, request: CompletionRequest) 
+        -> Result<CompletionResponse, ProviderError> 
+    {
+        let api_request = self.to_api_request(request)?;
+        
+        let response = self.client
+            .post("https://api.openai.com/v1/completions")
+            .bearer_auth(self.api_key.as_str())
+            .json(&api_request)
+            .send()
+            .await
+            .map_err(|e| ProviderError::NetworkError(e.to_string()))?;
+
+        let api_response: OpenAIResponse = response.json().await?;
+        Ok(self.from_api_response(api_response))
+    }
+}
+```
+
+**Rationale**: Trait abstraction allows swapping providers without changing domain/application layers.
+
+---
+
+## Testing Strategy Design
+
+### REQ-TEST-001: Testability Architecture
+
+> **Requirement**: [requirements.md#REQ-TEST-001](requirements.md#requirement-ts1-testability-requirements)  
+> **Detailed Spec**: [spec-05-testing-strategy.md Lines 28-148](spec-05-testing-strategy.md#design)
+
+**Design Decision**: Three-tier testing: unit (domain), integration (application), E2E (presentation).
+
+#### Unit Tests (Domain Layer)
 
 ```rust
 #[cfg(test)]
@@ -642,37 +962,42 @@ mod tests {
         let name = ProjectName::new("test".to_string()).unwrap();
         let path = ProjectPath::new("/valid/path".to_string()).unwrap();
 
-        let project = Project::create(name, path).unwrap();
-        assert_eq!(project.state(), &ProjectState::Created);
+        let (project, events) = Project::create(name, path, ProjectMetadata::default()).unwrap();
+        assert_eq!(events.len(), 1);
     }
 }
 ```
 
-### Integration Tests (Application Layer)
+#### Integration Tests (Application Layer)
 
 ```rust
 #[tokio::test]
 async fn test_create_project_workflow() {
-    // Arrange: Setup DI container with test doubles
     let mut container = ServiceContainer::new();
-    container.register_singleton(InMemoryProjectRepository::new());
-    // ... register other dependencies
-
+    container.register_singleton(Arc::new(InMemoryProjectRepository::new()) as Arc<dyn ProjectRepository>);
+    
     let service = container.resolve::<ProjectService>().unwrap();
 
-    // Act
     let cmd = CreateProjectCommand {
         name: "test-project".to_string(),
         path: "/tmp/test".to_string(),
     };
     let result = service.create_project(cmd).await;
 
-    // Assert
     assert!(result.is_ok());
 }
 ```
 
-### Property-Based Tests
+**Rationale**: Testing at each layer ensures isolation and validates layer boundaries.
+
+---
+
+### REQ-TEST-002: Property-Based Testing
+
+> **Requirement**: [requirements.md#REQ-TEST-002](requirements.md#requirement-ts2-property-based-testing)  
+> **Detailed Spec**: [spec-05-testing-strategy.md Lines 28-148](spec-05-testing-strategy.md#design)
+
+**Design Decision**: Use `proptest` for invariant verification across all domain operations.
 
 ```rust
 use proptest::prelude::*;
@@ -685,45 +1010,88 @@ proptest! {
         let deserialized = ProjectId::from_str(&serialized).unwrap();
         prop_assert_eq!(id, deserialized);
     }
+    
+    #[test]
+    fn repository_save_find_roundtrip(project: Project) {
+        let repo = create_test_repository();
+        repo.save(&project).await.unwrap();
+        let found = repo.find_by_id(project.id()).await.unwrap();
+        prop_assert_eq!(Some(project), found);
+    }
 }
 ```
 
+**Rationale**: Property tests catch edge cases that example-based tests miss.
+
 ---
 
-## Migration from Previous Specs
+## Rollout Phase Design
 
-### From ricecoder-refactor
-- Adopt DDD layering from target-architecture.md
-- Apply SRP to all crate decompositions
-- Retrofit DI container for all service instantiation
+> **Requirements**: [requirements.md#rollout--migration-phases](requirements.md#rollout--migration-phases)  
+> **Detailed Spec**: [spec-07-migration-rollout.md](spec-07-migration-rollout.md)
 
-### From ricecoder-release-alpha
-- Integrate 7 milestones into DDD layers
-- Apply SOLID principles to all milestone deliverables
-- Ensure DI for all components across milestones
+### Phase 1: Foundation (Weeks 1-4)
+
+**Deliverables**:
+- `ricecoder-domain` crate with Project, Session, Spec aggregates
+- Domain repository interfaces
+- Basic DI container
+- Domain test coverage >= 90%
+
+### Phase 2: Infrastructure (Weeks 5-8)
+
+**Deliverables**:
+- SurrealDB repository implementations
+- OpenAI + Claude provider implementations
+- File services + cache services
+- Infrastructure test coverage >= 85%
+
+### Phase 3: Application Services (Weeks 9-12)
+
+**Deliverables**:
+- ProjectService, SessionService, SpecService
+- DI container configuration
+- Application event system
+- Application test coverage >= 85%
+
+### Phase 4: Presentation (Weeks 13-16)
+
+**Deliverables**:
+- Functional CLI with core commands
+- Basic TUI interface
+- Complete E2E tests
+- User documentation
+
+### Phase 5: Alpha Release (Weeks 17-20)
+
+**Deliverables**:
+- Performance benchmarks met
+- Security audit passed
+- Complete API documentation
+- Alpha release artifacts
 
 ---
 
 ## Success Metrics
 
 ### Architecture Validation
-- Zero compile-time layer violations (workspace dependencies)
-- 100% trait-based dependencies in application/domain
-- All services resolvable through DI container
+- ✅ Zero compile-time layer violations
+- ✅ 100% trait-based dependencies in application/domain
+- ✅ All services resolvable through DI container
 
 ### SOLID Compliance
-- SRP: Max 500 lines/file, max 10 public functions/module
-- OCP: All variations through trait implementations
-- LSP: Property tests pass for all trait implementations
-- ISP: Max 5 methods per trait
-- DIP: Zero direct struct instantiation in app/domain layers
+- ✅ SRP: Max 500 lines/file, max 10 functions/module
+- ✅ OCP: All variations via trait implementations
+- ✅ LSP: Property tests pass for all traits
+- ✅ ISP: Max 5 methods per trait
+- ✅ DIP: Zero direct struct instantiation in app/domain
 
 ### Code Quality
-- 85%+ test coverage (domain + application)
-- Zero clippy warnings (pedantic mode)
-- All domain invariants enforced
-- All repository operations use connection pooling
+- ✅ 85%+ test coverage (domain + application)
+- ✅ Zero clippy warnings (pedantic mode)
+- ✅ All domain invariants enforced
+- ✅ All repository operations use connection pooling
 
 ---
 
-This design enforces DDD, SOLID, SRP, and DI through architectural constraints, type system leverage, and automated validation.
+**This design enforces DDD, SOLID, SRP, and DI through architectural constraints, type system leverage, and automated validation.**

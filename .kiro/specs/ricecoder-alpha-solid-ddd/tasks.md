@@ -1,30 +1,117 @@
 # RiceCoder Alpha Release — DDD/SOLID/SRP/DI Tasks
 
+**Version**: 1.0.0  
+**Status**: ACTIVE  
+**Last Updated**: 2025-12-24
+
+---
+
+## Navigation
+
+- **Requirements**: [requirements.md](requirements.md) - Full requirements specification
+- **Design**: [design.md](design.md) - Detailed design decisions
+- **Spec Index**: [spec.md](spec.md) - Navigation to all spec sections
+- **Spec Files**:
+  - [spec-01-architectural-foundation.md](spec-01-architectural-foundation.md) - Architecture, SOLID, DI
+  - [spec-02-domain-layer.md](spec-02-domain-layer.md) - Domain aggregates, value objects, events
+  - [spec-03-application-layer.md](spec-03-application-layer.md) - Application services, use cases
+  - [spec-04-infrastructure-layer.md](spec-04-infrastructure-layer.md) - Repositories, providers
+  - [spec-05-testing-strategy.md](spec-05-testing-strategy.md) - Testing approach, coverage
+  - [spec-06-success-criteria.md](spec-06-success-criteria.md) - Validation, quality gates
+  - [spec-07-migration-rollout.md](spec-07-migration-rollout.md) - Rollout phases
+
+---
+
 ## Overview
 
 This specification consolidates ricecoder-refactor and ricecoder-release-alpha into a unified implementation focused on DDD layering, SOLID principles (especially SRP), and comprehensive Dependency Injection.
 
+**Key Principles**:
+- **DDD**: Strict 4-layer architecture (Domain, Application, Infrastructure, Presentation)
+- **SOLID**: Full SOLID compliance with SRP emphasis (max 500 lines/module, max 10 public functions)
+- **DI**: 100% dependency injection coverage via service container
+- **Testing**: 85%+ code coverage with property-based testing for domain invariants
+
+**Traceability Convention**:
+```
+Task → REQ-* ID → Design Section → Spec File Lines
+```
+
+---
+
 ## Phase 1: DDD Layer Architecture (Weeks 1-4)
+
+**Phase Requirements**: [REQ-PHASE-001](requirements.md#req-phase-001), [REQ-PHASE-002](requirements.md#req-phase-002), [REQ-PHASE-003](requirements.md#req-phase-003), [REQ-PHASE-004](requirements.md#req-phase-004)
 
 ### Task 1.1: Domain Layer Foundation
 **Status**: ⏸️ PENDING  
 **Objective**: Create pure domain layer with aggregates, value objects, and repository interfaces
 
+**Requirements**: 
+- [REQ-ARCH-001](requirements.md#requirement-ar1-ddd-layer-architecture) - DDD Layer Architecture
+- [REQ-DOMAIN-001](requirements.md#requirement-dm1-project-aggregate) - Project Aggregate
+- [REQ-DOMAIN-002](requirements.md#requirement-dm2-session-aggregate) - Session Aggregate
+- [REQ-DOMAIN-003](requirements.md#requirement-dm3-specification-aggregate) - Specification Aggregate
+
+**Design References**:
+- [DDD Layer Architecture Design](design.md#req-arch-001-ddd-layer-architecture) - Workspace structure, compile-time enforcement
+- [Project Aggregate Design](design.md#req-domain-001-project-aggregate) - Aggregate implementation
+- [Session Aggregate Design](design.md#req-domain-002-session-aggregate) - State machine, message history
+- [Specification Aggregate Design](design.md#req-domain-003-specification-aggregate) - Requirement traceability
+
+**Detailed Specs**:
+- [spec-01-architectural-foundation.md Lines 12-131](spec-01-architectural-foundation.md) - Layer architecture
+- [spec-02-domain-layer.md Lines 12-318](spec-02-domain-layer.md) - Project aggregate
+- [spec-02-domain-layer.md Lines 322-507](spec-02-domain-layer.md) - Session aggregate
+- [spec-02-domain-layer.md Lines 511-625](spec-02-domain-layer.md) - Specification aggregate
+
 **Subtasks**:
 - [ ] 1.1.1: Create `ricecoder-domain` crate with zero infrastructure dependencies
+  - **AC**: [AC-ARCH-001.2](requirements.md#requirement-ar1-ddd-layer-architecture) - Domain layer has NO dependencies on other layers
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/Cargo.toml`, `src/lib.rs`
+  - **Validation**: `cargo tree --invert ricecoder-domain` shows only value-object crates
+
 - [ ] 1.1.2: Implement Project aggregate with SRP (single responsibility per entity)
+  - **AC**: [AC-DOMAIN-001.1 through AC-DOMAIN-001.10](requirements.md#requirement-dm1-project-aggregate)
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/project/mod.rs`
+  - **Validation**: Property tests pass, no direct external access to internal entities
+
 - [ ] 1.1.3: Implement Session aggregate with domain event support
+  - **AC**: [AC-DOMAIN-002.1 through AC-DOMAIN-002.10](requirements.md#requirement-dm2-session-aggregate)
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/session/mod.rs`
+  - **Validation**: State machine enforces transitions, message limit respected
+
 - [ ] 1.1.4: Implement Specification aggregate with invariant enforcement
+  - **AC**: [AC-DOMAIN-003.1 through AC-DOMAIN-003.10](requirements.md#requirement-dm3-specification-aggregate)
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/specification/mod.rs`
+  - **Validation**: All requirements have acceptance criteria, task traceability enforced
+
 - [ ] 1.1.5: Define repository trait interfaces (no implementations)
+  - **AC**: [AC-ARCH-001.4](requirements.md#requirement-ar1-ddd-layer-architecture) - Infrastructure implements domain interfaces
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/repositories/mod.rs`
+  - **Validation**: Traits have NO concrete implementations in domain crate
+
 - [ ] 1.1.6: Implement domain services (ValidationService, AnalysisService)
+  - **AC**: Domain services are stateless, operate on aggregates
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/services/`
+  - **Spec**: [spec-02-domain-layer.md Lines 629-673](spec-02-domain-layer.md) - Domain services
+
 - [ ] 1.1.7: Create domain events and event handler interfaces
+  - **AC**: [AC-DOMAIN-001.5](requirements.md#requirement-dm1-project-aggregate) - Aggregates emit domain events
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/src/events/`
+  - **Spec**: [spec-02-domain-layer.md Lines 282-317](spec-02-domain-layer.md) - Domain events
+
 - [ ] 1.1.8: Write property-based tests for all value objects
+  - **AC**: [AC-ARCH-002.15 through AC-ARCH-002.17](requirements.md#requirement-ar4-solid-compliance---liskov-substitution-principle) - LSP validation
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/tests/property_tests.rs`
+  - **Spec**: [spec-05-testing-strategy.md Lines 64-91](spec-05-testing-strategy.md) - Property-based testing
 
 **Acceptance Criteria**:
-- Zero dependencies on infrastructure crates
-- All aggregates enforce invariants
-- All value objects are immutable
-- Property tests pass for value object validation
+- [ ] Zero dependencies on infrastructure crates (verify with `cargo tree`)
+- [ ] All aggregates enforce invariants (property tests pass)
+- [ ] All value objects are immutable (checked via clippy)
+- [ ] Property tests pass for value object validation
+- [ ] Domain layer test coverage >= 90%
 
 ---
 
@@ -32,21 +119,67 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 **Status**: ⏸️ PENDING  
 **Objective**: Create stateless application services orchestrating domain objects
 
+**Requirements**:
+- [REQ-APP-010](requirements.md#requirement-as1-project-application-service) - ProjectService
+- [REQ-APP-020](requirements.md#requirement-as2-session-application-service) - SessionService
+- [REQ-APP-030](requirements.md#requirement-as3-specification-application-service) - SpecificationService
+
+**Design References**:
+- [ProjectService Design](design.md#req-app-010-projectservice) - Use case orchestration, transaction boundaries
+- [SessionService Design](design.md#req-app-020-sessionservice) - Session lifecycle management
+- [SpecService Design](design.md#req-app-030-specservice) - Specification validation and traceability
+
+**Detailed Specs**:
+- [spec-03-application-layer.md Lines 34-213](spec-03-application-layer.md) - Application services structure
+- [spec-03-application-layer.md Lines 216-287](spec-03-application-layer.md) - DTOs and ports
+- [spec-03-application-layer.md Lines 290-352](spec-03-application-layer.md) - Events and error mapping
+
 **Subtasks**:
 - [ ] 1.2.1: Create `ricecoder-application` crate depending only on domain
+  - **AC**: [AC-ARCH-001.3](requirements.md#requirement-ar1-ddd-layer-architecture) - Application depends ONLY on domain
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/Cargo.toml`
+  - **Validation**: `cargo tree ricecoder-application` shows only ricecoder-domain dependency
+
 - [ ] 1.2.2: Implement ProjectService with constructor injection
+  - **AC**: [AC-APP-010.1 through AC-APP-010.10](requirements.md#requirement-as1-project-application-service)
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/services/project_service.rs`
+  - **Validation**: All dependencies injected via constructor, service is stateless
+
 - [ ] 1.2.3: Implement SessionService with transaction boundaries
+  - **AC**: [AC-APP-020.1 through AC-APP-020.8](requirements.md#requirement-as2-session-application-service)
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/services/session_service.rs`
+  - **Validation**: UnitOfWork wraps multi-step operations
+
 - [ ] 1.2.4: Implement SpecificationService with use case orchestration
+  - **AC**: [AC-APP-030.1 through AC-APP-030.6](requirements.md#requirement-as3-specification-application-service)
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/services/spec_service.rs`
+  - **Validation**: Requirement traceability validated before accepting tasks
+
 - [ ] 1.2.5: Implement CodeService with domain coordination
+  - **AC**: Orchestrates code generation and analysis use cases
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/services/code_service.rs`
+
 - [ ] 1.2.6: Create DTOs for layer boundary crossing
+  - **AC**: DTOs prevent domain leakage to presentation layer
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/dtos/`
+  - **Spec**: [spec-03-application-layer.md Lines 244-287](spec-03-application-layer.md) - DTOs
+
 - [ ] 1.2.7: Implement application events and publishers
+  - **AC**: [AC-APP-010.4](requirements.md#requirement-as1-project-application-service) - Services emit application events
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/events/`
+  - **Spec**: [spec-03-application-layer.md Lines 290-312](spec-03-application-layer.md) - Application events
+
 - [ ] 1.2.8: Write integration tests with mocked repositories
+  - **AC**: [REQ-TEST-001.4](requirements.md#requirement-ts1-testability) - All tests use DI container
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/tests/integration_tests.rs`
+  - **Spec**: [spec-05-testing-strategy.md Lines 96-118](spec-05-testing-strategy.md) - Integration testing
 
 **Acceptance Criteria**:
-- All services are stateless
-- All dependencies injected via constructors
-- Transaction boundaries explicitly managed
-- Integration tests use test doubles
+- [ ] All services are stateless (no mutable state fields)
+- [ ] All dependencies injected via constructors (no direct instantiation)
+- [ ] Transaction boundaries explicitly managed (UnitOfWork::run wrappers)
+- [ ] Integration tests use test doubles (in-memory repositories)
+- [ ] Application layer test coverage >= 85%
 
 ---
 
@@ -54,45 +187,125 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 **Status**: ⏸️ PENDING  
 **Objective**: Implement service container with lifetime management
 
+**Requirements**:
+- [REQ-ARCH-003](requirements.md#requirement-ar7-dependency-injection-architecture) - DI Container Architecture
+- [REQ-ARCH-002.DIP](requirements.md#requirement-ar6-solid-compliance---dependency-inversion-principle) - Dependency Inversion Principle
+
+**Design References**:
+- [DI Container Design](design.md#req-arch-003-dependency-injection-architecture) - Container interface, lifetimes, configuration
+
+**Detailed Specs**:
+- [spec-01-architectural-foundation.md Lines 370-507](spec-01-architectural-foundation.md) - DI architecture
+
 **Subtasks**:
 - [ ] 1.3.1: Create ServiceContainer with singleton/scoped/transient support
+  - **AC**: [AC-ARCH-003.1, AC-ARCH-003.2, AC-ARCH-003.5](requirements.md#requirement-ar7-dependency-injection-architecture)
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/di/container.rs`
+  - **Spec**: [spec-01-architectural-foundation.md Lines 392-449](spec-01-architectural-foundation.md) - Container interface
+
 - [ ] 1.3.2: Implement service registration API
+  - **AC**: [AC-ARCH-003.2](requirements.md#requirement-ar7-dependency-injection-architecture) - Explicit lifetime registration
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/di/registration.rs`
+  - **Spec**: [spec-01-architectural-foundation.md Lines 413-434](spec-01-architectural-foundation.md) - Registration methods
+
 - [ ] 1.3.3: Implement service resolution with type safety
+  - **AC**: [AC-ARCH-003.6, AC-ARCH-003.7](requirements.md#requirement-ar7-dependency-injection-architecture)
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/di/resolution.rs`
+  - **Validation**: Type-safe resolution, clear errors for missing services
+
 - [ ] 1.3.4: Create container configuration function
+  - **AC**: [AC-ARCH-003.11](requirements.md#requirement-ar7-dependency-injection-architecture) - Document all registrations
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/di/config.rs`
+  - **Spec**: [spec-01-architectural-foundation.md Lines 459-507](spec-01-architectural-foundation.md) - Container configuration
+
 - [ ] 1.3.5: Implement scoped lifetime management
+  - **AC**: [AC-ARCH-003.9](requirements.md#requirement-ar7-dependency-injection-architecture) - Scoped services per request/session
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/di/scopes.rs`
+  - **Spec**: [spec-01-architectural-foundation.md Line 454](spec-01-architectural-foundation.md) - Scoped lifetime
+
 - [ ] 1.3.6: Add container validation (detect circular dependencies)
+  - **AC**: Container detects circular dependencies at registration time
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/src/di/validation.rs`
+
 - [ ] 1.3.7: Write unit tests for all lifetime scenarios
+  - **AC**: Tests cover singleton, scoped, transient lifetimes
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/tests/di_tests.rs`
+
 - [ ] 1.3.8: Document DI patterns and usage
+  - **AC**: Documentation explains registration, resolution, and lifetime semantics
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/README.md`
 
 **Acceptance Criteria**:
-- Resolution time < 1ms per service
-- Circular dependency detection at registration
-- All three lifetimes functional
-- Comprehensive documentation
+- [ ] Resolution time < 1ms per service (benchmark validation)
+- [ ] Circular dependency detection at registration (unit test verification)
+- [ ] All three lifetimes functional (singleton, scoped, transient)
+- [ ] Comprehensive documentation (usage examples, patterns)
 
 ---
 
 ## Phase 2: Infrastructure Implementations (Weeks 5-8)
 
+**Phase Requirements**: [REQ-PHASE-005](requirements.md#req-phase-005), [REQ-PHASE-006](requirements.md#req-phase-006), [REQ-PHASE-007](requirements.md#req-phase-007), [REQ-PHASE-008](requirements.md#req-phase-008)
+
 ### Task 2.1: Repository Implementations
 **Status**: ⏸️ PENDING  
 **Objective**: Implement repository traits respecting domain boundaries
 
+**Requirements**:
+- [REQ-INFRA-001](requirements.md#requirement-if1-repository-implementations) - SurrealDB Repositories
+
+**Design References**:
+- [SurrealDB Repositories Design](design.md#req-infra-001-surrealdb-repositories) - RocksDB backend, document mapping, transactions
+
+**Detailed Specs**:
+- [spec-04-infrastructure-layer.md Lines 12-256](spec-04-infrastructure-layer.md) - Repository implementation
+
 **Subtasks**:
-- [ ] 2.1.1: Create SqliteProjectRepository implementing ProjectRepository
+- [ ] 2.1.1: Create SurrealProjectRepository implementing ProjectRepository (SurrealDB embedded mode)
+  - **AC**: [AC-INFRA-001.1 through AC-INFRA-001.12](requirements.md#requirement-if1-repository-implementations)
+  - **Files**: `projects/ricecoder/crates/ricecoder-persistence/src/surreal/project_repository.rs`
+  - **Spec**: [spec-04-infrastructure-layer.md Lines 117-202](spec-04-infrastructure-layer.md) - impl ProjectRepository
+
 - [ ] 2.1.2: Create InMemoryProjectRepository for testing
-- [ ] 2.1.3: Implement aggregate loading/saving with optimistic concurrency
-- [ ] 2.1.4: Implement connection pooling and transaction management
-- [ ] 2.1.5: Map database errors to domain errors
-- [ ] 2.1.6: Write repository tests with real databases
-- [ ] 2.1.7: Implement SessionRepository and SpecRepository
-- [ ] 2.1.8: Add migration scripts and schema validation
+  - **AC**: [AC-INFRA-001.11](requirements.md#requirement-if1-repository-implementations) - Memory backend for tests
+  - **Files**: `projects/ricecoder/crates/ricecoder-persistence/src/memory/project_repository.rs`
+  - **Validation**: Contract tests pass with memory implementation
+
+- [ ] 2.1.3: Implement aggregate loading/saving with optimistic concurrency via version field
+  - **AC**: [AC-INFRA-001.8](requirements.md#requirement-if1-repository-implementations) - Optimistic concurrency control
+  - **Files**: Covered in 2.1.1 implementation
+  - **Spec**: [spec-04-infrastructure-layer.md Lines 123-137](spec-04-infrastructure-layer.md) - Version check logic
+
+- [ ] 2.1.4: Initialize SurrealDB with RocksDB backend and define indexes
+  - **AC**: [AC-INFRA-001.3](requirements.md#requirement-if1-repository-implementations) - Embedded RocksDB backend
+  - **Files**: `projects/ricecoder/crates/ricecoder-persistence/src/surreal/init.rs`
+  - **Spec**: [spec-04-infrastructure-layer.md Lines 207-225](spec-04-infrastructure-layer.md) - Database initialization
+
+- [ ] 2.1.5: Map SurrealDB errors to domain RepositoryError types
+  - **AC**: [AC-INFRA-001.6, AC-INFRA-001.7](requirements.md#requirement-if1-repository-implementations)
+  - **Files**: `projects/ricecoder/crates/ricecoder-persistence/src/surreal/errors.rs`
+  - **Spec**: [spec-04-infrastructure-layer.md Lines 67-74](spec-04-infrastructure-layer.md) - Error mapping
+
+- [ ] 2.1.6: Write repository tests with embedded SurrealDB
+  - **AC**: [REQ-TEST-001.6](requirements.md#requirement-ts1-testability) - Contract tests for LSP validation
+  - **Files**: `projects/ricecoder/crates/ricecoder-persistence/tests/repository_tests.rs`
+  - **Spec**: [spec-05-testing-strategy.md Lines 120-146](spec-05-testing-strategy.md) - Contract testing
+
+- [ ] 2.1.7: Implement SurrealSessionRepository and SurrealSpecRepository
+  - **AC**: Same pattern as ProjectRepository implementation
+  - **Files**: `projects/ricecoder/crates/ricecoder-persistence/src/surreal/session_repository.rs`, `spec_repository.rs`
+
+- [ ] 2.1.8: Create database initialization and schema definition module
+  - **AC**: [AC-INFRA-001.12](requirements.md#requirement-if1-repository-implementations) - Support embedded and server modes
+  - **Files**: `projects/ricecoder/crates/ricecoder-persistence/src/surreal/schema.rs`
+  - **Spec**: [spec-04-infrastructure-layer.md Lines 207-225](spec-04-infrastructure-layer.md)
 
 **Acceptance Criteria**:
-- All repositories implement domain traits
-- Optimistic concurrency works correctly
-- Connection pooling functional
-- Repository tests pass with test databases
+- [ ] All repositories implement domain traits (contract tests pass)
+- [ ] Optimistic concurrency works via version field (conflict detection tests pass)
+- [ ] SurrealDB embedded mode operational with RocksDB (integration tests pass)
+- [ ] Repository tests pass with embedded database (no external dependencies)
+- [ ] Infrastructure layer test coverage >= 80%
 
 ---
 
@@ -100,21 +313,54 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 **Status**: ⏸️ PENDING  
 **Objective**: Implement AI provider integrations with circuit breaker pattern
 
+**Requirements**:
+- [REQ-INFRA-002](requirements.md#requirement-if2-ai-provider-implementations) - AI Provider Implementations
+
+**Design References**:
+- [AI Provider Design](design.md#req-infra-002-ai-provider-implementations) - Retry logic, error mapping, circuit breaker
+
+**Detailed Specs**:
+- [spec-04-infrastructure-layer.md Lines 260-437](spec-04-infrastructure-layer.md) - AI provider implementation
+
 **Subtasks**:
 - [ ] 2.2.1: Create OpenAIProvider implementing AiProvider trait
+  - **AC**: [AC-INFRA-002.1 through AC-INFRA-002.13](requirements.md#requirement-if2-ai-provider-implementations)
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/src/openai/provider.rs`
+  - **Spec**: [spec-04-infrastructure-layer.md Lines 395-404](spec-04-infrastructure-layer.md) - impl AiProvider
+
 - [ ] 2.2.2: Create ClaudeProvider with streaming support
+  - **AC**: Same pattern as OpenAIProvider with streaming
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/src/claude/provider.rs`
+
 - [ ] 2.2.3: Create GeminiProvider with rate limiting
+  - **AC**: Rate limiting respects provider quotas
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/src/gemini/provider.rs`
+
 - [ ] 2.2.4: Implement circuit breaker pattern for all providers
+  - **AC**: Circuit breaker prevents cascade failures
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/src/circuit_breaker.rs`
+
 - [ ] 2.2.5: Map API errors to domain errors
+  - **AC**: [AC-INFRA-002.4](requirements.md#requirement-if2-ai-provider-implementations) - Clear error messages
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/src/errors.rs`
+
 - [ ] 2.2.6: Implement retry logic with exponential backoff
+  - **AC**: [AC-INFRA-002.5](requirements.md#requirement-if2-ai-provider-implementations) - Retry on transient failures
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/src/retry.rs`
+
 - [ ] 2.2.7: Add provider health checks and monitoring
+  - **AC**: Health checks detect provider availability
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/src/health.rs`
+
 - [ ] 2.2.8: Write integration tests with mocked HTTP clients
+  - **AC**: [REQ-TEST-001.3](requirements.md#requirement-ts1-testability) - Infrastructure uses test doubles
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/tests/integration_tests.rs`
 
 **Acceptance Criteria**:
-- All providers implement AiProvider trait
-- Circuit breaker functional under failure
-- Rate limiting respected
-- Integration tests comprehensive
+- [ ] All providers implement AiProvider trait (contract tests pass)
+- [ ] Circuit breaker functional under failure (chaos tests pass)
+- [ ] Rate limiting respected (integration tests verify)
+- [ ] Integration tests comprehensive (happy path + error scenarios)
 
 ---
 
@@ -124,43 +370,102 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 
 **Subtasks**:
 - [ ] 2.3.1: Create FileSystemRepository for file operations
+  - **AC**: File operations are safe and atomic
+  - **Files**: `projects/ricecoder/crates/ricecoder-files/src/file_repository.rs`
+
 - [ ] 2.3.2: Implement CacheManager with multi-level caching
+  - **AC**: Cache hit rate > 70% in benchmarks
+  - **Files**: `projects/ricecoder/crates/ricecoder-cache/src/cache_manager.rs`
+
 - [ ] 2.3.3: Add cache invalidation strategies
+  - **AC**: Cache invalidation works correctly (tests verify)
+  - **Files**: `projects/ricecoder/crates/ricecoder-cache/src/invalidation.rs`
+
 - [ ] 2.3.4: Implement file watching for cache invalidation
+  - **AC**: File changes trigger cache invalidation
+  - **Files**: `projects/ricecoder/crates/ricecoder-files/src/watcher.rs`
+
 - [ ] 2.3.5: Add compression for cache entries
+  - **AC**: Compression reduces cache size by > 50%
+  - **Files**: `projects/ricecoder/crates/ricecoder-cache/src/compression.rs`
+
 - [ ] 2.3.6: Implement cache statistics tracking
+  - **AC**: Statistics show hit rate, size, evictions
+  - **Files**: `projects/ricecoder/crates/ricecoder-cache/src/stats.rs`
+
 - [ ] 2.3.7: Write performance tests for caching
+  - **AC**: Performance tests validate benchmarks
+  - **Files**: `projects/ricecoder/crates/ricecoder-cache/benches/cache_bench.rs`
+
 - [ ] 2.3.8: Document caching strategies
+  - **AC**: Documentation explains cache policies
+  - **Files**: `projects/ricecoder/crates/ricecoder-cache/README.md`
 
 **Acceptance Criteria**:
-- File operations are safe and atomic
-- Cache hit rate > 70% in benchmarks
-- Cache invalidation works correctly
-- Performance tests pass
+- [ ] File operations are safe and atomic (tests verify)
+- [ ] Cache hit rate > 70% in benchmarks (benchmark results)
+- [ ] Cache invalidation works correctly (integration tests)
+- [ ] Performance tests pass (benchmark thresholds met)
 
 ---
 
 ## Phase 3: SOLID Compliance & Testing (Weeks 9-12)
 
+**Phase Requirements**: [REQ-PHASE-009](requirements.md#req-phase-009), [REQ-PHASE-010](requirements.md#req-phase-010), [REQ-PHASE-011](requirements.md#req-phase-011), [REQ-PHASE-012](requirements.md#req-phase-012)
+
 ### Task 3.1: SRP Enforcement
 **Status**: ⏸️ PENDING  
 **Objective**: Validate and enforce Single Responsibility Principle
 
+**Requirements**:
+- [REQ-ARCH-002.SRP](requirements.md#requirement-ar2-solid-compliance---single-responsibility-principle) - Single Responsibility Principle
+
+**Design References**:
+- [SRP Enforcement Design](design.md#req-arch-002srp-single-responsibility-principle) - Module limits, automated enforcement
+
+**Detailed Specs**:
+- [spec-01-architectural-foundation.md Lines 142-205](spec-01-architectural-foundation.md) - SRP compliance
+
 **Subtasks**:
 - [ ] 3.1.1: Run automated linting for SRP violations
+  - **AC**: [AC-ARCH-002.8, AC-ARCH-002.9](requirements.md#requirement-ar2-solid-compliance---single-responsibility-principle)
+  - **Command**: `cargo clippy -- -D warnings -W clippy::pedantic`
+  - **Spec**: [spec-01-architectural-foundation.md Lines 351-357](spec-01-architectural-foundation.md) - Automated enforcement
+
 - [ ] 3.1.2: Refactor modules exceeding 500 lines
+  - **AC**: [AC-ARCH-002.5](requirements.md#requirement-ar2-solid-compliance---single-responsibility-principle)
+  - **Validation**: All modules <= 500 lines
+
 - [ ] 3.1.3: Refactor functions exceeding complexity 10
+  - **AC**: [AC-ARCH-002.7](requirements.md#requirement-ar2-solid-compliance---single-responsibility-principle)
+  - **Validation**: All functions complexity <= 10 (cargo-geiger check)
+
 - [ ] 3.1.4: Split modules with >10 public functions
+  - **AC**: [AC-ARCH-002.6](requirements.md#requirement-ar2-solid-compliance---single-responsibility-principle)
+  - **Validation**: All modules <= 10 public functions
+
 - [ ] 3.1.5: Document responsibility of each module
+  - **AC**: Each module has clear responsibility documentation
+  - **Files**: Module-level doc comments in all `mod.rs` files
+
 - [ ] 3.1.6: Add clippy rules for SRP enforcement
+  - **AC**: Clippy config enforces SRP rules
+  - **Files**: `clippy.toml` at workspace root
+  - **Spec**: [spec-01-architectural-foundation.md Lines 354-366](spec-01-architectural-foundation.md) - clippy.toml
+
 - [ ] 3.1.7: Create SRP compliance report
+  - **AC**: Report shows zero SRP violations
+  - **Files**: `docs/compliance/srp-report.md`
+
 - [ ] 3.1.8: Update CONTRIBUTING.md with SRP guidelines
+  - **AC**: Contribution guide explains SRP requirements
+  - **Files**: `CONTRIBUTING.md`
 
 **Acceptance Criteria**:
-- Zero SRP violations in automated checks
-- All modules ≤ 500 lines
-- All functions ≤ complexity 10
-- Documentation complete
+- [ ] Zero SRP violations in automated checks (clippy passes)
+- [ ] All modules ≤ 500 lines (verified via script)
+- [ ] All functions ≤ complexity 10 (verified via cargo-geiger)
+- [ ] Documentation complete (all modules documented)
 
 ---
 
@@ -168,21 +473,58 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 **Status**: ⏸️ PENDING  
 **Objective**: Validate Liskov Substitution and Open/Closed principles
 
+**Requirements**:
+- [REQ-ARCH-002.LSP](requirements.md#requirement-ar4-solid-compliance---liskov-substitution-principle) - Liskov Substitution Principle
+- [REQ-ARCH-002.OCP](requirements.md#requirement-ar3-solid-compliance---openclosed-principle) - Open/Closed Principle
+
+**Design References**:
+- [LSP Enforcement Design](design.md#req-arch-002lsp-liskov-substitution-principle) - Property-based testing, contract verification
+- [OCP Implementation Design](design.md#req-arch-002ocp-openclosed-principle) - Trait-based extension
+
+**Detailed Specs**:
+- [spec-01-architectural-foundation.md Lines 151-275](spec-01-architectural-foundation.md) - OCP and LSP
+
 **Subtasks**:
 - [ ] 3.2.1: Write contract tests for all repository traits
+  - **AC**: [AC-ARCH-002.12 through AC-ARCH-002.15](requirements.md#requirement-ar4-solid-compliance---liskov-substitution-principle)
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/tests/repository_contracts.rs`
+  - **Spec**: [spec-05-testing-strategy.md Lines 120-146](spec-05-testing-strategy.md) - Contract testing
+
 - [ ] 3.2.2: Write contract tests for all provider traits
+  - **AC**: Same as repository contracts
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/tests/provider_contracts.rs`
+
 - [ ] 3.2.3: Implement property-based LSP validation
+  - **AC**: [AC-ARCH-002.16](requirements.md#requirement-ar4-solid-compliance---liskov-substitution-principle) - Property tests verify LSP
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/tests/lsp_properties.rs`
+  - **Spec**: [spec-01-architectural-foundation.md Lines 257-273](spec-01-architectural-foundation.md) - Property test example
+
 - [ ] 3.2.4: Verify all variations use trait implementations
+  - **AC**: [AC-ARCH-002.13](requirements.md#requirement-ar3-solid-compliance---openclosed-principle) - All variations via traits
+  - **Validation**: Audit code for direct struct usage
+
 - [ ] 3.2.5: Add composition wrappers (e.g., RetryProvider)
+  - **AC**: [AC-ARCH-002.13](requirements.md#requirement-ar3-solid-compliance---openclosed-principle) - Extension via composition
+  - **Files**: `projects/ricecoder/crates/ricecoder-providers/src/decorators/`
+  - **Spec**: [spec-01-architectural-foundation.md Lines 230-241](spec-01-architectural-foundation.md) - Decorator pattern
+
 - [ ] 3.2.6: Document extension patterns
+  - **AC**: [AC-ARCH-002.12](requirements.md#requirement-ar3-solid-compliance---openclosed-principle) - Extension points documented
+  - **Files**: `docs/architecture/extension-patterns.md`
+
 - [ ] 3.2.7: Create OCP compliance examples
+  - **AC**: Examples show adding new implementations without modification
+  - **Files**: `docs/examples/adding-provider.md`
+
 - [ ] 3.2.8: Run full LSP test suite
+  - **AC**: All property tests and contract tests pass
+  - **Command**: `cargo test --test lsp_properties --test repository_contracts --test provider_contracts`
 
 **Acceptance Criteria**:
-- All trait implementations pass contract tests
-- Extension examples functional
-- Property tests comprehensive
-- Documentation complete
+- [ ] All trait implementations pass contract tests (100% pass rate)
+- [ ] Extension examples functional (verified via examples)
+- [ ] Property tests comprehensive (all invariants covered)
+- [ ] Documentation complete (extension patterns explained)
 
 ---
 
@@ -190,21 +532,55 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 **Status**: ⏸️ PENDING  
 **Objective**: Validate Dependency Inversion and Interface Segregation
 
+**Requirements**:
+- [REQ-ARCH-002.DIP](requirements.md#requirement-ar6-solid-compliance---dependency-inversion-principle) - Dependency Inversion Principle
+- [REQ-ARCH-002.ISP](requirements.md#requirement-ar5-solid-compliance---interface-segregation-principle) - Interface Segregation Principle
+
+**Design References**:
+- [DIP Implementation Design](design.md#req-arch-002dip-dependency-inversion-principle) - Trait-based dependencies
+- [ISP Implementation Design](design.md#req-arch-002isp-interface-segregation-principle) - Role-specific traits
+
+**Detailed Specs**:
+- [spec-01-architectural-foundation.md Lines 277-346](spec-01-architectural-foundation.md) - ISP and DIP
+
 **Subtasks**:
 - [ ] 3.3.1: Audit all dependencies for DIP compliance
+  - **AC**: [AC-ARCH-002.18, AC-ARCH-002.19](requirements.md#requirement-ar6-solid-compliance---dependency-inversion-principle)
+  - **Validation**: All dependencies use trait objects (Arc<dyn Trait>)
+
 - [ ] 3.3.2: Verify zero direct struct instantiation in app/domain
+  - **AC**: [AC-ARCH-002.21](requirements.md#requirement-ar6-solid-compliance---dependency-inversion-principle)
+  - **Validation**: Grep for `new()` calls in app/domain layers (excluding value objects)
+
 - [ ] 3.3.3: Validate all traits have ≤5 methods (ISP)
+  - **AC**: [AC-ARCH-002.15](requirements.md#requirement-ar5-solid-compliance---interface-segregation-principle)
+  - **Validation**: Audit all trait definitions
+
 - [ ] 3.3.4: Split fat interfaces into role-specific traits
+  - **AC**: [AC-ARCH-002.17](requirements.md#requirement-ar5-solid-compliance---interface-segregation-principle)
+  - **Spec**: [spec-01-architectural-foundation.md Lines 290-312](spec-01-architectural-foundation.md) - Segregated traits
+
 - [ ] 3.3.5: Update DI container for new interfaces
+  - **AC**: Container registers all new trait implementations
+  - **Files**: Update `projects/ricecoder/crates/ricecoder-application/src/di/config.rs`
+
 - [ ] 3.3.6: Write tests for interface segregation
+  - **AC**: Tests verify clients depend only on needed methods
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/tests/isp_tests.rs`
+
 - [ ] 3.3.7: Document interface design rationale
+  - **AC**: Documentation explains trait split decisions
+  - **Files**: `docs/architecture/interface-design.md`
+
 - [ ] 3.3.8: Create SOLID compliance dashboard
+  - **AC**: Dashboard shows all SOLID metrics (SRP, OCP, LSP, ISP, DIP)
+  - **Files**: `docs/compliance/solid-dashboard.md`
 
 **Acceptance Criteria**:
-- All traits ≤5 methods
-- Zero direct instantiation in app/domain
-- DI container resolves all services
-- Compliance dashboard green
+- [ ] All traits ≤5 methods (audit passes)
+- [ ] Zero direct instantiation in app/domain (grep verification)
+- [ ] DI container resolves all services (integration tests pass)
+- [ ] Compliance dashboard green (all metrics pass)
 
 ---
 
@@ -212,25 +588,68 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 **Status**: ⏸️ PENDING  
 **Objective**: Achieve 85%+ code coverage with quality tests
 
+**Requirements**:
+- [REQ-TEST-001](requirements.md#requirement-ts1-testability) - Testability Architecture
+- [REQ-TEST-002](requirements.md#requirement-ts2-test-organization) - Test Organization
+
+**Design References**:
+- [Testing Strategy Design](design.md#req-test-001-testability-architecture) - DI-based testing, test doubles
+- [Test Organization Design](design.md#req-test-002-test-organization) - Test structure
+
+**Detailed Specs**:
+- [spec-05-testing-strategy.md](spec-05-testing-strategy.md) - Complete testing strategy
+
 **Subtasks**:
 - [ ] 3.4.1: Write unit tests for all domain entities
+  - **AC**: Domain layer >= 90% coverage
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/tests/`
+  - **Spec**: [spec-05-testing-strategy.md Lines 39-61](spec-05-testing-strategy.md) - Unit testing
+
 - [ ] 3.4.2: Write property tests for all value objects
+  - **AC**: [REQ-TEST-001.8](requirements.md#requirement-ts1-testability) - Property-based tests for invariants
+  - **Files**: `projects/ricecoder/crates/ricecoder-domain/tests/property_tests.rs`
+  - **Spec**: [spec-05-testing-strategy.md Lines 64-91](spec-05-testing-strategy.md) - Property-based testing
+
 - [ ] 3.4.3: Write integration tests for application services
+  - **AC**: Application layer >= 85% coverage
+  - **Files**: `projects/ricecoder/crates/ricecoder-application/tests/`
+  - **Spec**: [spec-05-testing-strategy.md Lines 96-118](spec-05-testing-strategy.md) - Integration testing
+
 - [ ] 3.4.4: Write contract tests for infrastructure implementations
+  - **AC**: Infrastructure layer >= 80% coverage
+  - **Files**: `projects/ricecoder/crates/ricecoder-persistence/tests/contracts/`
+  - **Spec**: [spec-05-testing-strategy.md Lines 120-146](spec-05-testing-strategy.md) - Contract testing
+
 - [ ] 3.4.5: Write end-to-end tests for critical workflows
+  - **AC**: All critical paths have E2E tests
+  - **Files**: `projects/ricecoder/tests/e2e/`
+  - **Spec**: [spec-05-testing-strategy.md Lines 148-175](spec-05-testing-strategy.md) - End-to-end testing
+
 - [ ] 3.4.6: Measure and report code coverage
+  - **AC**: Overall coverage >= 85%
+  - **Command**: `cargo tarpaulin --out Html --output-dir coverage/`
+  - **Report**: `coverage/index.html`
+
 - [ ] 3.4.7: Add mutation testing for domain logic
+  - **AC**: Mutation score >= 80%
+  - **Command**: `cargo mutants`
+  - **Files**: `.cargo/mutants.toml` configuration
+
 - [ ] 3.4.8: Create testing guidelines document
+  - **AC**: Guidelines explain testing approach and standards
+  - **Files**: `docs/testing/testing-guidelines.md`
 
 **Acceptance Criteria**:
-- Domain layer: >90% coverage
-- Application layer: >85% coverage
-- Infrastructure layer: >80% coverage
-- All critical paths have E2E tests
+- [ ] Domain layer: >90% coverage (tarpaulin report)
+- [ ] Application layer: >85% coverage (tarpaulin report)
+- [ ] Infrastructure layer: >80% coverage (tarpaulin report)
+- [ ] All critical paths have E2E tests (test suite passes)
 
 ---
 
 ## Phase 4: Presentation Layer (Weeks 13-16)
+
+**Phase Requirements**: [REQ-PHASE-013](requirements.md#req-phase-013), [REQ-PHASE-014](requirements.md#req-phase-014)
 
 ### Task 4.1: CLI Implementation
 **Status**: ⏸️ PENDING  
@@ -238,19 +657,42 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 
 **Subtasks**:
 - [ ] 4.1.1: Create ricecoder-cli crate depending only on application
+  - **AC**: [AC-ARCH-001.5](requirements.md#requirement-ar1-ddd-layer-architecture) - Presentation depends only on application
+  - **Files**: `projects/ricecoder/crates/ricecoder-cli/Cargo.toml`
+
 - [ ] 4.1.2: Implement command structure with clap
+  - **AC**: All commands structured with clap derive API
+  - **Files**: `projects/ricecoder/crates/ricecoder-cli/src/commands/`
+
 - [ ] 4.1.3: Wire DI container to CLI commands
+  - **AC**: Commands resolve dependencies from container
+  - **Files**: `projects/ricecoder/crates/ricecoder-cli/src/main.rs`
+
 - [ ] 4.1.4: Implement error display and formatting
+  - **AC**: Errors display user-friendly messages
+  - **Files**: `projects/ricecoder/crates/ricecoder-cli/src/display.rs`
+
 - [ ] 4.1.5: Add progress indicators for long operations
+  - **AC**: Progress shown for operations > 1 second
+  - **Files**: `projects/ricecoder/crates/ricecoder-cli/src/progress.rs`
+
 - [ ] 4.1.6: Implement configuration file loading
+  - **AC**: Configuration loaded from `.ricecoder.toml`
+  - **Files**: `projects/ricecoder/crates/ricecoder-cli/src/config.rs`
+
 - [ ] 4.1.7: Write CLI integration tests
+  - **AC**: Presentation layer >= 75% coverage
+  - **Files**: `projects/ricecoder/crates/ricecoder-cli/tests/`
+
 - [ ] 4.1.8: Create user documentation
+  - **AC**: All commands documented with examples
+  - **Files**: `docs/user-guide/cli-reference.md`
 
 **Acceptance Criteria**:
-- All commands functional
-- DI integration complete
-- Help documentation comprehensive
-- Integration tests pass
+- [ ] All commands functional (integration tests pass)
+- [ ] DI integration complete (container resolves all services)
+- [ ] Help documentation comprehensive (all commands documented)
+- [ ] Integration tests pass (test suite green)
 
 ---
 
@@ -260,43 +702,97 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 
 **Subtasks**:
 - [ ] 4.2.1: Create ricecoder-tui crate depending on application
+  - **AC**: TUI depends only on application layer
+  - **Files**: `projects/ricecoder/crates/ricecoder-tui/Cargo.toml`
+
 - [ ] 4.2.2: Implement component architecture with SRP
+  - **AC**: Each component has single responsibility
+  - **Files**: `projects/ricecoder/crates/ricecoder-tui/src/components/`
+
 - [ ] 4.2.3: Wire DI container to TUI components
+  - **AC**: Components resolve dependencies from container
+  - **Files**: `projects/ricecoder/crates/ricecoder-tui/src/app.rs`
+
 - [ ] 4.2.4: Implement project browser widget
+  - **AC**: Project list displays and navigates correctly
+  - **Files**: `projects/ricecoder/crates/ricecoder-tui/src/components/project_browser.rs`
+
 - [ ] 4.2.5: Implement code editor widget
+  - **AC**: Code editor displays and edits files
+  - **Files**: `projects/ricecoder/crates/ricecoder-tui/src/components/editor.rs`
+
 - [ ] 4.2.6: Implement AI chat panel
+  - **AC**: Chat panel sends/receives messages
+  - **Files**: `projects/ricecoder/crates/ricecoder-tui/src/components/chat.rs`
+
 - [ ] 4.2.7: Add keyboard shortcuts and help
+  - **AC**: All shortcuts documented and functional
+  - **Files**: `projects/ricecoder/crates/ricecoder-tui/src/keybindings.rs`
+
 - [ ] 4.2.8: Write TUI interaction tests
+  - **AC**: Component tests verify interactions
+  - **Files**: `projects/ricecoder/crates/ricecoder-tui/tests/`
 
 **Acceptance Criteria**:
-- All TUI components functional
-- DI integration complete
-- User experience smooth
-- Tests comprehensive
+- [ ] All TUI components functional (integration tests pass)
+- [ ] DI integration complete (container wired)
+- [ ] User experience smooth (responsive, intuitive)
+- [ ] Tests comprehensive (component + integration tests)
 
 ---
 
 ## Phase 5: Integration & Validation (Weeks 17-20)
 
+**Phase Requirements**: [REQ-PHASE-015](requirements.md#req-phase-015), [REQ-PHASE-016](requirements.md#req-phase-016), [REQ-PHASE-017](requirements.md#req-phase-017), [REQ-PHASE-018](requirements.md#req-phase-018), [REQ-PHASE-019](requirements.md#req-phase-019), [REQ-PHASE-020](requirements.md#req-phase-020)
+
 ### Task 5.1: End-to-End Workflows
 **Status**: ⏸️ PENDING  
 **Objective**: Validate complete user workflows
 
+**Requirements**:
+- [REQ-VALID-002](requirements.md#requirement-sc2-functional-validation) - Functional Validation
+
+**Detailed Specs**:
+- [spec-06-success-criteria.md Lines 39-56](spec-06-success-criteria.md) - Functional validation
+
 **Subtasks**:
 - [ ] 5.1.1: Test project creation → analysis workflow
+  - **AC**: [AC-VALID-002.4](requirements.md#requirement-sc2-functional-validation) - E2E workflows operational
+  - **Files**: `projects/ricecoder/tests/e2e/project_workflow.rs`
+
 - [ ] 5.1.2: Test session creation → code generation workflow
+  - **AC**: Session workflow end-to-end
+  - **Files**: `projects/ricecoder/tests/e2e/session_workflow.rs`
+
 - [ ] 5.1.3: Test specification processing → task generation workflow
+  - **AC**: Spec workflow end-to-end
+  - **Files**: `projects/ricecoder/tests/e2e/spec_workflow.rs`
+
 - [ ] 5.1.4: Test refactoring workflow
+  - **AC**: Refactoring suggestions work correctly
+  - **Files**: `projects/ricecoder/tests/e2e/refactoring_workflow.rs`
+
 - [ ] 5.1.5: Test completion workflow
+  - **AC**: Task completion tracking works
+  - **Files**: `projects/ricecoder/tests/e2e/completion_workflow.rs`
+
 - [ ] 5.1.6: Validate error handling across workflows
+  - **AC**: Errors handled gracefully in all workflows
+  - **Files**: `projects/ricecoder/tests/e2e/error_handling.rs`
+
 - [ ] 5.1.7: Performance test all workflows
+  - **AC**: Performance meets requirements (see NF.1)
+  - **Files**: `projects/ricecoder/benches/workflow_bench.rs`
+
 - [ ] 5.1.8: Document workflow patterns
+  - **AC**: Workflows documented with examples
+  - **Files**: `docs/user-guide/workflows.md`
 
 **Acceptance Criteria**:
-- All workflows functional end-to-end
-- Performance meets requirements
-- Error handling graceful
-- Documentation complete
+- [ ] All workflows functional end-to-end (E2E tests pass)
+- [ ] Performance meets requirements (benchmarks pass)
+- [ ] Error handling graceful (error tests pass)
+- [ ] Documentation complete (all workflows documented)
 
 ---
 
@@ -304,21 +800,61 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 **Status**: ⏸️ PENDING  
 **Objective**: Final validation of DDD/SOLID/DI architecture
 
+**Requirements**:
+- [REQ-VALID-001](requirements.md#requirement-sc1-architecture-validation) - Architecture Validation
+- [REQ-VALID-003](requirements.md#requirement-sc3-quality-validation) - Quality Validation
+
+**Design References**:
+- [Architecture Validation Design](design.md#req-valid-001-architecture-validation) - Validation process
+- [Quality Validation Design](design.md#req-valid-003-quality-validation) - Quality gates
+
+**Detailed Specs**:
+- [spec-06-success-criteria.md](spec-06-success-criteria.md) - Complete validation criteria
+
 **Subtasks**:
 - [ ] 5.2.1: Run dependency graph analysis (zero layer violations)
+  - **AC**: [AC-VALID-001.1, AC-VALID-001.4](requirements.md#requirement-sc1-architecture-validation)
+  - **Command**: `cargo tree --invert ricecoder-domain`
+  - **Spec**: [spec-06-success-criteria.md Lines 24-25](spec-06-success-criteria.md) - Validation process
+
 - [ ] 5.2.2: Validate all SOLID principles automated
+  - **AC**: [AC-VALID-001.3](requirements.md#requirement-sc1-architecture-validation)
+  - **Command**: `cargo clippy -- -D warnings -W clippy::pedantic`
+  - **Spec**: [spec-06-success-criteria.md Lines 27-28](spec-06-success-criteria.md)
+
 - [ ] 5.2.3: Verify DI coverage (100% of services)
+  - **AC**: [AC-VALID-001.2](requirements.md#requirement-sc1-architecture-validation)
+  - **Validation**: Audit all services for constructor injection
+
 - [ ] 5.2.4: Run full test suite (85%+ coverage)
+  - **AC**: [AC-VALID-003.1](requirements.md#requirement-sc3-quality-validation)
+  - **Command**: `cargo test --workspace && cargo tarpaulin`
+  - **Spec**: [spec-06-success-criteria.md Lines 73-74](spec-06-success-criteria.md) - Coverage check
+
 - [ ] 5.2.5: Performance benchmark all critical paths
+  - **AC**: Performance requirements met (REQ-NF.1)
+  - **Command**: `cargo bench --workspace`
+  - **Files**: `benches/` directories in all crates
+
 - [ ] 5.2.6: Security audit (penetration testing)
+  - **AC**: [AC-VALID-003.6](requirements.md#requirement-sc3-quality-validation)
+  - **Command**: `cargo audit`
+  - **Spec**: [spec-06-success-criteria.md Lines 82-83](spec-06-success-criteria.md)
+
 - [ ] 5.2.7: Generate compliance reports
+  - **AC**: All compliance reports green
+  - **Files**: `docs/compliance/` directory
+  - **Reports**: SRP, OCP, LSP, ISP, DIP, DI coverage, test coverage
+
 - [ ] 5.2.8: Create architecture decision records (ADRs)
+  - **AC**: Key decisions documented as ADRs
+  - **Files**: `docs/architecture/decisions/` directory
 
 **Acceptance Criteria**:
-- Zero layer violations
-- 100% SOLID compliance
-- 100% DI coverage
-- All benchmarks pass
+- [ ] Zero layer violations (cargo tree verification)
+- [ ] 100% SOLID compliance (all checks pass)
+- [ ] 100% DI coverage (audit confirms)
+- [ ] All benchmarks pass (performance requirements met)
 
 ---
 
@@ -344,4 +880,58 @@ This specification consolidates ricecoder-refactor and ricecoder-release-alpha i
 
 ---
 
+## Validation Checklist
+
+Before marking spec as COMPLETE, verify:
+
+### Architecture Validation ([REQ-VALID-001](requirements.md#requirement-sc1-architecture-validation))
+- [ ] `cargo tree --invert ricecoder-domain` shows zero layer violations
+- [ ] `cargo clippy -- -D warnings -W clippy::pedantic` passes
+- [ ] `cargo audit` passes
+- [ ] `cargo build --workspace --all-features --all-targets` succeeds
+
+### Functional Validation ([REQ-VALID-002](requirements.md#requirement-sc2-functional-validation))
+- [ ] All domain aggregates implemented and tested (>90% coverage)
+- [ ] All application services functional with DI (>85% coverage)
+- [ ] All infrastructure implementations respect domain boundaries (>80% coverage)
+- [ ] E2E workflows operational (integration tests pass)
+- [ ] All repositories have production + test implementations
+
+### Quality Validation ([REQ-VALID-003](requirements.md#requirement-sc3-quality-validation))
+- [ ] Overall code coverage >= 85%
+- [ ] Zero clippy warnings on pedantic mode
+- [ ] All domain invariants enforced (property tests pass)
+- [ ] All property-based tests pass
+- [ ] `cargo fmt --all -- --check` passes
+- [ ] `cargo audit` passes
+- [ ] `cargo deny check` passes
+
+### Performance & Security
+- [ ] DI container resolution < 1ms per service
+- [ ] Application startup < 3 seconds
+- [ ] API keys encrypted at rest
+- [ ] No credentials in logs
+- [ ] Input validation prevents injection
+- [ ] Path validation prevents traversal
+
+---
+
+## Files Modified
+
+### Spec Files
+- [x] `spec.md` - Created navigation index
+- [x] `spec-01-architectural-foundation.md` through `spec-07-migration-rollout.md` - Split from spec-core.md
+- [x] `spec-introduction.md` - Updated with section links
+- [x] `spec-appendix.md` - Updated with section links
+- [x] `requirements.md` - Created comprehensive requirements (67KB)
+- [x] `design.md` - Created design document (29KB)
+- [x] `tasks.md` - This file (updated with full traceability)
+
+### Routing
+- [x] `.agent-routing.json` - Verified current spec state
+
+---
+
 **Note**: Tasks will be executed sequentially following SSD methodology. Each task will be completed with full testing and documentation before proceeding to the next.
+
+**Next Action**: Begin Phase 1, Task 1.1 - Domain Layer Foundation
