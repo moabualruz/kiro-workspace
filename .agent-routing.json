@@ -1,7 +1,7 @@
 {
   "entrypoint_spec": ".kiro/specs/ricecoder-alpha-solid-ddd",
-  "default_milestone": "phase-1-ddd-layers",
-  "default_feature": "domain-layer-foundation",
+  "default_milestone": "phase-3-solid-compliance",
+  "default_feature": "srp-enforcement",
   "parent_project": "ricecoder",
   "target_project": "ricecoder",
   "code_target_folder": "projects/ricecoder/crates",
@@ -13,5 +13,5 @@
     ".kiro/specs/ricecoder-alpha-solid-ddd/context/analysis/"
   ],
   "status": "active",
-  "notes": "Consolidated spec focused on DDD, SOLID (SRP emphasis), and full DI. Synthesized from ricecoder-refactor and ricecoder-release-alpha. All core spec files (requirements.md, design.md, tasks.md, spec-01 through spec-07) are complete and synchronized."
+  "notes": "Phase 2 COMPLETE (2025-12-24): Task 2.1 Repositories, Task 2.2 Providers, Task 2.3 File/Cache. Now starting Phase 3: SOLID Compliance & Testing. Current task: 3.1 SRP Enforcement."
 }

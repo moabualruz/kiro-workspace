@@ -15,8 +15,14 @@
 # Note that when using the JetBrains backend, language servers are not used and this list is correspondingly ignored.
 languages:
 - rust
-- kotlin
 - typescript
+- bash
+- dart
+- cpp
+- powershell
+- python
+- go
+- vue
 encoding: "utf-8"
 
 # whether to use the project's gitignore file to ignore files
