@@ -57,15 +57,6 @@ foreach ($project in $projectPaths) {
 
     Push-Location $project
     try {
-        Write-Host "Running Serena index (uvx)..."
-
-        uvx --from "F:\work\kiro-workspace\projects\serena" serena project index
-
-        if ($LASTEXITCODE -ne 0) {
-            Write-Error "Serena indexing failed for project: $project"
-            exit 1
-        }
-
         $serenaMemories = Join-Path $project ".serena\memories"
 
         if (Test-Path $serenaMemories) {
@@ -74,6 +65,15 @@ foreach ($project in $projectPaths) {
                 Write-Host "Project has existing Serena memories. Skipping OpenCode run."
                 continue
             }
+        }
+
+        Write-Host "Running Serena index (uvx)..."
+
+        uvx --from "F:\work\kiro-workspace\projects\serena" serena project index
+
+        if ($LASTEXITCODE -ne 0) {
+            Write-Error "Serena indexing failed for project: $project"
+            exit 1
         }
 
         Write-Host "Running OpenCode with model 'opencode/grok-code'..."
