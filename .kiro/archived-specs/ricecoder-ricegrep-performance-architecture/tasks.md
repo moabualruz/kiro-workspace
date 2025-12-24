@@ -776,53 +776,82 @@ This document breaks down all 18 tasks across 5 phases for RiceGrep performance 
 
 ### Task 5.1: Implement ANSI Color Support (Old Task 4.1)
 
-**Status:** 🟡 PENDING  
+**Status:** ✅ COMPLETE  
 **Priority:** LOW  
-**Estimated Effort:** 2-3 hours
+**Estimated Effort:** 2-3 hours  
+**Completed:** 2025-12-24
 
 **Requirements:** REQ-FMT-004  
-**Design:** DES-FMT (not yet designed)
+**Design:** DES-FMT
 
 #### Subtasks:
 
-- [ ] 5.1.1: Define ANSI color codes
-- [ ] 5.1.2: Add use_colors parameter
-- [ ] 5.1.3: Update format_file_content
-- [ ] 5.1.4: Test color output
-- [ ] 5.1.5: Auto-detect TTY
+- [x] 5.1.1: Define ANSI color codes
+  - **Status:** ✅ DONE - `src/formatting/mod.rs` with Painter struct
+  - Colors: Cyan (line nums), Green (paths), Red (matches), Yellow (warnings/truncation)
+- [x] 5.1.2: Add use_colors parameter
+  - **Status:** ✅ DONE - FormatConfig with use_colors field
+- [x] 5.1.3: Update format_file_content
+  - **Status:** ✅ DONE - format_file_content() with color support
+- [x] 5.1.4: Test color output
+  - **Status:** ✅ DONE - 13 tests (all passing)
+- [x] 5.1.5: Auto-detect TTY
+  - **Status:** ✅ DONE - FormatConfig::auto() uses atty::is(atty::Stream::Stdout)
 
-**Status:** PENDING
+**Files Created:**
+- `src/formatting/mod.rs` - Complete formatting module (390 lines)
+
+**Definition of Done:**
+- ✅ FormatConfig with use_colors, max_line_length, line_num_width
+- ✅ Painter with line_num, separator, tag, status, truncation, file_path, match_highlight, error, warning
+- ✅ format_file_content() with colored output
+- ✅ format_search_result() with match highlighting
+- ✅ TTY auto-detection via atty crate
+- ✅ 13 tests passing
 
 ---
 
 ### Task 5.2: Implement Line Truncation (Old Task 4.2)
 
-**Status:** 🟡 PENDING  
+**Status:** ✅ COMPLETE (Pre-existing)  
 **Priority:** LOW  
-**Estimated Effort:** 1-2 hours
+**Verified:** 2025-12-24
 
-**Requirements:** REQ-FMT-003  
-**Design:** DES-FMT (not yet designed)
+**Requirements:** REQ-FMT-003
+
+**Note:** Line truncation was already implemented in existing code before Phase 5 started.
 
 #### Subtasks:
 
-- [ ] 5.2.1: Add line length check (>2000 chars)
-- [ ] 5.2.2: Truncate with "...(line truncated)"
-- [ ] 5.2.3: Preserve line count
-- [ ] 5.2.4: Test truncation
+- [x] 5.2.1: Add line length check (>2000 chars)
+  - **Status:** ✅ DONE - Already in ricegrep.rs:597-599 and mcp/mod.rs:771-773
+- [x] 5.2.2: Truncate with "...(line truncated)"
+  - **Status:** ✅ DONE - Already implemented
+- [x] 5.2.3: Preserve line count
+  - **Status:** ✅ DONE - Line count preserved in truncation
+- [x] 5.2.4: Test truncation
+  - **Status:** ✅ DONE - test_format_file_content_truncation passes
 
-**Status:** PENDING
+**Existing Implementation:**
+- `src/bin/ricegrep.rs:597-599` - format_file_content truncation
+- `src/bin/mcp/mod.rs:771-773` - format_file_content_for_mcp truncation
+- `src/formatting/mod.rs` - New formatting module also includes truncation
 
 ---
 
 ### Phase 5 Summary
 
-**Total Effort:** 3-5 hours
+**Status:** ✅ COMPLETE  
+**Total Effort:** 2-3 hours  
+**Completed:** 2025-12-24
 
-**Expected Results:**
-- ✅ ANSI colors working
-- ✅ Line truncation working
-- ✅ User experience improved
+**Results Achieved:**
+- ✅ ANSI color support: Cyan line nums, Green paths, Red matches, Yellow warnings
+- ✅ TTY auto-detection: Colors only when outputting to terminal
+- ✅ Line truncation: Lines > 2000 chars truncated with marker
+- ✅ FormatConfig: Configurable formatting options
+- ✅ 13 new tests, all passing
+- ✅ Zero compilation warnings
 
 ---
 
@@ -834,21 +863,21 @@ This document breaks down all 18 tasks across 5 phases for RiceGrep performance 
 | 2: Groundwork | 2 | ✅ COMPLETE | 12-18h | 2025-12-23 |
 | 3: Extraction | 4 | ✅ COMPLETE | 64-96h | 2025-12-24 |
 | 4: Validation | 3 | ✅ COMPLETE | 28-42h | 2025-12-24 |
-| 5: Polish | 2 | 🟡 PENDING | 3-5h | 2026-01-13 |
-| **TOTAL** | **18** | **16/18 COMPLETE** | **137-205h** | **Phase 5 remaining** |
+| 5: Polish | 2 | ✅ COMPLETE | 3-5h | 2025-12-24 |
+| **TOTAL** | **18** | **18/18 COMPLETE** | **137-205h** | **SPEC COMPLETE** |
 
-**Phase 4 Progress:** 3/3 complete (4.1 ✅, 4.2 ✅, 4.3 ✅)
+**All Phases Complete!**
 
 ---
 
 ## Last Updated
 
 **Date:** 2025-12-24  
-**Current Task:** Phase 4 COMPLETE  
-**Previous:** Task 4.3 - ricegrep-core library created and verified  
-**Next Task:** Phase 5 - Polish (ANSI colors, line truncation)  
-**Test Count:** 200 tests in 0.82s  
-**Spec Progress:** 16/18 tasks complete (89%)  
+**Current Task:** ✅ SPECIFICATION COMPLETE  
+**Previous:** Phase 5 - ANSI colors and line truncation implemented  
+**Next Task:** None - All 18 tasks complete  
+**Test Count:** 213+ tests (200 baseline + 13 formatting)  
+**Spec Progress:** 18/18 tasks complete (100%)  
 
 ---
 

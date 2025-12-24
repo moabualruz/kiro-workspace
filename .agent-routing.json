@@ -1,31 +1,27 @@
 {
-  "status": "ACTIVE",
-  "completion_date": "2025-12-24",
-  "entrypoint_spec": ".kiro/specs/ricecoder-ricegrep-performance-architecture/",
-  "default_milestone": "Phase 5: Polish",
-  "default_feature": "Task 5.1: ANSI Color Support",
-  "parent_project": "projects/ricecoder/",
-  "target_project": "projects/ricecoder/crates/ricegrep/",
-  "code_target_folder": "projects/ricecoder/crates/ricegrep/src/",
-  "tests_target_folder": "projects/ricecoder/crates/ricegrep/tests/",
-  "context_folders": [
-    ".kiro/specs/ricecoder-ricegrep-performance-architecture/",
-    "projects/ricecoder/crates/ricegrep/src/domain/",
-    "projects/ricecoder/crates/ricegrep/src/application/",
-    "projects/ricecoder/crates/ricegrep/src/infrastructure/",
-    "projects/ricecoder/crates/ricegrep-core/"
-  ],
-  "completion_metrics": {
-    "tasks_completed": 16,
-    "tasks_total": 18,
-    "requirements_met": 12,
-    "requirements_total": 13,
-    "tests_passing": 200,
-    "test_runtime_seconds": 0.82,
-    "test_coverage": "99%",
-    "compilation_warnings": 0,
-    "formatting_violations": 0
-  },
-  "previous_spec": ".kiro/specs/ricecoder-ricegrep-fix-issues/",
-  "previous_spec_status": "COMPLETE"
+  "status": "IDLE",
+  "completion_date": null,
+  "entrypoint_spec": null,
+  "default_milestone": null,
+  "default_feature": null,
+  "parent_project": null,
+  "target_project": null,
+  "code_target_folder": null,
+  "tests_target_folder": null,
+  "context_folders": [],
+  "completion_metrics": null,
+  "previous_spec": ".kiro/archived-specs/ricecoder-ricegrep-performance-architecture/",
+  "previous_spec_status": "ARCHIVED",
+  "archived_specs": [
+    {
+      "spec": ".kiro/archived-specs/ricecoder-ricegrep-performance-architecture/",
+      "completed": "2025-12-24",
+      "tasks": "18/18"
+    },
+    {
+      "spec": ".kiro/archived-specs/ricecoder-ricegrep-fix-issues/",
+      "completed": "2025-12-23",
+      "tasks": "complete"
+    }
+  ]
 }
