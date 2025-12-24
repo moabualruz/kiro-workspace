@@ -1,27 +1,15 @@
 {
-  "status": "IDLE",
-  "completion_date": null,
-  "entrypoint_spec": null,
-  "default_milestone": null,
-  "default_feature": null,
-  "parent_project": null,
-  "target_project": null,
-  "code_target_folder": null,
-  "tests_target_folder": null,
-  "context_folders": [],
-  "completion_metrics": null,
-  "previous_spec": ".kiro/archived-specs/ricecoder-ricegrep-performance-architecture/",
-  "previous_spec_status": "ARCHIVED",
-  "archived_specs": [
-    {
-      "spec": ".kiro/archived-specs/ricecoder-ricegrep-performance-architecture/",
-      "completed": "2025-12-24",
-      "tasks": "18/18"
-    },
-    {
-      "spec": ".kiro/archived-specs/ricecoder-ricegrep-fix-issues/",
-      "completed": "2025-12-23",
-      "tasks": "complete"
-    }
-  ]
+  "entrypoint_spec": ".kiro/specs/ricecoder-alpha-solid-ddd",
+  "default_milestone": "phase-1-ddd-layers",
+  "default_feature": "domain-layer-foundation",
+  "parent_project": "ricecoder",
+  "target_project": "ricecoder",
+  "code_target_folder": "projects/ricecoder/crates",
+  "tests_target_folder": "projects/ricecoder/tests",
+  "context_folders": [
+    ".kiro/specs/ricecoder-alpha-solid-ddd/context/",
+    ".kiro/specs/ricecoder-alpha-solid-ddd/milestones/"
+  ],
+  "status": "active",
+  "notes": "Consolidated spec focused on DDD, SOLID (SRP emphasis), and full DI. Synthesized from ricecoder-refactor and ricecoder-release-alpha."
 }
