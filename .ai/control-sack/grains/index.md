@@ -87,6 +87,10 @@ Specialized steering provides detailed, enforceable implementation patterns.
 ### Migration & Translation
 - [Faithful Translation Steering](./faithful-translation-steering.md) ← **NEW**: Migrating features between projects with ADD NOT SUBTRACT principle
 
+### Refactoring & Dependency Management
+- [Refactoring & Dependency Reuse Steering](./refactoring-dependency-reuse-steering.md) ← **NEW**: Language-agnostic continuous refactoring policy
+- [RiceCoder Refactoring & Dependency Reuse](./ricecoder-refactoring-dependency-reuse.md) ← **NEW**: RiceCoder-specific crates.io preference rules
+
 ### Language and Code Quality
 - [Language Steering](./language-steering.md)
 - [Rust Code Quality](./rust-code-quality.md)
