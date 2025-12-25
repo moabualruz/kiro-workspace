@@ -17,10 +17,10 @@
 - ✅ Code: `projects/ricecoder/crates/ricecoder-undo-redo/src/`
 - ✅ Tests: `projects/ricecoder/crates/ricecoder-undo-redo/src/` (with `#[cfg(test)]`)
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 

@@ -242,7 +242,7 @@ Phase 7 wiki pages to be created:
 - [ ] Theme-System.md
 - [ ] Image-Support.md
 
-**Wiki Location**: `projects/ricecoder.wiki/`
+**Wiki Location**: `projects/ricecoder/wiki/`
 
 ---
 

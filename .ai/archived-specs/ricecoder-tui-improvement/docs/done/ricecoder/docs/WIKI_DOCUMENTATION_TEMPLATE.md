@@ -16,13 +16,13 @@ Add this section to the end of each feature spec's tasks.md file:
 When this feature is complete, update the RiceCoder wiki:
 
 - [ ] Create Feature Guide Page
-  - Location: `projects/ricecoder.wiki/{Feature-Name}.md`
+  - Location: `projects/ricecoder/wiki/{Feature-Name}.md`
   - Content: Overview, usage, configuration, examples, troubleshooting
-  - Link from [Home](../ricecoder.wiki/Home.md)
+  - Link from [Home](../ricecoder/wiki/Home.md)
   - _Requirements: All_
 
 - [ ] Update Development Roadmap
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - File: `projects/ricecoder/wiki/Development-Roadmap.md`
   - Mark feature as complete (✅)
   - Update status from 📋 Planned to ✅ Complete
   - Update timeline if needed
@@ -30,7 +30,7 @@ When this feature is complete, update the RiceCoder wiki:
   - _Requirements: All_
 
 - [ ] Update Project Status
-  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - File: `projects/ricecoder/wiki/Project-Status.md`
   - Update feature status table
   - Update metrics and statistics
   - Update success criteria
@@ -58,9 +58,9 @@ Add this section at the end of each phase's checkpoint task:
 ```markdown
 - [ ] {Phase} Wiki Documentation
   - Create/update wiki pages for each {Phase} feature
-  - Add feature documentation to `projects/ricecoder.wiki/`
-  - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
-  - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+  - Add feature documentation to `projects/ricecoder/wiki/`
+  - Update [Development Roadmap](../ricecoder/wiki/Development-Roadmap.md)
+  - Update [Project Status](../ricecoder/wiki/Project-Status.md)
   - Create feature-specific guides:
     - [ ] {Feature 1} guide
     - [ ] {Feature 2} guide
@@ -225,9 +225,9 @@ Before marking a feature as complete, ensure:
 ## See Also
 
 - [RiceCoder Wiki Documentation Steering](../.ai/steering/ricecoder-wiki-documentation.md)
-- [Development Roadmap](../projects/ricecoder.wiki/Development-Roadmap.md)
-- [Project Status](../projects/ricecoder.wiki/Project-Status.md)
-- [Contributing Guide](../projects/ricecoder.wiki/Contributing.md)
+- [Development Roadmap](../projects/ricecoder/wiki/Development-Roadmap.md)
+- [Project Status](../projects/ricecoder/wiki/Project-Status.md)
+- [Contributing Guide](../projects/ricecoder/wiki/Contributing.md)
 
 ---
 

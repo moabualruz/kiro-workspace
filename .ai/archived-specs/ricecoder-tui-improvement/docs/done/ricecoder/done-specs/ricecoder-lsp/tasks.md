@@ -17,10 +17,10 @@
 - ✅ Code: `projects/ricecoder/src/`
 - ✅ Tests: `projects/ricecoder/tests/`
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -587,14 +587,14 @@ This document provides the implementation plan for LSP Integration. Tasks are or
     - _Requirements: Architecture standards_
 
 
-  - [x] 11.4 Move documentation to ricecoder.wiki
+  - [x] 11.4 Move documentation to ricecoder/wiki
 
 
-    - Create `projects/ricecoder.wiki/LSP-Integration.md` - Main LSP guide
-    - Create `projects/ricecoder.wiki/LSP-Configuration.md` - Configuration guide
-    - Create `projects/ricecoder.wiki/LSP-Architecture.md` - Architecture documentation
-    - Create `projects/ricecoder.wiki/LSP-Language-Support.md` - Language support guide
-    - Update `projects/ricecoder.wiki/Home.md` with LSP links
+    - Create `projects/ricecoder/wiki/LSP-Integration.md` - Main LSP guide
+    - Create `projects/ricecoder/wiki/LSP-Configuration.md` - Configuration guide
+    - Create `projects/ricecoder/wiki/LSP-Architecture.md` - Architecture documentation
+    - Create `projects/ricecoder/wiki/LSP-Language-Support.md` - Language support guide
+    - Update `projects/ricecoder/wiki/Home.md` with LSP links
     - Delete `projects/ricecoder/crates/ricecoder-lsp/CONFIGURATION_DRIVEN_ARCHITECTURE.md`
     - _Requirements: Documentation standards_
 

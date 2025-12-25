@@ -23,7 +23,7 @@ Updated three ricecoder feature specs to include refactoring phases for storage 
   - 11.1 Integrate LSP configuration with ricecoder-storage
   - 11.2 Move configuration files to ricecoder-storage
   - 11.3 Update module organization for Rust standards
-  - 11.4 Move documentation to ricecoder.wiki
+  - 11.4 Move documentation to ricecoder/wiki
   - 11.5 Update tests for storage integration
   - 11.6 Checkpoint - Verify architecture alignment
 
@@ -38,7 +38,7 @@ Updated three ricecoder feature specs to include refactoring phases for storage 
   - 9.1 Integrate completion configuration with ricecoder-storage
   - 9.2 Move configuration files to ricecoder-storage
   - 9.3 Update module organization for Rust standards
-  - 9.4 Move documentation to ricecoder.wiki
+  - 9.4 Move documentation to ricecoder/wiki
   - 9.5 Update tests for storage integration
   - 9.6 Checkpoint - Verify architecture alignment
 
@@ -53,7 +53,7 @@ Updated three ricecoder feature specs to include refactoring phases for storage 
   - 9.1 Integrate refactoring configuration with ricecoder-storage
   - 9.2 Move configuration files to ricecoder-storage
   - 9.3 Update module organization for Rust standards
-  - 9.4 Move documentation to ricecoder.wiki
+  - 9.4 Move documentation to ricecoder/wiki
   - 9.5 Update tests for storage integration
   - 9.6 Checkpoint - Verify architecture alignment
 
@@ -171,20 +171,20 @@ ricecoder-storage/src/refactoring/
 ## Wiki Pages to Create
 
 ### LSP Wiki Pages (4 pages)
-- `projects/ricecoder.wiki/LSP-Integration.md`
-- `projects/ricecoder.wiki/LSP-Configuration.md`
-- `projects/ricecoder.wiki/LSP-Architecture.md`
-- `projects/ricecoder.wiki/LSP-Language-Support.md`
+- `projects/ricecoder/wiki/LSP-Integration.md`
+- `projects/ricecoder/wiki/LSP-Configuration.md`
+- `projects/ricecoder/wiki/LSP-Architecture.md`
+- `projects/ricecoder/wiki/LSP-Language-Support.md`
 
 ### Completion Wiki Pages (3 pages)
-- `projects/ricecoder.wiki/Code-Completion.md`
-- `projects/ricecoder.wiki/Completion-Configuration.md`
-- `projects/ricecoder.wiki/Completion-Architecture.md`
+- `projects/ricecoder/wiki/Code-Completion.md`
+- `projects/ricecoder/wiki/Completion-Configuration.md`
+- `projects/ricecoder/wiki/Completion-Architecture.md`
 
 ### Refactoring Wiki Pages (3 pages)
-- `projects/ricecoder.wiki/Refactoring-Engine.md`
-- `projects/ricecoder.wiki/Refactoring-Configuration.md`
-- `projects/ricecoder.wiki/Refactoring-Architecture.md`
+- `projects/ricecoder/wiki/Refactoring-Engine.md`
+- `projects/ricecoder/wiki/Refactoring-Configuration.md`
+- `projects/ricecoder/wiki/Refactoring-Architecture.md`
 
 ---
 

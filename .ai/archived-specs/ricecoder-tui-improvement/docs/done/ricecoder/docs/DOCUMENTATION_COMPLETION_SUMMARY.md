@@ -18,7 +18,7 @@ Task 27 focused on creating comprehensive documentation and support resources fo
 
 **Deliverables**:
 
-1. **API Reference** (`projects/ricecoder.wiki/API-Reference.md`)
+1. **API Reference** (`projects/ricecoder/wiki/API-Reference.md`)
    - Complete CLI API documentation
    - Configuration API reference
    - Session API documentation
@@ -29,7 +29,7 @@ Task 27 focused on creating comprehensive documentation and support resources fo
    - Hooks API documentation
    - Data types and error handling
 
-2. **Developer Guide** (`projects/ricecoder.wiki/Developer-Guide.md`)
+2. **Developer Guide** (`projects/ricecoder/wiki/Developer-Guide.md`)
    - Development setup instructions
    - Project structure overview
    - Architecture overview
@@ -39,7 +39,7 @@ Task 27 focused on creating comprehensive documentation and support resources fo
    - Debugging and profiling guides
    - Common development tasks
 
-3. **User Guide** (`projects/ricecoder.wiki/User-Guide.md`)
+3. **User Guide** (`projects/ricecoder/wiki/User-Guide.md`)
    - Getting started guide
    - Basic usage instructions
    - Advanced features documentation
@@ -56,7 +56,7 @@ Task 27 focused on creating comprehensive documentation and support resources fo
 
 **Deliverables**:
 
-1. **Community Guidelines** (`projects/ricecoder.wiki/Community-Guidelines.md`)
+1. **Community Guidelines** (`projects/ricecoder/wiki/Community-Guidelines.md`)
    - Code of conduct
    - Community values (inclusivity, collaboration, transparency, quality)
    - Ways to contribute
@@ -65,7 +65,7 @@ Task 27 focused on creating comprehensive documentation and support resources fo
    - Community roles and responsibilities
    - Conflict resolution procedures
 
-2. **Support Resources** (`projects/ricecoder.wiki/Support-Resources.md`)
+2. **Support Resources** (`projects/ricecoder/wiki/Support-Resources.md`)
    - Documentation index
    - Community support channels (GitHub Discussions, Issues, Discord, Email)
    - How to report bugs and request features
@@ -82,7 +82,7 @@ Task 27 focused on creating comprehensive documentation and support resources fo
 
 **Deliverables**:
 
-1. **Upgrade Guide** (`projects/ricecoder.wiki/Upgrade-Guide.md`)
+1. **Upgrade Guide** (`projects/ricecoder/wiki/Upgrade-Guide.md`)
    - Pre-upgrade checklist
    - Multiple upgrade methods (Cargo, source, binaries)
    - Post-upgrade verification steps
@@ -91,7 +91,7 @@ Task 27 focused on creating comprehensive documentation and support resources fo
    - Downgrade procedures
    - Version history
 
-2. **Backup & Recovery Guide** (`projects/ricecoder.wiki/Backup-Recovery-Guide.md`)
+2. **Backup & Recovery Guide** (`projects/ricecoder/wiki/Backup-Recovery-Guide.md`)
    - What to backup (critical and optional data)
    - Multiple backup methods (manual, automated, cloud, git-based)
    - Backup scheduling recommendations
@@ -363,21 +363,21 @@ Home.md
 
 ### For Users
 
-1. Review the [User Guide](./projects/ricecoder.wiki/User-Guide.md)
-2. Follow the [Quick Start Guide](./projects/ricecoder.wiki/Quick-Start.md)
-3. Refer to [FAQ](./projects/ricecoder.wiki/FAQ.md) for common questions
-4. Check [Troubleshooting Guide](./projects/ricecoder.wiki/Troubleshooting.md) for issues
+1. Review the [User Guide](./projects/ricecoder/wiki/User-Guide.md)
+2. Follow the [Quick Start Guide](./projects/ricecoder/wiki/Quick-Start.md)
+3. Refer to [FAQ](./projects/ricecoder/wiki/FAQ.md) for common questions
+4. Check [Troubleshooting Guide](./projects/ricecoder/wiki/Troubleshooting.md) for issues
 
 ### For Developers
 
-1. Review the [Developer Guide](./projects/ricecoder.wiki/Developer-Guide.md)
-2. Check the [API Reference](./projects/ricecoder.wiki/API-Reference.md)
-3. Read the [Contributing Guide](./projects/ricecoder.wiki/Contributing.md)
-4. Follow [Community Guidelines](./projects/ricecoder.wiki/Community-Guidelines.md)
+1. Review the [Developer Guide](./projects/ricecoder/wiki/Developer-Guide.md)
+2. Check the [API Reference](./projects/ricecoder/wiki/API-Reference.md)
+3. Read the [Contributing Guide](./projects/ricecoder/wiki/Contributing.md)
+4. Follow [Community Guidelines](./projects/ricecoder/wiki/Community-Guidelines.md)
 
 ### For Maintainers
 
-1. Monitor [Support Resources](./projects/ricecoder.wiki/Support-Resources.md) channels
+1. Monitor [Support Resources](./projects/ricecoder/wiki/Support-Resources.md) channels
 2. Update documentation as features change
 3. Gather feedback from community
 4. Improve documentation based on user questions
@@ -402,13 +402,13 @@ All documentation is well-organized, accessible, and integrated into the wiki. U
 
 ## Files Created
 
-- `projects/ricecoder.wiki/API-Reference.md`
-- `projects/ricecoder.wiki/Developer-Guide.md`
-- `projects/ricecoder.wiki/User-Guide.md`
-- `projects/ricecoder.wiki/Community-Guidelines.md`
-- `projects/ricecoder.wiki/Support-Resources.md`
-- `projects/ricecoder.wiki/Upgrade-Guide.md`
-- `projects/ricecoder.wiki/Backup-Recovery-Guide.md`
+- `projects/ricecoder/wiki/API-Reference.md`
+- `projects/ricecoder/wiki/Developer-Guide.md`
+- `projects/ricecoder/wiki/User-Guide.md`
+- `projects/ricecoder/wiki/Community-Guidelines.md`
+- `projects/ricecoder/wiki/Support-Resources.md`
+- `projects/ricecoder/wiki/Upgrade-Guide.md`
+- `projects/ricecoder/wiki/Backup-Recovery-Guide.md`
 - `projects/ricecoder/DOCUMENTATION_COMPLETION_SUMMARY.md`
 
 ---

@@ -17,10 +17,10 @@
 - ✅ Code: `projects/ricecoder/src/`
 - ✅ Tests: `projects/ricecoder/tests/`
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -578,9 +578,9 @@ Advanced capabilities and agent framework.
 - [x] 19.4 Update Wiki Documentation for Phase 2
 
   - [x] Create/update wiki pages for each Phase 2 feature
-  - [x] Add feature documentation to `projects/ricecoder.wiki/`
-  - [x] Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
-  - [x] Update [Project Status](../ricecoder.wiki/Project-Status.md)
+  - [x] Add feature documentation to `projects/ricecoder/wiki/`
+  - [x] Update [Development Roadmap](../ricecoder/wiki/Development-Roadmap.md)
+  - [x] Update [Project Status](../ricecoder/wiki/Project-Status.md)
   - [x] Create feature-specific guides:
     - [x] Code-Generation.md
     - [x] Multi-Agent-Framework.md
@@ -701,9 +701,9 @@ MVP features for Beta release (v0.3.0).
   - [x] 23.4 Update Wiki Documentation for Phase 3
 
     - Create/update wiki pages for each Phase 3 feature
-    - Add feature documentation to `projects/ricecoder.wiki/`
-    - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
-    - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+    - Add feature documentation to `projects/ricecoder/wiki/`
+    - Update [Development Roadmap](../ricecoder/wiki/Development-Roadmap.md)
+    - Update [Project Status](../ricecoder/wiki/Project-Status.md)
     - Create feature-specific guides:
       - [x] LSP Integration guide
       - [x] Code Completion guide
@@ -1267,9 +1267,9 @@ Integration features and extended capabilities that complete the feature set.
   - [x] 46.3 Update Wiki Documentation for Phase 7
 
     - Create/update wiki pages for each Phase 7 feature
-    - Add feature documentation to `projects/ricecoder.wiki/`
-    - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
-    - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+    - Add feature documentation to `projects/ricecoder/wiki/`
+    - Update [Development Roadmap](../ricecoder/wiki/Development-Roadmap.md)
+    - Update [Project Status](../ricecoder/wiki/Project-Status.md)
     - Create feature-specific guides:
       - [x] GitHub-Integration.md
       - [x] Conversation-Sharing.md
@@ -1295,35 +1295,35 @@ Production readiness checkpoint after Phase 7 completion.
 
   - [x] 47.1 Enhance Phase 7 feature guide pages with comprehensive content
 
-    - Enhance `projects/ricecoder.wiki/GitHub-Integration.md` with API usage, examples, troubleshooting, configuration
+    - Enhance `projects/ricecoder/wiki/GitHub-Integration.md` with API usage, examples, troubleshooting, configuration
       - Add GitHub API authentication setup
       - Add PR/Issue creation examples
       - Add repository analysis examples
       - Add troubleshooting section for common issues
       - _Requirements: NFR-4 (Usability)_
 
-    - Enhance `projects/ricecoder.wiki/Conversation-Sharing.md` with export formats, sharing links, collaboration features
+    - Enhance `projects/ricecoder/wiki/Conversation-Sharing.md` with export formats, sharing links, collaboration features
       - Add export format examples (JSON, Markdown, PDF)
       - Add sharing link generation and expiration examples
       - Add collaboration workflow examples
       - Add troubleshooting section
       - _Requirements: NFR-4 (Usability)_
 
-    - Enhance `projects/ricecoder.wiki/Team-Collaboration.md` with workspace setup, permissions, inheritance, approval workflows
+    - Enhance `projects/ricecoder/wiki/Team-Collaboration.md` with workspace setup, permissions, inheritance, approval workflows
       - Add team workspace setup guide
       - Add permissions and roles documentation
       - Add inheritance and approval workflow examples
       - Add troubleshooting section
       - _Requirements: NFR-4 (Usability)_
 
-    - Enhance `projects/ricecoder.wiki/IDE-Integration.md` with VS Code, JetBrains, Neovim setup guides and troubleshooting
+    - Enhance `projects/ricecoder/wiki/IDE-Integration.md` with VS Code, JetBrains, Neovim setup guides and troubleshooting
       - Add VS Code extension setup guide
       - Add JetBrains IDE plugin setup guide
       - Add Neovim plugin setup guide
       - Add troubleshooting section for each IDE
       - _Requirements: NFR-4 (Usability)_
 
-    - Enhance `projects/ricecoder.wiki/Installation-Methods.md` with curl, package managers, Docker, binaries for all platforms
+    - Enhance `projects/ricecoder/wiki/Installation-Methods.md` with curl, package managers, Docker, binaries for all platforms
       - Add curl script installation guide
       - Add package manager installation (cargo, npm, homebrew, apt, yum)
       - Add Docker and docker-compose setup
@@ -1331,7 +1331,7 @@ Production readiness checkpoint after Phase 7 completion.
       - Add troubleshooting section
       - _Requirements: NFR-4 (Usability)_
 
-    - Enhance `projects/ricecoder.wiki/Theme-System.md` with built-in themes, custom themes, hot-reload, configuration
+    - Enhance `projects/ricecoder/wiki/Theme-System.md` with built-in themes, custom themes, hot-reload, configuration
       - Add built-in themes documentation (light, dark, high-contrast)
       - Add custom theme creation guide
       - Add theme configuration examples
@@ -1339,7 +1339,7 @@ Production readiness checkpoint after Phase 7 completion.
       - Add troubleshooting section
       - _Requirements: NFR-4 (Usability)_
 
-    - Enhance `projects/ricecoder.wiki/Image-Support.md` with drag-and-drop, analysis, caching, prompt integration
+    - Enhance `projects/ricecoder/wiki/Image-Support.md` with drag-and-drop, analysis, caching, prompt integration
       - Add drag-and-drop image handling guide
       - Add image analysis examples
       - Add image caching configuration
@@ -1349,7 +1349,7 @@ Production readiness checkpoint after Phase 7 completion.
 
   - [x] 47.2 Update wiki navigation and indices
 
-    - Verify `projects/ricecoder.wiki/Home.md` has links to all Phase 7 features
+    - Verify `projects/ricecoder/wiki/Home.md` has links to all Phase 7 features
       - Add links to GitHub-Integration.md
       - Add links to Conversation-Sharing.md
       - Add links to Team-Collaboration.md
@@ -1359,13 +1359,13 @@ Production readiness checkpoint after Phase 7 completion.
       - Add links to Image-Support.md
       - _Requirements: NFR-4 (Usability)_
 
-    - Update `projects/ricecoder.wiki/Development-Roadmap.md` to mark Phase 7 complete with dates
+    - Update `projects/ricecoder/wiki/Development-Roadmap.md` to mark Phase 7 complete with dates
       - Mark all 7 Phase 7 features as complete
       - Add completion dates
       - Update timeline for Phase 8
       - _Requirements: NFR-4 (Usability)_
 
-    - Update `projects/ricecoder.wiki/Project-Status.md` with Phase 7 metrics and statistics
+    - Update `projects/ricecoder/wiki/Project-Status.md` with Phase 7 metrics and statistics
       - Update feature count (44 total features)
       - Update crate count (31 crates)
       - Update test coverage metrics
@@ -1768,17 +1768,17 @@ All features must have corresponding wiki documentation. After completing each f
 For each completed feature:
 
 1. **Create Feature Guide** (if not exists)
-   - Location: `projects/ricecoder.wiki/{Feature-Name}.md`
+   - Location: `projects/ricecoder/wiki/{Feature-Name}.md`
    - Content: Overview, usage examples, configuration, troubleshooting
-   - Link from [Home](../ricecoder.wiki/Home.md)
+   - Link from [Home](../ricecoder/wiki/Home.md)
 
 2. **Update Roadmap**
-   - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
+   - Update [Development Roadmap](../ricecoder/wiki/Development-Roadmap.md)
    - Mark feature as complete
    - Update timeline if needed
 
 3. **Update Status**
-   - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+   - Update [Project Status](../ricecoder/wiki/Project-Status.md)
    - Update metrics and statistics
    - Update success criteria
 
@@ -1845,7 +1845,7 @@ For each completed feature:
 - **Incremental Development**: Each task builds on previous tasks; respect dependencies
 - **Code Quality**: All code must pass `cargo clippy`, have 80%+ test coverage, and follow Rust idioms
 - **Documentation**: All public APIs must be documented with examples using doc comments
-- **Wiki Documentation**: Each feature must have corresponding wiki documentation in `projects/ricecoder.wiki/`
+- **Wiki Documentation**: Each feature must have corresponding wiki documentation in `projects/ricecoder/wiki/`
 
 ### Testing Strategy
 

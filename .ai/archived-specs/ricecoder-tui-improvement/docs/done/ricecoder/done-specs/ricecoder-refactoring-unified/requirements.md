@@ -19,10 +19,10 @@
 - ✅ Code: `projects/ricecoder/src/`
 - ✅ Tests: `projects/ricecoder/tests/`
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -52,7 +52,7 @@ The Refactoring Engine provides safe, automated code refactoring with impact ana
 - **Path Resolver**: Cross-platform path resolution for configuration files
 - **Configuration Hierarchy**: Priority order for configuration sources (Runtime → Project → User → Built-in → Fallback)
 - **Module Organization**: Rust module structure with proper re-exports and clean public APIs
-- **Wiki Documentation**: Feature documentation centralized in `projects/ricecoder.wiki/`
+- **Wiki Documentation**: Feature documentation centralized in `projects/ricecoder/wiki/`
 
 ---
 
@@ -189,7 +189,7 @@ The Refactoring Engine provides safe, automated code refactoring with impact ana
 
 1. WHEN organizing modules THEN the system SHALL use `mod.rs` for parent modules with re-exports
 2. WHEN defining public APIs THEN the system SHALL re-export all public types in `mod.rs`
-3. WHEN documenting features THEN the system SHALL place documentation in `projects/ricecoder.wiki/`
+3. WHEN documenting features THEN the system SHALL place documentation in `projects/ricecoder/wiki/`
 4. WHEN creating feature guides THEN the system SHALL create main guide, configuration guide, and architecture documentation
 5. WHEN updating documentation THEN the system SHALL update wiki home page with links
 6. WHEN completing features THEN the system SHALL delete old documentation from feature crates

@@ -491,10 +491,10 @@ rice gen --spec my-feature
 All Phase 1 features are documented:
 
 - **API Documentation**: `cargo doc --open`
-- **User Guide**: See [Quick Start Guide](../ricecoder.wiki/Quick-Start.md)
-- **Configuration**: See [Configuration](../ricecoder.wiki/Configuration.md)
-- **CLI Commands**: See [CLI Commands](../ricecoder.wiki/CLI-Commands.md)
-- **Architecture**: See [Architecture Overview](../ricecoder.wiki/Architecture-Overview.md)
+- **User Guide**: See [Quick Start Guide](../ricecoder/wiki/Quick-Start.md)
+- **Configuration**: See [Configuration](../ricecoder/wiki/Configuration.md)
+- **CLI Commands**: See [CLI Commands](../ricecoder/wiki/CLI-Commands.md)
+- **Architecture**: See [Architecture Overview](../ricecoder/wiki/Architecture-Overview.md)
 
 ---
 
@@ -536,9 +536,9 @@ Phase 1 successfully established a solid foundation for RiceCoder. All core infr
 ## Quick Links
 
 - **Main Repository**: [ricecoder](https://github.com/moabualruz/ricecoder)
-- **Wiki**: [RiceCoder Wiki](../ricecoder.wiki/Home.md)
-- **Development Roadmap**: [Roadmap](../ricecoder.wiki/Development-Roadmap.md)
-- **Contributing**: [Contributing Guide](../ricecoder.wiki/Contributing.md)
+- **Wiki**: [RiceCoder Wiki](../ricecoder/wiki/Home.md)
+- **Development Roadmap**: [Roadmap](../ricecoder/wiki/Development-Roadmap.md)
+- **Contributing**: [Contributing Guide](../ricecoder/wiki/Contributing.md)
 
 ---
 

@@ -399,7 +399,7 @@ projects/ricecoder/
 ### In Wiki (To Be Created)
 
 ```
-projects/ricecoder.wiki/
+projects/ricecoder/wiki/
 ├── Release-Notes-v0.6.0.md               # Link to release notes
 ├── Phase-6-Features.md                   # Feature overview
 ├── Orchestration.md                      # Orchestration guide

@@ -69,7 +69,7 @@ Applies to ALL 20 ricecoder features:
 - Maintain backward compatibility through re-exports
 
 ### Requirement 4: Documentation Centralization (ARCH-4)
-- All documentation in `projects/ricecoder.wiki/`
+- All documentation in `projects/ricecoder/wiki/`
 - Create main guide, configuration guide, architecture documentation
 - Update wiki home page with links
 - Delete old documentation from feature crates
@@ -130,7 +130,7 @@ src/
 
 ### Documentation Pattern
 ```
-projects/ricecoder.wiki/
+projects/ricecoder/wiki/
 ├── Feature-Name.md
 ├── Feature-Configuration.md
 ├── Feature-Architecture.md

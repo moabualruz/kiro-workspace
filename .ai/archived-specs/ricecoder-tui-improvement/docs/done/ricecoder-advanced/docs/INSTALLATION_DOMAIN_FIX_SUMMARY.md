@@ -195,7 +195,7 @@ All references to `install.ricecoder.dev` have been removed:
 ```bash
 # Search for any remaining references
 grep -r "install.ricecoder.dev" projects/ricecoder/
-grep -r "install.ricecoder.dev" projects/ricecoder.wiki/
+grep -r "install.ricecoder.dev" projects/ricecoder/wiki/
 
 # Result: No matches found ✅
 ```
@@ -208,10 +208,10 @@ grep -r "install.ricecoder.dev" projects/ricecoder.wiki/
 
 1. `projects/ricecoder/README.md` - Main project README
 2. `projects/ricecoder/RELEASE_NOTES_v0.1.7_ALPHA.md` - Release notes
-3. `projects/ricecoder.wiki/Installation-Setup.md` - Setup guide
-4. `projects/ricecoder.wiki/Installation-Methods.md` - Methods reference
-5. `projects/ricecoder.wiki/Troubleshooting.md` - Troubleshooting guide
-6. `projects/ricecoder.wiki/Development-Roadmap.md` - Development roadmap
+3. `projects/ricecoder/wiki/Installation-Setup.md` - Setup guide
+4. `projects/ricecoder/wiki/Installation-Methods.md` - Methods reference
+5. `projects/ricecoder/wiki/Troubleshooting.md` - Troubleshooting guide
+6. `projects/ricecoder/wiki/Development-Roadmap.md` - Development roadmap
 
 ### Reference Files (Already Correct)
 
@@ -277,8 +277,8 @@ For installation issues:
 - **Documentation**: [INSTALLATION.md](./INSTALLATION.md)
 - **Quick Reference**: [INSTALL_QUICK_REFERENCE.md](./INSTALL_QUICK_REFERENCE.md)
 - **Scripts Overview**: [INSTALLATION_SCRIPTS_SUMMARY.md](./INSTALLATION_SCRIPTS_SUMMARY.md)
-- **Wiki Setup**: [Installation-Setup.md](./projects/ricecoder.wiki/Installation-Setup.md)
-- **Wiki Methods**: [Installation-Methods.md](./projects/ricecoder.wiki/Installation-Methods.md)
+- **Wiki Setup**: [Installation-Setup.md](./projects/ricecoder/wiki/Installation-Setup.md)
+- **Wiki Methods**: [Installation-Methods.md](./projects/ricecoder/wiki/Installation-Methods.md)
 
 ---
 

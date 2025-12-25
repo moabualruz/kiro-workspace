@@ -17,10 +17,10 @@
 - ✅ Code: `projects/ricecoder/src/`
 - ✅ Tests: `projects/ricecoder/tests/`
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -341,12 +341,12 @@ This document provides the implementation plan for Code Completion. Tasks are or
     - Update all imports to use re-exported types
     - _Requirements: Architecture standards_
 
-  - [x] 9.4 Move documentation to ricecoder.wiki
+  - [x] 9.4 Move documentation to ricecoder/wiki
 
-    - Create `projects/ricecoder.wiki/Code-Completion.md` - Main guide
-    - Create `projects/ricecoder.wiki/Completion-Configuration.md` - Configuration guide
-    - Create `projects/ricecoder.wiki/Completion-Architecture.md` - Architecture documentation
-    - Update `projects/ricecoder.wiki/Home.md` with completion links
+    - Create `projects/ricecoder/wiki/Code-Completion.md` - Main guide
+    - Create `projects/ricecoder/wiki/Completion-Configuration.md` - Configuration guide
+    - Create `projects/ricecoder/wiki/Completion-Architecture.md` - Architecture documentation
+    - Update `projects/ricecoder/wiki/Home.md` with completion links
     - _Requirements: Documentation standards_
 
   - [x] 9.5 Update tests for storage integration
@@ -503,9 +503,9 @@ This document provides the implementation plan for Code Completion. Tasks are or
 
   - [x] 10.15 Update documentation for extended language support
 
-    - Update `projects/ricecoder.wiki/Code-Completion.md` with new language support
-    - Update `projects/ricecoder.wiki/Completion-Configuration.md` with Go, Java, Kotlin, Dart configs
-    - Update `projects/ricecoder.wiki/Completion-Architecture.md` with language detection details
+    - Update `projects/ricecoder/wiki/Code-Completion.md` with new language support
+    - Update `projects/ricecoder/wiki/Completion-Configuration.md` with Go, Java, Kotlin, Dart configs
+    - Update `projects/ricecoder/wiki/Completion-Architecture.md` with language detection details
     - Add language-specific completion examples to wiki
     - _Requirements: Documentation standards_
 

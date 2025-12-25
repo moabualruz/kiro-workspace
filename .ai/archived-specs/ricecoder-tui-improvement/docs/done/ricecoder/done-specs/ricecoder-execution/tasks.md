@@ -322,15 +322,15 @@ When this feature is complete, create and update wiki documentation:
 
 - [x] 14. Create Feature Guide Page
 
-  - Location: `projects/ricecoder.wiki/Execution-Plans.md`
+  - Location: `projects/ricecoder/wiki/Execution-Plans.md`
   - Content: Overview, key features, execution modes, how to use, configuration, examples, troubleshooting
-  - Link from [Home](../../projects/ricecoder.wiki/Home.md)
+  - Link from [Home](../../projects/ricecoder/wiki/Home.md)
   - Include status badge: ✅ Complete
   - _Requirements: Requirement 5_
 
 - [x] 15. Update Development Roadmap
 
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - File: `projects/ricecoder/wiki/Development-Roadmap.md`
   - Mark feature as complete (✅)
   - Update status from 📋 Planned to ✅ Complete
   - Update timeline if needed
@@ -339,7 +339,7 @@ When this feature is complete, create and update wiki documentation:
 
 - [x] 16. Update Project Status
 
-  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - File: `projects/ricecoder/wiki/Project-Status.md`
   - Update feature status table
   - Update metrics and statistics
   - Update success criteria
@@ -347,7 +347,7 @@ When this feature is complete, create and update wiki documentation:
 
 - [x] 17. Update Home Page
 
-  - File: `projects/ricecoder.wiki/Home.md`
+  - File: `projects/ricecoder/wiki/Home.md`
   - Add link to feature guide in Phase 2 section
   - Update latest news if applicable
   - _Requirements: Requirement 5_

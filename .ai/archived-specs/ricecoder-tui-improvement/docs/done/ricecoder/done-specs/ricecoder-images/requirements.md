@@ -17,7 +17,7 @@
 - ✅ Code: `projects/ricecoder/crates/ricecoder-images/src/`
 - ✅ Tests: `projects/ricecoder/crates/ricecoder-images/tests/`
 - ✅ Configuration: `projects/ricecoder/config/images.yaml`
-- ✅ Documentation: `projects/ricecoder.wiki/Image-Support.md`
+- ✅ Documentation: `projects/ricecoder/wiki/Image-Support.md`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
 - ❌ NEVER create files outside `projects/ricecoder/`

@@ -34,11 +34,11 @@ Add this section to the end of each feature's `requirements.md` file:
 
 #### Acceptance Criteria
 
-1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder.wiki/{Feature-Name}.md`
+1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder/wiki/{Feature-Name}.md`
 2. WHEN the feature guide is created THEN it SHALL include overview, usage examples, configuration, and troubleshooting
-3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md) to mark feature as complete
-4. WHEN the feature is complete THEN the system SHALL update [Project Status](../ricecoder.wiki/Project-Status.md) with feature status
-5. WHEN the feature is complete THEN the system SHALL update [Home](../ricecoder.wiki/Home.md) with link to feature guide
+3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../ricecoder/wiki/Development-Roadmap.md) to mark feature as complete
+4. WHEN the feature is complete THEN the system SHALL update [Project Status](../ricecoder/wiki/Project-Status.md) with feature status
+5. WHEN the feature is complete THEN the system SHALL update [Home](../ricecoder/wiki/Home.md) with link to feature guide
 6. WHEN the feature is complete THEN the system SHALL update main README with feature status
 ```
 
@@ -55,7 +55,7 @@ Add this section to the end of each feature's `design.md` file:
 
 ### Feature Guide Page
 
-**Location**: `projects/ricecoder.wiki/{Feature-Name}.md`
+**Location**: `projects/ricecoder/wiki/{Feature-Name}.md`
 
 **Structure**:
 ```markdown
@@ -122,18 +122,18 @@ Add this section to the end of each feature's `design.md` file:
 
 ### Documentation Updates
 
-**Development Roadmap** (`projects/ricecoder.wiki/Development-Roadmap.md`):
+**Development Roadmap** (`projects/ricecoder/wiki/Development-Roadmap.md`):
 - Mark feature as complete (✅)
 - Update status from 📋 Planned to ✅ Complete
 - Update timeline if needed
 - Add link to feature guide
 
-**Project Status** (`projects/ricecoder.wiki/Project-Status.md`):
+**Project Status** (`projects/ricecoder/wiki/Project-Status.md`):
 - Update feature status table
 - Update metrics and statistics
 - Update success criteria
 
-**Home Page** (`projects/ricecoder.wiki/Home.md`):
+**Home Page** (`projects/ricecoder/wiki/Home.md`):
 - Add link to feature guide in appropriate section
 - Update latest news if applicable
 
@@ -166,14 +166,14 @@ Add this section to the end of each feature's `tasks.md` file:
 When this feature is complete, create and update wiki documentation:
 
 - [ ] Create Feature Guide Page
-  - Location: `projects/ricecoder.wiki/{Feature-Name}.md`
+  - Location: `projects/ricecoder/wiki/{Feature-Name}.md`
   - Content: Overview, usage, configuration, examples, troubleshooting
-  - Link from [Home](../ricecoder.wiki/Home.md)
+  - Link from [Home](../ricecoder/wiki/Home.md)
   - Use template from [WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
   - _Requirements: Wiki Documentation Requirements_
 
 - [ ] Update Development Roadmap
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - File: `projects/ricecoder/wiki/Development-Roadmap.md`
   - Mark feature as complete (✅)
   - Update status from 📋 Planned to ✅ Complete
   - Update timeline if needed
@@ -181,14 +181,14 @@ When this feature is complete, create and update wiki documentation:
   - _Requirements: Wiki Documentation Requirements_
 
 - [ ] Update Project Status
-  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - File: `projects/ricecoder/wiki/Project-Status.md`
   - Update feature status table
   - Update metrics and statistics
   - Update success criteria
   - _Requirements: Wiki Documentation Requirements_
 
 - [ ] Update Home Page
-  - File: `projects/ricecoder.wiki/Home.md`
+  - File: `projects/ricecoder/wiki/Home.md`
   - Add link to feature guide in appropriate section
   - Update latest news if applicable
   - _Requirements: Wiki Documentation Requirements_
@@ -334,11 +334,11 @@ When creating a new feature spec, ensure:
 
 #### Acceptance Criteria
 
-1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder.wiki/{Feature-Name}.md`
+1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder/wiki/{Feature-Name}.md`
 2. WHEN the feature guide is created THEN it SHALL include overview, usage examples, configuration, and troubleshooting
-3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md) to mark feature as complete
-4. WHEN the feature is complete THEN the system SHALL update [Project Status](../ricecoder.wiki/Project-Status.md) with feature status
-5. WHEN the feature is complete THEN the system SHALL update [Home](../ricecoder.wiki/Home.md) with link to feature guide
+3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../ricecoder/wiki/Development-Roadmap.md) to mark feature as complete
+4. WHEN the feature is complete THEN the system SHALL update [Project Status](../ricecoder/wiki/Project-Status.md) with feature status
+5. WHEN the feature is complete THEN the system SHALL update [Home](../ricecoder/wiki/Home.md) with link to feature guide
 6. WHEN the feature is complete THEN the system SHALL update main README with feature status
 ```
 
@@ -349,24 +349,24 @@ When creating a new feature spec, ensure:
 
 ### Feature Guide Page
 
-**Location**: `projects/ricecoder.wiki/{Feature-Name}.md`
+**Location**: `projects/ricecoder/wiki/{Feature-Name}.md`
 
 **Structure**: [See WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
 
 ### Documentation Updates
 
-**Development Roadmap** (`projects/ricecoder.wiki/Development-Roadmap.md`):
+**Development Roadmap** (`projects/ricecoder/wiki/Development-Roadmap.md`):
 - Mark feature as complete (✅)
 - Update status from 📋 Planned to ✅ Complete
 - Update timeline if needed
 - Add link to feature guide
 
-**Project Status** (`projects/ricecoder.wiki/Project-Status.md`):
+**Project Status** (`projects/ricecoder/wiki/Project-Status.md`):
 - Update feature status table
 - Update metrics and statistics
 - Update success criteria
 
-**Home Page** (`projects/ricecoder.wiki/Home.md`):
+**Home Page** (`projects/ricecoder/wiki/Home.md`):
 - Add link to feature guide in appropriate section
 - Update latest news if applicable
 
@@ -393,14 +393,14 @@ When creating a new feature spec, ensure:
 When this feature is complete, create and update wiki documentation:
 
 - [ ] Create Feature Guide Page
-  - Location: `projects/ricecoder.wiki/{Feature-Name}.md`
+  - Location: `projects/ricecoder/wiki/{Feature-Name}.md`
   - Content: Overview, usage, configuration, examples, troubleshooting
-  - Link from [Home](../ricecoder.wiki/Home.md)
+  - Link from [Home](../ricecoder/wiki/Home.md)
   - Use template from [WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
   - _Requirements: Wiki Documentation Requirements_
 
 - [ ] Update Development Roadmap
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - File: `projects/ricecoder/wiki/Development-Roadmap.md`
   - Mark feature as complete (✅)
   - Update status from 📋 Planned to ✅ Complete
   - Update timeline if needed
@@ -408,14 +408,14 @@ When this feature is complete, create and update wiki documentation:
   - _Requirements: Wiki Documentation Requirements_
 
 - [ ] Update Project Status
-  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - File: `projects/ricecoder/wiki/Project-Status.md`
   - Update feature status table
   - Update metrics and statistics
   - Update success criteria
   - _Requirements: Wiki Documentation Requirements_
 
 - [ ] Update Home Page
-  - File: `projects/ricecoder.wiki/Home.md`
+  - File: `projects/ricecoder/wiki/Home.md`
   - Add link to feature guide in appropriate section
   - Update latest news if applicable
   - _Requirements: Wiki Documentation Requirements_
@@ -440,8 +440,8 @@ When this feature is complete, create and update wiki documentation:
 - [RiceCoder Wiki Documentation Steering](../.ai/steering/ricecoder-wiki-documentation.md)
 - [Wiki Documentation Template](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
 - [Main Tasks File](../ricecoder/tasks.md)
-- [Development Roadmap](../projects/ricecoder.wiki/Development-Roadmap.md)
-- [Project Status](../projects/ricecoder.wiki/Project-Status.md)
+- [Development Roadmap](../projects/ricecoder/wiki/Development-Roadmap.md)
+- [Project Status](../projects/ricecoder/wiki/Project-Status.md)
 
 ---
 

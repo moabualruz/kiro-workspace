@@ -30,7 +30,7 @@ Apply the same pattern to these specs:
 - `.ai/specs/ricecoder-agents/tasks.md`
 
 **Feature name**: Multi-Agent Framework
-**Wiki page**: `projects/ricecoder.wiki/Multi-Agent-Framework.md`
+**Wiki page**: `projects/ricecoder/wiki/Multi-Agent-Framework.md`
 
 ### 2. ricecoder-workflows
 
@@ -40,7 +40,7 @@ Apply the same pattern to these specs:
 - `.ai/specs/ricecoder-workflows/tasks.md`
 
 **Feature name**: Workflows & Execution
-**Wiki page**: `projects/ricecoder.wiki/Workflows-Execution.md`
+**Wiki page**: `projects/ricecoder/wiki/Workflows-Execution.md`
 
 ### 3. ricecoder-execution
 
@@ -50,7 +50,7 @@ Apply the same pattern to these specs:
 - `.ai/specs/ricecoder-execution/tasks.md`
 
 **Feature name**: Execution Plans
-**Wiki page**: `projects/ricecoder.wiki/Execution-Plans.md`
+**Wiki page**: `projects/ricecoder/wiki/Execution-Plans.md`
 
 ### 4. ricecoder-sessions
 
@@ -60,7 +60,7 @@ Apply the same pattern to these specs:
 - `.ai/specs/ricecoder-sessions/tasks.md`
 
 **Feature name**: Sessions
-**Wiki page**: `projects/ricecoder.wiki/Sessions.md`
+**Wiki page**: `projects/ricecoder/wiki/Sessions.md`
 
 ### 5. ricecoder-modes
 
@@ -70,7 +70,7 @@ Apply the same pattern to these specs:
 - `.ai/specs/ricecoder-modes/tasks.md`
 
 **Feature name**: Modes
-**Wiki page**: `projects/ricecoder.wiki/Modes.md`
+**Wiki page**: `projects/ricecoder/wiki/Modes.md`
 
 ---
 
@@ -84,7 +84,7 @@ Apply the same pattern to these specs:
 - `.ai/specs/ricecoder-lsp/tasks.md`
 
 **Feature name**: LSP Integration
-**Wiki page**: `projects/ricecoder.wiki/LSP-Integration.md`
+**Wiki page**: `projects/ricecoder/wiki/LSP-Integration.md`
 
 ### 2. ricecoder-completion
 
@@ -94,7 +94,7 @@ Apply the same pattern to these specs:
 - `.ai/specs/ricecoder-completion/tasks.md`
 
 **Feature name**: Code Completion
-**Wiki page**: `projects/ricecoder.wiki/Code-Completion.md`
+**Wiki page**: `projects/ricecoder/wiki/Code-Completion.md`
 
 ### 3. ricecoder-hooks
 
@@ -104,7 +104,7 @@ Apply the same pattern to these specs:
 - `.ai/specs/ricecoder-hooks/tasks.md`
 
 **Feature name**: Hooks System
-**Wiki page**: `projects/ricecoder.wiki/Hooks-System.md`
+**Wiki page**: `projects/ricecoder/wiki/Hooks-System.md`
 
 ---
 
@@ -123,11 +123,11 @@ Add this section at the end of each requirements.md file:
 
 #### Acceptance Criteria
 
-1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder.wiki/{Feature-Name}.md`
+1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder/wiki/{Feature-Name}.md`
 2. WHEN the feature guide is created THEN it SHALL include overview, usage examples, configuration, and troubleshooting
-3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../../projects/ricecoder.wiki/Development-Roadmap.md) to mark feature as complete
-4. WHEN the feature is complete THEN the system SHALL update [Project Status](../../projects/ricecoder.wiki/Project-Status.md) with feature status
-5. WHEN the feature is complete THEN the system SHALL update [Home](../../projects/ricecoder.wiki/Home.md) with link to feature guide
+3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../../projects/ricecoder/wiki/Development-Roadmap.md) to mark feature as complete
+4. WHEN the feature is complete THEN the system SHALL update [Project Status](../../projects/ricecoder/wiki/Project-Status.md) with feature status
+5. WHEN the feature is complete THEN the system SHALL update [Home](../../projects/ricecoder/wiki/Home.md) with link to feature guide
 6. WHEN the feature is complete THEN the system SHALL update main README with feature status
 
 **Priority**: MUST
@@ -146,7 +146,7 @@ Add this section at the end of each design.md file:
 
 ### Feature Guide Page
 
-**Location**: `projects/ricecoder.wiki/{Feature-Name}.md`
+**Location**: `projects/ricecoder/wiki/{Feature-Name}.md`
 
 **Structure**:
 - Overview of {Feature Name} feature
@@ -159,18 +159,18 @@ Add this section at the end of each design.md file:
 
 ### Documentation Updates
 
-**Development Roadmap** (`projects/ricecoder.wiki/Development-Roadmap.md`):
+**Development Roadmap** (`projects/ricecoder/wiki/Development-Roadmap.md`):
 - Mark feature as complete (✅)
 - Update status from 📋 Planned to ✅ Complete
 - Update timeline if needed
 - Add link to feature guide
 
-**Project Status** (`projects/ricecoder.wiki/Project-Status.md`):
+**Project Status** (`projects/ricecoder/wiki/Project-Status.md`):
 - Update feature status table
 - Update metrics and statistics
 - Update success criteria
 
-**Home Page** (`projects/ricecoder.wiki/Home.md`):
+**Home Page** (`projects/ricecoder/wiki/Home.md`):
 - Add link to feature guide in Phase {N} section
 - Update latest news if applicable
 
@@ -203,14 +203,14 @@ Add this section at the end of each tasks.md file:
 When this feature is complete, create and update wiki documentation:
 
 - [ ] Create Feature Guide Page
-  - Location: `projects/ricecoder.wiki/{Feature-Name}.md`
+  - Location: `projects/ricecoder/wiki/{Feature-Name}.md`
   - Content: Overview, usage, configuration, examples, troubleshooting
-  - Link from [Home](../../projects/ricecoder.wiki/Home.md)
+  - Link from [Home](../../projects/ricecoder/wiki/Home.md)
   - Use template from [WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
   - _Requirements: Requirement N_
 
 - [ ] Update Development Roadmap
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - File: `projects/ricecoder/wiki/Development-Roadmap.md`
   - Mark feature as complete (✅)
   - Update status from 📋 Planned to ✅ Complete
   - Update timeline if needed
@@ -218,14 +218,14 @@ When this feature is complete, create and update wiki documentation:
   - _Requirements: Requirement N_
 
 - [ ] Update Project Status
-  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - File: `projects/ricecoder/wiki/Project-Status.md`
   - Update feature status table
   - Update metrics and statistics
   - Update success criteria
   - _Requirements: Requirement N_
 
 - [ ] Update Home Page
-  - File: `projects/ricecoder.wiki/Home.md`
+  - File: `projects/ricecoder/wiki/Home.md`
   - Add link to feature guide in Phase {N} section
   - Update latest news if applicable
   - _Requirements: Requirement N_

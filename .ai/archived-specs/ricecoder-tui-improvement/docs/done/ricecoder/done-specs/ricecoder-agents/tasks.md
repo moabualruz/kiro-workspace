@@ -317,15 +317,15 @@ When this feature is complete, create and update wiki documentation:
 
 
 
-  - Location: `projects/ricecoder.wiki/Multi-Agent-Framework.md`
+  - Location: `projects/ricecoder/wiki/Multi-Agent-Framework.md`
   - Content: Overview, usage, configuration, examples, troubleshooting
   - Include: Architecture overview, agent types, orchestration patterns, configuration guide
-  - Link from [Home](../../projects/ricecoder.wiki/Home.md)
+  - Link from [Home](../../projects/ricecoder/wiki/Home.md)
   - _Requirements: Requirement 5_
 
 - [x] 13. Update Development Roadmap
 
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - File: `projects/ricecoder/wiki/Development-Roadmap.md`
   - Mark Multi-Agent Framework as complete (✅)
   - Update status from 📋 Planned to ✅ Complete in Phase 2 section
   - Add link to feature guide in Multi-Agent Framework section
@@ -334,7 +334,7 @@ When this feature is complete, create and update wiki documentation:
 
 - [x] 14. Update Project Status
 
-  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - File: `projects/ricecoder/wiki/Project-Status.md`
   - Update feature status table to mark Multi-Agent Framework as ✅ Complete
   - Update metrics and statistics (add agent framework metrics)
   - Update success criteria for Phase 2
@@ -342,7 +342,7 @@ When this feature is complete, create and update wiki documentation:
 
 - [x] 15. Update Home Page
 
-  - File: `projects/ricecoder.wiki/Home.md`
+  - File: `projects/ricecoder/wiki/Home.md`
   - Add link to Multi-Agent Framework guide in Phase 2 section
   - Update latest news/announcements if applicable
   - _Requirements: Requirement 5_

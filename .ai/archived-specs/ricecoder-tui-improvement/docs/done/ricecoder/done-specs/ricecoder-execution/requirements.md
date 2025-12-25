@@ -114,11 +114,11 @@ The Execution module provides execution plans, test running integration, and ste
 
 #### Acceptance Criteria
 
-1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder.wiki/Execution-Plans.md`
+1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder/wiki/Execution-Plans.md`
 2. WHEN the feature guide is created THEN it SHALL include overview, usage examples, configuration, and troubleshooting
-3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../../projects/ricecoder.wiki/Development-Roadmap.md) to mark feature as complete
-4. WHEN the feature is complete THEN the system SHALL update [Project Status](../../projects/ricecoder.wiki/Project-Status.md) with feature status
-5. WHEN the feature is complete THEN the system SHALL update [Home](../../projects/ricecoder.wiki/Home.md) with link to feature guide
+3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../../projects/ricecoder/wiki/Development-Roadmap.md) to mark feature as complete
+4. WHEN the feature is complete THEN the system SHALL update [Project Status](../../projects/ricecoder/wiki/Project-Status.md) with feature status
+5. WHEN the feature is complete THEN the system SHALL update [Home](../../projects/ricecoder/wiki/Home.md) with link to feature guide
 6. WHEN the feature is complete THEN the system SHALL update main README with feature status
 
 **Priority**: MUST

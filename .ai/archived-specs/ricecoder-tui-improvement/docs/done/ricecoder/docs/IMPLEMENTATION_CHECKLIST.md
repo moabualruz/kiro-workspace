@@ -144,23 +144,23 @@
 ## Phase 4: Documentation Migration
 
 ### Create LSP Wiki Pages
-- [ ] Create `projects/ricecoder.wiki/LSP-Integration.md`
-- [ ] Create `projects/ricecoder.wiki/LSP-Configuration.md`
-- [ ] Create `projects/ricecoder.wiki/LSP-Architecture.md`
-- [ ] Create `projects/ricecoder.wiki/LSP-Language-Support.md`
-- [ ] Update `projects/ricecoder.wiki/Home.md` with LSP links
+- [ ] Create `projects/ricecoder/wiki/LSP-Integration.md`
+- [ ] Create `projects/ricecoder/wiki/LSP-Configuration.md`
+- [ ] Create `projects/ricecoder/wiki/LSP-Architecture.md`
+- [ ] Create `projects/ricecoder/wiki/LSP-Language-Support.md`
+- [ ] Update `projects/ricecoder/wiki/Home.md` with LSP links
 
 ### Create Completion Wiki Pages
-- [ ] Create `projects/ricecoder.wiki/Code-Completion.md`
-- [ ] Create `projects/ricecoder.wiki/Completion-Configuration.md`
-- [ ] Create `projects/ricecoder.wiki/Completion-Architecture.md`
-- [ ] Update `projects/ricecoder.wiki/Home.md` with Completion links
+- [ ] Create `projects/ricecoder/wiki/Code-Completion.md`
+- [ ] Create `projects/ricecoder/wiki/Completion-Configuration.md`
+- [ ] Create `projects/ricecoder/wiki/Completion-Architecture.md`
+- [ ] Update `projects/ricecoder/wiki/Home.md` with Completion links
 
 ### Create Refactoring Wiki Pages
-- [ ] Create `projects/ricecoder.wiki/Refactoring-Engine.md`
-- [ ] Create `projects/ricecoder.wiki/Refactoring-Configuration.md`
-- [ ] Create `projects/ricecoder.wiki/Refactoring-Architecture.md`
-- [ ] Update `projects/ricecoder.wiki/Home.md` with Refactoring links
+- [ ] Create `projects/ricecoder/wiki/Refactoring-Engine.md`
+- [ ] Create `projects/ricecoder/wiki/Refactoring-Configuration.md`
+- [ ] Create `projects/ricecoder/wiki/Refactoring-Architecture.md`
+- [ ] Update `projects/ricecoder/wiki/Home.md` with Refactoring links
 
 ### Delete Old Documentation
 - [ ] Delete `projects/ricecoder/crates/ricecoder-lsp/CONFIGURATION_DRIVEN_ARCHITECTURE.md`

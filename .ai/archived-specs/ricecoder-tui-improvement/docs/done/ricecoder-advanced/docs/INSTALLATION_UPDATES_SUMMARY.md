@@ -4,7 +4,7 @@
 
 **Status**: Complete ✅
 
-**Purpose**: Comprehensive update of installation documentation across ricecoder and ricecoder.wiki with build-from-source scripts and curl support.
+**Purpose**: Comprehensive update of installation documentation across ricecoder and ricecoder/wiki with build-from-source scripts and curl support.
 
 ---
 
@@ -341,7 +341,7 @@ projects/ricecoder/
     ├── install.ps1                     # Windows PowerShell script (updated)
     └── install.bat                     # Windows CMD script (complete)
 
-projects/ricecoder.wiki/
+projects/ricecoder/wiki/
 ├── Installation-Setup.md               # Setup guide (updated)
 ├── Installation-Methods.md             # Methods reference (updated)
 ├── Quick-Start.md                      # Quick start guide
@@ -422,8 +422,8 @@ For issues or questions about installation:
 - **Documentation**: [INSTALLATION.md](./INSTALLATION.md)
 - **Quick Reference**: [INSTALL_QUICK_REFERENCE.md](./INSTALL_QUICK_REFERENCE.md)
 - **Scripts Overview**: [INSTALLATION_SCRIPTS_SUMMARY.md](./INSTALLATION_SCRIPTS_SUMMARY.md)
-- **Wiki Setup Guide**: [Installation-Setup.md](./projects/ricecoder.wiki/Installation-Setup.md)
-- **Wiki Methods**: [Installation-Methods.md](./projects/ricecoder.wiki/Installation-Methods.md)
+- **Wiki Setup Guide**: [Installation-Setup.md](./projects/ricecoder/wiki/Installation-Setup.md)
+- **Wiki Methods**: [Installation-Methods.md](./projects/ricecoder/wiki/Installation-Methods.md)
 
 ---
 
@@ -433,8 +433,8 @@ For issues or questions about installation:
 - [INSTALLATION.md](./INSTALLATION.md) - Comprehensive installation guide
 - [INSTALL_QUICK_REFERENCE.md](./INSTALL_QUICK_REFERENCE.md) - Quick reference
 - [INSTALLATION_SCRIPTS_SUMMARY.md](./INSTALLATION_SCRIPTS_SUMMARY.md) - Scripts overview
-- [projects/ricecoder.wiki/Installation-Setup.md](./projects/ricecoder.wiki/Installation-Setup.md) - Wiki setup guide
-- [projects/ricecoder.wiki/Installation-Methods.md](./projects/ricecoder.wiki/Installation-Methods.md) - Wiki methods reference
+- [projects/ricecoder/wiki/Installation-Setup.md](./projects/ricecoder/wiki/Installation-Setup.md) - Wiki setup guide
+- [projects/ricecoder/wiki/Installation-Methods.md](./projects/ricecoder/wiki/Installation-Methods.md) - Wiki methods reference
 
 ---
 

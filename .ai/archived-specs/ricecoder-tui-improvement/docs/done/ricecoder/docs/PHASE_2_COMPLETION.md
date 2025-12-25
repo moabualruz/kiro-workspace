@@ -41,7 +41,7 @@ Phase 2 (Beta Enhanced Features) is complete. All 6 planned features have been s
 
 **Tests**: 80+ tests | Coverage: 85%
 
-**Documentation**: [Code Generation Guide](../ricecoder.wiki/Code-Generation.md)
+**Documentation**: [Code Generation Guide](../ricecoder/wiki/Code-Generation.md)
 
 ### 2. Multi-Agent Framework ✅
 
@@ -61,7 +61,7 @@ Phase 2 (Beta Enhanced Features) is complete. All 6 planned features have been s
 
 **Tests**: 75+ tests | Coverage: 82%
 
-**Documentation**: [Multi-Agent Framework Guide](../ricecoder.wiki/Multi-Agent-Framework.md)
+**Documentation**: [Multi-Agent Framework Guide](../ricecoder/wiki/Multi-Agent-Framework.md)
 
 ### 3. Workflows ✅
 
@@ -82,7 +82,7 @@ Phase 2 (Beta Enhanced Features) is complete. All 6 planned features have been s
 
 **Tests**: 120+ tests | Coverage: 86%
 
-**Documentation**: [Workflows & Execution Guide](../ricecoder.wiki/Workflows-Execution.md)
+**Documentation**: [Workflows & Execution Guide](../ricecoder/wiki/Workflows-Execution.md)
 
 **Property Tests**:
 - Workflow state consistency
@@ -110,7 +110,7 @@ Phase 2 (Beta Enhanced Features) is complete. All 6 planned features have been s
 
 **Tests**: 95+ tests | Coverage: 84%
 
-**Documentation**: [Execution Plans Guide](../ricecoder.wiki/Execution-Plans.md)
+**Documentation**: [Execution Plans Guide](../ricecoder/wiki/Execution-Plans.md)
 
 **Property Tests**:
 - Plan validity (no cycles, resolvable dependencies)
@@ -139,7 +139,7 @@ Phase 2 (Beta Enhanced Features) is complete. All 6 planned features have been s
 
 **Tests**: 55+ tests | Coverage: 85%
 
-**Documentation**: [Sessions Guide](../ricecoder.wiki/Sessions.md)
+**Documentation**: [Sessions Guide](../ricecoder/wiki/Sessions.md)
 
 **Property Tests**:
 - Session persistence round-trip
@@ -170,7 +170,7 @@ Phase 2 (Beta Enhanced Features) is complete. All 6 planned features have been s
 
 **Tests**: 110+ tests | Coverage: 87%
 
-**Documentation**: [Modes Guide](../ricecoder.wiki/Modes.md)
+**Documentation**: [Modes Guide](../ricecoder/wiki/Modes.md)
 
 **Property Tests**:
 - Mode behavior consistency
@@ -315,17 +315,17 @@ Coverage: 86%
 
 ### Created Pages
 
-- ✅ [Code Generation Guide](../ricecoder.wiki/Code-Generation.md)
-- ✅ [Multi-Agent Framework Guide](../ricecoder.wiki/Multi-Agent-Framework.md)
-- ✅ [Workflows & Execution Guide](../ricecoder.wiki/Workflows-Execution.md)
-- ✅ [Execution Plans Guide](../ricecoder.wiki/Execution-Plans.md)
-- ✅ [Sessions Guide](../ricecoder.wiki/Sessions.md)
-- ✅ [Modes Guide](../ricecoder.wiki/Modes.md)
+- ✅ [Code Generation Guide](../ricecoder/wiki/Code-Generation.md)
+- ✅ [Multi-Agent Framework Guide](../ricecoder/wiki/Multi-Agent-Framework.md)
+- ✅ [Workflows & Execution Guide](../ricecoder/wiki/Workflows-Execution.md)
+- ✅ [Execution Plans Guide](../ricecoder/wiki/Execution-Plans.md)
+- ✅ [Sessions Guide](../ricecoder/wiki/Sessions.md)
+- ✅ [Modes Guide](../ricecoder/wiki/Modes.md)
 
 ### Updated Pages
 
-- ✅ [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md) - Phase 2 marked complete
-- ✅ [Project Status](../ricecoder.wiki/Project-Status.md) - Phase 2 metrics updated
+- ✅ [Development Roadmap](../ricecoder/wiki/Development-Roadmap.md) - Phase 2 marked complete
+- ✅ [Project Status](../ricecoder/wiki/Project-Status.md) - Phase 2 metrics updated
 - ✅ [README.md](../README.md) - Phase 2 features documented
 
 ---

@@ -6,7 +6,7 @@
 
 **Phase**: Documentation
 
-**Implementation Location**: `projects/ricecoder.wiki/`
+**Implementation Location**: `projects/ricecoder/wiki/`
 
 ---
 
@@ -17,7 +17,7 @@ The Wiki Documentation feature provides comprehensive user-facing guides coverin
 ## Architecture
 
 ```
-projects/ricecoder.wiki/
+projects/ricecoder/wiki/
 ├── Home.md                          # Wiki home page (exists)
 ├── What-is-RiceCoder.md             # Introduction (exists)
 ├── Installation-Setup.md            # Installation (exists)
@@ -575,6 +575,6 @@ Integration tests validate that documentation works together as a cohesive syste
 ## Dependencies
 
 - `projects/ricecoder/` - Source code for examples and command reference
-- `projects/ricecoder.wiki/` - Wiki repository where documentation is published
+- `projects/ricecoder/wiki/` - Wiki repository where documentation is published
 - Existing wiki pages (Home, Installation, Quick Start, etc.) for navigation and context
 

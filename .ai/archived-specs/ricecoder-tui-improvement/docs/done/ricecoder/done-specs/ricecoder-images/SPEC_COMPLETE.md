@@ -164,7 +164,7 @@ Each property has corresponding PBT task:
 ## Related Documentation
 
 - [RiceCoder Architecture Analysis](../../projects/ricecoder/.ai/RICECODER_ARCHITECTURE_ANALYSIS.md)
-- [RiceCoder Wiki](../../projects/ricecoder.wiki/)
+- [RiceCoder Wiki](../../projects/ricecoder/wiki/)
 - [Workspace Governance](../../.ai/steering/workspace-governance.md)
 - [Specification Process](../../.ai/steering/specification-process.md)
 

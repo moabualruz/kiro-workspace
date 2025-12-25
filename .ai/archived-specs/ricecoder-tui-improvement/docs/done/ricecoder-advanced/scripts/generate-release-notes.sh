@@ -297,14 +297,14 @@ All verification commands have been tested:
 
 ### New Documentation
 
-- [Installation Guide](../ricecoder.wiki/Installation-Setup.md)
+- [Installation Guide](../ricecoder/wiki/Installation-Setup.md)
 - [Curl Installation Script](../scripts/install.sh)
-- [Docker Usage Guide](../ricecoder.wiki/Docker-Usage.md)
+- [Docker Usage Guide](../ricecoder/wiki/Docker-Usage.md)
 
 ### Updated Documentation
 
 - [README.md](../README.md) - Installation methods section
-- [Quick Start Guide](../ricecoder.wiki/Quick-Start.md)
+- [Quick Start Guide](../ricecoder/wiki/Quick-Start.md)
 
 ---
 
@@ -349,7 +349,7 @@ Thank you to everyone who contributed to this release!
 
 ### Getting Help
 
-- **Documentation**: [RiceCoder Wiki](../ricecoder.wiki/)
+- **Documentation**: [RiceCoder Wiki](../ricecoder/wiki/)
 - **Issues**: [GitHub Issues](https://github.com/moabualruz/ricecoder/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
 

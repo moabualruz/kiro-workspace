@@ -58,11 +58,11 @@ These issues don't affect functionality but violate workspace architecture stand
 - Violates documentation standards
 
 **Evidence**:
-- `projects/ricecoder.wiki/` exists for centralized documentation
+- `projects/ricecoder/wiki/` exists for centralized documentation
 - Other features documented in wiki (see Home.md)
 - Workspace steering recommends wiki for feature documentation
 
-**Recommendation**: Move documentation to `projects/ricecoder.wiki/`
+**Recommendation**: Move documentation to `projects/ricecoder/wiki/`
 
 ---
 
@@ -92,7 +92,7 @@ These issues don't affect functionality but violate workspace architecture stand
 - Harder to maintain
 - Inconsistent with other features
 
-**Resolution**: Move to `projects/ricecoder.wiki/`
+**Resolution**: Move to `projects/ricecoder/wiki/`
 
 ### Violation 3: Module Organization
 

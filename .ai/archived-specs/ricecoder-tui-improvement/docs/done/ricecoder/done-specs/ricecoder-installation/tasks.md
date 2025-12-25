@@ -17,10 +17,10 @@
 - ✅ Code: `projects/ricecoder/src/`
 - ✅ Tests: `projects/ricecoder/tests/`
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -334,7 +334,7 @@ Implement multiple installation methods for RiceCoder including curl script, pac
 
   - [x] 9.2 Update wiki documentation for installation
 
-    - Update Installation-Setup.md page in projects/ricecoder.wiki
+    - Update Installation-Setup.md page in projects/ricecoder/wiki
     - Document each installation method in detail
     - Include platform-specific instructions
     - Provide examples for each method

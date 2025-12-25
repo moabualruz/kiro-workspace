@@ -6,7 +6,7 @@
 
 **Phase**: Documentation Quality Enhancement - COMPLETE
 
-**Implementation Location**: `projects/ricecoder.wiki/`
+**Implementation Location**: `projects/ricecoder/wiki/`
 
 ---
 

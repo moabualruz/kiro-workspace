@@ -183,7 +183,7 @@ Updated `projects/ricecoder/README.md` to reference the wiki documentation:
 ## Documentation Structure
 
 ```
-projects/ricecoder.wiki/
+projects/ricecoder/wiki/
 ├── Home.md                          # Wiki home page
 ├── What-is-RiceCoder.md             # Introduction
 ├── Installation-Setup.md            # Installation guide

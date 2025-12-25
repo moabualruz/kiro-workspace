@@ -196,7 +196,7 @@
 
 - [x] 12. Create Feature Guide Page
 
-  - Location: `projects/ricecoder.wiki/Code-Generation.md`
+  - Location: `projects/ricecoder/wiki/Code-Generation.md`
   - Content: Overview, key features, how to use, configuration, examples, troubleshooting
   - Include step-by-step usage instructions with practical examples
   - Link from Home page in Phase 2 section
@@ -206,7 +206,7 @@
 
 - [x] 13. Update Development Roadmap
 
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - File: `projects/ricecoder/wiki/Development-Roadmap.md`
   - Mark Code Generation feature as complete (✅)
   - Update status from 📋 Planned to ✅ Complete
   - Update Phase 2 feature table
@@ -216,7 +216,7 @@
 
 - [x] 14. Update Project Status
 
-  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - File: `projects/ricecoder/wiki/Project-Status.md`
   - Update Phase 2 feature status table
   - Mark Code Generation as ✅ Complete
   - Update metrics and statistics
@@ -225,7 +225,7 @@
   
 - [x] 15. Update Home Page
 
-  - File: `projects/ricecoder.wiki/Home.md`
+  - File: `projects/ricecoder/wiki/Home.md`
   - Add link to Code-Generation.md feature guide in Phase 2 section
   - Update latest news/announcements if applicable
   - _Requirements: 5.5_

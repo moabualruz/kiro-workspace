@@ -177,20 +177,20 @@ ricecoder-storage/src/refactoring/
 ## Wiki Pages to Create
 
 ### LSP Wiki Pages (4 pages)
-- `projects/ricecoder.wiki/LSP-Integration.md`
-- `projects/ricecoder.wiki/LSP-Configuration.md`
-- `projects/ricecoder.wiki/LSP-Architecture.md`
-- `projects/ricecoder.wiki/LSP-Language-Support.md`
+- `projects/ricecoder/wiki/LSP-Integration.md`
+- `projects/ricecoder/wiki/LSP-Configuration.md`
+- `projects/ricecoder/wiki/LSP-Architecture.md`
+- `projects/ricecoder/wiki/LSP-Language-Support.md`
 
 ### Completion Wiki Pages (3 pages)
-- `projects/ricecoder.wiki/Code-Completion.md`
-- `projects/ricecoder.wiki/Completion-Configuration.md`
-- `projects/ricecoder.wiki/Completion-Architecture.md`
+- `projects/ricecoder/wiki/Code-Completion.md`
+- `projects/ricecoder/wiki/Completion-Configuration.md`
+- `projects/ricecoder/wiki/Completion-Architecture.md`
 
 ### Refactoring Wiki Pages (3 pages)
-- `projects/ricecoder.wiki/Refactoring-Engine.md`
-- `projects/ricecoder.wiki/Refactoring-Configuration.md`
-- `projects/ricecoder.wiki/Refactoring-Architecture.md`
+- `projects/ricecoder/wiki/Refactoring-Engine.md`
+- `projects/ricecoder/wiki/Refactoring-Configuration.md`
+- `projects/ricecoder/wiki/Refactoring-Architecture.md`
 
 ---
 

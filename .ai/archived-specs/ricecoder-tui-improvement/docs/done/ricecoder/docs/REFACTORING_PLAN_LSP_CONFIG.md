@@ -71,14 +71,14 @@
 
 ### Task 3: Move Documentation to Wiki
 
-**Objective**: Move all documentation to ricecoder.wiki project
+**Objective**: Move all documentation to ricecoder/wiki project
 
 **Changes**:
-1. Create `projects/ricecoder.wiki/LSP-Integration.md` - Main LSP guide
-2. Create `projects/ricecoder.wiki/LSP-Configuration.md` - Configuration guide
-3. Create `projects/ricecoder.wiki/LSP-Architecture.md` - Architecture documentation
-4. Create `projects/ricecoder.wiki/LSP-Language-Support.md` - Language support guide
-5. Update `projects/ricecoder.wiki/Home.md` with LSP links
+1. Create `projects/ricecoder/wiki/LSP-Integration.md` - Main LSP guide
+2. Create `projects/ricecoder/wiki/LSP-Configuration.md` - Configuration guide
+3. Create `projects/ricecoder/wiki/LSP-Architecture.md` - Architecture documentation
+4. Create `projects/ricecoder/wiki/LSP-Language-Support.md` - Language support guide
+5. Update `projects/ricecoder/wiki/Home.md` with LSP links
 
 **Files to Delete**:
 - `projects/ricecoder/crates/ricecoder-lsp/CONFIGURATION_DRIVEN_ARCHITECTURE.md`
@@ -91,7 +91,7 @@
 **Benefits**:
 - Centralized documentation
 - Easier to maintain and update
-- Consistent with ricecoder.wiki structure
+- Consistent with ricecoder/wiki structure
 - Better discoverability
 
 ### Task 4: Update Module Organization

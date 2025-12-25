@@ -273,7 +273,7 @@ Requirements and design expanded for full implementation detail; execution and v
   - **Exit Criteria**: Documentation updated and traceable to context files.
 
   - [x] 8.1 Research current documentation coverage
-    - Review `projects/ricecoder/crates/ricegrep/README.md` and `projects/ricecoder.wiki/RiceGrep-Operations.md` against context research.
+    - Review `projects/ricecoder/crates/ricegrep/README.md` and `projects/ricecoder/wiki/RiceGrep-Operations.md` against context research.
     - _Requirements: R.9_
     - _Design Sections: D8_
     - **Exit Criteria**: Documentation gaps captured.

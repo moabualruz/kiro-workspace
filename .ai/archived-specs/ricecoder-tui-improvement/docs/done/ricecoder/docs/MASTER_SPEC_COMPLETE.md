@@ -41,7 +41,7 @@
    - Maintain backward compatibility
 
 4. **ARCH-4: Documentation Centralization**
-   - All documentation in `projects/ricecoder.wiki/`
+   - All documentation in `projects/ricecoder/wiki/`
    - Create main guide, configuration guide, architecture documentation
    - Update wiki home page with links
    - Delete old documentation from feature crates
@@ -100,7 +100,7 @@
 
 5. **Documentation Pattern**
    ```
-   projects/ricecoder.wiki/
+   projects/ricecoder/wiki/
    ├── Feature-Name.md
    ├── Feature-Configuration.md
    ├── Feature-Architecture.md

@@ -38,7 +38,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 - `context/plugin-best-practices.md`
 - `.ai/archived-crates/ricegrep-legacy/ricegrep/README.md`
 - `projects/ricecoder/crates/ricegrep/README.md`
-- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+- `projects/ricecoder/wiki/RiceGrep-Operations.md`
 
 **Web Sources**:
 - `https://clig.dev/`
@@ -280,14 +280,14 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 
 **Dependencies**:
 - `context/current-cli.md`
-- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+- `projects/ricecoder/wiki/RiceGrep-Operations.md`
 
 **Constraints**:
 - Must preserve existing endpoint URLs and schemas.
 
 **Trace**:
 - `context/current-cli.md`
-- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+- `projects/ricecoder/wiki/RiceGrep-Operations.md`
 
 ---
 
@@ -300,7 +300,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 **User Story**: As a document owner, I want the RiceGrep README, wiki, and operations docs to describe the standardized CLI wording, plugin lifecycle, configuration cascade, and observability knobs added by this spec so operators have end-to-end guidance.
 
 **Acceptance Criteria**:
-1. THE RiceGrep docs (`projects/ricecoder/crates/ricegrep/README.md`, `projects/ricecoder.wiki/RiceGrep-Operations.md`, etc.) SHALL describe each standardized command, shared flag, and example usage introduced by this spec.
+1. THE RiceGrep docs (`projects/ricecoder/crates/ricegrep/README.md`, `projects/ricecoder/wiki/RiceGrep-Operations.md`, etc.) SHALL describe each standardized command, shared flag, and example usage introduced by this spec.
 2. THE documentation SHALL describe the assisted plugin flow requirements (authentication, marketplace/tool registration, hook updates, auto-watch restarts) and list the assistant-specific artifacts involved.
 3. THE documentation SHALL describe the Configuration_Cascade order and list the supported `RICEGREP_*` environment overrides.
 4. THE documentation SHALL state that RiceGrep relies on the State_Directory for indexes, plugins, and operational artifacts.
@@ -419,7 +419,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 - `context/current-cli.md`
 - `context/legacy-operations.md`
 - `projects/ricecoder/crates/ricegrep/README.md`
-- `projects/ricecoder.wiki/RiceGrep.md`
+- `projects/ricecoder/wiki/RiceGrep.md`
 
 **Constraints**:
 - Must not remove existing legacy-compatible flags.
@@ -428,7 +428,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 - `context/current-cli.md`
 - `context/legacy-operations.md`
 - `projects/ricecoder/crates/ricegrep/README.md`
-- `projects/ricecoder.wiki/RiceGrep.md`
+- `projects/ricecoder/wiki/RiceGrep.md`
 
 ---
 
@@ -448,7 +448,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 **Dependencies**:
 - `context/current-cli.md`
 - `context/legacy-operations.md`
-- `projects/ricecoder.wiki/RiceGrep.md`
+- `projects/ricecoder/wiki/RiceGrep.md`
 
 **Constraints**:
 - Must not require AI dependencies to execute baseline search.
@@ -456,7 +456,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 **Trace**:
 - `context/current-cli.md`
 - `context/legacy-operations.md`
-- `projects/ricecoder.wiki/RiceGrep.md`
+- `projects/ricecoder/wiki/RiceGrep.md`
 
 ---
 
@@ -502,7 +502,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 
 **Dependencies**:
 - `context/legacy-operations.md`
-- `projects/ricecoder.wiki/RiceGrep.md`
+- `projects/ricecoder/wiki/RiceGrep.md`
 - `.ai/archived-crates/ricegrep-legacy/ricegrep/README.md`
 
 **Constraints**:
@@ -510,7 +510,7 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 
 **Trace**:
 - `context/legacy-operations.md`
-- `projects/ricecoder.wiki/RiceGrep.md`
+- `projects/ricecoder/wiki/RiceGrep.md`
 - `.ai/archived-crates/ricegrep-legacy/ricegrep/README.md`
 
 ---
@@ -636,16 +636,16 @@ This specification defines a complete, self-contained upgrade plan for the RiceG
 
 **Dependencies**:
 - `projects/ricecoder/crates/ricegrep/README.md`
-- `projects/ricecoder.wiki/RiceGrep.md`
-- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+- `projects/ricecoder/wiki/RiceGrep.md`
+- `projects/ricecoder/wiki/RiceGrep-Operations.md`
 
 **Constraints**:
 - Documentation updates must not invent unimplemented behavior.
 
 **Trace**:
 - `projects/ricecoder/crates/ricegrep/README.md`
-- `projects/ricecoder.wiki/RiceGrep.md`
-- `projects/ricecoder.wiki/RiceGrep-Operations.md`
+- `projects/ricecoder/wiki/RiceGrep.md`
+- `projects/ricecoder/wiki/RiceGrep-Operations.md`
 
 ---
 

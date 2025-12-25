@@ -17,10 +17,10 @@
 - ✅ Code: `projects/ricecoder/crates/ricecoder-refactoring/src/`
 - ✅ Tests: `projects/ricecoder/crates/ricecoder-refactoring/tests/`
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -428,7 +428,7 @@ The Ricecoder Refactoring Engine has been successfully implemented with all core
 - ✅ Reusable refactoring patterns with export/import
 - ✅ Module organization following Rust standards
 - ✅ Comprehensive test suite (195+ tests passing)
-- ✅ Wiki documentation in projects/ricecoder.wiki/
+- ✅ Wiki documentation in projects/ricecoder/wiki/
 
 **Test Coverage:**
 

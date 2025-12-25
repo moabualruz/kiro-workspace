@@ -13,10 +13,10 @@
 - ✅ Code: `projects/ricecoder/crates/ricecoder-sessions/src/` and `projects/ricecoder/crates/ricecoder-cli/src/`
 - ✅ Tests: `projects/ricecoder/crates/ricecoder-sessions/tests/` and `projects/ricecoder/crates/ricecoder-cli/tests/`
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 

@@ -576,7 +576,7 @@ yay -S ricecoder
 - Reduce support burden
 - Improve user experience
 
-**Location**: `projects/ricecoder.wiki/Installation-Setup.md`
+**Location**: `projects/ricecoder/wiki/Installation-Setup.md`
 
 ---
 

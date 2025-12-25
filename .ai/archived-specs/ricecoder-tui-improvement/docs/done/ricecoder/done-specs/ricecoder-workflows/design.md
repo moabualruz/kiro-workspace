@@ -376,7 +376,7 @@ pub enum WorkflowError {
 
 ### Feature Guide Page
 
-**Location**: `projects/ricecoder.wiki/Workflows-Execution.md`
+**Location**: `projects/ricecoder/wiki/Workflows-Execution.md`
 
 **Structure**:
 
@@ -390,20 +390,20 @@ pub enum WorkflowError {
 
 ### Documentation Updates
 
-**Development Roadmap** (`projects/ricecoder.wiki/Development-Roadmap.md`):
+**Development Roadmap** (`projects/ricecoder/wiki/Development-Roadmap.md`):
 
 - Mark feature as complete (✅)
 - Update status from 📋 Planned to ✅ Complete
 - Update timeline if needed
 - Add link to feature guide
 
-**Project Status** (`projects/ricecoder.wiki/Project-Status.md`):
+**Project Status** (`projects/ricecoder/wiki/Project-Status.md`):
 
 - Update feature status table
 - Update metrics and statistics
 - Update success criteria
 
-**Home Page** (`projects/ricecoder.wiki/Home.md`):
+**Home Page** (`projects/ricecoder/wiki/Home.md`):
 
 - Add link to feature guide in Phase 2 section
 - Update latest news if applicable

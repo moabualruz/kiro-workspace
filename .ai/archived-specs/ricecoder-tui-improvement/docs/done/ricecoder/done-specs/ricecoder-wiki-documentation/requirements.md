@@ -8,7 +8,7 @@
 
 **Parent Spec**: `.ai/specs/ricecoder/`
 
-**Implementation Location**: `projects/ricecoder.wiki/`
+**Implementation Location**: `projects/ricecoder/wiki/`
 
 ---
 
@@ -18,7 +18,7 @@ The RiceCoder Wiki Documentation feature provides comprehensive user-facing docu
 
 ## Glossary
 
-- **Wiki**: GitHub Pages documentation at `projects/ricecoder.wiki/`
+- **Wiki**: GitHub Pages documentation at `projects/ricecoder/wiki/`
 - **CLI Commands**: Terminal commands available in RiceCoder (init, chat, gen, config, etc.)
 - **TUI**: Terminal User Interface - the interactive chat interface
 - **AI Providers**: External AI services (OpenAI, Anthropic, Ollama, etc.)
@@ -147,7 +147,7 @@ The RiceCoder Wiki Documentation feature provides comprehensive user-facing docu
 
 - `.ai/specs/ricecoder/` - Main RiceCoder spec
 - `projects/ricecoder/` - RiceCoder source code
-- `projects/ricecoder.wiki/` - Wiki repository
+- `projects/ricecoder/wiki/` - Wiki repository
 
 ## Related Specs
 

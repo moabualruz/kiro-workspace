@@ -17,10 +17,10 @@
 - ✅ Code: `projects/ricecoder/src/`
 - ✅ Tests: `projects/ricecoder/tests/`
 - ✅ Configuration: `projects/ricecoder/config/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -1034,25 +1034,25 @@ Each property must be implemented as a single property-based test using the test
 
 All feature documentation is centralized in the ricecoder wiki:
 
-- **Main Guide**: `projects/ricecoder.wiki/Refactoring-Engine.md`
+- **Main Guide**: `projects/ricecoder/wiki/Refactoring-Engine.md`
   - Overview of refactoring engine
   - Key features and capabilities
   - How to use the refactoring engine
   - Examples and use cases
 
-- **Configuration Guide**: `projects/ricecoder.wiki/Refactoring-Configuration.md`
+- **Configuration Guide**: `projects/ricecoder/wiki/Refactoring-Configuration.md`
   - How to configure refactoring rules
   - Configuration file format (YAML/JSON)
   - Language-specific configuration examples
   - Configuration hierarchy and precedence
 
-- **Architecture Documentation**: `projects/ricecoder.wiki/Refactoring-Architecture.md`
+- **Architecture Documentation**: `projects/ricecoder/wiki/Refactoring-Architecture.md`
   - Architecture overview
   - Module organization
   - Provider trait and language support
   - Storage integration
 
-- **Patterns Guide**: `projects/ricecoder.wiki/Refactoring-Patterns.md`
+- **Patterns Guide**: `projects/ricecoder/wiki/Refactoring-Patterns.md`
   - How to create and use refactoring patterns
   - Pattern templates and customization
   - Pattern export/import

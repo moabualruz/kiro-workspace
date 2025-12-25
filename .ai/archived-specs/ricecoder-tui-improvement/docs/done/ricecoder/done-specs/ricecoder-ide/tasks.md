@@ -26,10 +26,10 @@
 - ✅ Code: `projects/ricecoder/crates/ricecoder-ide/src/`
 - ✅ Tests: `projects/ricecoder/crates/ricecoder-ide/tests/`
 - ✅ Configuration: `projects/ricecoder/config/ide-integration.yaml`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -401,7 +401,7 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
   - [x] 10.1 Create IDE integration documentation
 
-    - Create `projects/ricecoder.wiki/IDE-Integration.md`
+    - Create `projects/ricecoder/wiki/IDE-Integration.md`
     - Document IDE integration architecture
     - Document provider chain
     - Document configuration options
@@ -409,7 +409,7 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
   - [x] 10.2 Create VS Code extension guide
 
-    - Create `projects/ricecoder.wiki/VS-Code-Extension.md`
+    - Create `projects/ricecoder/wiki/VS-Code-Extension.md`
     - Document installation and setup
     - Document features and usage
     - Document troubleshooting
@@ -417,7 +417,7 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
   - [x] 10.3 Create terminal editor integration guide
 
-    - Create `projects/ricecoder.wiki/Terminal-Editor-Integration.md`
+    - Create `projects/ricecoder/wiki/Terminal-Editor-Integration.md`
     - Document vim/neovim plugin setup
     - Document emacs integration setup
     - Document troubleshooting

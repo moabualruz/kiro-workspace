@@ -61,7 +61,7 @@
 
 1. WHEN organizing modules THEN the system SHALL use `mod.rs` for parent modules with re-exports
 2. WHEN defining public APIs THEN the system SHALL re-export all public types in `mod.rs`
-3. WHEN documenting features THEN the system SHALL place documentation in `projects/ricecoder.wiki/`
+3. WHEN documenting features THEN the system SHALL place documentation in `projects/ricecoder/wiki/`
 4. WHEN creating feature guides THEN the system SHALL create main guide, configuration guide, and architecture documentation
 5. WHEN updating documentation THEN the system SHALL update wiki home page with links
 6. WHEN completing features THEN the system SHALL delete old documentation from feature crates
@@ -203,11 +203,11 @@ pub type Result<T> = std::result::Result<T, {Feature}Error>;
     - Update all imports to use re-exported types
     - _Requirements: Architecture standards_
 
-  - [ ] N.4 Move documentation to ricecoder.wiki
-    - Create `projects/ricecoder.wiki/{Feature}.md` - Main guide
-    - Create `projects/ricecoder.wiki/{Feature}-Configuration.md` - Configuration guide
-    - Create `projects/ricecoder.wiki/{Feature}-Architecture.md` - Architecture documentation
-    - Update `projects/ricecoder.wiki/Home.md` with links
+  - [ ] N.4 Move documentation to ricecoder/wiki
+    - Create `projects/ricecoder/wiki/{Feature}.md` - Main guide
+    - Create `projects/ricecoder/wiki/{Feature}-Configuration.md` - Configuration guide
+    - Create `projects/ricecoder/wiki/{Feature}-Architecture.md` - Architecture documentation
+    - Update `projects/ricecoder/wiki/Home.md` with links
     - _Requirements: Documentation standards_
 ```
 

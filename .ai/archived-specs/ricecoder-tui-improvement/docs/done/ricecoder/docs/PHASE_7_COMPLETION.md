@@ -36,7 +36,7 @@ Phase 7 (Alpha v0.1.7) is complete with all 7 integration features implemented, 
 - Review PRs and suggest changes
 - Webhook support for GitHub events
 
-**Documentation**: [GitHub Integration Guide](../ricecoder.wiki/GitHub-Integration.md)
+**Documentation**: [GitHub Integration Guide](../ricecoder/wiki/GitHub-Integration.md)
 
 **Tests**: 85+ tests, 86% coverage
 
@@ -63,7 +63,7 @@ Phase 7 (Alpha v0.1.7) is complete with all 7 integration features implemented, 
 - Automatic cleanup of expired shares
 - Session deletion invalidates all shares
 
-**Documentation**: [Conversation Sharing Guide](../ricecoder.wiki/Conversation-Sharing.md)
+**Documentation**: [Conversation Sharing Guide](../ricecoder/wiki/Conversation-Sharing.md)
 
 **Tests**: 75+ tests, 85% coverage
 
@@ -91,7 +91,7 @@ Phase 7 (Alpha v0.1.7) is complete with all 7 integration features implemented, 
 - Team invitations with role assignment
 - Team hierarchies and permission inheritance
 
-**Documentation**: [Team Collaboration Guide](../ricecoder.wiki/Team-Collaboration.md)
+**Documentation**: [Team Collaboration Guide](../ricecoder/wiki/Team-Collaboration.md)
 
 **Tests**: 80+ tests, 84% coverage
 
@@ -118,7 +118,7 @@ Phase 7 (Alpha v0.1.7) is complete with all 7 integration features implemented, 
 - Code completion, diagnostics, hover information
 - Definition navigation
 
-**Documentation**: [IDE Integration Guide](../ricecoder.wiki/IDE-Integration.md)
+**Documentation**: [IDE Integration Guide](../ricecoder/wiki/IDE-Integration.md)
 
 **Tests**: 90+ tests, 85% coverage
 
@@ -140,7 +140,7 @@ Phase 7 (Alpha v0.1.7) is complete with all 7 integration features implemented, 
 - Platform-specific installation guides
 - Verification and troubleshooting
 
-**Documentation**: [Installation Methods Guide](../ricecoder.wiki/Installation-Methods.md)
+**Documentation**: [Installation Methods Guide](../ricecoder/wiki/Installation-Methods.md)
 
 **Supported Platforms**:
 - Linux (x86_64, ARM64)
@@ -170,7 +170,7 @@ Phase 7 (Alpha v0.1.7) is complete with all 7 integration features implemented, 
 - Theme distribution and sharing
 - Theme scheduling and system theme detection
 
-**Documentation**: [Theme System Guide](../ricecoder.wiki/Theme-System.md)
+**Documentation**: [Theme System Guide](../ricecoder/wiki/Theme-System.md)
 
 **Tests**: 70+ tests, 83% coverage
 
@@ -196,7 +196,7 @@ Phase 7 (Alpha v0.1.7) is complete with all 7 integration features implemented, 
 - Sequential analysis for multiple images
 - Session integration and persistence
 
-**Documentation**: [Image Support Guide](../ricecoder.wiki/Image-Support.md)
+**Documentation**: [Image Support Guide](../ricecoder/wiki/Image-Support.md)
 
 **Tests**: 75+ tests, 86% coverage
 
@@ -347,13 +347,13 @@ All correctness properties validated:
 
 ### Wiki Pages Created
 
-- [GitHub Integration Guide](../ricecoder.wiki/GitHub-Integration.md)
-- [Conversation Sharing Guide](../ricecoder.wiki/Conversation-Sharing.md)
-- [Team Collaboration Guide](../ricecoder.wiki/Team-Collaboration.md)
-- [IDE Integration Guide](../ricecoder.wiki/IDE-Integration.md)
-- [Installation Methods Guide](../ricecoder.wiki/Installation-Methods.md)
-- [Theme System Guide](../ricecoder.wiki/Theme-System.md)
-- [Image Support Guide](../ricecoder.wiki/Image-Support.md)
+- [GitHub Integration Guide](../ricecoder/wiki/GitHub-Integration.md)
+- [Conversation Sharing Guide](../ricecoder/wiki/Conversation-Sharing.md)
+- [Team Collaboration Guide](../ricecoder/wiki/Team-Collaboration.md)
+- [IDE Integration Guide](../ricecoder/wiki/IDE-Integration.md)
+- [Installation Methods Guide](../ricecoder/wiki/Installation-Methods.md)
+- [Theme System Guide](../ricecoder/wiki/Theme-System.md)
+- [Image Support Guide](../ricecoder/wiki/Image-Support.md)
 
 ### Documentation Updates
 

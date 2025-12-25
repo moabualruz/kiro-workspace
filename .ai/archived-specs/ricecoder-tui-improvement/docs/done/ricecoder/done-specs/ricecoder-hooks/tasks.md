@@ -25,10 +25,10 @@
 - ✅ Code: `projects/ricecoder/crates/ricecoder-hooks/src/`
 - ✅ Tests: `projects/ricecoder/crates/ricecoder-hooks/tests/`
 - ✅ Configuration: `projects/ricecoder/crates/ricecoder-storage/src/hooks/`
-- ✅ Documentation: `projects/ricecoder.wiki/`
+- ✅ Documentation: `projects/ricecoder/wiki/`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
-- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder/wiki/`
 
 This constraint applies to ALL tasks, code generation, and file modifications.
 
@@ -472,12 +472,12 @@ This document provides the implementation plan for Hooks System. Tasks are organ
 
   - [x] 7.1 Create wiki documentation
 
-    - Create `projects/ricecoder.wiki/Hooks-System.md` - Main guide with overview and key features
-    - Create `projects/ricecoder.wiki/Hooks-Configuration.md` - Configuration guide with examples
-    - Create `projects/ricecoder.wiki/Hooks-Events.md` - Available events documentation (file operations, system events)
-    - Create `projects/ricecoder.wiki/Hooks-Actions.md` - Action types documentation (commands, tool calls, AI prompts)
-    - Create `projects/ricecoder.wiki/Hooks-Variables.md` - Variable substitution and parameter binding guide
-    - Update `projects/ricecoder.wiki/Home.md` with hooks links
+    - Create `projects/ricecoder/wiki/Hooks-System.md` - Main guide with overview and key features
+    - Create `projects/ricecoder/wiki/Hooks-Configuration.md` - Configuration guide with examples
+    - Create `projects/ricecoder/wiki/Hooks-Events.md` - Available events documentation (file operations, system events)
+    - Create `projects/ricecoder/wiki/Hooks-Actions.md` - Action types documentation (commands, tool calls, AI prompts)
+    - Create `projects/ricecoder/wiki/Hooks-Variables.md` - Variable substitution and parameter binding guide
+    - Update `projects/ricecoder/wiki/Home.md` with hooks links
     - Add troubleshooting section to each guide
     - Verify all links are valid
     - _Requirements: Hooks-7.3, Hooks-7.4, Hooks-7.5_

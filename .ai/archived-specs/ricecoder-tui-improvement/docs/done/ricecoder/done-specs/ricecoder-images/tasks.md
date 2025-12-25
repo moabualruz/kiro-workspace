@@ -15,7 +15,7 @@
 - ✅ Code: `projects/ricecoder/crates/ricecoder-images/src/`
 - ✅ Tests: `projects/ricecoder/crates/ricecoder-images/tests/`
 - ✅ Configuration: `projects/ricecoder/config/images.yaml`
-- ✅ Documentation: `projects/ricecoder.wiki/Image-Support.md`
+- ✅ Documentation: `projects/ricecoder/wiki/Image-Support.md`
 - ❌ NEVER modify `automation/` folder
 - ❌ NEVER modify other workspace folders
 - ❌ NEVER create files outside `projects/ricecoder/`
@@ -292,7 +292,7 @@ Image support implementation is **COMPLETE** with all core functionality impleme
 
 - [x] 12. Create wiki documentation
   - [x] 12.1 Create wiki documentation
-    - ✅ COMPLETED: `projects/ricecoder.wiki/Image-Support.md` created
+    - ✅ COMPLETED: `projects/ricecoder/wiki/Image-Support.md` created
     - ✅ Feature overview documented
     - ✅ Usage examples provided
     - ✅ Configuration options documented

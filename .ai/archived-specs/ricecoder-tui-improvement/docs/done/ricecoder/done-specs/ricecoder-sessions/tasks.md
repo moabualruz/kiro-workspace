@@ -296,15 +296,15 @@ When this feature is complete, create and update wiki documentation:
 
 - [x] Create Feature Guide Page
 
-  - Location: `projects/ricecoder.wiki/Sessions.md`
+  - Location: `projects/ricecoder/wiki/Sessions.md`
   - Content: Overview, usage, configuration, examples, troubleshooting
-  - Link from [Home](../../projects/ricecoder.wiki/Home.md)
+  - Link from [Home](../../projects/ricecoder/wiki/Home.md)
   - Use template from [WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
   - _Requirements: Requirement 9_
 
 - [x] Update Development Roadmap
 
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - File: `projects/ricecoder/wiki/Development-Roadmap.md`
   - Mark feature as complete (✅)
   - Update status from 📋 Planned to ✅ Complete
   - Update timeline if needed
@@ -313,7 +313,7 @@ When this feature is complete, create and update wiki documentation:
 
 - [x] Update Project Status
 
-  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - File: `projects/ricecoder/wiki/Project-Status.md`
   - Update feature status table
   - Update metrics and statistics
   - Update success criteria
@@ -321,7 +321,7 @@ When this feature is complete, create and update wiki documentation:
 
 - [x] Update Home Page
 
-  - File: `projects/ricecoder.wiki/Home.md`
+  - File: `projects/ricecoder/wiki/Home.md`
   - Add link to feature guide in Phase 2 section
   - Update latest news if applicable
   - _Requirements: Requirement 9_

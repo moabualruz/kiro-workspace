@@ -303,10 +303,10 @@ This document provides the implementation plan for External LSP Integration. Tas
   - [x] 8.1 Create new wiki documentation
 
 
-    - Create `projects/ricecoder.wiki/External-LSP-Integration.md`
-    - Create `projects/ricecoder.wiki/External-LSP-Configuration.md`
-    - Create `projects/ricecoder.wiki/Custom-LSP-Servers.md` (guide for adding custom LSP servers with output mapping)
-    - Update `projects/ricecoder.wiki/Home.md` with links
+    - Create `projects/ricecoder/wiki/External-LSP-Integration.md`
+    - Create `projects/ricecoder/wiki/External-LSP-Configuration.md`
+    - Create `projects/ricecoder/wiki/Custom-LSP-Servers.md` (guide for adding custom LSP servers with output mapping)
+    - Update `projects/ricecoder/wiki/Home.md` with links
     - _Requirements: ELSP-8.3, ELSP-8.4, ELSP-8.5_
 
 
@@ -322,9 +322,9 @@ This document provides the implementation plan for External LSP Integration. Tas
 
   - [x] 8.3 Update existing wiki documentation
 
-    - Update `projects/ricecoder.wiki/Code-Completion.md` with external LSP integration section
-    - Update `projects/ricecoder.wiki/Architecture-Overview.md` with LSP proxy layer diagram
-    - Create or update `projects/ricecoder.wiki/LSP-Integration.md` with external LSP support
+    - Update `projects/ricecoder/wiki/Code-Completion.md` with external LSP integration section
+    - Update `projects/ricecoder/wiki/Architecture-Overview.md` with LSP proxy layer diagram
+    - Create or update `projects/ricecoder/wiki/LSP-Integration.md` with external LSP support
     - Add migration notes section to relevant pages
     - Verify all cross-references and links are valid
     - Update "Last Updated" dates on all modified pages
@@ -388,7 +388,7 @@ This document provides the implementation plan for External LSP Integration. Tas
 
   - [x] 9.6 Write migration guide
 
-    - Create `projects/ricecoder.wiki/Migration-External-LSP.md`
+    - Create `projects/ricecoder/wiki/Migration-External-LSP.md`
     - Document what changed from internal-only to external LSP
     - Document configuration requirements
     - Document fallback behavior

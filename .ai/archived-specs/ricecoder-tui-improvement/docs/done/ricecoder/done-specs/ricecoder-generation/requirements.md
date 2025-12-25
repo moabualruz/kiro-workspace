@@ -125,11 +125,11 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 #### Acceptance Criteria
 
-1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder.wiki/Code-Generation.md` containing overview, key features, usage examples, configuration options, and troubleshooting
+1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder/wiki/Code-Generation.md` containing overview, key features, usage examples, configuration options, and troubleshooting
 2. WHEN the feature guide is created THEN it SHALL include step-by-step usage instructions with practical examples for common scenarios
-3. WHEN the feature is complete THEN the system SHALL update `projects/ricecoder.wiki/Development-Roadmap.md` to mark the feature as complete with a checkmark
-4. WHEN the feature is complete THEN the system SHALL update `projects/ricecoder.wiki/Project-Status.md` with the feature status and completion date
-5. WHEN the feature is complete THEN the system SHALL add a link to the feature guide from `projects/ricecoder.wiki/Home.md` in the Phase 2 section
+3. WHEN the feature is complete THEN the system SHALL update `projects/ricecoder/wiki/Development-Roadmap.md` to mark the feature as complete with a checkmark
+4. WHEN the feature is complete THEN the system SHALL update `projects/ricecoder/wiki/Project-Status.md` with the feature status and completion date
+5. WHEN the feature is complete THEN the system SHALL add a link to the feature guide from `projects/ricecoder/wiki/Home.md` in the Phase 2 section
 6. WHEN the feature is complete THEN the system SHALL update `projects/ricecoder/README.md` to reflect the feature status in the development checklist
 
 **Priority**: MUST

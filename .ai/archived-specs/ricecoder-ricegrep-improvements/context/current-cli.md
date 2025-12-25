@@ -20,11 +20,11 @@ This note captures the commands, options, and behaviors already shipped in `proj
 - Admin commands return `AdminCommandResponse` payloads with `LexicalIngestStats`, and benchmarking persists `BenchmarkResult` records plus regression alerts via `RegressionDetector` so the spec should align requirement language with those exact endpoints and data flows.
 
 ## Observability Validation Notes
-- `projects/ricecoder.wiki/RiceGrep-Operations.md` accurately references the existing endpoints and telemetry components; no mismatches found during the phase 7 review.
+- `projects/ricecoder/wiki/RiceGrep-Operations.md` accurately references the existing endpoints and telemetry components; no mismatches found during the phase 7 review.
 
 ## Documentation & Operator UX Notes (Local Sources)
 - `projects/ricecoder/crates/ricegrep/README.md` frames RiceGrep as a ripgrep-compatible CLI with modern subcommands, emphasizes AI-aware ranking with deterministic fallback, and calls out observability endpoints plus admin and benchmarking flows; the spec should keep help output and command descriptions aligned to this summary.
-- `projects/ricecoder.wiki/RiceGrep-Operations.md` documents the observability pipeline, alert lifecycle, admin toolset, and benchmark endpoints with concrete component references and retention rules; the spec should preserve the documented endpoints, telemetry wiring, and operator workflows.
+- `projects/ricecoder/wiki/RiceGrep-Operations.md` documents the observability pipeline, alert lifecycle, admin toolset, and benchmark endpoints with concrete component references and retention rules; the spec should preserve the documented endpoints, telemetry wiring, and operator workflows.
 - The legacy README also enumerates concrete CLI examples for search, replace, watch, index, MCP, and install/uninstall flows that can be lifted into more explicit help and workflow requirements.
 
 ## CLI Implementation Notes (Local Code)
@@ -32,7 +32,7 @@ This note captures the commands, options, and behaviors already shipped in `proj
 - The archived legacy implementation (`.ai/archived-crates/ricegrep-legacy/ricegrep/src/main.rs`) contains the Rust CLI entrypoint, legacy argument parsing, and assistant install/uninstall flows for Claude Code, OpenCode, Codex, and Factory Droid.
 - The legacy argument parser (`.ai/archived-crates/ricegrep-legacy/ricegrep/src/args.rs`) defines subcommands `search`, `replace`, `watch`, `mcp`, `index`, `install`, `uninstall`, plus legacy ripgrep-style flags; shared flags include `--quiet`, `--dry-run`, `--max-file-size`, `--no-rerank`, `--json`, `--force`, and `--help` with many ripgrep-compatible aliases.
 - The legacy entry point routes to `RiceGrepCommand::Legacy` when a pattern is provided without subcommand, otherwise defaults to `Search`; this wiring is fully contained in the legacy clap command builder.
-- `projects/ricecoder.wiki/RiceGrep.md` references `args.rs` and `replace.rs` paths that are not present in the current ricegrep crate, indicating documentation/code drift that must be reconciled during CLI registry work.
+- `projects/ricecoder/wiki/RiceGrep.md` references `args.rs` and `replace.rs` paths that are not present in the current ricegrep crate, indicating documentation/code drift that must be reconciled during CLI registry work.
 - GPU acceleration is not configurable in the current code; the embedding runtime uses the default ONNX environment with no device selection controls exposed to the CLI or configuration.
 - There is no explicit `ricegrep rg` or `ricegrep ripgrep` subcommand in the current CLI; legacy mode is triggered only by positional args.
 - There is no file/folder name search command; the only searchable file-path filter is `file_path_pattern` in the gateway request.

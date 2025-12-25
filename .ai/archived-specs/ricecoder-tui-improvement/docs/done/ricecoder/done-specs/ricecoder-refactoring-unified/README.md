@@ -111,10 +111,10 @@ Follows workspace standards:
 ### 5. Centralized Documentation
 
 All documentation lives in wiki:
-- `projects/ricecoder.wiki/Refactoring-Engine.md` - Main guide
-- `projects/ricecoder.wiki/Refactoring-Configuration.md` - Configuration guide
-- `projects/ricecoder.wiki/Refactoring-Architecture.md` - Architecture documentation
-- `projects/ricecoder.wiki/Refactoring-Patterns.md` - Pattern guide
+- `projects/ricecoder/wiki/Refactoring-Engine.md` - Main guide
+- `projects/ricecoder/wiki/Refactoring-Configuration.md` - Configuration guide
+- `projects/ricecoder/wiki/Refactoring-Architecture.md` - Architecture documentation
+- `projects/ricecoder/wiki/Refactoring-Patterns.md` - Pattern guide
 
 ### 6. Safe Refactoring
 
