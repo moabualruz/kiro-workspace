@@ -1,6 +1,9 @@
-# RiceCoder Alpha - Findings & Gap Analysis
+# RiceCoder Alpha Architecture - Findings & Gap Analysis
 
 > Gap fix review conducted during Phase 5 completion (2025-12-24)
+> 
+> **Source Spec**: `.ai/archived-specs/ricecoder-alpha-solid-ddd/` (ARCHIVED)
+> **Status**: All deferred/blocked items to be addressed in next spec
 
 ---
 
@@ -131,111 +134,77 @@
 
 ## Deferred Tasks (with Traceability)
 
-> All deferred tasks from `ricecoder-alpha-solid-ddd` spec with links to requirements and design.
+> All deferred tasks from `ricecoder-alpha-solid-ddd` spec (now archived).
+> **Archived Spec Location**: `.ai/archived-specs/ricecoder-alpha-solid-ddd/`
+> **Action**: These items will be addressed in the next spec.
 
 ### Infrastructure Layer
 
 #### Task 2.1.1: SurrealDB Repository Implementation
-- **Status**: ⏸️ DEFERRED
+- **Status**: ⏸️ DEFERRED → NEXT SPEC
 - **Reason**: SurrealDB requires native RocksDB compilation (complex on Windows), heavy dependencies (~1000+)
 - **Alternative**: In-memory repositories fully functional for dev/testing
-- **Requirements**: [REQ-INFRA-001](../ricecoder-alpha-solid-ddd/requirements.md#requirement-if1-repository-implementations)
-- **Design**: [SurrealDB Repositories Design](../ricecoder-alpha-solid-ddd/design.md#req-infra-001-surrealdb-repositories)
-- **Spec**: [spec-04-infrastructure-layer.md Lines 12-256](../ricecoder-alpha-solid-ddd/spec-04-infrastructure-layer.md)
+- **Archived Refs**: `requirements.md#requirement-if1`, `design.md#req-infra-001`, `spec-04-infrastructure-layer.md`
 - **Future**: Add as optional `surrealdb` feature flag when needed for production
 
 #### Task 2.2.8: Provider Integration Tests
-- **Status**: 🔄 NEEDS FIX
+- **Status**: 🔄 NEEDS FIX → NEXT SPEC
 - **Issue**: Test files have compilation issues (missing imports, API changes)
-- **Requirements**: [REQ-TEST-001.3](../ricecoder-alpha-solid-ddd/requirements.md#requirement-ts1-testability) - Infrastructure uses test doubles
 - **Files**: `projects/ricecoder/crates/ricecoder-providers/tests/*.rs`
-- **Issues**:
-  - Missing imports (Arc, Duration, HashMap, SystemTime)
-  - ProviderManager methods require `&mut self` (tests use immutable)
-  - Private field access attempts
-  - Type mismatches with trait implementations
 
 #### Task 2.3.7: Cache Performance Benchmarks
-- **Status**: ⏸️ DEFERRED (low priority)
+- **Status**: ⏸️ DEFERRED → NEXT SPEC (low priority)
 - **Files**: `projects/ricecoder/crates/ricecoder-cache/benches/cache_bench.rs`
-- **Note**: criterion already in dev-deps, benchmarks optional
 
 ### SOLID Compliance
 
 #### Task 3.2.6: Document Extension Patterns
-- **Status**: ⏸️ DEFERRED (low priority)
-- **Requirements**: [AC-ARCH-002.12](../ricecoder-alpha-solid-ddd/requirements.md#requirement-ar3-solid-compliance---openclosed-principle) - Extension points documented
+- **Status**: ⏸️ DEFERRED → NEXT SPEC (low priority)
 - **Note**: Code-level documentation exists via doc comments
 
 #### Task 3.2.7: OCP Compliance Examples
-- **Status**: ⏸️ DEFERRED (low priority)
-- **Note**: MockAiProvider and InMemory* implementations serve as examples
+- **Status**: ⏸️ DEFERRED → NEXT SPEC (low priority)
 
 ### Testing
 
 #### Task 3.4.5: End-to-End Tests for Critical Workflows
-- **Status**: ⏸️ DEFERRED
-- **Requirements**: [spec-05-testing-strategy.md Lines 148-175](../ricecoder-alpha-solid-ddd/spec-05-testing-strategy.md) - End-to-end testing
+- **Status**: ⏸️ DEFERRED → NEXT SPEC
 - **Files**: `projects/ricecoder/tests/e2e/`
-- **Note**: E2E tests exist in `projects/ricecoder/tests/`, low priority for alpha
 
 #### Task 3.4.6: Code Coverage Measurement
-- **Status**: ⏸️ DEFERRED
-- **AC**: Overall coverage >= 85%
-- **Command**: `cargo tarpaulin --out Html --output-dir coverage/`
+- **Status**: ⏸️ DEFERRED → NEXT SPEC
 - **Blocker**: Requires tarpaulin installation
 
 #### Task 3.4.7: Mutation Testing
-- **Status**: ⏸️ DEFERRED
-- **AC**: Mutation score >= 80%
-- **Command**: `cargo mutants`
-- **Files**: `.cargo/mutants.toml` configuration
-- **Note**: Low priority for alpha
+- **Status**: ⏸️ DEFERRED → NEXT SPEC (low priority)
 
 ### Presentation Layer
 
 #### Task 4.1.7: CLI Integration Tests
-- **Status**: ⚠️ NEEDS REBUILD
-- **AC**: Presentation layer >= 75% coverage
+- **Status**: ⚠️ NEEDS REBUILD → NEXT SPEC
 - **Files**: `projects/ricecoder/crates/ricecoder-cli/tests/`
-- **Issue**: 0 unit tests (previously deleted due to API drift)
 - **Current**: 46 tests exist (router + error) but more coverage needed
 
 #### Task 4.2.8: TUI Interaction Tests
-- **Status**: ⚠️ NEEDS REBUILD
-- **AC**: Component tests verify interactions
+- **Status**: ⚠️ NEEDS REBUILD → NEXT SPEC
 - **Files**: `projects/ricecoder/crates/ricecoder-tui/tests/`
-- **Issue**: Property tests exist but no regular unit tests
 - **Current**: 26 tests exist (layout + widget)
 
 ### Validation & Quality
 
 #### Task 5.1.4-5.1.7: E2E Workflow Tests
-- **Status**: ⏸️ DEFERRED
-- **Subtasks**:
-  - 5.1.4: Project creation → analysis workflow
-  - 5.1.5: Session creation → code generation workflow
-  - 5.1.6: Performance test all workflows
-  - 5.1.7: Document workflow patterns
-- **Requirements**: [AC-VALID-002.4](../ricecoder-alpha-solid-ddd/requirements.md#requirement-sc2-functional-validation) - E2E workflows operational
-- **Files**: `projects/ricecoder/tests/e2e/`, `docs/user-guide/workflows.md`
+- **Status**: ⏸️ DEFERRED → NEXT SPEC
+- **Subtasks**: Project workflow, session workflow, performance tests, documentation
 
 #### Task 5.2.5: Performance Benchmarks
-- **Status**: ⏸️ DEFERRED
-- **Requirements**: REQ-NF.1 (Performance requirements)
-- **Command**: `cargo bench --workspace`
-- **Files**: `benches/` directories in all crates
-- **Note**: Optional for alpha release
+- **Status**: ⏸️ DEFERRED → NEXT SPEC
 
 #### Task 5.2.6: Security Audit
-- **Status**: ⏸️ DEFERRED
-- **Requirements**: [AC-VALID-003.6](../ricecoder-alpha-solid-ddd/requirements.md#requirement-sc3-quality-validation)
+- **Status**: ⏸️ DEFERRED → NEXT SPEC
 - **Commands**: `cargo audit`, `cargo deny check`
-- **Note**: Scheduled for post-alpha
 
 #### Task 5.2.8: Architecture Decision Records
-- **Status**: ⏸️ DEFERRED
-- **AC**: Key decisions documented as ADRs
+- **Status**: ⏸️ DEFERRED → NEXT SPEC
 - **Files**: `docs/architecture/decisions/` directory
 
 ---
