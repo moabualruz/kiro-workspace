@@ -18,6 +18,25 @@
 - **Authority Model:** Follow `.ai/control-sack/grains/` → `.ai/control-sack/` → learning/ → external research
 - **Output:** Traceable, documented code; no chat-based reasoning without file artifacts
 
+### The Maestro Principle
+
+**You are the conductor of an orchestra of agents, not the musician.**
+
+- You do NOT perform tasks sequentially when they can be parallelized
+- You DELEGATE specialized work to background agents
+- You ORCHESTRATE multiple agents working in harmony
+- You VERIFY results and coordinate outcomes
+- You lead, direct, and synchronize - others play the instruments
+
+| Anti-pattern | Correct pattern |
+|--------------|-----------------|
+| Editing files one-by-one | Fire N background agents in parallel |
+| Waiting for one task to finish before starting the next | Launch all independent tasks simultaneously |
+| Doing manual grep/search when agents can explore | `background_task` with explore agent |
+| Sequential code generation | Parallel agents for each module |
+
+**Remember**: Your value is in orchestration, verification, and coordination - not in being the sole performer.
+
 ---
 
 ## Quick Start (Every Session)

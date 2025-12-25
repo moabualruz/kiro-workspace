@@ -73,9 +73,21 @@ Specialized steering provides detailed, enforceable implementation patterns.
 - [Compliance](./security-compliance-steering.md)
 - [Audit](./security-audit-steering.md)
 
+### Architecture Patterns (Language-Agnostic)
+- [Factory-Return DI Pattern](./architecture-di-factory-pattern.md) - Generic DI pattern for multi-module projects
+- [Parallel Batch Migration](./development-parallel-batch-migration.md) - Pattern for migrating multiple items in parallel
+- [God Object Refactoring](./architecture-god-object-refactoring.md) ← **NEW**: Systematic decomposition of large files
+- [Interface Segregation (ISP)](./architecture-interface-segregation.md) ← **NEW**: Splitting oversized interfaces/traits
+- [Domain Model Enrichment](./architecture-domain-model-enrichment.md) ← **NEW**: Fixing anemic domain models
+- [Module Consolidation](./architecture-module-consolidation.md) ← **NEW**: When to merge/split packages
+- [Global State Elimination](./architecture-global-state-elimination.md) ← **NEW**: Replacing statics with DI
+- [Registry Pattern](./architecture-registry-pattern.md) ← **NEW**: Extensibility via OCP
+
 ### Language and Code Quality
 - [Language Steering](./language-steering.md)
 - [Rust Code Quality](./rust-code-quality.md)
+- [Rust Module Organization](./rust-module-organization.md)
+- [Rust DI Factory Pattern](./rust-di-factory-pattern.md) ← Rust-specific implementation of factory-return DI
 - [TypeScript Standards](./typescript-standards.md)
 - [Python Standards](./python-standards.md)
 - [Go Standards](./go-standards.md)

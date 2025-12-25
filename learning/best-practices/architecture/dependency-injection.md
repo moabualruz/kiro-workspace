@@ -136,6 +136,56 @@ let service = Arc::new(UserService::new(repository));
 let controller = UserController::new(service);
 ```
 
+### Rust Factory-Return DI Pattern (Recommended for Multi-Crate Projects)
+
+For Rust projects with many crates, use the **factory-return pattern** to avoid circular dependencies:
+
+```rust
+// In common crate (shared infrastructure)
+pub struct ServiceEntry {
+    pub type_id: TypeId,
+    pub type_name: &'static str,
+    pub instance: Arc<dyn Any + Send + Sync>,
+}
+
+pub struct ServiceFactory {
+    pub name: &'static str,
+    pub create: fn() -> Vec<ServiceEntry>,
+}
+
+inventory::collect!(ServiceFactory);
+
+// In each feature crate's di.rs
+use common::di::{ServiceEntry, ServiceFactory};
+
+inventory::submit! {
+    ServiceFactory::new("my-crate", create_my_crate_services)
+}
+
+fn create_my_crate_services() -> Vec<ServiceEntry> {
+    vec![
+        ServiceEntry::new::<MyService>(Arc::new(MyService::new())),
+    ]
+}
+
+// In DI crate - collect all services at startup
+pub fn build_container() -> Container {
+    let services = common::di::collect_all_services();
+    // Register all collected services...
+}
+```
+
+**Key Benefits:**
+- **No circular dependencies**: Feature crates only depend on common crate
+- **Link-time discovery**: Only linked crates contribute services
+- **Feature flag compatible**: Feature gates control which services are registered
+- **Decentralized ownership**: Each crate defines its own services
+
+**When to Use:**
+- Multi-crate Rust workspaces with DI needs
+- Projects where feature crates shouldn't depend on DI infrastructure
+- Systems requiring runtime-configurable service sets
+
 ## Related Standards
 
 - [Layered Architecture](./layered-architecture.md)

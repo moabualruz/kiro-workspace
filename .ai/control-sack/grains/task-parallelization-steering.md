@@ -314,6 +314,67 @@ THEN:
 
 ---
 
+## Batch Migration Pattern (Proven Effective)
+
+When migrating N similar items (crates, files, modules), use parallel batch processing:
+
+### Pattern: Parallel Batch Execution
+
+```markdown
+## Batches (5 items per batch, 6 parallel agents max)
+
+| Batch | Items | Agent |
+|-------|-------|-------|
+| Batch 1 | item1, item2, item3, item4, item5 | bg_agent_1 |
+| Batch 2 | item6, item7, item8, item9, item10 | bg_agent_2 |
+| ... | ... | ... |
+```
+
+### Delegation Prompt for Batch Migration
+
+```markdown
+TASK: Migrate batch N items: [list items]
+LOCATION: [base path]
+
+For EACH item in batch:
+1. [Step 1 - same for all]
+2. [Step 2 - same for all]
+3. [Step 3 - same for all]
+
+PATTERN TO FOLLOW:
+[Include exact code/config template]
+
+IMPORTANT:
+- Check actual exports/types before using
+- Skip items that don't exist
+- Handle errors gracefully
+
+RETURN: List of files modified and actions taken per item
+```
+
+### Real Example: DI Crate Migration
+
+Migrated 35 crates in ~5 minutes using 6 parallel agents vs ~35 minutes sequential:
+
+```
+Batch 1 (bg_001): research, workflows, execution, mcp, tools
+Batch 2 (bg_002): config, activity-log, orchestration, specs, monitoring
+Batch 3 (bg_003): undo-redo, vcs, permissions, security, cache
+Batch 4 (bg_004): domain, learning, industry, safety, files
+Batch 5 (bg_005): themes, images, completion, modes, commands
+Batch 6 (bg_006): hooks, keybinds, teams, refactoring, parsers
+Batch 7 (bg_007): generation, github, domain-agents, local-models, cli
+```
+
+### Benefits
+
+- **7x speedup**: Parallel execution dramatically reduces total time
+- **Consistent pattern**: All items follow identical transformation
+- **Error isolation**: One batch failure doesn't block others
+- **Easy verification**: Check results batch by batch
+
+---
+
 ## Quick Reference
 
 ### Minimum Valid Task Entry

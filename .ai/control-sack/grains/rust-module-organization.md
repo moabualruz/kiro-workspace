@@ -19,6 +19,7 @@ Re-export public types in `mod.rs` (clean API surface, decouple from internal st
 | **Parent Module** | 3+ related items or submodules | `mod.rs` + submodules | `src/generation/mod.rs` re-exports from `templates.rs`, `builder.rs` |
 | **Prelude Pattern** | 5+ commonly-imported types | `prelude.rs` in parent | `src/generation/prelude.rs` for convenience imports |
 | **Error Types** | Fallible operations | Error module + re-export | `pub use error::{Error, Result};` in `mod.rs` |
+| **DI Module** | Multi-crate workspaces with DI | `src/di.rs` with `inventory::submit!` | See [Rust DI Factory Pattern](./rust-di-factory-pattern.md) |
 
 ## Decision Criteria
 
@@ -35,6 +36,8 @@ Re-export public types in `mod.rs` (clean API surface, decouple from internal st
 **Use Prelude When**: 5+ commonly-imported types, consumers import multiple types, reduces import boilerplate
 
 **Create Error Module When**: Fallible operations (`Result`), multiple error types/variants, error types part of public API
+
+**Create DI Module When**: Crate provides services for dependency injection, multi-crate workspace with central DI container, using `inventory` crate for link-time discovery
 
 ## Common Patterns
 
@@ -64,6 +67,30 @@ pub type Result<T> = std::result::Result<T, Error>;
 pub use self::error::{Error, Result};
 ```
 
+**DI Module** (for multi-crate workspaces):
+
+```rust
+// src/di.rs - Factory-return pattern for DI registration
+use std::sync::Arc;
+use common::di::{ServiceEntry, ServiceFactory};
+use crate::MyService;
+
+inventory::submit! {
+    ServiceFactory::new("my-crate", create_services)
+}
+
+fn create_services() -> Vec<ServiceEntry> {
+    vec![
+        ServiceEntry::new::<MyService>(Arc::new(MyService::new())),
+    ]
+}
+
+// src/lib.rs
+pub mod di;  // Export DI module
+```
+
+See [Rust DI Factory Pattern](./rust-di-factory-pattern.md) for complete pattern.
+
 ## Common Pitfalls
 
 | Pitfall | Problem | Solution |
@@ -87,6 +114,8 @@ pub use self::error::{Error, Result};
 - [ ] No deeply nested modules (max 3-4 levels)
 - [ ] Documentation comments on public types/functions
 - [ ] No private types accidentally exposed
+- [ ] DI module present if crate provides services (for multi-crate workspaces)
+- [ ] DI module uses factory-return pattern (not direct container registration)
 
 ## AI Assistant Guidelines
 
