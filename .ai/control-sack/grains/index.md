@@ -44,6 +44,7 @@ Specialized steering provides detailed, enforceable implementation patterns.
 - [Requirements](./development-requirements-steering.md)
 - [Design](./development-design-steering.md)
 - [Tasks](./development-tasks-steering.md)
+- [Task Parallelization](./task-parallelization-steering.md) ← **NEW**: Parallel task execution with background agents
 - [Execution](./development-execution-steering.md)
 - [Semantic Search Tooling](./semantic-search-tooling-steering.md)
 

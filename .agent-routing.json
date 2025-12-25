@@ -1,15 +1,14 @@
 {
-  "entrypoint_spec": ".ai/specs/ricecoder-alpha-solid-ddd",
-  "default_milestone": "alpha-complete",
-  "default_feature": "gap-fix-review",
+  "entrypoint_spec": ".ai/specs/ricecoder-alpha-architecture",
+  "default_milestone": null,
+  "default_feature": null,
   "parent_project": "ricecoder",
   "target_project": "ricecoder",
   "code_target_folder": "projects/ricecoder/crates",
   "tests_target_folder": "projects/ricecoder/tests",
   "context_folders": [
-    ".ai/specs/ricecoder-alpha-solid-ddd/",
     ".ai/specs/ricecoder-alpha-architecture/context/"
   ],
-  "status": "complete",
-  "notes": "ALPHA COMPLETE (2025-12-24): All 5 phases done. 325 tests, zero clippy warnings. Deferred tasks documented in ricecoder-alpha-architecture/context/findings.md with full traceability."
+  "status": "in progress",
+  "notes": "just started, we use parallelization"
 }
