@@ -274,7 +274,7 @@ ricecoder-common/src/di.rs (421 lines - shared DI types)
 
 ---
 
-## Phase 4: DI Refactoring - 85% Complete
+## Phase 4: DI Refactoring - ✅ 100% COMPLETE
 
 **Target**: Fix 324+ hardcoded dependencies, 7 global statics
 
@@ -319,10 +319,16 @@ Factory-return pattern implemented. Legacy APIs deprecated but kept for backward
   - 12 test callsites work without modification
 - [x] 4.4.4 Fix safety/validation.rs (1 hardcoded dep)
   - Added `new_with_scorer()` + kept `new()` for backward compat
-- [-] 4.4.5 Fix agents/orchestrator.rs (4 hardcoded deps)
-  - In progress - `new()` updated with 5 params + `with_defaults()`
-  - Fixed missing `ProjectContext` import
-- [ ] 4.4.6 Fix all providers (HTTP client injection) - DEFERRED
+- [x] 4.4.5 Fix agents/orchestrator.rs (4 hardcoded deps) - ✅ COMPLETE
+  - `new()` with 5 injected params (registry, scheduler, coordinator, context, retry_config)
+  - `with_defaults()` backward-compatible factory
+  - `with_retry_config()` custom config factory
+  - All tests use `with_defaults()` - zero breaking changes
+- [x] 4.4.6 Fix all providers (HTTP client injection) - ✅ COMPLETE
+  - 10 providers updated with `with_client()` constructors
+  - Pattern: `new()` delegates to `with_client(Arc::new(Client::new()), ...)`
+  - Files: anthropic, openai, google, zen, azure_openai, gcp_vertex, ollama, cohere, replicate, together
+  - Backward compatibility maintained - zero breaking changes
 
 ### 4.5 Add missing abstractions - ✅ COMPLETE (2025-12-25)
 
@@ -342,29 +348,81 @@ Factory-return pattern implemented. Legacy APIs deprecated but kept for backward
 
 ---
 
-## Phase 5: ISP Compliance - 0% Complete
+## Phase 5: ISP Compliance - ✅ 100% COMPLETE
 
 **Target**: Split oversized traits
 
 > Reference: [requirements.md - ISP](./requirements.md#interface-segregation-principle-isp)
 
-### 5.1 Split Component trait (35 methods → 5 traits)
-- [ ] 5.1.1 Extract Renderable trait (3 methods)
-- [ ] 5.1.2 Extract Interactive trait (5 methods)
-- [ ] 5.1.3 Extract Focusable trait (4 methods)
-- [ ] 5.1.4 Extract Hierarchical trait (6 methods)
-- [ ] 5.1.5 Extract Messageable trait (3 methods)
-- [ ] 5.1.6 Update all Component implementors
-- [ ] 5.1.7 Verify cargo check passes
+### 5.1 Component trait (46 methods) - ✅ COMPLETE (2025-12-25)
+- [x] 5.1.1 Segregated traits ALREADY EXIST (Renderable, Interactive, Focusable, Visible, Layered, Composite, Validatable)
+- [x] 5.1.2 Added blanket impl: `impl<T> Component for T where T: Renderable + Interactive + Focusable + Visible + Layered + Composite + Validatable + Clone + Send + Sync + 'static`
+- [x] 5.1.3 Deprecated monolithic Component trait with `#[deprecated(since = "0.1.8")]`
+- [x] 5.1.4 All 26 methods delegate to segregated trait methods
+- [x] 5.1.5 Backward compatibility maintained - existing implementors unchanged
+- [x] 5.1.6 Verified cargo check passes ✅
 
-### 5.2 Split VCS Repository trait (14 methods → 3 traits)
-- [ ] 5.2.1 Extract StatusProvider trait
-- [ ] 5.2.2 Extract BranchManager trait
-- [ ] 5.2.3 Extract FileStager trait
+**File Modified:** `crates/ricecoder-tui/src/components/traits.rs:210-340`
 
-### 5.3 Split other oversized traits
-- [ ] 5.3.1 Split EnterpriseProvider (11 methods)
-- [ ] 5.3.2 Split CompletionEngine (10 methods)
+### 5.2 Split VCS Repository trait (12 methods → 3 traits) - ✅ COMPLETE (2025-12-25)
+- [x] 5.2.1 Create RepositoryQuery trait (6 methods: get_status, get_current_branch, get_branches, is_clean, count_uncommitted_changes, get_root_path)
+  - **Status:** ✅ DONE - `repository.rs:35-47`
+  - **Methods:** Read-only status queries
+- [x] 5.2.2 Create RepositoryFileInspection trait (2 methods: get_modified_files, get_file_diff)
+  - **Status:** ✅ DONE - `repository.rs:65-70`
+  - **Methods:** File inspection operations
+- [x] 5.2.3 Create RepositoryMutation trait (4 methods: stage_file, unstage_file, stage_all, reset_all)
+  - **Status:** ✅ DONE - `repository.rs:88-95`
+  - **Methods:** Write operations
+- [x] 5.2.4 Deprecate Repository trait with blanket impl
+  - **Status:** ✅ DONE - `repository.rs:149-152`
+  - **Backward Compatibility:** `#[deprecated]` with migration guide
+- [x] 5.2.5 Update GitRepository to implement all 3 traits
+  - **Status:** ✅ DONE - `git.rs:193, 342, 393`
+  - **Impls:** RepositoryQuery, RepositoryFileInspection, RepositoryMutation
+- [x] 5.2.6 Update lib.rs exports
+  - **Status:** ✅ DONE - `lib.rs:40-42`
+  - **Exports:** All 3 new traits + deprecated Repository
+- [x] 5.2.7 Update TUI integration imports
+  - **Status:** ✅ DONE - `tui_integration/vcs_integration.rs:15`
+  - **Import:** RepositoryQuery instead of Repository
+- [x] 5.2.8 Verify cargo check passes
+  - **Status:** ✅ VERIFIED - `cargo check --package ricecoder-vcs` ✅
+  - **Tests:** 17 tests passing ✅
+  - **Full Build:** `cargo check --all-features` ✅
+
+**Files Modified:**
+- `crates/ricecoder-vcs/src/repository.rs` - Split trait + deprecation
+- `crates/ricecoder-vcs/src/git.rs` - Three trait impls
+- `crates/ricecoder-vcs/src/lib.rs` - Export new traits
+- `crates/ricecoder-vcs/src/tui_integration/vcs_integration.rs` - Import RepositoryQuery
+
+**Architecture:**
+- **Before:** 1 monolithic trait with 12 methods (ISP violation)
+- **After:** 3 focused traits (6 + 2 + 4 methods) + deprecated super-trait for backward compat
+- **Pattern:** Role-based interfaces (Query/Inspection/Mutation)
+
+### 5.3 Split other oversized traits - ✅ COMPLETE (2025-12-25)
+
+#### 5.3.1 EnterpriseProvider (8 methods → 6 traits) - ✅ COMPLETE
+- [x] Created ProviderCore (1 method: config)
+- [x] Created ProviderMonitoring (2 methods: health, metrics)
+- [x] Created ProviderConnectivity (1 method: test_connectivity)
+- [x] Created ProviderExecution (1 method: make_request)
+- [x] Created ProviderModelRegistry (2 methods: supports_model, get_available_models)
+- [x] Created ProviderRateLimiting (1 method: get_rate_limit_status)
+- [x] Deprecated EnterpriseProvider with blanket impl for backward compat
+- [x] Updated GenericEnterpriseProvider with 6 separate impl blocks
+- [x] Verified cargo check passes ✅
+
+**File Modified:** `crates/ricecoder-industry/src/providers.rs:131-499`
+
+#### 5.3.2 CompletionEngine - ✅ ALREADY ISP COMPLIANT (NO WORK NEEDED)
+- [x] Analysis found only 2 methods in CompletionEngine trait
+- [x] System already segregated: CompletionEngine, CompletionGenerator, CompletionRanker, CompletionProvider
+- [x] NO SPLIT NEEDED - already follows ISP
+
+**File:** `crates/ricecoder-completion/src/engine.rs` (2 methods only)
 
 ---
 

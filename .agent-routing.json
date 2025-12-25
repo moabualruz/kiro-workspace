@@ -21,16 +21,22 @@
   ],
   "in_progress_tasks": [],
   "next_recommended_tasks": [
-    "Phase 3.2: accessibility.rs refactor (2352 lines → 12 modules)",
-    "Phase 3.5: services.rs refactor (2147 lines → 40 per-crate modules)"
+    "Phase 6.1: Enrich User entity",
+    "Phase 6.2: Enrich CodeFile entity",
+    "Phase 6.3: Enrich AnalysisResult entity"
   ],
   "pending_phases": [
-    "Phase 3: God Objects (accessibility.rs, services.rs remaining)",
-    "Phase 4: DI Refactoring",
     "Phase 5: ISP Compliance",
     "Phase 6: Domain Enrichment",
     "Phase 7: Crate Consolidation",
     "Phase 8: Documentation"
+  ],
+  "completed_phases": [
+    "Phase 1: Foundation",
+    "Phase 2: DRY Elimination",
+    "Phase 3: God Objects",
+    "Phase 4: DI Refactoring",
+    "Phase 5: ISP Compliance"
   ],
   "build_status": {
     "ricegrep": "✅ PASSES",
