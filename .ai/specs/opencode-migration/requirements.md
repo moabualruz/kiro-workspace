@@ -1,5 +1,70 @@
 # OpenCode → RiceCoder Migration — Requirements Specification
 
+---
+
+## ⚠️ CORE PRINCIPLES (NON-NEGOTIABLE)
+
+### Principle 1: ADD NOT SUBTRACT
+
+**We ALWAYS add features, NEVER remove them.**
+
+- If OpenCode has a feature → RiceCoder MUST have it
+- If Helix has a better pattern → RiceCoder MUST incorporate it
+- If RiceCoder has something unique → KEEP IT and add OpenCode/Helix features
+- **Result**: RiceCoder = OpenCode features + Helix patterns + RiceCoder innovations
+
+### Principle 2: SOURCE OF TRUTH
+
+**Every feature must be traced to its source:**
+
+| Source | What We Take |
+|--------|--------------|
+| **OpenCode** | ALL tool parameters, ALL behaviors, ALL output formats |
+| **Helix** | Architecture patterns, LSP patterns, TUI patterns, performance optimizations |
+| **RiceCoder** | Existing superior implementations (keep and enhance) |
+
+### Principle 3: VERIFICATION REQUIREMENTS
+
+**A task is NOT complete unless:**
+
+1. OpenCode source code was READ (not skimmed)
+2. Helix source code was READ (if applicable)
+3. RiceCoder implementation was COMPARED line-by-line
+4. ALL missing features were DOCUMENTED in spec files
+5. ALL missing features were IMPLEMENTED
+6. Cargo check/test PASSES
+
+### Principle 4: DOCUMENTATION FIRST
+
+**Before marking ANY task complete:**
+
+1. Update `requirements.md` with detailed feature requirements
+2. Update `design.md` with architecture decisions
+3. Update `tasks.md` with implementation checklist and findings
+4. Document what OpenCode has, what Helix has, what RiceCoder has, what's MISSING
+
+### Principle 5: FAITHFUL TRANSLATION (NON-NEGOTIABLE)
+
+**Every migration task MUST follow these steps IN ORDER:**
+
+1. **Read OpenCode Source** - Read the ENTIRE source file, document every function, parameter, error case
+2. **Read Helix Reference** (if applicable) - Note patterns that are BETTER or we should ALSO support
+3. **Read RiceCoder Target** - Read the ENTIRE target implementation
+4. **Compare Line-by-Line** - Function-by-function, parameter-by-parameter, error-by-error
+5. **Document ALL Gaps as Subtasks** - Missing features, missing parameters, missing errors = NEW SUBTASKS
+6. **Implement Gap Subtasks** - Each gap is a subtask that must be completed
+7. **Verify Translation** - Test, compare output format, verify all parameters work
+
+**A task is NOT complete until:**
+- ALL gap subtasks are identified AND implemented
+- Output format matches source (or documented transformation exists)
+- ALL parameters from source exist in target
+- ALL error cases are handled
+
+**Grain Reference:** `.ai/control-sack/grains/faithful-translation-steering.md`
+
+---
+
 ## Introduction
 
 This specification defines the complete migration of OpenCode functionality to RiceCoder. The goal is **feature parity or better** - every OpenCode capability must exist in RiceCoder, either as an equivalent implementation or a superior alternative.
@@ -250,7 +315,34 @@ This specification defines the complete migration of OpenCode functionality to R
 
 ---
 
-### Requirement 10: Architectural Compliance Check (ARCH CHECK)
+### Requirement 10: Branding Compliance
+
+**User Story**: As a RiceCoder maintainer, I want consistent RiceCoder branding in all source code so that the codebase reflects our product identity.
+
+**Acceptance Criteria**:
+
+1. **No External Tool Names**: THE RiceCoder source code SHALL NOT contain "OpenCode", "Aider", or other external tool names in:
+   - Code comments
+   - Variable/function names
+   - Error messages
+   - Log messages
+   - Test names
+
+2. **Exception - Integration Code**: External tool names ARE allowed in:
+   - Plugin installers for external tools (e.g., `install opencode`)
+   - External service URLs (e.g., `opencode.ai/zen/v1`)
+   - External benchmark references (e.g., "Aider polyglot test suite")
+
+3. **Branding Vocabulary**:
+   - Use "standard format" instead of "OpenCode format"
+   - Use "default limit" instead of "matching OpenCode"
+   - Use feature descriptions, not source attributions
+
+**Grains Reference**: `.ai/control-sack/grains/branding-code-standards.md`
+
+---
+
+### Requirement 11: Architectural Compliance Check (ARCH CHECK)
 
 **User Story**: As a RiceCoder architect, I want every task to verify correct crate/domain placement so that the codebase maintains clean architecture.
 
@@ -283,7 +375,7 @@ This specification defines the complete migration of OpenCode functionality to R
 
 ---
 
-### Requirement 11: Execution Methodology
+### Requirement 12: Execution Methodology
 
 **User Story**: As a spec executor, I want clear methodology so that tasks are completed efficiently with maximum parallelization.
 

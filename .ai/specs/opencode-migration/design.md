@@ -11,6 +11,73 @@ This design document maps every OpenCode source file to its RiceCoder equivalent
 
 ---
 
+## 0. Faithful Translation Methodology (MANDATORY FOR ALL TASKS)
+
+**Every migration task MUST include these steps. No exceptions.**
+
+### Step Template (Add to EVERY task)
+
+```markdown
+- [ ] N. Task Name
+  - [ ] N.1 READ OpenCode source: `path/to/source.ts`
+    - [ ] Document all functions
+    - [ ] Document all parameters  
+    - [ ] Document all error handling
+    - [ ] Document all configuration options
+  - [ ] N.2 READ Helix reference (if applicable): `path/to/reference.rs`
+    - [ ] Document better patterns to ALSO support (ADD, don't replace)
+    - [ ] Document different flows to ALSO support (ADD, don't replace)
+  - [ ] N.3 READ RiceCoder target: `path/to/target.rs`
+    - [ ] Compare function-by-function with source
+    - [ ] Compare parameter-by-parameter
+    - [ ] Compare error handling paths
+  - [ ] N.4 DOCUMENT gaps (each gap = new subtask) — ADD NOT SUBTRACT
+    - [ ] N.4.1 Gap: [missing OpenCode feature/parameter/error]
+    - [ ] N.4.2 Gap: [missing Helix feature/pattern to ALSO support]
+    - [ ] N.4.3 Gap: [different flow that needs BOTH supported]
+    - [ ] ... (add all gaps as subtasks)
+  - [ ] N.5 IMPLEMENT all gap subtasks
+    - Rule: If OpenCode and Helix differ → support BOTH
+    - Rule: Add parameters, don't remove existing ones
+    - Rule: Add flows, don't replace existing ones
+  - [ ] N.6 VERIFY translation
+    - [ ] All OpenCode parameters work
+    - [ ] All Helix parameters work (if applicable)
+    - [ ] All existing RiceCoder parameters still work
+    - [ ] All errors handled  
+    - [ ] Output format compatible with ALL sources
+    - [ ] Tests pass
+```
+
+### What "Faithful" Means
+
+| Aspect | Requirement |
+|--------|-------------|
+| **Parameters** | ALL source parameters must exist in target (same names or documented aliases) |
+| **Defaults** | ALL default values must match source |
+| **Behavior** | ALL behaviors must match source (or documented as intentionally better) |
+| **Errors** | ALL error cases must be handled |
+| **Output** | Output format must be compatible |
+
+### What "Or Better" Means (ADD NOT SUBTRACT)
+
+If target has BETTER implementation:
+1. Document WHY it's better
+2. **Ensure source behavior is STILL supported** (backward compatible - NON-NEGOTIABLE)
+3. Better = additional capability, not replacement of original
+4. If sources have DIFFERENT flows → Support BOTH flows
+
+**Examples:**
+- OpenCode uses flow A, Helix uses flow B → Support BOTH A and B
+- OpenCode has 3 parameters, Helix has 5 → Support ALL 5+ any RiceCoder extras
+- OpenCode returns format X, Helix returns format Y → Support BOTH (or superset)
+
+**Rule**: When in doubt, support MORE not less. Configuration > hard-coding.
+
+**Grain Reference:** `.ai/control-sack/grains/faithful-translation-steering.md`
+
+---
+
 ## 1. Tool Migration Architecture
 
 ### 1.1 OpenCode Tool Structure

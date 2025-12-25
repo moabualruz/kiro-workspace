@@ -54,6 +54,7 @@ Specialized steering provides detailed, enforceable implementation patterns.
 - [Type Safety](./quality-type-safety-steering.md)
 - [Testing](./quality-testing-steering.md)
 - [Code Review](./quality-code-review-steering.md)
+- [Branding Code Standards](./branding-code-standards.md) ← **NEW**: RiceCoder branding in source code
 
 ### Operations
 - [Command Execution](./operations-command-execution-steering.md)
@@ -82,6 +83,9 @@ Specialized steering provides detailed, enforceable implementation patterns.
 - [Module Consolidation](./architecture-module-consolidation.md) ← **NEW**: When to merge/split packages
 - [Global State Elimination](./architecture-global-state-elimination.md) ← **NEW**: Replacing statics with DI
 - [Registry Pattern](./architecture-registry-pattern.md) ← **NEW**: Extensibility via OCP
+
+### Migration & Translation
+- [Faithful Translation Steering](./faithful-translation-steering.md) ← **NEW**: Migrating features between projects with ADD NOT SUBTRACT principle
 
 ### Language and Code Quality
 - [Language Steering](./language-steering.md)
@@ -280,7 +284,8 @@ Parent Steering Documents
 │   ├── Quality Linting Steering
 │   ├── Quality Type Safety Steering
 │   ├── Quality Testing Steering
-│   └── Quality Code Review Steering
+│   ├── Quality Code Review Steering
+│   └── Branding Code Standards
 ├── Operations Steering
 │   ├── Operations Command Execution Steering
 │   ├── Operations Logging Steering
