@@ -1,85 +1,144 @@
 {
-  "entrypoint_spec": ".ai/specs/ricecoder-srp-refactor",
-  "default_milestone": "build-stabilization",
-  "default_feature": "tui-components-fix",
+  "entrypoint_spec": ".ai/specs/opencode-migration",
+  "default_milestone": "opencode-migration",
+  "default_feature": "feature-parity",
   "parent_project": "ricecoder",
   "target_project": "ricecoder",
   "code_target_folder": "projects/ricecoder/crates",
   "tests_target_folder": "projects/ricecoder/tests",
   "context_folders": [
-    ".ai/specs/ricecoder-srp-refactor/"
+    "projects/opencode/packages/opencode/src",
+    "projects/helix/helix-term/src/ui",
+    "projects/helix/helix-view/src",
+    ".ai/control-sack/grains"
   ],
   "status": "active",
-  "notes": "Phase 2 DRY complete (ricecoder-common was pre-built, added to workspace). Phase 3.2 and 3.5 exploration complete with detailed refactoring maps.",
-  "last_updated": "2025-12-25T09:15:00Z",
-  "completed_tasks": [
-    "1.1-1.7 (Phase 1 Foundation)",
-    "2.1-2.6 (Phase 2 DRY Elimination - ricecoder-common)",
-    "3.1.1-3.1.15 (mcp/mod.rs refactor)",
-    "3.3.0 (context.rs emergency fix)",
-    "3.4.0a-f (components.rs emergency fix)"
-  ],
-  "in_progress_tasks": [],
-  "next_recommended_tasks": [
-    "Phase 8.1: Update wiki with new module structure",
-    "Phase 8.2: Update crate README files",
-    "Phase 8.3: Final verification"
-  ],
-  "pending_phases": [
-    "Phase 8: Documentation"
-  ],
-  "completed_phases": [
-    "Phase 1: Foundation",
-    "Phase 2: DRY Elimination",
-    "Phase 3: God Objects",
-    "Phase 4: DI Refactoring",
-    "Phase 5: ISP Compliance",
-    "Phase 6: Domain Enrichment",
-    "Phase 7: Crate Consolidation (safe consolidations)"
-  ],
-  "build_status": {
-    "ricegrep": "✅ PASSES",
-    "ricecoder-completion": "✅ PASSES",
-    "ricecoder-tui": "✅ PASSES"
-  },
-  "preexisting_issues": {
-    "ricecoder-local-models_tests": "Duration import, missing methods (with_timeout, health_check)",
-    "ricecoder-specs_tests": "Governance import issue (struct not module)",
-    "ricecoder-mcp_benches": "validate_message method, mutability issues",
-    "ricegrep_mcp_mod": "apply_edit, ChangeTracker imports (feature-gated, not blocking)"
-  },
-  "session_summary_2025_12_25": {
-    "ricecoder_completion": {
-      "action": "Rewrote context/mod.rs with inline implementations",
-      "files_deleted": ["generic.rs", "tree_sitter.rs", "scope.rs", "symbols.rs", "type_inference.rs", "parsers.rs"],
-      "result": "✅ cargo check passes"
+  "notes": "OpenCode → RiceCoder migration. 36 tasks, 7 phases. SOLID/DDD required. Ratatui-first for TUI.",
+  "last_updated": "2025-12-25T10:00:00Z",
+
+  "execution_methodology": {
+    "delegation": {
+      "MANDATORY": true,
+      "description": "ALWAYS delegate to expert agents. Never work alone when specialists available.",
+      "agents": {
+        "explore": "Codebase research, pattern discovery, file location",
+        "librarian": "External docs, OSS examples, library research",
+        "oracle": "Architecture decisions, complex debugging, code review",
+        "frontend-ui-ux-engineer": "Visual/UI changes (styling, layout, animation)",
+        "document-writer": "README, API docs, guides"
+      }
     },
-    "ricecoder_tui": {
-      "action": "Fixed components module dual-file conflict and missing types",
-      "files_deleted": ["components.rs"],
-      "files_modified": ["components/mod.rs", "components/traits.rs", "lib.rs"],
-      "files_created": ["components/messaging.rs"],
-      "key_changes": [
-        "ComponentId is now type alias for String",
-        "FocusDirection/FocusResult enums have all required variants",
-        "Component trait is backward-compatible monolithic trait",
-        "EventDispatcher imported from event_dispatcher not components"
-      ],
-      "result": "✅ cargo check passes"
+    "parallelization": {
+      "MANDATORY": true,
+      "description": "Fire multiple background agents simultaneously. Never wait sequentially.",
+      "pattern": "background_task(agent=X) + background_task(agent=Y) + continue working"
+    },
+    "research_first": {
+      "MANDATORY": true,
+      "tools": {
+        "context7": "Library documentation - context7_get-library-docs()",
+        "grep_app": "GitHub code examples - grep_app_searchGitHub()",
+        "librarian": "Official docs, implementation examples",
+        "kiro_prompts": "Spec workflow patterns - mymcp-04-kiro-prompts_*()"
+      }
     }
   },
-  "learnings": [
-    "API compatibility is CRITICAL - new modules must export EXACT same types/methods",
-    "Incremental approach required - extract ONE module, verify, commit",
-    "Background agents hit token limits on large files (2000+ lines)",
-    "Must verify cargo check after EACH file extraction",
-    "Dual-file conflicts (foo.rs vs foo/mod.rs) cause silent failures - always check",
-    "Type aliases (type ComponentId = String) are best for backward compatibility",
-    "Monolithic traits with default impls are more compatible than super-trait patterns"
+
+  "spec_tools": {
+    "kiro_prompts_mcp": {
+      "description": "Use Kiro prompts MCP for spec refinement and workflow guidance",
+      "commands": {
+        "get_workflow": "mymcp-04-kiro-prompts_get_system_instruction(instruction_type='workflow-patterns')",
+        "search_guidance": "mymcp-04-kiro-prompts_search_instructions(query='...')",
+        "list_available": "mymcp-04-kiro-prompts_list_instructions()"
+      }
+    },
+    "context7": {
+      "description": "Use Context7 for library documentation",
+      "example": "context7_get-library-docs('/ratatui/ratatui', topic='widgets')"
+    }
+  },
+
+  "required_grains": {
+    "always": [
+      ".ai/control-sack/grains/rust-code-quality.md",
+      ".ai/control-sack/grains/quality-steering.md",
+      ".ai/control-sack/grains/ricecoder-steering.md"
+    ],
+    "solid_ddd": [
+      ".ai/control-sack/grains/architecture-god-object-refactoring.md",
+      ".ai/control-sack/grains/architecture-interface-segregation.md",
+      ".ai/control-sack/grains/architecture-domain-model-enrichment.md",
+      ".ai/control-sack/grains/architecture-module-consolidation.md",
+      ".ai/control-sack/grains/architecture-registry-pattern.md",
+      ".ai/control-sack/grains/architecture-global-state-elimination.md",
+      ".ai/control-sack/grains/rust-di-factory-pattern.md"
+    ],
+    "tui": [
+      "Use Context7 for ratatui docs FIRST",
+      "Use librarian for ratatui ecosystem crates",
+      "Helix patterns are SECONDARY reference"
+    ]
+  },
+
+  "learning_references": {
+    "srp": "learning/best-practices/srp-universal-guide.md",
+    "rust_srp": "learning/best-practices/rust/srp-implementation.md",
+    "ddd": "learning/best-practices/architecture/ddd-tactical-patterns.md",
+    "isp": "learning/best-practices/architecture/interface-segregation-principle.md",
+    "di": "learning/best-practices/architecture/dependency-injection.md"
+  },
+
+  "archived_specs": [
+    {
+      "name": "ricecoder-alpha-architecture",
+      "path": ".ai/archived-specs/ricecoder-alpha-architecture-complete",
+      "completion_date": "2025-12-25",
+      "phases_completed": 20,
+      "key_achievements": [
+        "55 crates audited with 4-phase procedure",
+        "Security audit baseline established",
+        "Clippy compliance verified",
+        "Test organization policy created",
+        "TUI views verified/created",
+        "7 wiki documentation pages created"
+      ]
+    },
+    {
+      "name": "ricecoder-srp-refactor",
+      "path": ".ai/archived-specs/ricecoder-srp-refactor-complete",
+      "completion_date": "2025-12-25",
+      "phases_completed": 8,
+      "key_achievements": [
+        "Phase 1: Foundation analysis",
+        "Phase 2: DRY Elimination (ricecoder-common)",
+        "Phase 3: God Object refactoring (5 files split)",
+        "Phase 4: DI Refactoring (10 providers, ServiceProvider trait)",
+        "Phase 5: ISP Compliance (Component, VCS, EnterpriseProvider traits split)",
+        "Phase 6: Domain Enrichment (User, CodeFile, AnalysisResult)",
+        "Phase 7: Crate Consolidation (57→55 crates)",
+        "Phase 8: Documentation (7 wiki pages, 5 README updates)"
+      ]
+    }
   ],
-  "previous_spec": {
-    "path": ".ai/specs/ricecoder-alpha-architecture",
-    "status": "complete",
-    "completion_date": "2025-12-25"
-  }
+
+  "build_status": {
+    "workspace": "✅ PASSES (cargo check)",
+    "ricegrep": "✅ PASSES",
+    "ricecoder-tui": "✅ PASSES",
+    "ricecoder-cli": "✅ PASSES"
+  },
+
+  "known_gaps_for_next_spec": [
+    "TUI keybinding integration (architecture done, wiring pending)",
+    "TUI test dependency conflicts (ratatui-textarea version)",
+    "HelpDialog Component trait wrapper needed",
+    "DiffWidget Component trait integration needed"
+  ],
+
+  "next_spec_suggestions": [
+    "opencode-migration Phase 1: Core Tools (Tasks 1-12)",
+    "opencode-migration Phase 2: LSP Tools (Tasks 13-17)",
+    "opencode-migration Phase 3: Session System (Tasks 18-22)"
+  ]
 }
