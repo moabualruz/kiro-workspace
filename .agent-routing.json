@@ -1,7 +1,7 @@
 {
-  "entrypoint_spec": ".ai/specs/opencode-migration",
-  "default_milestone": "opencode-migration",
-  "default_feature": "feature-parity",
+  "entrypoint_spec": ".ai/specs/ricecoder-tui-migration",
+  "default_milestone": "tui-migration",
+  "default_feature": "opencode-tui-faithful-translation",
   "parent_project": "ricecoder",
   "target_project": "ricecoder",
   "code_target_folder": "projects/ricecoder/crates",
