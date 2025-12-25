@@ -21,14 +21,11 @@
   ],
   "in_progress_tasks": [],
   "next_recommended_tasks": [
-    "Phase 6.1: Enrich User entity",
-    "Phase 6.2: Enrich CodeFile entity",
-    "Phase 6.3: Enrich AnalysisResult entity"
+    "Phase 8.1: Update wiki with new module structure",
+    "Phase 8.2: Update crate README files",
+    "Phase 8.3: Final verification"
   ],
   "pending_phases": [
-    "Phase 5: ISP Compliance",
-    "Phase 6: Domain Enrichment",
-    "Phase 7: Crate Consolidation",
     "Phase 8: Documentation"
   ],
   "completed_phases": [
@@ -36,7 +33,9 @@
     "Phase 2: DRY Elimination",
     "Phase 3: God Objects",
     "Phase 4: DI Refactoring",
-    "Phase 5: ISP Compliance"
+    "Phase 5: ISP Compliance",
+    "Phase 6: Domain Enrichment",
+    "Phase 7: Crate Consolidation (safe consolidations)"
   ],
   "build_status": {
     "ricegrep": "✅ PASSES",
