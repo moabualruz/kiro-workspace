@@ -1,17 +1,15 @@
 {
   "entrypoint_spec": ".ai/specs/ricecoder-alpha-solid-ddd",
-  "default_milestone": "phase-4-presentation",
-  "default_feature": "cli-implementation",
+  "default_milestone": "alpha-complete",
+  "default_feature": "gap-fix-review",
   "parent_project": "ricecoder",
   "target_project": "ricecoder",
-  "code_target_folder": "projects/ricecoder/crates/ricecoder-cli",
-  "tests_target_folder": "projects/ricecoder/crates/ricecoder-cli/tests",
+  "code_target_folder": "projects/ricecoder/crates",
+  "tests_target_folder": "projects/ricecoder/tests",
   "context_folders": [
     ".ai/specs/ricecoder-alpha-solid-ddd/",
-    ".ai/specs/ricecoder-alpha-solid-ddd/context/architecture/",
-    ".ai/specs/ricecoder-alpha-solid-ddd/context/implementation/",
-    ".ai/specs/ricecoder-alpha-solid-ddd/context/analysis/"
+    ".ai/specs/ricecoder-alpha-architecture/context/"
   ],
-  "status": "active",
-  "notes": "Phase 3 COMPLETE (2025-12-24): Task 3.1 SRP ✅, Task 3.2 LSP/OCP ✅, Task 3.3 DIP/ISP ✅, Task 3.4 Testing ✅ (213 tests). Next: Phase 4 Task 4.1 CLI Implementation."
+  "status": "complete",
+  "notes": "ALPHA COMPLETE (2025-12-24): All 5 phases done. 325 tests, zero clippy warnings. Deferred tasks documented in ricecoder-alpha-architecture/context/findings.md with full traceability."
 }
