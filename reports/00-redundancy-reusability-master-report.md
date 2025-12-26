@@ -47,6 +47,27 @@
 | `04-ddd-compliance-report.md` | Respect bounded context boundaries |
 | `05-dependency-injection-report.md` | Use proper DI patterns in consolidated code |
 
+### ⚠️ Implementation Mandate: Fix-As-You-Go
+
+> **MANDATORY**: While addressing issues from this report, if ANY other violations of standards are discovered, they MUST be fixed simultaneously in the same refactoring pass.
+
+**Protocol:**
+1. Before starting work on any item, review all 6 reports for related issues in the same file/module
+2. While refactoring, actively scan for violations of:
+   - [ ] SRP (Single Responsibility Principle)
+   - [ ] SOLID principles (O/L/I/D)
+   - [ ] DDD patterns (bounded contexts, aggregates, value objects)
+   - [ ] DI patterns (proper injection, no service locator anti-pattern)
+   - [ ] Code duplication / redundancy
+   - [ ] Naming conventions and code quality standards
+3. If a new violation is found:
+   - **DO NOT** defer it to a separate ticket/task
+   - **DO** fix it immediately as part of the current change
+   - **DO** document the additional fix in the PR/commit message
+4. Update the relevant report(s) to mark additional items as resolved
+
+**Rationale:** Multiple refactoring passes over the same code are expensive and error-prone. Fixing all violations in a single pass ensures consistency and reduces regression risk.
+
 ---
 
 ## Executive Summary

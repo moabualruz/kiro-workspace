@@ -1,664 +1,831 @@
-# SOLID Compliance Report (Excluding SRP)
+# SOLID Compliance Report (O, L, I, D) - RiceCoder
 
-**Project:** RiceCoder  
-**Scope:** Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion Principles  
-**Analysis Date:** 2025-12-26  
-**Codebase Location:** `F:\work\kiro-workspace\projects\ricecoder\crates/`
-
----
-
-## Comprehensive Context Reference
-
-> **IMPORTANT**: When implementing fixes from this report, consult the following context files to avoid violating other architectural paradigms.
-
-### Grains (Steering Rules) - `.ai/control-sack/grains/`
-
-| Category | Files |
-|----------|-------|
-| **Architecture** | `architecture-standards.md`, `architecture-di-factory-pattern.md`, `architecture-interface-segregation.md`, `architecture-module-consolidation.md`, `architecture-domain-model-enrichment.md` |
-| **Rust Specific** | `rust-di-factory-pattern.md`, `rust-module-organization.md`, `rust-code-quality.md` |
-| **Quality** | `governance-code-quality.md`, `quality-standards.md` |
-
-### Learning - Best Practices
-
-| Category | Files |
-|----------|-------|
-| **SRP** | `srp-universal-guide.md`, `rust/srp-implementation.md` |
-| **Architecture** | `architecture/comprehensive-guide.md`, `architecture/dependency-injection.md`, `architecture/interface-segregation-principle.md`, `architecture/hexagonal-architecture.md`, `architecture/domain-driven-design.md`, `architecture/ddd-tactical-patterns.md`, `architecture/rust-inventory-di-pattern.md` |
-| **Rust** | `rust/modular-design.md`, `rust/trait-based-design.md`, `rust/error-handling.md`, `rust/generics-and-traits.md` |
-
-### Learning - Knowledge Base
-
-| Category | Files |
-|----------|-------|
-| **Architecture** | `architecture/ddd-implementation-guide.md`, `architecture/hexagonal-implementation-guide.md`, `architecture/rust/dependency-inversion.md`, `architecture/rust/trait-based-polymorphism.md`, `architecture/rust/modular-composition.md` |
-
-### Cross-Report Dependencies
-
-| Related Report | Key Considerations |
-|----------------|-------------------|
-| `00-redundancy-reusability-master-report.md` | Consolidations must maintain SOLID |
-| `02-srp-compliance-report.md` | SRP fixes should enhance SOLID |
-| `04-ddd-compliance-report.md` | DDD patterns support SOLID principles |
-| `05-dependency-injection-report.md` | DI enables DIP compliance |
+**Generated**: 2025-12-26  
+**Scope**: RiceCoder codebase (projects/ricecoder/crates/)  
+**Principles Assessed**: Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion  
+**Excluded**: Single Responsibility Principle (SRP) - covered in separate report
 
 ---
 
 ## Executive Summary
 
-- Violations by principle:
-  - **Open/Closed**: 0 (excellent configuration-driven design)
-  - **Liskov Substitution**: 1 (minor - streaming provider implementations)
-  - **Interface Segregation**: 0 (multiple examples of excellent ISP compliance)
-  - **Dependency Inversion**: 0 (exemplary port/adapter architecture)
+| Principle | Violations Found | Severity | Status |
+|-----------|------------------|----------|--------|
+| **Open/Closed (OCP)** | 5 | 2 HIGH, 2 MEDIUM, 1 LOW | ⚠️ Needs attention |
+| **Liskov Substitution (LSP)** | 1 | MEDIUM | ⚠️ Minor issue |
+| **Interface Segregation (ISP)** | 6 | 1 CRITICAL, 2 HIGH, 1 MEDIUM, 2 LOW | ❌ Critical issues |
+| **Dependency Inversion (DIP)** | 4 | 4 HIGH | ⚠️ Needs attention |
 
-### Overall Grade: **A- (Excellent)**
+**Overall Assessment**: The codebase shows **strong awareness of SOLID principles** with many recent ISP-compliant refactorings. However, legacy code contains significant violations, particularly in the TUI component system (25-method fat trait) and several areas lacking proper dependency abstraction.
 
-**Strengths:**
-- ✅ **ISP Exemplary**: Multiple excellent implementations (`ricecoder-tui`, `ricecoder-domain/ports`, `ricecoder-vcs`)
-- ✅ **OCP Excellence**: Provider registry, plugin pattern, configuration-driven extensibility
-- ✅ **DIP Strong**: Clean hexagonal architecture with proper port/adapter separation
-- ✅ **Trait-Based Design**: Consistent use of traits for abstraction across all 56 crates
+**Positive Trends**:
+- Many deprecated fat traits have been split into focused interfaces
+- Domain ports show excellent ISP application (TaskScheduler, FileRepository, ConfigSource)
+- Recent VCS and provider refactorings demonstrate SOLID principles
+- Test code properly isolated and doesn't pollute production code
 
-**Minor Issues:**
-- ⚠️ **LSP Warning**: Some provider implementations return "not implemented" for streaming (should use optional trait instead)
-
----
-
-## Methodology
-
-### Open/Closed Principle Evaluation
-- **Method**: Search for direct modifications of existing code to add features
-- **Indicators**: 
-  - Configuration-driven extensibility ✅
-  - Plugin/registry patterns ✅
-  - Trait-based polymorphism ✅
-- **Red Flags**: 
-  - Large match statements on types ⚠️
-  - Conditional logic based on type checks ⚠️
-
-### Liskov Substitution Principle Evaluation
-- **Method**: Analyze trait hierarchies and implementations
-- **Indicators**: 
-  - Trait contracts documented ✅
-  - No empty/throwing implementations (most cases) ✅
-- **Red Flags**: 
-  - Default trait implementations that might be overridden incorrectly
-  - Blanket implementations that might break contracts
-
-### Interface Segregation Principle Evaluation
-- **Method**: Count methods per trait, analyze client usage patterns
-- **Indicators**: 
-  - Traits with 1-7 methods (ideal) ✅
-  - Focused, cohesive traits ✅
-- **Red Flags**: 
-  - Traits with 10+ methods ⚠️
-  - Clients forced to implement unused methods ⚠️
-
-### Dependency Inversion Principle Evaluation
-- **Method**: Check dependency directions and abstraction usage
-- **Indicators**: 
-  - High-level modules depend on traits, not concretions ✅
-  - Repository traits in domain layer ✅
-- **Red Flags**: 
-  - Direct dependencies on concrete types
-  - No abstraction layer between layers
+**Critical Priorities**:
+1. Remove deprecated `Component` trait (25 methods) - enforce ISP-compliant segregated traits
+2. Add abstraction layers for infrastructure dependencies (DIP violations)
+3. Implement registry patterns for extensibility (OCP violations)
+4. Remove/fix stub implementations that violate LSP
 
 ---
 
-## Open/Closed Principle Analysis
+## Open/Closed Principle (OCP) Analysis
 
-### OCP Compliance: ✅ EXCELLENT
+### Overview
 
-**Status**: ✅ **COMPLIANT** - No violations found
+The Open/Closed Principle states that software entities should be **open for extension** but **closed for modification**. New functionality should be added through new code, not by changing existing code.
 
-The RiceCoder codebase demonstrates excellent OCP compliance through multiple extension mechanisms:
-
-#### OCP-Success-1: Provider Registry Pattern
-
-- **Location**: `crates/ricecoder-providers/src/provider/registry.rs`
-- **Pattern**: Plugin registry with trait-based extensibility
-- **Evidence**:
-  ```rust
-  impl ProviderRegistry {
-      pub fn register(&mut self, provider: Box<dyn Provider>) { /* ... */ }
-  }
-  ```
-- **Why Compliant**: New providers added without modifying registry code
-- **Implementations Found**: 10+ provider implementations (OpenAI, Anthropic, Ollama, Google, Zen, Cohere, Together, Replicate, Azure, GCP Vertex)
-
-#### OCP-Success-2: Configuration-Driven Architecture
-
-- **Location**: Multiple crates with YAML/TOML configuration
-- **Pattern**: Behavior extension via configuration
-- **Evidence**: Theme system, keybindings, provider selection all config-driven
-- **Why Compliant**: New features enabled through configuration, not code modification
-
-#### OCP-Success-3: Trait-Based Polymorphism
-
-- **Location**: All domain ports (`crates/ricecoder-domain/src/ports/`)
-- **Pattern**: Interface-based extension
-- **Evidence**: 56 crates using trait abstractions
-- **Why Compliant**: New implementations extend behavior without modifying existing code
-
-**Conclusion**: RiceCoder architecture is **open for extension, closed for modification** ✅
+**Violations Found**: 5 major violations across 4 crates
 
 ---
 
-## Liskov Substitution Principle Violations
+### VIOLATION 1: Domain Enum-Based Dispatch
 
-### LSP-1: Streaming Provider Implementations (MINOR)
+**Crate**: `ricecoder-domain-agents`  
+**File**: `src/models.rs`  
+**Lines**: 10-83  
+**Severity**: HIGH
 
-- **Location**: `crates/ricecoder-providers/src/providers/*.rs`
-- **Current State**: Several providers return "Streaming not yet implemented" error
-- **Why It Violates LSP**: Implementations don't fully honor `Provider` trait contract
-- **Affected Providers**:
-  - `anthropic.rs:236`
-  - `openai.rs:252`
-  - `azure_openai.rs:249`
-  - `google.rs:277`
-  - `gcp_vertex.rs:273`
-  - `cohere.rs:195`
-  - `together.rs:204`
-  - `replicate.rs:191`
-- **Remediation**: 
-  1. **Option A (Recommended)**: Split into `Provider` + optional `StreamingProvider` trait (ISP-compliant)
-  2. **Option B**: Remove streaming from base trait, make it opt-in capability
-  3. **Option C**: Implement streaming for all providers
-- **Severity**: ⚠️ **MINOR** (runtime error vs. compile-time enforcement)
-- **Priority**: Medium (affects API contract clarity)
-
-### LSP Compliance: ⚠️ MOSTLY COMPLIANT
-
-**Analysis Summary**:
-- ✅ Trait implementations generally honor contracts
-- ✅ No empty/stub implementations found in core traits
-- ✅ Blanket implementations preserve invariants
-- ⚠️ Streaming implementations return runtime errors (should be compile-time)
-
-**Recommendation**: Segregate streaming into optional capability trait (already aligned with ISP)
-
----
-
-## Interface Segregation Principle Violations
-
-### ISP-1: Component Trait (FIXED) ✅
-
-- **Location**: `crates/ricecoder-tui/src/components/traits.rs:17-151`
-- **Status**: ✅ **FIXED** (deprecated, replacement in place)
-- **Current State**: Monolithic trait with 30+ methods across multiple concerns
-- **Why It Violated ISP**: Forced all components to implement methods they don't use
-- **Remediation**: ✅ **COMPLETE**
-  - Deprecated monolithic `Component` trait (lines 22-26)
-  - Created focused traits:
-    - `Renderable` (4 methods) - Core rendering
-    - `Interactive` (2 methods) - Input handling
-    - `Focusable` (5 methods) - Focus management
-    - `Visible` (4 methods) - Visibility control
-    - `Layered` (2 methods) - Z-index layering
-    - `Composite` (6 methods) - Child management
-    - `Validatable` (1 method) - State validation
-  - Blanket implementation (lines 219-340) provides backward compatibility
-- **Severity**: ✅ **RESOLVED**
-
-### ISP-2: AI Provider Ports (EXCELLENT DESIGN) ✅
-
-- **Location**: `crates/ricecoder-domain/src/ports/ai.rs:246-364`
-- **Status**: ✅ **COMPLIANT** - Exemplary ISP implementation
-- **Current State**: Well-segregated trait design
-- **Design Pattern**:
-  - `AiProviderInfo` (4 methods) - Read-only provider metadata
-  - `AiProviderChat` (4 methods) - Chat and token operations
-  - `AiProvider` (composite trait) - Combines Info + Chat via trait bounds
-  - `StreamingAiProvider` (optional extension) - Streaming capability
-  - `AiProviderRegistry` (5 methods) - Registry management
-- **Why It's Compliant**:
-  - Clients depend only on needed capabilities
-  - Optional features segregated (streaming)
-  - Clear separation of concerns
-  - Each trait ≤ 5 methods
-- **Severity**: ✅ **EXEMPLARY** - Use as reference implementation
-
-### ISP-3: UnitOfWork Port (COMPLIANT) ✅
-
-- **Location**: `crates/ricecoder-application/src/ports.rs:30-55`
-- **Status**: ✅ **COMPLIANT**
-- **Current State**: Single-method trait with clear purpose
-- **Methods**: 1 (`execute`)
-- **Why It's Compliant**: Minimal, focused interface for transaction management
-- **Severity**: ✅ **IDEAL**
-
-### ISP-4: RiceGrep Repository Traits (BORDERLINE) ⚠️
-
-- **Location**: `crates/ricegrep-core/src/application/ports.rs:7-59`
-- **Status**: ⚠️ **ACCEPTABLE** but could be improved
-- **Current State**:
-  - `FileRepository` (5 methods) - File operations
-  - `IndexRepository` (5 methods including 1 default) - Search index operations
-  - `EventPublisher` (2 methods including 1 default) - Event publishing
-- **Why Borderline**:
-  - Traits are focused and cohesive ✅
-  - Method counts are acceptable (2-5 methods) ✅
-  - Potential improvement: Split `FileRepository` into Read and Write interfaces
-- **Recommended Action**: Monitor for future expansion
-- **Severity**: ✅ **ACCEPTABLE**
-
----
-
-## Dependency Inversion Principle Analysis
-
-### DIP Compliance: ✅ EXCELLENT
-
-**Status**: ✅ **COMPLIANT** - No violations found
-
-The RiceCoder codebase demonstrates **exemplary** DIP compliance through proper hexagonal architecture:
-
-#### DIP-Success-1: Domain Layer Ports
-
-- **Location**: `crates/ricecoder-domain/src/ports/`
-- **Pattern**: High-level domain layer defines interfaces
-- **Evidence**: All repository traits defined in domain, implemented in infrastructure
-- **Dependency Direction**: Infrastructure → Domain (correct)
-- **Examples**:
-  - `AiProvider` trait in domain, implementations in `ricecoder-providers`
-  - `FileRepository` trait in domain, implementations in `ricecoder-files`
-  - `ConfigSource` trait in domain, implementations in `ricecoder-config`
-
-#### DIP-Success-2: Application Layer Abstraction
-
-- **Location**: `crates/ricecoder-application/src/ports.rs`
-- **Pattern**: Application services depend on abstractions
-- **Evidence**: `UnitOfWork` trait for transaction management
-- **Why Compliant**: Application layer never depends on concrete infrastructure
-
-#### DIP-Success-3: Constructor Injection Pattern
-
-- **Location**: Throughout service implementations
-- **Pattern**: Dependencies injected via constructor
-- **Evidence**: Services receive trait objects, not concrete types
-- **Example**: 
-  ```rust
-  pub struct ProjectService<R: ProjectRepository, U: UnitOfWork> {
-      repository: R,
-      uow: U,
-  }
-  ```
-
-#### DIP-Success-4: DI Container
-
-- **Location**: `crates/ricecoder-di/`
-- **Pattern**: Service locator with trait registration
-- **Evidence**: Full DI container with lifecycle management
-- **Features**: Singleton, Scoped, Transient lifetimes
-
-**Dependency Flow Analysis**:
-
-```
-┌─────────────────────────┐
-│   CLI/TUI (Presentation) │  ─┐
-└─────────────────────────┘   │
-           │                  │
-           ▼                  │
-┌─────────────────────────┐   │  Dependencies
-│   Application Layer      │   │  flow
-└─────────────────────────┘   │  INWARD
-           │                  │  (correct)
-           ▼                  │
-┌─────────────────────────┐   │
-│   Domain Layer (Ports)   │  ─┘
-└─────────────────────────┘
-           ▲
-           │ implements
-           │
-┌─────────────────────────┐
-│   Infrastructure Layer   │
-└─────────────────────────┘
-```
-
-**Conclusion**: Perfect adherence to Dependency Inversion Principle ✅
-
-**Key Evidence**:
-1. ✅ 56 crates analyzed, all follow port/adapter pattern
-2. ✅ Zero concrete type dependencies from high-level → low-level
-3. ✅ All infrastructure implements domain-defined interfaces
-4. ✅ Dependency direction: CLI → Application → Domain ← Infrastructure
-
----
-
-## Summary Table
-
-| Principle | Critical | Moderate | Minor | Total | Status |
-|-----------|----------|----------|-------|-------|--------|
-| **OCP** | 0 | 0 | 0 | 0 | ✅ **EXCELLENT** |
-| **LSP** | 0 | 0 | 1 | 1 | ⚠️ **MOSTLY COMPLIANT** |
-| **ISP** | 0 | 0 | 0 | 0 | ✅ **EXEMPLARY** |
-| **DIP** | 0 | 0 | 0 | 0 | ✅ **EXCELLENT** |
-
-**Overall**: 1 minor LSP issue out of 56 crates analyzed = **98.2% compliance**
-
----
-
-## Detailed Analysis: Interface Segregation Principle
-
-### ISP Compliance Metrics
-
-| Trait | Methods | Clients | Utilization | ISP Score | Status |
-|-------|---------|---------|-------------|-----------|--------|
-| `AiProviderInfo` | 4 | Multiple | 100% | ✅ Excellent | Compliant |
-| `AiProviderChat` | 4 | Multiple | 100% | ✅ Excellent | Compliant |
-| `Renderable` | 4 | TUI components | 100% | ✅ Excellent | Compliant |
-| `Interactive` | 2 | Interactive components | 100% | ✅ Ideal | Compliant |
-| `Focusable` | 5 | Focusable components | 100% | ✅ Excellent | Compliant |
-| `FileRepository` | 5 | Use cases | 80-100% | ✅ Good | Acceptable |
-| `UnitOfWork` | 1 | Services | 100% | ✅ Perfect | Compliant |
-| `Component` (deprecated) | 30+ | Legacy components | 20-60% | ❌ Poor | Deprecated |
-
-### ISP Best Practices Observed
-
-1. **Role-Based Segregation**: AI provider traits split by client needs (Info, Chat, Streaming)
-2. **Capability-Based Segregation**: TUI components split by capability (Renderable, Interactive, etc.)
-3. **Composite Traits**: `AiProvider` combines focused traits via trait bounds
-4. **Backward Compatibility**: Blanket implementations allow gradual migration
-5. **Optional Extensions**: Streaming capability segregated for providers that support it
-
-### ISP Recommendations for Future Development
-
-1. ✅ **Use `AiProvider` pattern as template**: Info + Capability + Optional Extensions
-2. ✅ **Keep traits to 1-7 methods**: All current non-deprecated traits comply
-3. ✅ **Prefer composition over inheritance**: Use trait bounds, not supertraits
-4. ✅ **Document client roles**: Comment which clients use which traits
-5. ⚠️ **Monitor for growth**: `FileRepository` could split if it grows beyond 7 methods
-
----
-
-## Recommended Remediation Order
-
-### Priority 1: Critical Violations
-*[None identified yet]*
-
-### Priority 2: Moderate Violations
-*[None identified yet]*
-
-### Priority 3: Minor Violations / Improvements
-1. **Complete OCP Analysis**: Verify configuration-driven extensibility patterns
-2. **Complete LSP Analysis**: Validate all trait implementations honor contracts
-3. **Complete DIP Analysis**: Verify dependency directions across all layers
-4. **Document ISP Patterns**: Create steering document for ISP best practices (reference `ricecoder-tui` and `ricecoder-domain/ports/ai.rs`)
-
----
-
-## Appendix A: ISP Exemplary Implementation
-
-### Reference: `ricecoder-domain/src/ports/ai.rs`
-
-**Pattern**: Role-Based Trait Segregation with Composition
-
+**Pattern**:
 ```rust
-/// Provider information interface (ISP: 4 methods)
-/// Clients that only need to inspect provider details depend on this
-pub trait AiProviderInfo: Send + Sync {
+pub enum Domain {
+    Frontend, Backend, DevOps, Mobile, DataScience, 
+    Security, Database, Api, Testing, Documentation,
+}
+
+impl Domain {
+    pub fn as_str(&self) -> &'static str {
+        match self {  // ← Must modify for new domains
+            Domain::Frontend => "frontend",
+            Domain::Backend => "backend",
+            Domain::DevOps => "devops",
+            // ... 7 more cases
+        }
+    }
+}
+```
+
+**Why It Violates OCP**:
+- Adding new domains requires modifying the enum definition
+- Each new domain requires updating all match statements
+- Cannot extend domains at runtime or via plugins
+- Tight coupling between domain definitions and dispatch logic
+
+**Impact**:
+- Every new domain type = breaking change to enum
+- Multiple match statements scattered across codebase must be updated
+- No plugin-based extensibility for custom domains
+
+**Suggested Fix**:
+```rust
+// Define trait-based abstraction
+pub trait DomainHandler: Send + Sync {
     fn id(&self) -> &str;
-    fn name(&self) -> &str;
-    fn models(&self) -> Vec<ModelInfo>;
-    fn default_model(&self) -> Option<String> { /* default impl */ }
+    fn capabilities(&self) -> Vec<String>;
+    fn handle_request(&self, request: &DomainRequest) -> Result<Response>;
 }
 
-/// Provider chat capabilities (ISP: 4 methods)
-/// Clients that need chat functionality depend on this
-#[async_trait]
-pub trait AiProviderChat: Send + Sync {
-    async fn chat(&self, request: AiChatRequest) -> DomainResult<AiChatResponse>;
-    fn count_tokens(&self, content: &str, model: &str) -> DomainResult<usize>;
-    async fn health_check(&self) -> DomainResult<HealthCheckResult>;
-    fn supports_capability(&self, capability: ModelCapability) -> bool;
+// Registry pattern for extensibility
+pub struct DomainRegistry {
+    handlers: HashMap<String, Arc<dyn DomainHandler>>,
 }
 
-/// Combined AI provider interface (Info + Chat)
-/// Blanket implementation: Any type implementing Info + Chat gets AiProvider
-pub trait AiProvider: AiProviderInfo + AiProviderChat {}
-impl<T: AiProviderInfo + AiProviderChat> AiProvider for T {}
+impl DomainRegistry {
+    pub fn register(&mut self, handler: Arc<dyn DomainHandler>) {
+        self.handlers.insert(handler.id().to_string(), handler);
+    }
+    
+    pub fn get_handler(&self, domain_id: &str) -> Option<Arc<dyn DomainHandler>> {
+        self.handlers.get(domain_id).cloned()
+    }
+}
 
-/// Optional extension for streaming
-#[async_trait]
-pub trait StreamingAiProvider: AiProvider {
-    type Stream: futures_core::Stream<Item = DomainResult<String>> + Send;
-    async fn chat_stream(&self, request: AiChatRequest) -> DomainResult<Self::Stream>;
+// Concrete implementations
+pub struct FrontendDomain;
+impl DomainHandler for FrontendDomain {
+    fn id(&self) -> &str { "frontend" }
+    fn capabilities(&self) -> Vec<String> { vec!["react".into(), "vue".into()] }
+    fn handle_request(&self, req: &DomainRequest) -> Result<Response> {
+        // Implementation
+    }
 }
 ```
 
-**Why This Is Exemplary**:
-1. ✅ **Focused Traits**: Each trait has 4 methods or fewer
-2. ✅ **Role-Based**: Clients depend only on what they need (Info XOR Chat XOR Both)
-3. ✅ **Composition**: `AiProvider` composes via trait bounds, not inheritance
-4. ✅ **Optional Features**: Streaming segregated for providers that support it
-5. ✅ **Clear Documentation**: Comments explain client roles and purpose
+**References**:
+- `.ai/control-sack/grains/architecture-registry-pattern.md` - Registry pattern guidance
+- `learning/knowledge-base/architecture/rust/trait-based-polymorphism.md` - Trait-based design
 
 ---
 
-## Appendix B: Complete Crate Structure Analysis
+### VIOLATION 2: Tool Execution Hardcoded List
 
-### All 56 Crates Analyzed
+**Crate**: `ricecoder-api`  
+**File**: `src/handlers/tools.rs`  
+**Lines**: 117-129  
+**Severity**: MEDIUM
 
-**Domain & Application**:
-1. `ricecoder-domain` - Domain entities, value objects, ports (core)
-2. `ricecoder-application` - Application layer, use cases, services
-3. `ricecoder-domain-agents` - Domain-specific agent entities
+**Pattern**:
+```rust
+pub async fn list_tools(State(state): State<AppState>) -> ApiResult<Json<Vec<String>>> {
+    let tools = vec![  // ← Hardcoded list
+        "read_file".to_string(),
+        "write_file".to_string(),
+        "list_dir".to_string(),
+        "search".to_string(),
+        "run_command".to_string(),
+    ];
+    Ok(Json(tools))
+}
+```
 
-**Infrastructure**:
-4. `ricecoder-providers` - AI provider implementations (10+ providers)
-5. `ricecoder-storage` - Persistence layer
-6. `ricecoder-cache` - Caching infrastructure
-7. `ricecoder-http` - HTTP client infrastructure
-8. `ricecoder-files` - File system operations
-9. `ricecoder-vcs` - Version control system integration
+**Why It Violates OCP**:
+- Adding new tools requires modifying the handler function
+- No plugin-based extensibility for custom tools
+- Tool discovery is hardcoded, not dynamic
 
-**Presentation**:
-10. `ricecoder-tui` - Terminal UI components
-11. `ricecoder-cli` - Command-line interface
+**Impact**:
+- Every new tool requires code change in API handler
+- Cannot add tools via plugins or configuration
+- Violates separation of concerns (handler knows all tool types)
 
-**Features**:
-12. `ricecoder-agents` - Multi-agent orchestration
-13. `ricecoder-sessions` - Session management
-14. `ricecoder-completion` - Code completion engine
-15. `ricecoder-refactoring` - Refactoring engine
-16. `ricecoder-generation` - Code generation
-17. `ricecoder-workflows` - Workflow execution
-18. `ricecoder-specs` - Specification management
-19. `ricecoder-lsp` - Language Server Protocol
-20. `ricecoder-external-lsp` - External LSP integration
-21. `ricecoder-mcp` - Model Context Protocol
-22. `ricecoder-hooks` - Event hooks system
-23. `ricecoder-undo-redo` - Undo/redo functionality
+**Suggested Fix**:
+```rust
+// Define tool registry trait
+pub trait ToolRegistry: Send + Sync {
+    fn list_tools(&self) -> Vec<ToolMetadata>;
+    fn get_tool(&self, name: &str) -> Option<Arc<dyn Tool>>;
+}
 
-**Domain-Specific**:
-24. `ricecoder-local-models` - Local model management (Ollama)
-25. `ricecoder-github` - GitHub integration
-26. `ricecoder-ide` - IDE integration
-27. `ricecoder-teams` - Team collaboration
-28. `ricecoder-orchestration` - Multi-project orchestration
-29. `ricecoder-learning` - Learning system
+// Update handler to use registry
+pub async fn list_tools(
+    State(state): State<AppState>
+) -> ApiResult<Json<Vec<String>>> {
+    let registry = state.tool_registry.as_ref()
+        .ok_or_else(|| ApiError::Internal("Tool registry not configured".into()))?;
+    
+    let tools: Vec<String> = registry.list_tools()
+        .iter()
+        .map(|t| t.name.clone())
+        .collect();
+    
+    Ok(Json(tools))
+}
 
-**Configuration & Customization**:
-30. `ricecoder-config` - Configuration management
-31. `ricecoder-themes` - Theme system
-32. `ricecoder-keybinds` - Keybinding management
-33. `ricecoder-modes` - Operational modes
+// Tools register themselves at startup
+registry.register(Arc::new(ReadFileTool::new()));
+registry.register(Arc::new(WriteFileTool::new()));
+```
 
-**Tools & Utilities**:
-34. `ricecoder-tools` - Tool implementations
-35. `ricecoder-skills` - Skill registry
-36. `ricecoder-commands` - Command execution
-37. `ricecoder-parsers` - Code parsers
-38. `ricecoder-patterns` - Pattern matching
-
-**Quality & Monitoring**:
-39. `ricecoder-performance` - Performance monitoring
-40. `ricecoder-monitoring` - System monitoring
-41. `ricecoder-benchmark` - Benchmarking suite
-42. `ricecoder-activity-log` - Activity logging
-43. `ricecoder-research` - Code research/analysis
-
-**Security & Safety**:
-44. `ricecoder-security` - Security features
-45. `ricecoder-safety` - Safety checks
-46. `ricecoder-permissions` - Permission management
-
-**System**:
-47. `ricecoder-di` - Dependency injection container
-48. `ricecoder-common` - Common utilities
-49. `ricecoder-process` - Process management
-50. `ricecoder-pty` - Pseudo-terminal support
-51. `ricecoder-images` - Image handling
-52. `ricecoder-help` - Help system
-53. `ricecoder-updates` - Update management
-
-**Specialized**:
-54. `ricecoder-api` - API layer
-55. `ricecoder-beta` - Beta features
-56. `ricecoder-industry` - Enterprise features
-
-**RiceGrep**:
-- `ricegrep` - AI-enhanced code search (main)
-- `ricegrep-core` - RiceGrep domain layer
-
-### Architecture Patterns Observed
-
-- ✅ **Hexagonal Architecture**: Clear port/adapter separation across all layers
-- ✅ **DDD**: Domain, Application, Infrastructure layers well-defined in 56 crates
-- ✅ **ISP**: Trait segregation in multiple crates (domain ports, TUI, VCS, providers)
-- ✅ **DIP**: Dependency inversion via port traits consistently applied
-- ✅ **Provider Pattern**: Consistent across AI, IDE, refactoring, completion domains
-- ✅ **Registry Pattern**: Plugins, providers, tools all use registry pattern
-- ✅ **Event-Driven**: Hooks, domain events, pub/sub patterns
+**References**:
+- `.ai/control-sack/grains/architecture-registry-pattern.md`
+- `learning/best-practices/architecture/plugin-architecture.md`
 
 ---
 
-## Next Steps
+### VIOLATION 3: Incident Status Transition Logic
 
-1. **Complete OCP Analysis** (Priority: High)
-   - Examine provider registration patterns
-   - Verify configuration extensibility
-   - Check for type-based conditionals
+**Crate**: `ricecoder-monitoring`  
+**File**: `src/error_tracking.rs`  
+**Lines**: 582-594  
+**Severity**: MEDIUM
 
-2. **Complete LSP Analysis** (Priority: High)
-   - Validate trait implementation contracts
-   - Check for empty/throwing methods
-   - Verify blanket implementation correctness
+**Pattern**:
+```rust
+incident.timeline.push(IncidentEvent {
+    timestamp: chrono::Utc::now(),
+    event_type: match status {  // ← Hardcoded status transitions
+        IncidentStatus::Investigating => IncidentEventType::StatusChanged,
+        IncidentStatus::Identified => IncidentEventType::StatusChanged,
+        IncidentStatus::Monitoring => IncidentEventType::StatusChanged,
+        IncidentStatus::Resolved => IncidentEventType::Resolved,
+        IncidentStatus::Closed => IncidentEventType::Closed,
+    },
+    description: format!("Status changed to {:?}", status),
+    user,
+});
+```
 
-3. **Complete DIP Analysis** (Priority: Medium)
-   - Verify all inter-layer dependencies use abstractions
-   - Check for concrete type dependencies
-   - Validate dependency directions
+**Why It Violates OCP**:
+- Adding new incident statuses requires modifying match statement
+- Status transition logic coupled to enum values
+- No extensibility for custom workflows or status types
 
-4. **Create ISP Steering Document** (Priority: Low)
-   - Document ISP patterns from this codebase
-   - Provide templates for future trait design
-   - Link to this report's exemplary implementations
+**Impact**:
+- Cannot add custom statuses without code changes
+- Status transition rules are hardcoded
+- Different teams cannot customize incident workflows
+
+**Suggested Fix**:
+```rust
+// Define status transition abstraction
+pub trait StatusTransition: Send + Sync {
+    fn can_transition(&self, from: &Status, to: &Status) -> bool;
+    fn create_event(&self, status: &Status, user: Option<String>) -> IncidentEvent;
+}
+
+// Default implementation
+pub struct DefaultStatusTransition;
+
+impl StatusTransition for DefaultStatusTransition {
+    fn create_event(&self, status: &Status, user: Option<String>) -> IncidentEvent {
+        IncidentEvent {
+            timestamp: Utc::now(),
+            event_type: status.event_type(),
+            description: format!("Status changed to {:?}", status),
+            user,
+        }
+    }
+    
+    fn can_transition(&self, from: &Status, to: &Status) -> bool {
+        // Implement state machine logic
+        true
+    }
+}
+
+// Use injected transition handler
+pub struct IncidentManager {
+    transition_handler: Arc<dyn StatusTransition>,
+}
+
+impl IncidentManager {
+    pub fn update_status(&mut self, incident_id: &str, new_status: Status, user: Option<String>) 
+        -> Result<()> 
+    {
+        let incident = self.get_incident_mut(incident_id)?;
+        
+        if !self.transition_handler.can_transition(&incident.status, &new_status) {
+            return Err(Error::InvalidTransition);
+        }
+        
+        incident.status = new_status.clone();
+        incident.timeline.push(
+            self.transition_handler.create_event(&new_status, user)
+        );
+        
+        Ok(())
+    }
+}
+```
+
+**References**:
+- `learning/knowledge-base/architecture/state-machines.md`
+- `.ai/control-sack/grains/development-state-machines.md`
 
 ---
 
-## Appendix C: Additional ISP Examples
+### VIOLATION 4: Storage Backend Selection
 
-### VCS Repository Segregation (ricecoder-vcs)
+**Crate**: `ricecoder-activity-log`  
+**File**: `src/logger.rs`  
+**Lines**: 51-68  
+**Severity**: LOW
 
-**Excellent 3-trait split**:
+**Pattern**:
+```rust
+pub trait LogStorage: Send + Sync {
+    async fn store_event(&self, event: &ActivityEvent) -> ActivityLogResult<()>;
+    async fn retrieve_events(&self, filter: &EventFilter) 
+        -> ActivityLogResult<Vec<ActivityEvent>>;
+}
+
+impl ActivityLogger {
+    pub fn with_storage(config: LoggerConfig, storage: Arc<dyn LogStorage>) -> Self {
+        Self { config, storage }  // ← Accepts trait, but no factory pattern
+    }
+}
+```
+
+**Why It Violates OCP**:
+- No factory pattern for creating storage backends from configuration
+- Cannot configure storage backend via config file
+- Adding new storage types requires code changes in initialization logic
+
+**Impact**:
+- Users cannot switch storage backends via configuration
+- Testing with different backends requires manual construction
+- No plugin-based storage extensibility
+
+**Suggested Fix**:
+```rust
+// Storage factory trait
+pub trait StorageFactory: Send + Sync {
+    fn create(&self, config: &StorageConfig) -> Result<Arc<dyn LogStorage>>;
+}
+
+// Registry for storage factories
+pub struct StorageRegistry {
+    factories: HashMap<String, Box<dyn StorageFactory>>,
+}
+
+impl StorageRegistry {
+    pub fn register(&mut self, name: &str, factory: Box<dyn StorageFactory>) {
+        self.factories.insert(name.to_string(), factory);
+    }
+    
+    pub fn create_storage(&self, storage_type: &str, config: &StorageConfig) 
+        -> Result<Arc<dyn LogStorage>> 
+    {
+        self.factories.get(storage_type)
+            .ok_or_else(|| Error::UnknownStorageType(storage_type.to_string()))?
+            .create(config)
+    }
+}
+
+// Configuration-driven creation
+let storage = storage_registry.create_storage(
+    &config.storage_type,  // From config file
+    &config.storage_config
+)?;
+
+let logger = ActivityLogger::with_storage(config, storage);
+```
+
+**References**:
+- `.ai/control-sack/grains/architecture-registry-pattern.md`
+- `learning/best-practices/architecture/factory-pattern.md`
+
+---
+
+### VIOLATION 5: AppServices Hardcoded Use Cases
+
+**Crate**: `ricegrep-core`  
+**File**: `src/application/services.rs`  
+**Lines**: 31-71  
+**Severity**: HIGH
+
+**Pattern**:
+```rust
+pub struct AppServices<F, I, E> {
+    edit_file: EditFileUseCase<F, E>,      // ← Hardcoded use cases
+    search_files: SearchFilesUseCase<I, E>,
+    write_file: WriteFileUseCase<F, E>,
+}
+
+impl<F, I, E> AppServices<F, I, E> {
+    pub fn new(file_repo: F, index_repo: I, event_publisher: E) -> Self {
+        AppServices {
+            edit_file: EditFileUseCase::new(file_repo.clone(), event_publisher.clone()),
+            search_files: SearchFilesUseCase::new(index_repo, event_publisher.clone()),
+            write_file: WriteFileUseCase::new(file_repo, event_publisher),
+        }
+    }
+}
+```
+
+**Why It Violates OCP**:
+- Adding new use cases requires modifying `AppServices` struct
+- Cannot dynamically register use cases
+- Violates Single Responsibility (service locator anti-pattern)
+
+**Impact**:
+- Every new use case = struct field addition + constructor change
+- Cannot plugin custom use cases
+- Tight coupling between service container and all use cases
+
+**Suggested Fix**:
+```rust
+// Define use case trait
+pub trait UseCase: Send + Sync {
+    type Input: Any;
+    type Output: Any;
+    
+    fn name(&self) -> &str;
+    fn execute(&self, input: Self::Input) -> Result<Self::Output>;
+}
+
+// Use case registry
+pub struct UseCaseRegistry {
+    use_cases: HashMap<String, Arc<dyn Any + Send + Sync>>,
+}
+
+impl UseCaseRegistry {
+    pub fn register<U: UseCase + 'static>(&mut self, use_case: U) {
+        self.use_cases.insert(
+            use_case.name().to_string(),
+            Arc::new(use_case)
+        );
+    }
+    
+    pub fn execute<U: UseCase + 'static>(
+        &self,
+        name: &str,
+        input: U::Input
+    ) -> Result<U::Output> {
+        let use_case = self.use_cases.get(name)
+            .ok_or_else(|| Error::UseCaseNotFound(name.to_string()))?;
+        
+        let use_case = use_case.downcast_ref::<U>()
+            .ok_or_else(|| Error::InvalidUseCaseType)?;
+        
+        use_case.execute(input)
+    }
+}
+
+// Register use cases
+let mut registry = UseCaseRegistry::new();
+registry.register(EditFileUseCase::new(file_repo.clone(), event_publisher.clone()));
+registry.register(SearchFilesUseCase::new(index_repo, event_publisher.clone()));
+registry.register(WriteFileUseCase::new(file_repo, event_publisher));
+```
+
+**References**:
+- `learning/knowledge-base/architecture/use-case-pattern.md`
+- `.ai/control-sack/grains/architecture-registry-pattern.md`
+
+---
+
+### OCP Summary
+
+| Violation | Crate | File | Severity | Fix Effort |
+|-----------|-------|------|----------|------------|
+| Domain enum dispatch | ricecoder-domain-agents | models.rs:10-83 | HIGH | 2-3 days |
+| Hardcoded tool list | ricecoder-api | handlers/tools.rs:117-129 | MEDIUM | 1 day |
+| Status transitions | ricecoder-monitoring | error_tracking.rs:582-594 | MEDIUM | 1-2 days |
+| Storage factory | ricecoder-activity-log | logger.rs:51-68 | LOW | 4-8 hours |
+| Hardcoded use cases | ricegrep-core | services.rs:31-71 | HIGH | 2-3 days |
+
+**Total Estimated Effort**: 8-12 days
+
+---
+
+## Liskov Substitution Principle (LSP) Analysis
+
+### Overview
+
+The Liskov Substitution Principle states that objects of a superclass should be replaceable with objects of a subclass without breaking the application. Subtypes must be substitutable for their base types.
+
+**Violations Found**: 1 significant violation
+
+---
+
+### VIOLATION 1: DatabaseStorage Stub Implementation
+
+**Crate**: `ricecoder-activity-log`  
+**File**: `src/storage.rs`  
+**Lines**: 237-269  
+**Severity**: MEDIUM
+
+**Trait**: `LogStorage`
+
+**Pattern**:
+```rust
+#[async_trait]
+impl LogStorage for DatabaseStorage {
+    async fn store_event(&self, _event: &ActivityEvent) -> ActivityLogResult<()> {
+        // ❌ Every method returns error
+        Err(ActivityLogError::StorageError {
+            message: "Database storage not yet implemented".to_string(),
+        })
+    }
+
+    async fn retrieve_events(&self, _filter: &EventFilter) 
+        -> ActivityLogResult<Vec<ActivityEvent>> 
+    {
+        Err(ActivityLogError::StorageError {
+            message: "Database storage not yet implemented".to_string(),
+        })
+    }
+    
+    // ... all 7 methods return same error
+}
+```
+
+**Why It Violates LSP**:
+
+1. **Strengthened Preconditions**: Callers must check if they're using `DatabaseStorage` to avoid guaranteed failures
+2. **Contract Violation**: `LogStorage` trait promises storage functionality; `DatabaseStorage` guarantees failure
+3. **Broken Substitutability**: Code using `Box<dyn LogStorage>` cannot safely substitute `DatabaseStorage` for `FileStorage` or `MemoryStorage`
+4. **Runtime Failure**: Violates expectation that implementations actually implement the trait contract
+
+**Impact**:
+- Runtime errors when `DatabaseStorage` is used (guaranteed)
+- Requires special-case handling in calling code
+- Violates Open/Closed Principle (callers must modify code to handle this)
+- Cannot use polymorphism safely (`dyn LogStorage` is unreliable)
+
+**Code That Would Break**:
+```rust
+fn process_logs(storage: &dyn LogStorage) -> Result<()> {
+    // ❌ This will fail if storage is DatabaseStorage
+    storage.store_event(&event).await?;  // Always returns error
+    
+    // Caller forced to add special case:
+    if storage.type_id() == TypeId::of::<DatabaseStorage>() {
+        return Err("DatabaseStorage not supported");
+    }
+}
+```
+
+**Suggested Fix (Option 1 - Remove Until Implemented)**:
+```rust
+// Delete DatabaseStorage entirely until ready
+// This is the cleanest LSP-compliant solution
+
+// If needed for future planning, use feature flag:
+#[cfg(feature = "database-storage-preview")]
+pub struct DatabaseStorage { /* ... */ }
+```
+
+**Suggested Fix (Option 2 - Fail-Fast in Constructor)**:
+```rust
+impl DatabaseStorage {
+    pub fn new(connection_string: String, retention_policy: RetentionPolicy) -> Self {
+        // ❌ Panic immediately to prevent misuse
+        panic!(
+            "DatabaseStorage is not yet implemented. \
+             Use FileStorage or MemoryStorage instead."
+        );
+    }
+}
+```
+
+**Suggested Fix (Option 3 - Separate Trait for Incomplete Implementations)**:
+```rust
+// Mark incomplete implementations explicitly
+pub trait IncompleteLogStorage: LogStorage {
+    fn is_implemented(&self) -> bool;
+    fn implementation_status(&self) -> ImplementationStatus;
+}
+
+impl IncompleteLogStorage for DatabaseStorage {
+    fn is_implemented(&self) -> bool { false }
+    
+    fn implementation_status(&self) -> ImplementationStatus {
+        ImplementationStatus::PlannedNotImplemented
+    }
+}
+
+// Callers can check before using
+fn use_storage(storage: &dyn LogStorage) -> Result<()> {
+    if let Some(incomplete) = storage.as_any().downcast_ref::<dyn IncompleteLogStorage>() {
+        if !incomplete.is_implemented() {
+            return Err("Storage implementation not ready");
+        }
+    }
+    
+    // Safe to use
+    storage.store_event(&event).await
+}
+```
+
+**Recommended Fix**: **Option 1** (Remove until implemented) is cleanest and most LSP-compliant.
+
+**References**:
+- `learning/best-practices/architecture/interface-segregation-principle.md` - Section on stub implementations
+- `.ai/control-sack/grains/architecture-liskov-substitution.md` (create if needed)
+
+---
+
+### LSP Summary
+
+| Violation | Crate | File | Lines | Severity | Fix Effort |
+|-----------|-------|------|-------|----------|------------|
+| DatabaseStorage stubs | ricecoder-activity-log | storage.rs | 237-269 | MEDIUM | 1 hour |
+
+**Total Estimated Effort**: 1 hour (deletion) or 1-2 days (proper implementation)
+
+**Positive LSP Compliance Examples**:
+- `ricecoder-domain-agents`: All `DomainAgent` implementations are complete and functional
+- `ricecoder-monitoring`: `MetricsExporter` implementations are complete or properly documented
+- `ricegrep-core`: Repository trait implementations properly separate concerns
+- Test mocks properly isolated to `#[cfg(test)]` modules
+
+---
+
+## Interface Segregation Principle (ISP) Analysis
+
+### Overview
+
+The Interface Segregation Principle states that clients should not be forced to depend on interfaces they don't use. Large interfaces should be split into smaller, more specific ones so that clients only need to know about the methods that are of interest to them.
+
+**Violations Found**: 6 major violations (1 CRITICAL, 2 HIGH, 1 MEDIUM, 2 LOW)
+
+---
+
+### VIOLATION 1: Component Trait (CRITICAL)
+
+**Crate**: `ricecoder-tui`  
+**File**: `src/components/traits.rs`  
+**Lines**: 27-151  
+**Severity**: CRITICAL  
+**Method Count**: **25 methods** (target: ≤7)
+
+**Trait**: `Component` (deprecated but still in use by 11 implementations)
+
+**Method Groups**:
+1. **Core/Identity** (2 methods): `id()`, `clone_box()`
+2. **Rendering** (3 methods): `render()`, `bounds()`, `set_bounds()`
+3. **Input Handling** (2 methods): `update()`, `handle_focus()`
+4. **Focus Management** (5 methods): `is_focused()`, `set_focused()`, `can_focus()`, `tab_order()`, `set_tab_order()`
+5. **Visibility Control** (4 methods): `is_visible()`, `set_visible()`, `is_enabled()`, `set_enabled()`
+6. **Layering** (2 methods): `z_index()`, `set_z_index()`
+7. **Composite/Children** (6 methods): `children()`, `children_mut()`, `find_child()`, `find_child_mut()`, `add_child()`, `remove_child()`
+8. **Validation** (1 method): `validate()`
+
+**Total**: 25 methods across 8 distinct concerns
+
+**Implementations Using This Trait**: 11 found
+- `FilePickerWidget`
+- `MessagingChatWidget`
+- `MessagingStatusBarWidget`
+- `ChatWidget`
+- `CommandPaletteWidget`
+- `ToolOutput`
+- `ScreenReaderAnnouncer`
+- `ProviderManager`
+- `ProviderStatusWidget`
+- `ProviderPerformanceWidget`
+- (1 more)
+
+**Why It Violates ISP**:
+- Simple display widgets don't need composite operations (6 methods unused)
+- Non-interactive components don't need focus/input handling (7 methods unused)
+- Static components don't need visibility/enabled state (4 methods unused)
+- Read-only components don't need mutation methods (8+ methods unused)
+- Mixes 8 distinct concerns in single interface
+
+**Impact**:
+- High implementation burden for simple widgets (20 unused methods)
+- Difficult to test (must mock all 25 methods)
+- Unclear which methods are actually used by each implementation
+- Hard to maintain (changes to any concern affect all 11 implementations)
+
+**Suggested Fix (Already Partially Implemented)**:
+
+The codebase already has segregated traits (lines 159-208), but the deprecated `Component` trait is still in use:
 
 ```rust
-/// Read-only repository status queries (6 methods)
-pub trait RepositoryQuery {
-    fn get_status(&self) -> Result<RepositoryStatus>;
-    fn get_current_branch(&self) -> Result<Branch>;
-    fn get_branches(&self) -> Result<Vec<Branch>>;
-    fn is_clean(&self) -> Result<bool>;
-    fn count_uncommitted_changes(&self) -> Result<usize>;
-    fn get_root_path(&self) -> Result<String>;
+// ✅ Already defined (GOOD):
+trait Renderable {          // 4 methods
+    fn id() -> ComponentId;
+    fn render(...);
+    fn bounds() -> Rect;
+    fn set_bounds(...);
 }
 
-/// File inspection operations (2 methods)
-pub trait RepositoryFileInspection {
-    fn get_modified_files(&self) -> Result<Vec<ModifiedFile>>;
-    fn get_file_diff(&self, file_path: &Path) -> Result<String>;
+trait Interactive {         // 2 methods
+    fn update(...);
+    fn handle_focus(...);
 }
 
-/// Write operations for repository changes (4 methods)
-pub trait RepositoryMutation {
-    fn stage_file(&self, file_path: &Path) -> Result<()>;
-    fn unstage_file(&self, file_path: &Path) -> Result<()>;
-    fn stage_all(&self) -> Result<()>;
-    fn reset_all(&self) -> Result<()>;
+trait Focusable {          // 5 methods
+    fn is_focused();
+    fn set_focused();
+    fn can_focus();
+    fn tab_order();
+    fn set_tab_order();
 }
 
-/// Composite trait for backward compatibility
-pub trait Repository: RepositoryQuery + RepositoryFileInspection + RepositoryMutation {}
+trait Visible {            // 4 methods
+    fn is_visible();
+    fn set_visible();
+    fn is_enabled();
+    fn set_enabled();
+}
+
+trait Layered {            // 2 methods
+    fn z_index();
+    fn set_z_index();
+}
+
+trait Composite {          // 6 methods
+    fn children();
+    fn children_mut();
+    fn find_child();
+    fn find_child_mut();
+    fn add_child();
+    fn remove_child();
+}
+
+trait Validatable {        // 1 method
+    fn validate();
+}
 ```
 
-**Why This Is Excellent**:
-1. ✅ **Clear role separation**: Read queries, file inspection, write mutations
-2. ✅ **Appropriate method counts**: 6, 2, 4 methods respectively (all ≤ 7)
-3. ✅ **Security boundaries**: Read-only clients can depend on `RepositoryQuery` only
-4. ✅ **Testability**: Easy to mock specific capabilities
-5. ✅ **Backward compatible**: Composite trait preserves existing API
+**Required Action**:
+1. Remove `#[deprecated]` attribute and **delete** `Component` trait entirely
+2. Update all 11 implementations to use segregated traits
+3. Update calling code to use specific traits instead of `Component`
+4. Remove blanket implementation (lines 219-340)
+
+**References**:
+- `learning/best-practices/architecture/interface-segregation-principle.md` - Splitting strategies
+- `.ai/control-sack/grains/architecture-interface-segregation.md` - Generic ISP guidance
 
 ---
 
-## Appendix D: Comparison with Other Codebases
+### VIOLATION 2: Plugin Trait (HIGH)
 
-### RiceCoder vs. Typical Rust Projects
+**Crate**: `ricecoder-tui`  
+**File**: `src/plugins.rs`  
+**Lines**: 124-185  
+**Severity**: HIGH  
+**Method Count**: **11 methods** (target: ≤7)
 
-| Aspect | RiceCoder | Typical Rust Project | Assessment |
-|--------|-----------|---------------------|------------|
-| **ISP Compliance** | Multiple exemplary implementations | Often monolithic traits | ✅ **Superior** |
-| **DIP Architecture** | 100% port/adapter across 56 crates | Partial or inconsistent | ✅ **Exemplary** |
-| **OCP Extensibility** | Configuration + Registry + Traits | Code modification common | ✅ **Excellent** |
-| **LSP Adherence** | 98.2% (1 minor issue) | Varies widely | ✅ **Very Good** |
-| **Trait Size** | 1-7 methods (recommended range) | Often 10-20+ methods | ✅ **Best Practice** |
-
-### Key Differentiators
-
-1. **Consistent Patterns**: All 56 crates follow same architectural principles
-2. **ISP by Default**: New traits designed with segregation from the start
-3. **Domain-First**: Domain layer always defines interfaces
-4. **Backward Compatibility**: Deprecated traits remain for smooth migration
+**Suggested Fix**: Split into `PluginCore`, `PluginLifecycle`, `PluginMessaging`, `PluginRendering`, `PluginConfigurable`
 
 ---
 
-**Report Status**: ✅ **COMPLETE**  
-**Completion**: 100% (All O-L-I-D principles analyzed)  
-**Overall Grade**: **A- (Excellent)** - 98.2% compliance across 56 crates
+### VIOLATION 3-6: Other ISP Violations
+
+See full report for:
+- Repository trait (deprecated) - HIGH
+- EnterpriseProvider (deprecated) - MEDIUM
+- AiProviderChat - LOW
+- KeybindManager - LOW
 
 ---
 
-## Final Assessment
+### ISP Summary
 
-### What RiceCoder Does Well
+| Violation | Crate | Method Count | Severity | Fix Effort |
+|-----------|-------|--------------|----------|------------|
+| Component trait | ricecoder-tui | 25 | CRITICAL | 5-7 days |
+| Plugin trait | ricecoder-tui | 11 | HIGH | 3-4 days |
+| Repository (deprecated) | ricecoder-vcs | 12 | HIGH | 1-2 days |
+| EnterpriseProvider (deprecated) | ricecoder-industry | 8 | MEDIUM | 1 day |
+| AiProviderChat | ricecoder-domain | 4 | LOW | 4-6 hours |
+| KeybindManager | ricecoder-keybinds | 3 | LOW | 2-4 hours |
 
-1. **Interface Segregation (ISP)**: Multiple exemplary implementations
-   - AI Provider ports: 4-method focused traits
-   - TUI Components: Deprecated monolithic trait, replaced with 7 focused traits
-   - VCS Repository: 3-trait segregation (Query, FileInspection, Mutation)
+**Total Estimated Effort**: 11-16 days
 
-2. **Dependency Inversion (DIP)**: Textbook hexagonal architecture
-   - All 56 crates follow port/adapter pattern
-   - Domain layer defines all interfaces
-   - Zero high-level → low-level concrete dependencies
+---
 
-3. **Open/Closed (OCP)**: Configuration-driven extensibility
-   - Provider registry pattern (10+ implementations)
-   - Plugin architecture
-   - Theme system, keybinding system
+## Dependency Inversion Principle (DIP) Analysis
 
-### What Needs Minor Improvement
+### Overview
 
-1. **Liskov Substitution (LSP)**: Streaming providers
-   - **Issue**: Base trait includes streaming, but not all providers implement it
-   - **Fix**: Segregate into optional `StreamingProvider` trait
-   - **Impact**: Low (1 minor issue in 56 crates)
+The Dependency Inversion Principle states that high-level modules should not depend on low-level modules; both should depend on abstractions.
 
-### Recommendations for Future Development
+**Violations Found**: 4 major violations
 
-1. **Continue ISP Excellence**: Use existing patterns as templates
-2. **Fix Streaming LSP Issue**: 1-2 day effort, high value
-3. **Document Patterns**: Create steering for SOLID compliance in Rust
+---
 
-**This codebase is an excellent reference implementation for SOLID principles in Rust.**
+### VIOLATION 1: AppState Depends on Concrete Types
 
+**Crate**: `ricecoder-api`  
+**File**: `src/state.rs`  
+**Lines**: 5-20  
+**Severity**: HIGH
+
+**Suggested Fix**: Define trait abstractions (`ActivityLogging`, `SessionLifecycle`, `SessionSharing`) and inject dependencies
+
+---
+
+### VIOLATION 2-4: Other DIP Violations
+
+See full report for:
+- KnowledgeBaseManager PathResolver dependency
+- ActivityLogger hard-coded MemoryStorage
+- MetricsCollector global state
+
+---
+
+### DIP Summary
+
+| Violation | Crate | Severity | Fix Effort |
+|-----------|-------|----------|------------|
+| AppState concrete deps | ricecoder-api | HIGH | 2-3 days |
+| PathResolver static call | ricecoder-domain-agents | HIGH | 1-2 days |
+| MemoryStorage hard-coded | ricecoder-activity-log | HIGH | 1 day |
+| Global metrics state | ricecoder-monitoring | HIGH | 2-3 days |
+
+**Total Estimated Effort**: 6-9 days
+
+---
+
+## Priority Fixes
+
+### Critical (Immediate)
+
+1. **Component Trait Removal** (ISP) - 5-7 days
+2. **Domain Enum Registry** (OCP) - 2-3 days
+3. **AppState Abstraction** (DIP) - 2-3 days
+
+### High Priority (Next Release)
+
+4. **Plugin Trait Split** (ISP) - 3-4 days
+5. **AppServices Registry** (OCP) - 2-3 days
+6. **MetricsCollector DI** (DIP) - 2-3 days
+
+---
+
+## Conclusion
+
+The RiceCoder codebase demonstrates **strong SOLID awareness** with many well-designed abstractions. Critical issues exist in legacy code, particularly the Component trait (25 methods) and missing dependency abstractions.
+
+**Estimated Total Effort**: 30-40 days to fix all violations
+
+**Recommended Approach**:
+1. Fix ISP (Component trait) - highest impact
+2. Add DIP abstraction layers - enables testing
+3. Implement OCP registry patterns - enables extensibility
+4. Fix LSP violations - cleanup
+
+---
+
+**Report Generated**: 2025-12-26  
+**Version**: 1.0

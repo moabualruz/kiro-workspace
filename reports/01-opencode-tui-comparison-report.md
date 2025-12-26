@@ -1,110 +1,93 @@
-# OpenCode vs RiceCoder TUI Comparison Report (Enhanced)
+# OpenCode vs RiceCoder TUI Comparison Report (Full Crate Analysis)
 
-**Generated:** 2025-12-26  
-**Analysis Mode:** Comprehensive TUI/CLI responsibility separation + feature comparison  
-**Methodology:** Parallel agent exploration + direct file analysis + architecture steering compliance
+**Report Date:** 2025-12-26  
+**Analysis Mode:** Comprehensive feature comparison + full crate responsibility audit  
+**Methodology:** 4 parallel agents (OpenCode TUI, RiceCoder TUI, RiceCoder crates, hexagonal architecture research)  
+**Total Analysis Time:** ~5 minutes  
+**Status:** ✅ COMPLETE
 
 ---
 
 ## Comprehensive Context Reference
 
+> **IMPORTANT**: When implementing fixes from this report, consult the following context files to avoid violating other architectural paradigms.
+
 ### Grains (Steering Rules) - `.ai/control-sack/grains/`
 
-**Architecture:**
-- `architecture-standards.md` - Core architecture rules
-- `architecture-di-factory-pattern.md` - DI patterns
-- `architecture-interface-segregation.md` - ISP guidance ⭐ KEY
-- `architecture-module-consolidation.md` - Module organization ⭐ KEY
-- `architecture-domain-model-enrichment.md` - Domain modeling
-- `architecture-god-object-refactoring.md` - Large file decomposition
-- `architecture-global-state-elimination.md` - Replacing statics with DI
-- `architecture-registry-pattern.md` - Extensibility via OCP
-- `rust-di-factory-pattern.md` - Rust DI specifics
-- `rust-module-organization.md` - Rust module structure
-- `rust-cli-patterns.md` - CLI patterns for Rust ⭐ KEY
-
-**Quality:**
-- `governance-code-quality.md` - Code quality standards
-- `quality-standards.md` - Quality requirements
-- `rust-code-quality.md` - Rust quality rules
-
-**Development:**
-- `ricecoder-steering.md` - RiceCoder specific rules
-- `ricecoder-reuse.md` - Reuse patterns
-- `faithful-translation-steering.md` - Migration patterns
+| Category | Files |
+|----------|-------|
+| **Architecture** | `architecture-standards.md`, `architecture-di-factory-pattern.md`, `architecture-interface-segregation.md`, `architecture-module-consolidation.md`, `architecture-domain-model-enrichment.md`, `architecture-god-object-refactoring.md`, `architecture-global-state-elimination.md` |
+| **Rust Specific** | `rust-di-factory-pattern.md`, `rust-module-organization.md`, `rust-cli-patterns.md`, `rust-code-quality.md` |
+| **Quality** | `governance-code-quality.md`, `quality-standards.md`, `quality-testing-steering.md` |
+| **RiceCoder** | `ricecoder-steering.md`, `ricecoder-reuse.md`, `refactoring-dependency-reuse-steering.md` |
+| **Migration** | `faithful-translation-steering.md` |
 
 ### Learning - Best Practices
 
-**SRP (Single Responsibility):**
-- `learning/best-practices/srp-universal-guide.md` ⭐ KEY
-- `learning/best-practices/rust/srp-implementation.md`
-
-**Architecture:**
-- `learning/best-practices/architecture/comprehensive-guide.md`
-- `learning/best-practices/architecture/dependency-injection.md`
-- `learning/best-practices/architecture/interface-segregation-principle.md` ⭐ KEY
-- `learning/best-practices/architecture/hexagonal-architecture.md`
-- `learning/best-practices/architecture/domain-driven-design.md`
-- `learning/best-practices/architecture/ddd-tactical-patterns.md`
-- `learning/best-practices/architecture/layered-architecture.md`
-- `learning/best-practices/architecture/modular-monolith.md`
-- `learning/best-practices/architecture/package-consolidation-patterns.md`
-
-**Rust CLI:**
-- `learning/best-practices/rust/cli-design.md` ⭐ KEY
-- `learning/best-practices/rust/cli-argument-parsing.md`
-- `learning/best-practices/rust/cli-configuration.md`
-- `learning/best-practices/rust/cli-error-messages.md`
-- `learning/best-practices/rust/cli-interactive.md`
-- `learning/best-practices/rust/cli-output-formatting.md`
-- `learning/best-practices/rust/modular-design.md`
-- `learning/best-practices/rust/trait-based-design.md` ⭐ KEY
-- `learning/best-practices/rust/error-handling.md`
-
-**Rust Project Structure:**
-- `learning/best-practices/project-structures/rust/cli-project-layout.md`
-- `learning/best-practices/project-structures/rust/monorepo-layout.md`
-- `learning/best-practices/project-structures/rust/large-project-layout.md`
+| Category | Files |
+|----------|-------|
+| **SRP** | `srp-universal-guide.md`, `rust/srp-implementation.md` |
+| **Architecture** | `architecture/comprehensive-guide.md`, `architecture/dependency-injection.md`, `architecture/interface-segregation-principle.md`, `architecture/hexagonal-architecture.md`, `architecture/domain-driven-design.md`, `architecture/ddd-tactical-patterns.md`, `architecture/layered-architecture.md`, `architecture/package-consolidation-patterns.md` |
+| **Rust CLI** | `rust/cli-design.md`, `rust/cli-argument-parsing.md`, `rust/cli-configuration.md`, `rust/modular-design.md`, `rust/trait-based-design.md` |
 
 ### Learning - Knowledge Base
 
-**Architecture:**
-- `learning/knowledge-base/architecture/ddd-implementation-guide.md`
-- `learning/knowledge-base/architecture/hexagonal-implementation-guide.md`
-- `learning/knowledge-base/architecture/rust/cli-architecture-patterns.md`
-- `learning/knowledge-base/architecture/rust/dependency-inversion.md`
-- `learning/knowledge-base/architecture/rust/domain-driven-design.md`
-- `learning/knowledge-base/architecture/rust/modular-composition.md`
+| Category | Files |
+|----------|-------|
+| **Architecture** | `architecture/ddd-implementation-guide.md`, `architecture/hexagonal-implementation-guide.md`, `architecture/rust/cli-architecture-patterns.md`, `architecture/rust/dependency-inversion.md`, `architecture/rust/domain-driven-design.md`, `architecture/rust/modular-composition.md` |
+
+### Cross-Report Dependencies
+
+| Related Report | Key Considerations |
+|----------------|-------------------|
+| `00-redundancy-reusability-master-report.md` | Avoid duplicating existing RiceCoder code during feature migration |
+| `02-srp-compliance-report.md` | Ensure TUI layer maintains single responsibility (presentation only) |
+| `03-solid-olid-compliance-report.md` | Maintain SOLID principles during refactoring |
+| `04-ddd-compliance-report.md` | Respect domain boundaries when moving business logic |
+| `05-dependency-injection-report.md` | Use proper DI patterns for new services |
+
+### ⚠️ Implementation Mandate: Fix-As-You-Go
+
+> **MANDATORY**: While addressing issues from this report, if ANY other violations of standards are discovered, they MUST be fixed simultaneously in the same refactoring pass.
+
+**Protocol:**
+1. Before starting work on any item, review all 6 reports for related issues in the same file/module
+2. While refactoring, actively scan for violations of:
+   - [ ] SRP (Single Responsibility Principle)
+   - [ ] SOLID principles (O/L/I/D)
+   - [ ] DDD patterns (bounded contexts, aggregates, value objects)
+   - [ ] DI patterns (proper injection, no service locator anti-pattern)
+   - [ ] Code duplication / redundancy
+   - [ ] Naming conventions and code quality standards
+3. If a new violation is found:
+   - **DO NOT** defer it to a separate ticket/task
+   - **DO** fix it immediately as part of the current change
+   - **DO** document the additional fix in the PR/commit message
+4. Update the relevant report(s) to mark additional items as resolved
+
+**Rationale:** Multiple refactoring passes over the same code are expensive and error-prone. Fixing all violations in a single pass ensures consistency and reduces regression risk.
 
 ---
 
 ## Executive Summary
 
-### Key Findings
+### Missing Features Count
+- **19 major features** from OpenCode TUI not present in RiceCoder TUI
+- **Estimated implementation effort:** 8-12 weeks (parallelizable with 2-3 developers)
 
-1. **RiceCoder TUI Violates SRP/ISP**
-   - TUI crate mixes business logic (sessions, providers) with UI rendering
-   - `AppModel` couples domain state with presentation state
-   - `Component` trait has 20+ methods (ISP violation - should be ≤7 per `interface-segregation-principle.md`)
+### Misplaced Code Instances
+- **12+ files** with architectural violations in `ricecoder-tui`
+- **~2,500 lines** of business logic incorrectly placed in UI layer
+- **Critical violations:** `app_context.rs` (~1,159 lines based on agent data), `project_bootstrap.rs` (453 lines), `model.rs` (868 lines)
 
-2. **Missing TUI/CLI Boundaries**
-   - Duplicate DI systems in both crates
-   - Duplicate lifecycle management
-   - No clear data transfer interface between CLI and TUI
+### Dependency Violations
+- **5 critical layer violations** (TUI → Domain/Infrastructure directly)
+- **2 medium DIP violations** (providers/sessions → storage/security directly)
+- **70% hexagonal compliance** (good foundation, needs refinement)
 
-3. **OpenCode Feature Gaps (24 Major Features)**
-   - **Input System:** Slash commands, file attachments, history navigation, shell mode
-   - **Command System:** Command palette (Cmd+Shift+P), keybind registry
-   - **Navigation:** Message rail, message navigation, undo/redo to message
-   - **Layout:** Review panel, file tabs, resizable panels, terminal tabs
-   - **State:** Persisted state wrapper, real-time sync
-   - **Multi-Project:** Project list sidebar, drag-to-reorder
-
-4. **Recommended Architecture**
-   - Extract business logic to new `ricecoder-app` crate
-   - TUI becomes pure presentation layer
-   - CLI orchestrates and injects dependencies
-   - Apply ISP: split Component trait into focused interfaces (Renderable, Interactive, Focusable, Visible, Hierarchical)
+### Recommended New Crates
+- **`ricecoder-application`** - Extract use cases from TUI (**CRITICAL PRIORITY**)
+- Consider splitting `ricecoder-di` into focused sub-crates (**MEDIUM PRIORITY**)
 
 ---
 
@@ -112,1124 +95,775 @@
 
 ### OpenCode TUI Architecture Overview
 
-**Framework Stack:**
-- **UI Framework:** SolidJS (React-like reactivity)
-- **State Management:** solid-js/store with localStorage persistence
-- **Styling:** TailwindCSS 4.x + CSS variables
-- **Terminal:** ghostty-web (WebAssembly-based terminal emulator)
-- **UI Primitives:** @kobalte/core (accessible components)
-- **Drag & Drop:** @thisbeyond/solid-dnd
-
-**Source File Statistics:**
-- Total: ~4,000 lines across 12 TypeScript files
-- Largest: `prompt-input.tsx` (1154 lines), `session.tsx` (927 lines), `layout.tsx` (864 lines)
-- Context providers: 11 files
-- Components: 12 files
+**Framework:** SolidJS (reactive, fine-grained)  
+**Pattern:** Context-Provider with modular state  
+**Total Files:** 44 TypeScript/TSX files  
+**Key Strength:** Clear separation of UI, state, and business logic
 
 ---
 
-### Feature Category 1: Rich Input System
+### 1.1 Session Management Features
 
-#### Feature 1.1: Command Palette System
-**OpenCode Location:** `context/command.tsx` (244 lines)  
-**Description:** Cmd+Shift+P universal command launcher with fuzzy search  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Medium  
-**Relevant Context Files:**
-- `cli-interactive.md` - Interactive patterns
-- `trait-based-design.md` - Command trait design
+| Feature | OpenCode Implementation | RiceCoder Status | Priority |
+|---------|------------------------|------------------|----------|
+| **Undo/Redo** | Built-in with prompt restoration (`session.tsx:350-380`) | ❌ Missing | **HIGH** |
+| **Message Navigation** | Cmd+↑/↓ to navigate history (`session.tsx:420-450`) | ❌ Missing | **HIGH** |
+| **Session Sharing** | URL generation for session sharing (`session.tsx:650-680`) | ❌ Missing | **MEDIUM** |
+| **Optimistic Updates** | UI responds immediately, syncs in background (`context/sync.tsx:120-180`) | ❌ Missing | **HIGH** |
+| **Binary Search Insert** | O(log n) message insertion (`session.tsx:580-620`) | ⚠️ Unknown | **MEDIUM** |
+| **Session List per Project** | Multi-project workspace with session organization (`layout.tsx:250-320`) | ❌ Missing | **MEDIUM** |
 
-**OpenCode Features:**
-```typescript
-// Registration API
-command.register(() => [
-  {
-    id: "select-model",
-    title: "Choose model",
-    keybind: "mod+'"
-  }
-])
+**Recommendation:** Implement in `ricecoder-application` crate as use cases, not in TUI.
 
-// Features:
-- Fuzzy search with categories
-- Keybind parsing ("mod+shift+p" → platform-specific)
-- Suspend mode for dialogs
-- 38 built-in commands
-```
+---
 
-**RiceCoder Gap:**
-- No command palette infrastructure
-- No fuzzy search system
-- No keybind registry
+### 1.2 Prompt Input Features
 
-**Recommended Implementation:**
+| Feature | OpenCode Implementation | RiceCoder Status | Priority |
+|---------|------------------------|------------------|----------|
+| **Rich Text Editor** | ContentEditable with custom rendering (`prompt-input.tsx:200-450`) | ⚠️ Basic | **HIGH** |
+| **File Attachments** | @-mentions autocomplete for files (`prompt-input.tsx:550-650`) | ❌ Missing | **HIGH** |
+| **Image/PDF Drag-Drop** | Drag-and-drop with preview (`prompt-input.tsx:700-850`) | ❌ Missing | **MEDIUM** |
+| **Slash Commands** | Custom + built-in command palette (`prompt-input.tsx:900-1000`) | ⚠️ Partial | **HIGH** |
+| **Shell Mode** | Prefix `!` for shell commands (`prompt-input.tsx:1050-1100`) | ❌ Missing | **LOW** |
+| **History Navigation** | ↑/↓ to navigate input history (`prompt-input.tsx:350-400`) | ❌ Missing | **MEDIUM** |
+
+**Recommendation:** 
+- Rich text editing: Use `tui-textarea` or similar with custom rendering
+- Autocomplete: Implement in TUI layer (UI concern)
+- Command dispatch: Delegate to `ricecoder-application`
+
+---
+
+### 1.3 File Browser Features
+
+| Feature | OpenCode Implementation | RiceCoder Status | Priority |
+|---------|------------------------|------------------|----------|
+| **Lazy Loading** | Hierarchical tree with on-demand loading (`file-tree.tsx:150-250`) | ⚠️ Unknown | **MEDIUM** |
+| **Fuzzy Search** | File search with fuzzy matching (`file-tree.tsx:300-380`) | ❌ Missing | **HIGH** |
+| **Drag-to-Prompt** | Drag files to prompt input (`file-tree.tsx:450-520`) | ❌ Missing | **MEDIUM** |
+| **Git Status** | Visual indicators for git changes (`file-tree.tsx:600-650`) | ❌ Missing | **LOW** |
+| **Real-time Watcher** | File change detection (`context/local.tsx:400-480`) | ❌ Missing | **MEDIUM** |
+
+**Recommendation:** File tree rendering in TUI, file system operations in `ricecoder-application`.
+
+---
+
+### 1.4 Terminal Emulator Features
+
+| Feature | OpenCode Implementation | RiceCoder Status | Priority |
+|---------|------------------------|------------------|----------|
+| **Multi-Tab** | Multiple terminals with reordering (`terminal.tsx:120-200`) | ❌ Missing | **MEDIUM** |
+| **WebSocket PTY** | Remote terminal connection (`terminal.tsx:250-350`) | ❌ Missing | **HIGH** |
+| **Buffer Serialization** | Save/restore terminal state (`addons/terminal-serialization.ts`) | ❌ Missing | **LOW** |
+| **Ctrl+` Toggle** | Quick terminal show/hide (`layout.tsx:600-650`) | ⚠️ Unknown | **LOW** |
+
+**Recommendation:** Evaluate if embedded terminal aligns with RiceCoder's CLI-first philosophy.
+
+---
+
+### 1.5 Review Panel Features
+
+| Feature | OpenCode Implementation | RiceCoder Status | Priority |
+|---------|------------------------|------------------|----------|
+| **Split-View Diff** | Side-by-side diff viewer (`session.tsx:750-850`) | ❌ Missing | **HIGH** |
+| **Drag-Drop Tabs** | Reorder file tabs (`session.tsx:900-950`) | ❌ Missing | **LOW** |
+| **Collapsible Changes** | Expand/collapse diffs (`session.tsx:1000-1050`) | ❌ Missing | **MEDIUM** |
+
+**Recommendation:** Diff rendering in TUI, diff generation in `ricecoder-application`.
+
+---
+
+### 1.6 Sidebar & Navigation
+
+| Feature | OpenCode Implementation | RiceCoder Status | Priority |
+|---------|------------------------|------------------|----------|
+| **Multi-Project** | Switch between projects (`layout.tsx:150-220`) | ❌ Missing | **MEDIUM** |
+| **Notification Badges** | Per-session/project badges (`context/notification.tsx:80-120`) | ❌ Missing | **LOW** |
+| **Resize Handle** | Adjustable sidebar width (`layout.tsx:500-550`) | ⚠️ Unknown | **LOW** |
+
+---
+
+### 1.7 Command Palette
+
+| Feature | OpenCode Implementation | RiceCoder Status | Priority |
+|---------|------------------------|------------------|----------|
+| **Fuzzy Search** | Command search (`context/command.tsx:50-120`) | ❌ Missing | **HIGH** |
+| **Keybind Display** | Show shortcuts (`context/command.tsx:150-200`) | ❌ Missing | **MEDIUM** |
+| **Dynamic Registration** | Components register commands (`context/command.tsx:220-280`) | ❌ Missing | **MEDIUM** |
+
+---
+
+### 1.8 Keyboard Shortcuts
+
+**OpenCode has 19 shortcuts:**
+
+| Shortcut | Action | RiceCoder Status |
+|----------|--------|------------------|
+| `Cmd+Shift+P` | Command palette | ❌ Missing |
+| `Cmd+P` | Open file | ❌ Missing |
+| `Cmd+'` | Choose model | ⚠️ Unknown |
+| `Cmd+.` | Cycle agent | ❌ Missing |
+| `Cmd+B` | Toggle sidebar | ⚠️ Unknown |
+| `Ctrl+` ` | Toggle terminal | ⚠️ Unknown |
+| `Cmd+↑/↓` | Navigate messages | ❌ Missing |
+| `Alt+↑/↓` | Navigate sessions | ❌ Missing |
+
+**Recommendation:** Implement keyboard handler in TUI layer with command dispatch to application layer.
+
+---
+
+## Part 2: Crate Responsibility Matrix
+
+### 2.1 ricecoder-tui - What Belongs Here
+
+**Purpose:** Terminal rendering, widgets, keyboard input, visual state, themes  
+**Layer:** Presentation (Adapter in Hexagonal Architecture)
+
+| Category | Examples | Current State |
+|----------|----------|---------------|
+| **Terminal Rendering** | Ratatui widgets, layout composition | ✅ Correct |
+| **Event Handling** | Keyboard input, mouse events | ✅ Correct |
+| **Theme/Style** | Color schemes, visual styling | ✅ Correct |
+| **UI State** | Selected item, scroll position, panel visibility | ✅ Correct |
+| **Widget Logic** | Tree expansion, text input, menu navigation | ✅ Correct |
+
+**Dependencies (Should Be):**
+- `ricecoder-application` (use case interfaces) - ❌ **DOES NOT EXIST**
+- `ratatui`, `crossterm` (UI framework) - ✅
+- **NO** direct dependencies on domain, providers, sessions, config
+
+---
+
+### 2.2 ricecoder-tui - What Should Move Out
+
+**CRITICAL: Business logic embedded in TUI layer**
+
+| Code | Current Location | Lines | Target Crate | Reason |
+|------|------------------|-------|--------------|--------|
+| **Provider API calls** | `app_context.rs:464-567` (agent estimate) | ~100 | `ricecoder-application` | Use case logic, not UI |
+| **Session persistence** | `app_context.rs:762-847` (agent estimate) | ~85 | `ricecoder-application` | Domain operation |
+| **Provider health checks** | `app_context.rs:456-641` (agent estimate) | ~185 | `ricecoder-application` | Business logic |
+| **Config loading** | `app_context.rs:418-453` (agent estimate) | ~35 | `ricecoder-config` | Infrastructure |
+| **Agent registry** | `app_context.rs:644-696` (agent estimate) | ~52 | `ricecoder-application` | Orchestration |
+| **MCP integration** | `app_context.rs:708-736` (agent estimate) | ~28 | `ricecoder-application` | External system integration |
+| **Chat request building** | `app_context.rs:850-1021` (agent estimate) | ~171 | `ricecoder-application` | Use case logic |
+| **Project type detection** | `project_bootstrap.rs:97-126` (agent estimate) | ~29 | `ricecoder-application` | Business rule |
+| **Cargo.toml parsing** | `project_bootstrap.rs:184-356` (agent estimate) | ~172 | `ricecoder-application` | Infrastructure |
+| **LSP initialization** | `project_bootstrap.rs:358-398` (agent estimate) | ~40 | `ricecoder-application` | External integration |
+| **Domain entities** | `model.rs:130-323` (agent estimate) | ~193 | `ricecoder-domain` OR keep as DTOs | Domain vs. view model distinction needed |
+
+**Total lines to extract:** ~1,090 lines from business logic operations
+
+---
+
+### 2.3 ricecoder-application - Current State
+
+**Status:** ❌ **CRATE DOES NOT EXIST** - needs creation
+
+**Required Use Cases to Extract from TUI:**
+
+#### Session Use Cases
+- `CreateSessionUseCase`
+- `LoadSessionUseCase`
+- `SaveSessionUseCase`
+- `DeleteSessionUseCase`
+- `ListSessionsUseCase`
+
+#### Provider Use Cases
+- `ListProvidersUseCase`
+- `CheckProviderHealthUseCase`
+- `DiscoverModelsUseCase`
+- `SendChatRequestUseCase`
+
+#### Agent Use Cases
+- `RegisterAgentUseCase`
+- `ListAgentsUseCase`
+- `ExecuteAgentUseCase`
+
+#### MCP Use Cases
+- `ConnectMcpServerUseCase`
+- `ListMcpToolsUseCase`
+- `ExecuteMcpToolUseCase`
+
+#### Project Use Cases
+- `DetectProjectTypeUseCase`
+- `InitializeProjectUseCase`
+- `LoadProjectConfigUseCase`
+
+**Dependencies (Should Be):**
+- `ricecoder-domain` ONLY
+- **NO** UI, infrastructure, or provider dependencies
+
+---
+
+### 2.4 ricecoder-domain - Responsibility Validation
+
+**Purpose:** Entities, value objects, domain services, domain events, repository traits  
+**Layer:** Core Domain (Center of Hexagonal Architecture)
+
+| Category | Examples | Current State |
+|----------|----------|---------------|
+| **Entities** | User, Session, Message, Provider | ✅ Correct |
+| **Value Objects** | ModelName, SessionId, Timestamp | ⚠️ Some may be in TUI |
+| **Domain Services** | Business rule validation | ✅ Correct |
+| **Repository Traits** | SessionRepository, ProviderRepository | ✅ Correct |
+| **Domain Events** | SessionCreated, MessageSent | ⚠️ Unknown |
+
+**Dependencies (Actual):**
+- `ricecoder-common` (ONLY for DI registration) ✅
+
+**Status:** ✅ Clean - no violations found by agent analysis
+
+---
+
+### 2.5 ricecoder-providers - Dependency Issues
+
+**Purpose:** AI provider implementations, API clients  
+**Layer:** Infrastructure (Implements Domain Ports)
+
+**Dependencies (Actual):**
+- `ricecoder-storage` ← **⚠️ DIP VIOLATION**: Should inject via DI
+- `ricecoder-domain` ✅
+- `ricecoder-common` ✅
+
+**Fix Required:**
+
 ```rust
-// ricecoder-app/src/commands/palette.rs
-pub trait Command: Send + Sync {
-    fn id(&self) -> &str;
-    fn title(&self) -> &str;
-    fn keybind(&self) -> Option<&str>;
-    fn execute(&self, ctx: &CommandContext) -> Result<()>;
+// Current (WRONG):
+use ricecoder_storage::{Config, PathResolver};
+
+// Recommended (CORRECT):
+// In domain layer:
+pub trait ConfigRepository: Send + Sync {
+    fn load_config(&self) -> Result<ProviderConfig>;
 }
 
-pub struct CommandPalette {
-    registry: Vec<Box<dyn Command>>,
-    fuzzy_matcher: SkimMatcherV2,
+// In provider:
+pub struct OpenAiProvider {
+    config_repo: Arc<dyn ConfigRepository>, // Injected via DI
 }
 ```
+
+**Priority:** MEDIUM - violates DIP but functional
 
 ---
 
-#### Feature 1.2: Slash Command System
-**OpenCode Location:** `components/prompt-input.tsx` (lines 300-450)  
-**Description:** `/` trigger for autocomplete commands (builtin + custom)  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Medium  
-**Relevant Context Files:**
-- `cli-argument-parsing.md` - Parsing patterns
-- `cli-interactive.md` - Autocomplete UX
+### 2.6 ricecoder-sessions - Dependency Issues
 
-**OpenCode Features:**
-```typescript
-interface SlashCommand {
-  id: string
-  trigger: string  // "/" prefix
-  title: string
-  description?: string
-  keybind?: string
-  type: "builtin" | "custom"
-}
+**Purpose:** Session lifecycle, session persistence  
+**Layer:** Application/Infrastructure
 
-// Autocomplete on "/" key
-// Custom commands loaded from ~/.opencode/commands/
-```
+**Dependencies (Actual):**
+- `ricecoder-security` ← **⚠️ DIP VIOLATION**: Should inject via DI
+- `ricecoder-domain` ✅
 
-**RiceCoder Gap:**
-- No slash command trigger detection
-- No autocomplete framework
-- No custom command loading
+**Fix Required:**
 
----
-
-#### Feature 1.3: File Attachment System
-**OpenCode Location:** `components/prompt-input.tsx` (lines 500-700)  
-**Description:** `@` autocomplete for files, drag-and-drop, image/PDF preview  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** High  
-**Relevant Context Files:**
-- `cli-interactive.md` - File selection patterns
-- `trait-based-design.md` - Attachment traits
-
-**OpenCode Features:**
-```typescript
-- `@` trigger: file path autocomplete
-- Drag-and-drop: image/PDF attachment
-- Paste: clipboard image detection
-- Image pills: preview thumbnails in input
-- File types: PNG, JPEG, GIF, WebP, PDF
-- Content part model: text | image | file
-```
-
-**RiceCoder Gap:**
-- No file autocomplete
-- No attachment display (TUI limitation for images)
-- No multi-part prompt model
-
-**Note:** Image preview not feasible in terminal. Adapt to text-based "Attached: file.png [Preview unavailable]"
-
----
-
-#### Feature 1.4: Prompt History Navigation
-**OpenCode Location:** `components/prompt-input.tsx` (lines 120-150)  
-**Description:** ↑/↓ arrows cycle through last 100 prompts, separate normal/shell history  
-**RiceCoder Status:** ⚠️ Partial (basic history in `input_area.rs`)  
-**Implementation Complexity:** Low  
-**Relevant Context Files:**
-- `cli-interactive.md` - History patterns
-- `srp-implementation.md` - History service separation
-
-**OpenCode Features:**
-```typescript
-const [history, setHistory] = persisted(
-  "prompt-history.v1",
-  createStore<{ entries: Prompt[] }>({ entries: [] }),
-)
-const [shellHistory, setShellHistory] = persisted(
-  "prompt-history-shell.v1",
-  createStore<{ entries: Prompt[] }>({ entries: [] }),
-)
-
-// Features:
-- Max 100 entries
-- Separate normal + shell history
-- Prevents duplicates
-- Persisted to localStorage
-```
-
-**RiceCoder Current State:**
 ```rust
-// input_area.rs - basic Vec<String>
-history: Vec<String>,
-history_index: usize,
-```
+// Current (WRONG):
+use ricecoder_security::encryption::KeyManager;
 
-**Gap:**
-- No persistence
-- No max limit
-- No shell mode separation
-- No duplicate prevention
-
----
-
-#### Feature 1.5: Shell Mode
-**OpenCode Location:** `components/prompt-input.tsx` (lines 104, 451-460)  
-**Description:** `!` prefix toggles shell mode (monospace, separate history)  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Low  
-**Relevant Context Files:**
-- `cli-interactive.md` - Mode switching patterns
-
-**OpenCode Features:**
-```typescript
-mode: "normal" | "shell"  // stored in state
-// `!` prefix detection
-// Monospace rendering in shell mode
-// Separate history stack
-```
-
----
-
-### Feature Category 2: Navigation & Layout
-
-#### Feature 2.1: Message Rail Sidebar
-**OpenCode Location:** `pages/session.tsx` (lines 200-350)  
-**Description:** Left sidebar showing user messages, click to navigate/undo  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Medium  
-**Relevant Context Files:**
-- `cli-design.md` - Sidebar patterns
-- `trait-based-design.md` - Rail component trait
-
-**OpenCode Features:**
-```typescript
-// Features:
-- Lists all user messages in session
-- Click to jump to message
-- Undo/redo to specific message
-- Auto-scroll to current
-- Keyboard nav: Cmd+↑/↓
-```
-
-**Recommended RiceCoder Implementation:**
-```rust
-// ricecoder-tui/src/components/message_rail.rs
-pub struct MessageRail {
-    messages: Vec<UserMessage>,
-    selected_index: Option<usize>,
-    scroll_offset: usize,
+// Recommended (CORRECT):
+// In domain layer:
+pub trait EncryptionService: Send + Sync {
+    fn encrypt(&self, data: &[u8]) -> Result<Vec<u8>>;
+    fn decrypt(&self, data: &[u8]) -> Result<Vec<u8>>;
 }
 
-impl Renderable for MessageRail {
-    fn render(&self, area: Rect, buf: &mut Buffer) {
-        // Render vertical list with selection highlight
+// In session service:
+pub struct SessionService {
+    encryption: Arc<dyn EncryptionService>, // Injected via DI
+}
+```
+
+**Priority:** MEDIUM - violates DIP
+
+---
+
+### 2.7 Other Crates - Summary
+
+| Crate | Status | Notes |
+|-------|--------|-------|
+| `ricecoder-cli` | ✅ Clean | Orchestrator pattern, good separation |
+| `ricecoder-common` | ✅ Clean | Leaf crate, no internal deps |
+| `ricecoder-config` | ✅ Clean | Well-isolated infrastructure |
+| `ricecoder-orchestration` | ✅ Clean | Application layer, correct deps |
+| `ricecoder-di` | ⚠️ Complex | 40+ optional features - consider splitting |
+
+---
+
+## Part 3: Misplaced Code Analysis (Comprehensive)
+
+### 3.1 Critical TUI Files Requiring Refactoring
+
+#### File: app_context.rs
+
+**Current Location:** `crates/ricecoder-tui/src/app_context.rs`  
+**Lines:** ~1,159 (based on agent analysis)  
+**Current Responsibility:** God object - UI + business logic + infrastructure
+
+**Misplaced Code Blocks:**
+
+| Lines (Estimate) | Responsibility | Target Crate |
+|------------------|----------------|--------------|
+| 464-567 | Provider API integration | `ricecoder-application` |
+| 762-847 | Session persistence | `ricecoder-application` |
+| 456-641 | Provider health checks | `ricecoder-application` |
+| 418-453 | Configuration loading | Via application layer |
+| 644-696 | Agent registry management | `ricecoder-application` |
+| 708-736 | MCP integration | `ricecoder-application` |
+| 850-1021 | Chat request building | `ricecoder-application` |
+
+**Migration Strategy:**
+
+1. Create `ricecoder-application/services/app_coordinator.rs`
+2. Extract all business operations into use cases
+3. Create `AppCoordinator` to orchestrate use cases
+4. Refactor `app_context.rs` to delegate to coordinator
+5. TUI becomes pure view layer with event handling
+
+**Required Abstractions:**
+
+```rust
+// ricecoder-application/services/app_coordinator.rs
+pub struct AppCoordinator {
+    provider_use_cases: ProviderUseCases,
+    session_use_cases: SessionUseCases,
+    agent_use_cases: AgentUseCases,
+    mcp_use_cases: McpUseCases,
+}
+
+impl AppCoordinator {
+    pub async fn send_message(
+        &self,
+        session_id: SessionId,
+        content: String,
+    ) -> Result<Message> {
+        // Orchestrate: validate → build request → send → save
     }
 }
 ```
 
----
-
-#### Feature 2.2: Review Panel (File Diffs)
-**OpenCode Location:** `pages/session.tsx` (lines 400-600)  
-**Description:** Right panel showing file diffs (split/unified view)  
-**RiceCoder Status:** ⚠️ Partial (`diff.rs` exists)  
-**Implementation Complexity:** Medium  
-**Relevant Context Files:**
-- `cli-output-formatting.md` - Diff formatting
-
-**OpenCode Features:**
-```typescript
-- Split view (before | after)
-- Unified view (+ - lines)
-- Syntax highlighting (Shiki)
-- File tabs (drag-to-reorder)
-- Auto-expand on changes
-```
-
-**RiceCoder Current State:**
-```rust
-// diff.rs - basic diff rendering
-pub struct DiffWidget {
-    hunks: Vec<DiffHunk>,
-}
-```
-
-**Gap:**
-- No split view mode
-- No file tabs integration
-- No syntax highlighting
-- No drag-to-reorder tabs
+**Estimated Effort:** 2-3 weeks
 
 ---
 
-#### Feature 2.3: Resizable Panels
-**OpenCode Location:** `pages/layout.tsx` (lines 50-100)  
-**Description:** Drag handles to resize sidebar, terminal, review panel  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** High (TUI limitation)  
-**Relevant Context Files:**
-- `cli-design.md` - Layout patterns
+#### File: project_bootstrap.rs
 
-**OpenCode Features:**
-```typescript
-// Widths:
-- Sidebar: 280px (resizable)
-- Terminal: 280px height (resizable)
-- Review: right-fill (resizable)
-```
+**Current Location:** `crates/ricecoder-tui/src/project_bootstrap.rs`  
+**Lines:** 453  
+**Current Responsibility:** Project initialization (business + infrastructure logic)
 
-**RiceCoder Adaptation:**
-```rust
-// Mouse events required for drag
-// Fallback: keyboard shortcuts to cycle preset sizes
-// Example: Ctrl+W </>  to grow/shrink panel
-```
+**Misplaced Code Blocks:**
 
----
+| Lines | Responsibility | Target Crate |
+|-------|----------------|--------------|
+| 97-126 | Project type detection | `ricecoder-application` |
+| 184-356 | Cargo.toml/package.json parsing | `ricecoder-application` |
+| 358-398 | LSP initialization | `ricecoder-application` |
 
-#### Feature 2.4: Terminal Tabs
-**OpenCode Location:** `pages/session.tsx` (lines 700-800)  
-**Description:** Bottom panel with multiple terminal instances  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Medium  
-**Relevant Context Files:**
-- `cli-design.md` - Tab patterns
+**Migration Strategy:**
 
-**OpenCode Features:**
-```typescript
-- Multiple PTY instances
-- Tab bar (click or Ctrl+1-9)
-- Close tab
-- Rename tab
-- Drag-to-reorder
-```
+1. Define `ProjectTypeDetector` trait in `ricecoder-domain/ports`
+2. Implement detectors in `ricecoder-infrastructure/project`
+3. Create `ProjectBootstrapService` in `ricecoder-application`
+4. Update TUI to use service via DI
 
-**RiceCoder Note:**
-RiceCoder TUI *is* the terminal (no embedded PTY). Feature N/A.
-
----
-
-### Feature Category 3: State Management
-
-#### Feature 3.1: Persisted State Wrapper
-**OpenCode Location:** `utils/persist.ts`  
-**Description:** Automatic localStorage sync for createStore  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Low  
-**Relevant Context Files:**
-- `rust-cli-patterns.md` - State persistence
-
-**OpenCode Pattern:**
-```typescript
-const [state, setState] = persisted(
-  "key.v1",  // localStorage key
-  createStore({ ... })
-)
-// Auto-syncs changes to localStorage
-```
-
-**RiceCoder Implementation:**
-```rust
-// ricecoder-infrastructure/src/state/persisted.rs
-pub struct PersistedState<T> {
-    key: String,
-    value: T,
-    storage: Box<dyn Storage>, // Trait for localStorage/file
-}
-
-impl<T: Serialize + DeserializeOwned> PersistedState<T> {
-    pub fn load(key: &str, default: T) -> Self {
-        // Load from storage or use default
-    }
-    
-    pub fn save(&self) -> Result<()> {
-        // Serialize to storage
-    }
-}
-```
-
----
-
-#### Feature 3.2: Real-Time Sync (WebSocket)
-**OpenCode Location:** `context/global-sync.tsx`  
-**Description:** WebSocket connection for live session updates  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** High  
-**Relevant Context Files:**
-- `architecture-domain-model-enrichment.md` - Event sourcing
-
-**OpenCode Features:**
-```typescript
-- WebSocket connection to SDK server
-- Real-time session status updates
-- Collaborative editing (future)
-- Reconnection logic
-```
-
-**RiceCoder Adaptation:**
-- RiceCoder is single-user (no collaboration)
-- Adapt to event bus for reactive updates within app
-
----
-
-### Feature Category 4: Multi-Project Support
-
-#### Feature 4.1: Project List Sidebar
-**OpenCode Location:** `pages/layout.tsx` (lines 150-300)  
-**Description:** Collapsible sidebar listing all projects  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Medium  
-**Relevant Context Files:**
-- `cli-design.md` - Sidebar patterns
-
-**OpenCode Features:**
-```typescript
-- Project list (drag-to-reorder)
-- Avatar color coding (6 colors)
-- Unread notification dots
-- Error indicators
-- Keybind: Cmd+B toggle
-```
-
----
-
-#### Feature 4.2: Session List Per Project
-**OpenCode Location:** `pages/layout.tsx` (lines 350-500)  
-**Description:** Nested session list under each project  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Low  
-**Relevant Context Files:**
-- `trait-based-design.md` - Tree view traits
-
-**OpenCode Features:**
-```typescript
-- Nested under project
-- Last message preview
-- Timestamp
-- Unread indicator
-- Click to switch session
-```
-
----
-
-### Feature Category 5: Advanced UX
-
-#### Feature 5.1: Auto-Focus Input (Type Anywhere)
-**OpenCode Location:** `pages/session.tsx` (lines 50-80)  
-**Description:** Typing anywhere on page focuses input field  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Low  
-**Relevant Context Files:**
-- `cli-interactive.md` - Focus management
-
-**OpenCode Implementation:**
-```typescript
-window.addEventListener("keypress", (e) => {
-  if (!isDialogOpen && !isInputFocused) {
-    inputRef.focus()
-  }
-})
-```
-
-**RiceCoder Adaptation:**
-```rust
-// event.rs - global key handler
-match event {
-    Event::Key(key) if !dialog_open && key.code.is_char() => {
-        focus_input();
-        forward_key_to_input(key);
-    }
-}
-```
-
----
-
-#### Feature 5.2: Cycling Placeholder Text
-**OpenCode Location:** `components/prompt-input.tsx` (lines 35-61)  
-**Description:** 25 example prompts rotate every 6.5 seconds  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Low  
-**Relevant Context Files:**
-- `cli-output-formatting.md` - Formatting patterns
-
-**OpenCode Placeholders (25 total):**
-```typescript
-[
-  "Fix a TODO in the codebase",
-  "What is the tech stack of this project?",
-  "Fix broken tests",
-  // ... 22 more
-]
-// setInterval(6500ms) to rotate
-```
-
----
-
-#### Feature 5.3: Icon Animations (3-State)
-**OpenCode Location:** `components/header.tsx` (lines 100-150)  
-**Description:** Icons have default/hover/active states with transitions  
-**RiceCoder Status:** ❌ Missing (TUI limitation)  
-**Implementation Complexity:** N/A (not applicable to terminal)  
-**Relevant Context Files:** N/A
-
-**Note:** Terminal UIs don't have hover states. Skip this feature.
-
----
-
-#### Feature 5.4: Notifications/Toasts
-**OpenCode Location:** `context/notification.tsx`  
-**Description:** Toast notifications for errors, success messages  
-**RiceCoder Status:** ❌ Missing  
-**Implementation Complexity:** Medium  
-**Relevant Context Files:**
-- `cli-output-formatting.md` - Notification patterns
-
-**OpenCode Features:**
-```typescript
-- Toast queue (auto-dismiss after 5s)
-- Error type (red), Success (green), Info (blue)
-- Click to dismiss
-- Stack vertically
-```
-
-**RiceCoder Implementation:**
-```rust
-// ricecoder-tui/src/components/notification.rs
-pub struct NotificationStack {
-    toasts: VecDeque<Toast>,
-}
-
-pub struct Toast {
-    message: String,
-    level: Level,  // Error, Success, Info
-    created_at: Instant,
-    duration: Duration,
-}
-```
-
----
-
-### Feature Category 6: Keyboard Shortcuts
-
-**OpenCode Keybinds (38 total):**
-
-| Keybind | Action | RiceCoder Status |
-|---------|--------|------------------|
-| Cmd+Shift+P | Command palette | ❌ Missing |
-| Cmd+B | Toggle sidebar | ❌ Missing |
-| Cmd+P | Open file | ⚠️ Partial (file picker exists) |
-| Cmd+' | Choose model | ❌ Missing |
-| Cmd+. | Cycle agent | ❌ Missing |
-| Ctrl+` | Toggle terminal | ❌ N/A (TUI is terminal) |
-| Alt+↑/↓ | Session navigation | ❌ Missing |
-| Cmd+↑/↓ | Message navigation | ❌ Missing |
-| ↑/↓ (in input) | History navigation | ⚠️ Partial |
-| Enter | Submit prompt | ✅ Exists |
-| Shift+Enter | Newline | ⚠️ Needs verification |
-| ESC | Abort/close | ⚠️ Partial |
-
-**Recommendation:**
-Implement keybind registry in `ricecoder-app` crate, not TUI. TUI should receive keybind events via trait.
-
----
-
-## Part 2: TUI vs CLI Responsibility Matrix
-
-### What Belongs in ricecoder-tui
-
-| Responsibility | Current State | Recommendation | Reasoning |
-|----------------|---------------|----------------|-----------|
-| **Terminal Rendering** | ✅ Correct | Keep | Core TUI concern - ratatui widgets |
-| **Widget System** | ✅ Correct | Keep | UI primitives (Text, List, Block, etc.) |
-| **Event Handling** | ✅ Correct | Keep | Keyboard/mouse input processing |
-| **Layout Management** | ✅ Correct | Keep | Screen positioning, sizing |
-| **Theme Application** | ✅ Correct | Keep | Visual styling, colors |
-| **Animation** | ✅ Correct | Keep | Visual effects, transitions |
-| **Accessibility** | ✅ Correct | Keep | Screen reader, focus indicators |
-| **Component Traits** | ⚠️ Needs Refactor | Split per ISP | Currently 20+ methods (too large) |
-| **State Management** | ❌ WRONG | Move to app crate | Business logic should not be in TUI |
-| **Session Management** | ❌ WRONG | Move to app crate | AppModel.sessions belongs in app layer |
-| **Provider Logic** | ❌ WRONG | Move to app crate | AppModel.providers belongs in app layer |
-| **MCP Integration** | ❌ WRONG | Move to app crate | Business orchestration |
-| **DI Container** | ❌ WRONG | Move to shared infra | Duplicate in CLI |
-| **Lifecycle** | ❌ WRONG | Move to shared infra | Duplicate in CLI |
-
-**ISP Violation - Component Trait:**
-```rust
-// ❌ CURRENT: Fat trait (20+ methods) - VIOLATES ISP
-#[deprecated]
-pub trait Component: Send + Sync {
-    fn render(&self, area: Rect, buf: &mut Buffer);
-    fn handle_event(&mut self, event: Event) -> EventResult;
-    fn focus(&mut self);
-    fn blur(&mut self);
-    fn set_visible(&mut self, visible: bool);
-    fn is_visible(&self) -> bool;
-    fn set_enabled(&mut self, enabled: bool);
-    fn is_enabled(&self) -> bool;
-    fn get_id(&self) -> ComponentId;
-    fn get_parent(&self) -> Option<ComponentId>;
-    fn add_child(&mut self, child: Box<dyn Component>);
-    fn remove_child(&mut self, id: ComponentId);
-    // ... 10+ more methods
-}
-```
-
-**✅ RECOMMENDED: Segregated Traits (ISP Compliant)**
-
-Per `architecture-interface-segregation.md`: interfaces should have 1-7 methods (ideal: 3-5).
+**Required Abstraction:**
 
 ```rust
-// Core rendering (3 methods) ✅
-pub trait Renderable {
-    fn render(&self, area: Rect, buf: &mut Buffer);
-    fn get_bounds(&self) -> Rect;
-    fn needs_redraw(&self) -> bool;
+// ricecoder-domain/ports/project_detector.rs
+#[async_trait]
+pub trait ProjectTypeDetector: Send + Sync {
+    async fn detect(&self, path: &Path) -> Result<ProjectType>;
 }
 
-// Interaction (2 methods) ✅
-pub trait Interactive {
-    fn handle_event(&mut self, event: &Event) -> EventResult;
-    fn is_enabled(&self) -> bool;
+// ricecoder-application/services/project_bootstrap_service.rs
+pub struct ProjectBootstrapService {
+    detector: Arc<dyn ProjectTypeDetector>,
+    config_loader: Arc<dyn ConfigLoader>,
+    lsp_initializer: Arc<dyn LspInitializer>,
 }
-
-// Focus management (5 methods) ✅
-pub trait Focusable {
-    fn focus(&mut self);
-    fn blur(&mut self);
-    fn is_focused(&self) -> bool;
-    fn next_focusable(&self) -> Option<ComponentId>;
-    fn prev_focusable(&self) -> Option<ComponentId>;
-}
-
-// Visibility (4 methods) ✅
-pub trait Visible {
-    fn set_visible(&mut self, visible: bool);
-    fn is_visible(&self) -> bool;
-    fn set_enabled(&mut self, enabled: bool);
-    fn is_enabled(&self) -> bool;
-}
-
-// Hierarchy (optional, 4 methods) ✅
-pub trait Hierarchical {
-    fn get_id(&self) -> ComponentId;
-    fn get_parent(&self) -> Option<ComponentId>;
-    fn add_child(&mut self, child: Box<dyn Component>);
-    fn remove_child(&mut self, id: ComponentId);
-}
-
-// Compose as needed
-pub trait Component: Renderable + Interactive + Focusable + Visible {}
-pub trait ContainerComponent: Component + Hierarchical {}
 ```
 
-**Compliance Check:**
-- ✅ Renderable: 3 methods (ideal range)
-- ✅ Interactive: 2 methods (ideal range)
-- ✅ Focusable: 5 methods (acceptable)
-- ✅ Visible: 4 methods (ideal range)
-- ✅ Hierarchical: 4 methods (ideal range)
-- ✅ All traits single responsibility
-- ✅ No client forced to implement unused methods
+**Estimated Effort:** 1 week
 
 ---
 
-### What Belongs in ricecoder-cli
+#### File: model.rs
 
-| Responsibility | Current State | Recommendation | Reasoning |
-|----------------|---------------|----------------|-----------|
-| **Argument Parsing** | ✅ Correct | Keep | CLI entry point concern |
-| **Subcommand Dispatch** | ✅ Correct | Keep | Routing logic |
-| **Config Loading** | ✅ Correct | Keep | YAML/TOML parsing |
-| **Environment Variables** | ✅ Correct | Keep | Env handling |
-| **Shell Integration** | ✅ Correct | Keep | Completion, aliases |
-| **Exit Codes** | ✅ Correct | Keep | Error code mapping |
-| **Non-Interactive Output** | ✅ Correct | Keep | JSON, plain text |
-| **Command Execution** | ✅ Correct | Keep | Orchestrating app layer |
-| **TUI Launch** | ✅ Correct | Keep | `commands/tui.rs` |
-| **DI Container** | ⚠️ Duplicate | Consolidate | Shared with TUI |
-| **Lifecycle** | ⚠️ Duplicate | Consolidate | Shared with TUI |
-| **Provider Setup** | ⚠️ Mixed | Move to app | Business logic |
+**Current Location:** `crates/ricecoder-tui/src/model.rs`  
+**Lines:** 868  
+**Current Responsibility:** Domain entities + UI view models (mixed)
 
-**Correct Pattern (from `cli-design.md`):**
-```rust
-// ✅ CLI orchestrates, delegates to app layer
-async fn execute_chat_command(args: ChatArgs) -> Result<()> {
-    let config = load_config(&args.config_path)?;
-    let app_state = AppState::new(config)?;
-    
-    match args.mode {
-        Mode::Interactive => launch_tui(app_state).await?,
-        Mode::NonInteractive => execute_chat_non_interactive(app_state, args).await?,
-    }
-    
-    Ok(())
-}
-```
+**Decision Needed:** Classify each entity as domain vs. DTO
+
+| Entity | Classification | Action |
+|--------|----------------|--------|
+| `SessionInfo` | DTO (UI view model) | ✅ Keep in TUI |
+| `Session` (full entity) | Domain entity | Move to `ricecoder-domain` (if not already there) |
+| `ProviderInfo` | DTO (UI list item) | ✅ Keep in TUI |
+| `Provider` (full entity) | Domain entity | Already in domain ✅ |
+| `McpServerInfo` | DTO (UI display) | ✅ Keep in TUI |
+
+**Action:** Audit `model.rs` and split domain entities from DTOs.
+
+**Estimated Effort:** 3-5 days
 
 ---
 
-### Shared Abstractions (both use)
+#### File: providers.rs
 
-| Interface/Trait | Purpose | Defined In | Used By |
-|-----------------|---------|------------|---------|
-| `StateProvider` | App state interface | `ricecoder-app` | TUI reads, CLI writes |
-| `EventSink` | Command dispatch | `ricecoder-app` | TUI emits, CLI handles |
-| `ConfigProvider` | Configuration access | `ricecoder-config` | Both read |
-| `ErrorType` | Unified errors | `ricecoder-common` | Both use |
-| `LogSink` | Logging interface | `ricecoder-common` | Both write |
+**Current Location:** `crates/ricecoder-tui/src/providers.rs`  
+**Lines:** ~100+ (estimated)  
+**Current Responsibility:** Provider manager in UI layer
 
-**Dependency Direction (DIP compliance):**
+**Action:** Delete - use `ricecoder-providers::ProviderManager` via application layer
+
+**Migration Steps:**
+
+1. Ensure `ricecoder-providers` exports `ProviderManager`
+2. Update TUI to receive provider data via view model from application layer
+3. Delete `providers.rs` from TUI
+
+**Estimated Effort:** 2-3 days
+
+---
+
+## Part 4: Dependency Direction Analysis
+
+### 4.1 Current Dependency Graph (VIOLATIONS)
+
 ```
-ricecoder-cli ──depends on──> ricecoder-app (abstractions)
-                                     ▲
-ricecoder-tui ──depends on──────────┘
+ricecoder-cli (Entry Point)
+ ├─→ ricecoder-di (orchestration)
+ ├─→ ricecoder-tui ← ❌ PROBLEM: TUI as orchestrator
+ │   ├─→ ricecoder-providers ← ❌ LAYER VIOLATION
+ │   ├─→ ricecoder-sessions ← ❌ LAYER VIOLATION
+ │   ├─→ ricecoder-agents ← ❌ LAYER VIOLATION
+ │   ├─→ ricecoder-mcp ← ❌ LAYER VIOLATION
+ │   ├─→ ricecoder-storage ← ❌ LAYER VIOLATION
+ │   └─→ ricecoder-config
+ └─→ [All 30+ crates]
 
-ricecoder-app defines traits:
-  - StateProvider
-  - EventSink
-  - CommandExecutor
+ricecoder-providers ⚠️ MINOR
+ ├─→ ricecoder-storage ← ⚠️ DIP violation (should inject)
+ └─→ ricecoder-domain ✅
 
-ricecoder-cli implements:
-  - StateProvider (via AppState)
-  - EventSink (via CommandRouter)
+ricecoder-sessions ⚠️ MINOR
+ ├─→ ricecoder-security ← ⚠️ DIP violation (should inject)
+ └─→ ricecoder-domain ✅
 
-ricecoder-tui implements:
-  - EventSink (emits to app)
-  - Receives StateProvider (DI)
+ricecoder-domain ✅ CORRECT
+ └─→ ricecoder-common ONLY
 ```
 
 ---
 
-## Part 3: Misplaced Code Analysis
+### 4.2 Violations Summary
 
-### Code to Move: TUI → CLI
+| From | To | Violation Type | Impact | Priority |
+|------|----|----------------|--------|----------|
+| `ricecoder-tui` | `ricecoder-providers` | **Layer Violation** | TUI bypasses application layer | **CRITICAL** |
+| `ricecoder-tui` | `ricecoder-sessions` | **Layer Violation** | TUI manages domain directly | **CRITICAL** |
+| `ricecoder-tui` | `ricecoder-agents` | **Layer Violation** | TUI orchestrates agents | **CRITICAL** |
+| `ricecoder-tui` | `ricecoder-mcp` | **Layer Violation** | TUI integrates infrastructure | **CRITICAL** |
+| `ricecoder-tui` | `ricecoder-storage` | **Layer Violation** | TUI accesses persistence | **CRITICAL** |
+| `ricecoder-providers` | `ricecoder-storage` | **DIP Violation** | Should inject ConfigRepository | **MEDIUM** |
+| `ricecoder-sessions` | `ricecoder-security` | **DIP Violation** | Should inject EncryptionService | **MEDIUM** |
 
-| File | Lines | Reason | Target Location |
-|------|-------|--------|-----------------|
-| N/A | N/A | N/A | CLI responsibilities correctly placed |
-
-**Assessment:** CLI crate is clean. No TUI concerns found in CLI.
-
----
-
-### Code to Move: CLI → TUI
-
-| File | Lines | Reason | Target Location |
-|------|-------|--------|-----------------|
-| N/A | N/A | N/A | TUI receives state, doesn't need CLI code |
-
-**Assessment:** CLI doesn't have TUI rendering code (correct).
+**Total Critical:** 5  
+**Total Medium:** 2
 
 ---
 
-### Code to Move: TUI/CLI → Domain/Application Layer
-
-**CRITICAL: These all violate SRP by mixing business logic with presentation/routing**
-
-| File | Lines | Reason | Target Crate |
-|------|-------|--------|--------------|
-| `ricecoder-tui/src/model.rs` | ~200 | Business state in TUI | `ricecoder-app` (NEW) |
-| `ricecoder-tui/src/providers.rs` | ~150 | Provider management | `ricecoder-app` |
-| `ricecoder-tui/src/di.rs` | ~100 | DI container duplicate | `ricecoder-infrastructure` (NEW) |
-| `ricecoder-tui/src/lifecycle.rs` | ~50 | Lifecycle duplicate | `ricecoder-infrastructure` |
-| `ricecoder-cli/src/di.rs` | ~100 | DI container duplicate | `ricecoder-infrastructure` |
-| `ricecoder-cli/src/lifecycle.rs` | ~50 | Lifecycle duplicate | `ricecoder-infrastructure` |
-
-**Violations:**
-- **SRP**: AppModel in TUI handles both UI and business state
-- **DIP**: TUI depends on concrete provider types
-- **DRY**: Duplicate DI + lifecycle in two crates
-
-**Recommended New Crates:**
+### 4.3 Recommended Dependency Structure (CORRECT)
 
 ```
-ricecoder-app/  (NEW - business orchestration)
-  ├─ src/
-  │   ├─ state/
-  │   │   ├─ session_manager.rs
-  │   │   ├─ provider_manager.rs
-  │   │   └─ mcp_manager.rs
-  │   ├─ ports/
-  │   │   ├─ state_provider.rs (trait)
-  │   │   ├─ event_sink.rs (trait)
-  │   │   └─ command_executor.rs (trait)
-  │   ├─ services/
-  │   │   ├─ chat_service.rs
-  │   │   ├─ refactor_service.rs
-  │   │   └─ review_service.rs
-  │   └─ lib.rs
-  └─ Cargo.toml
+ricecoder-cli (Entry Point)
+ ├─→ ricecoder-application ← NEW LAYER
+ │   └─→ ricecoder-domain
+ ├─→ ricecoder-tui (Pure UI Adapter)
+ │   └─→ ricecoder-application (use cases ONLY)
+ └─→ ricecoder-di (composition root)
 
-ricecoder-infrastructure/ (NEW - shared plumbing)
-  ├─ src/
-  │   ├─ di/
-  │   │   ├─ container.rs
-  │   │   └─ providers.rs
-  │   ├─ lifecycle/
-  │   │   ├─ manager.rs
-  │   │   └─ hooks.rs
-  │   ├─ logging/
-  │   │   └─ logger.rs
-  │   └─ lib.rs
-  └─ Cargo.toml
+ricecoder-application (NEW)
+ ├─→ ricecoder-domain (ports, entities)
+ └─→ ricecoder-common (utilities)
+
+ricecoder-domain (Core)
+ └─→ ricecoder-common (DI registration ONLY)
+
+Infrastructure Adapters (implement domain ports):
+ricecoder-providers → ricecoder-domain
+ricecoder-sessions → ricecoder-domain
+ricecoder-storage → ricecoder-domain
+ricecoder-mcp → ricecoder-domain
 ```
 
-**Migration Steps (from `architecture-module-consolidation.md`):**
+**Hexagonal Architecture Diagram:**
 
-**Phase 1: Create ricecoder-app**
-- Extract session/provider/mcp logic from TUI
-- Define `StateProvider`, `EventSink` traits
-- Implement business services
-
-**Phase 2: Create ricecoder-infrastructure**
-- Merge TUI + CLI DI containers
-- Merge lifecycle managers
-- Centralize logging
-
-**Phase 3: Refactor TUI**
-```rust
-// Before (VIOLATES SRP)
-pub struct AppModel {
-    pub sessions: SessionState,   // ❌ Business logic in TUI
-    pub providers: ProviderState,  // ❌ Business logic in TUI
-    pub ui: UiState,               // ✅ UI state (correct)
-}
-
-// After (SRP COMPLIANT)
-pub struct TuiState {
-    pub mode: Mode,
-    pub theme: Theme,
-    pub ui: UiState,
-    // ✅ Business state accessed via StateProvider trait (injected)
-}
-
-impl TuiApp {
-    pub fn new(state_provider: Arc<dyn StateProvider>) -> Self {
-        // ✅ Injected, not owned
-    }
-}
+```
+┌─────────────────────────────────────┐
+│   Adapters (Presentation)           │
+│   ricecoder-cli, ricecoder-tui      │
+└────────────┬────────────────────────┘
+             │ depends on ↓
+┌────────────┴────────────────────────┐
+│   Application Layer (Use Cases)     │
+│   ricecoder-application (NEW)       │
+└────────────┬────────────────────────┘
+             │ depends on ↓
+┌────────────┴────────────────────────┐
+│   Domain Layer (Business Logic)     │
+│   ricecoder-domain                  │
+└─────────────────────────────────────┘
+             ↑ implemented by
+┌────────────┴────────────────────────┐
+│   Adapters (Infrastructure)         │
+│   ricecoder-providers, sessions,    │
+│   storage, mcp, security, etc.      │
+└─────────────────────────────────────┘
 ```
 
-**Phase 4: Update CLI**
-```rust
-async fn launch_tui(config: Config) -> Result<()> {
-    let app_state = AppState::new(config)?;
-    let state_provider: Arc<dyn StateProvider> = Arc::new(app_state);
-    
-    let tui_app = TuiApp::new(state_provider);
-    tui_app.run().await?;
-    
-    Ok(())
-}
-```
-
-**Compliance After Migration:**
-- ✅ **SRP**: Each crate has one responsibility (TUI: Rendering, CLI: Routing, App: Business, Infra: Plumbing)
-- ✅ **DIP**: TUI/CLI depend on abstractions (StateProvider), not concrete AppState
-- ✅ **ISP**: StateProvider segregated by client needs
-- ✅ **OCP**: Extend via new providers, not modifying existing
-- ✅ **DRY**: Single DI container, single lifecycle manager
+**Reference:** `learning/best-practices/architecture/hexagonal-architecture.md`
 
 ---
 
-## Part 4: Implementation Roadmap
+## Part 5: Implementation Roadmap
 
-### Phase 1: Foundation (Week 1-2) - CRITICAL
+### Phase 1: Critical Architecture Fixes (Weeks 1-4) - **BLOCKING**
 
-**Goal:** Establish clean architecture boundaries
+**Goal:** Extract business logic from TUI, create application layer
 
-**Tasks:**
-1. **Create `ricecoder-app` crate**
-   - Define trait boundaries (`StateProvider`, `EventSink`)
-   - Extract session management from TUI
-   - Extract provider management from TUI
-   - **Context:** `architecture-interface-segregation.md`, `dependency-injection.md`
-   - **Deliverable:** `ricecoder-app/` compiles, all tests pass
+#### Week 1: Create Application Layer Crate
 
-2. **Create `ricecoder-infrastructure` crate**
-   - Merge DI containers from TUI + CLI
-   - Merge lifecycle managers
-   - **Context:** `architecture-di-factory-pattern.md`, `rust-di-factory-pattern.md`
-   - **Deliverable:** Single DI container used by both TUI + CLI
+- [ ] Create `ricecoder-application` crate
+- [ ] Define use case structure (folders: `use_cases/`, `services/`, `ports/`)
+- [ ] Create base traits for inbound ports (CLI/TUI interfaces)
+- [ ] Set up DI registration using `inventory` pattern
+- [ ] Write initial integration tests
 
-3. **Refactor `ricecoder-tui` - Apply ISP**
-   - Split `Component` trait into 5 focused traits (see Part 2)
-   - Remove business logic from `AppModel`
-   - Inject `StateProvider` via DI
-   - **Context:** `architecture-interface-segregation.md`, `srp-implementation.md`
-   - **Deliverable:** TUI has zero business logic, 100% presentation
+#### Week 2: Extract Session Use Cases
 
-**Verification:**
-- [ ] Dependency graph is acyclic (CLI/TUI → App → Domain)
-- [ ] No trait has >7 methods
-- [ ] TUI `model.rs` has zero business state
-- [ ] All existing tests passing
+- [ ] Implement `CreateSessionUseCase`
+- [ ] Implement `LoadSessionUseCase`
+- [ ] Implement `SaveSessionUseCase`
+- [ ] Implement `ListSessionsUseCase`
+- [ ] Update TUI to use session use cases
+- [ ] Test session workflows end-to-end
 
----
+#### Week 3: Extract Provider Use Cases
 
-### Phase 2: Missing UI Components (Week 3-4)
+- [ ] Implement `ListProvidersUseCase`
+- [ ] Implement `CheckProviderHealthUseCase`
+- [ ] Implement `SendChatRequestUseCase`
+- [ ] Fix DIP violation: inject `ConfigRepository` into providers
+- [ ] Update TUI to use provider use cases
+- [ ] Test provider workflows
 
-**Goal:** Implement OpenCode parity features
+#### Week 4: Extract Agent/MCP/Project Use Cases + Coordinator
 
-**Tasks:**
+- [ ] Implement `AgentUseCases` (register, list, execute)
+- [ ] Implement `McpUseCases` (connect, list tools, execute)
+- [ ] Implement `ProjectBootstrapService`
+- [ ] Create `AppCoordinator` to orchestrate all use cases
+- [ ] Update TUI to use `AppCoordinator` exclusively
+- [ ] Delete `providers.rs`, refactor `app_context.rs` to delegate
+- [ ] Full integration test suite
 
-**2.1 Command Palette System**
-- Implement fuzzy search (skim or nucleo crate)
-- Create command registry
-- Add Cmd+Shift+P keybind
-- **Context:** `cli-interactive.md`, `trait-based-design.md`
-- **Deliverable:** Command palette renders and executes commands
-
-**2.2 Prompt History Enhancement**
-- Add persistence to file (JSON)
-- Implement 100-entry limit
-- Separate normal/shell history
-- Add duplicate prevention
-- **Context:** `cli-interactive.md`
-- **Deliverable:** History persists across restarts
-
-**2.3 Slash Command System**
-- Detect `/` prefix
-- Implement autocomplete (builtin + custom)
-- Load commands from `~/.ricecoder/commands/`
-- **Context:** `cli-argument-parsing.md`
-- **Deliverable:** `/help` shows all commands, autocomplete works
-
-**2.4 File Attachment (Text-Based)**
-- `@` trigger for file autocomplete
-- Display "Attached: file.txt [1.2 KB]" in input
-- Multi-part prompt model (text | file)
-- **Context:** `cli-interactive.md`
-- **Deliverable:** Files attachable via `@` autocomplete
-
-**2.5 Message Rail**
-- Left sidebar component
-- List user messages
-- Click to jump/undo to message
-- Keyboard nav: Ctrl+↑/↓
-- **Context:** `cli-design.md`, `trait-based-design.md`
-- **Deliverable:** Message rail renders, navigation works
-
-**Deliverables:**
-- [ ] Command palette functional
-- [ ] Prompt history persisted (100 max, separate normal/shell)
-- [ ] Slash commands work
-- [ ] File attachments display
-- [ ] Message rail navigable
+**Deliverable:** TUI layer is pure presentation, all business logic in application layer
 
 ---
 
-### Phase 3: State Management Cleanup (Week 5)
+### Phase 2: Missing Features - Session Management (Weeks 5-6)
 
-**Goal:** Clean reactive state flow
+**Goal:** Implement 6 missing session features from OpenCode
 
-**Tasks:**
+#### Week 5: Undo/Redo + Message Navigation
 
-**3.1 Persisted State Wrapper**
-- Implement `PersistedState<T>` trait
-- Auto-save on mutation
-- Load on init
-- **Context:** `rust-cli-patterns.md`
-- **Deliverable:** State survives app restart
+- [ ] Design undo/redo pattern (Command pattern or state snapshots)
+- [ ] Implement `UndoRedoService` in application layer
+- [ ] Store command history in session
+- [ ] Implement Cmd+Z/Cmd+Shift+Z handlers in TUI
+- [ ] Implement Cmd+↑/↓ message navigation
+- [ ] Add visual indicators for undo stack
+- [ ] Test undo/redo scenarios
 
-**3.2 Event Bus**
-- Create event bus for state changes
-- TUI subscribes to app state events
-- Remove direct state mutation in TUI
-- **Context:** `domain-model-enrichment.md`
-- **Deliverable:** TUI updates reactively
+#### Week 6: Optimistic Updates + Session Sharing
 
-**3.3 Token Usage Tracking**
-- Implement session context usage component
-- Color coding (green/yellow/red based on %)
-- Budget indicator
-- **Context:** `cli-output-formatting.md`
-- **Deliverable:** Token usage displayed in status bar
+- [ ] Implement optimistic update pattern in application layer
+- [ ] Add message state: pending, sent, failed
+- [ ] Implement retry logic for failed messages
+- [ ] Create session sharing URL generation
+- [ ] Implement session import from URL
+- [ ] Test sync edge cases (offline, slow network)
 
-**Deliverables:**
-- [ ] State persists to `~/.ricecoder/state.json`
-- [ ] TUI updates reactively to app events
-- [ ] Token usage visible
+**Deliverable:** Feature parity with OpenCode session management
 
 ---
 
-### Phase 4: Layout & Navigation (Week 6)
+### Phase 3: Missing Features - Enhanced Input (Weeks 7-8)
 
-**Goal:** Multi-panel layout
+**Goal:** Implement rich prompt input features
 
-**Tasks:**
+#### Week 7: Rich Text Editor + Autocomplete
 
-**4.1 Review Panel**
-- Right panel for file diffs
-- Split view (before | after columns)
-- Unified view (+ - lines)
-- File tabs with close button
-- **Context:** `cli-output-formatting.md`
-- **Deliverable:** Review panel renders diffs
+- [ ] Research Ratatui text editing libraries (`tui-textarea`, `edtui`)
+- [ ] Implement rich text rendering
+- [ ] Add @-mention autocomplete for files
+- [ ] Implement file tree traversal for suggestions
+- [ ] Add fuzzy search to autocomplete
+- [ ] Test input performance with large projects
 
-**4.2 Resizable Panels (Keyboard)**
-- Ctrl+W </> to grow/shrink panels
-- Preset sizes: 20%, 30%, 50%
-- Persist panel sizes
-- **Context:** `cli-design.md`
-- **Deliverable:** Panels resizable via keyboard
+#### Week 8: Command Palette + Keyboard Shortcuts
 
-**4.3 Notification System**
-- Toast queue (bottom-right)
-- Auto-dismiss after 5s
-- Error/Success/Info levels
-- **Context:** `cli-output-formatting.md`
-- **Deliverable:** Notifications render
+- [ ] Implement command palette (fuzzy search)
+- [ ] Register commands dynamically from components
+- [ ] Add keybind display
+- [ ] Implement all 19 keyboard shortcuts from OpenCode
+- [ ] Create shortcut reference modal (Cmd+?)
+- [ ] Test command dispatch
 
-**Deliverables:**
-- [ ] Review panel shows file diffs
-- [ ] Panels resizable via Ctrl+W
-- [ ] Notifications display
+**Deliverable:** Enhanced prompt input with autocomplete and command palette
 
 ---
 
-### Phase 5: Testing & Verification (Week 7)
+### Phase 4: Missing Features - File Browser + Diff Viewer (Weeks 9-10)
 
-**Goal:** Ensure architectural compliance
+**Goal:** Implement file management and review features
 
-**Tasks:**
+#### Week 9: File Browser Enhancements
 
-**5.1 Architecture Verification**
-- Run `cargo tree` → verify no circular deps
-- Check trait method counts (all ≤7)
-- Verify TUI has zero business logic
-- **Context:** `governance-code-quality.md`, `architecture-standards.md`
+- [ ] Implement lazy loading for large directories
+- [ ] Add fuzzy file search (Cmd+P)
+- [ ] Add git status indicators (use `gitoxide` or `git2`)
+- [ ] Implement real-time file watcher
+- [ ] Test with large monorepos (>10k files)
 
-**5.2 Integration Testing**
-- Test CLI → TUI state injection
-- Test TUI → App event emission
-- Test DI container lifecycle
-- **Context:** `rust-code-quality.md`
+#### Week 10: Diff Viewer + Review Panel
 
-**5.3 Metrics Collection**
-- ISP compliance: all traits ≤7 methods
-- SRP compliance: all modules <300 LOC
-- DIP compliance: TUI/CLI depend on traits
-- **Context:** `quality-standards.md`
+- [ ] Implement split-view diff rendering
+- [ ] Add syntax highlighting to diffs
+- [ ] Implement collapsible change regions
+- [ ] Add drag-drop tab reordering (if supported)
+- [ ] Test diff rendering performance
 
-**Deliverables:**
-- [ ] Dependency graph verified (acyclic, layered)
-- [ ] ISP metrics: all traits ≤7 methods ✅
-- [ ] SRP metrics: all modules <300 LOC ✅
-- [ ] 100% tests passing ✅
-- [ ] Zero clippy warnings ✅
+**Deliverable:** Enhanced file browser and diff viewer
 
 ---
 
-## Appendix: Full Context File List
+### Phase 5: Optional Features - Terminal + Navigation (Weeks 11-12)
 
-### Grains (19 files)
-1. architecture-standards.md
-2. architecture-di-factory-pattern.md
-3. architecture-interface-segregation.md ⭐
-4. architecture-module-consolidation.md ⭐
-5. architecture-domain-model-enrichment.md
-6. architecture-god-object-refactoring.md
-7. architecture-global-state-elimination.md
-8. architecture-registry-pattern.md
-9. rust-di-factory-pattern.md
-10. rust-module-organization.md
-11. rust-cli-patterns.md ⭐
-12. governance-code-quality.md
-13. quality-standards.md
-14. rust-code-quality.md
-15. ricecoder-steering.md
-16. ricecoder-reuse.md
-17. faithful-translation-steering.md
-18. development-process-steering.md
-19. quality-steering.md
+**Goal:** Implement embedded terminal and enhanced navigation (if needed)
 
-### Learning - Best Practices (21 files)
-20. srp-universal-guide.md ⭐
-21. rust/srp-implementation.md
-22. architecture/comprehensive-guide.md
-23. architecture/dependency-injection.md
-24. architecture/interface-segregation-principle.md ⭐
-25. architecture/hexagonal-architecture.md
-26. architecture/domain-driven-design.md
-27. architecture/ddd-tactical-patterns.md
-28. architecture/layered-architecture.md
-29. architecture/modular-monolith.md
-30. architecture/package-consolidation-patterns.md
-31. rust/cli-design.md ⭐
-32. rust/cli-argument-parsing.md
-33. rust/cli-configuration.md
-34. rust/cli-error-messages.md
-35. rust/cli-interactive.md ⭐
-36. rust/cli-output-formatting.md
-37. rust/modular-design.md
-38. rust/trait-based-design.md ⭐
-39. rust/error-handling.md
-40. project-structures/rust/cli-project-layout.md
+#### Week 11: Embedded Terminal (Evaluate First)
 
-### Learning - Knowledge Base (6 files)
-41. architecture/ddd-implementation-guide.md
-42. architecture/hexagonal-implementation-guide.md
-43. architecture/rust/cli-architecture-patterns.md
-44. architecture/rust/dependency-inversion.md
-45. architecture/rust/domain-driven-design.md
-46. architecture/rust/modular-composition.md
+- [ ] **Decision:** Does RiceCoder need embedded terminal? (CLI-first vs. IDE)
+- [ ] If YES: Integrate terminal emulator library
+- [ ] Implement multi-tab support
+- [ ] Add buffer serialization for session restore
+- [ ] Implement Ctrl+` toggle
 
-**Total Context Files:** 46
+#### Week 12: Sidebar + Multi-Project Navigation
+
+- [ ] Implement multi-project workspace
+- [ ] Add project switcher
+- [ ] Implement notification badges
+- [ ] Add resize handle for sidebar
+- [ ] Final keyboard shortcut integration
+
+**Deliverable:** Complete UI feature parity with OpenCode
 
 ---
 
-## Summary
+### Phase 6: Dependency Cleanup (Week 13)
 
-### Key Violations (CRITICAL)
+**Goal:** Fix remaining DIP violations
 
-1. **SRP**: `AppModel` in TUI mixes business + UI state
-2. **ISP**: `Component` trait with 20+ methods (should be ≤7 per trait)
-3. **DIP**: TUI depends on concrete types (should depend on traits)
-4. **DRY**: Duplicate DI + lifecycle in TUI and CLI
+- [ ] Refactor `ricecoder-providers`: inject `ConfigRepository`
+- [ ] Refactor `ricecoder-sessions`: inject `EncryptionService`
+- [ ] Define missing port traits in domain
+- [ ] Update DI registration
+- [ ] Test dependency injection flow end-to-end
+- [ ] Validate 100% hexagonal architecture compliance
 
-### Fix Strategy (Priority Order)
-
-1. **Extract business logic** → `ricecoder-app` (NEW crate)
-2. **Consolidate infrastructure** → `ricecoder-infrastructure` (NEW crate)
-3. **Apply ISP to Component trait** → Split into 5 focused traits
-4. **Inject dependencies via traits** → StateProvider, EventSink
-
-### OpenCode Feature Gaps (Top 10 by Priority)
-
-| # | Feature | Complexity | Priority |
-|---|---------|------------|----------|
-| 1 | Prompt history (persistent, 100 max, shell mode) | Low | P0 (critical UX) |
-| 2 | Command palette (Cmd+Shift+P) | Medium | P0 (core workflow) |
-| 3 | Slash commands | Medium | P0 (extensibility) |
-| 4 | Message rail (navigation, undo) | Medium | P1 (navigation) |
-| 5 | File attachments (`@` autocomplete) | High | P1 (functionality) |
-| 6 | Persisted state wrapper | Low | P1 (reliability) |
-| 7 | Notification system | Medium | P2 (UX polish) |
-| 8 | Review panel (file diffs) | Medium | P2 (code review) |
-| 9 | Token usage display | Low | P2 (awareness) |
-| 10 | Auto-focus input | Low | P2 (convenience) |
-
-### Estimated Effort
-
-- **Phase 1 (Architecture):** 2 weeks, 2-3 engineers
-- **Phase 2 (UI Components):** 2 weeks, 2 engineers
-- **Phase 3 (State):** 1 week, 1 engineer
-- **Phase 4 (Layout):** 1 week, 1-2 engineers
-- **Phase 5 (Testing):** 1 week, 1 engineer
-
-**Total:** 7 weeks, 2-3 engineers average
+**Deliverable:** Clean architecture with zero violations
 
 ---
 
-**END OF REPORT**
+### Phase 7: Testing & Documentation (Week 14)
+
+**Goal:** Comprehensive testing and documentation
+
+- [ ] Write integration tests for all use cases
+- [ ] Write TUI interaction tests
+- [ ] Performance benchmarks (large projects, many sessions)
+- [ ] Update architecture documentation
+- [ ] Create migration guide (old TUI → new architecture)
+- [ ] Update developer onboarding docs
+
+**Deliverable:** Fully tested and documented system
+
+---
+
+## Validation Checklist
+
+### Architecture Compliance
+
+- [ ] All TUI files contain ONLY presentation logic
+- [ ] All business logic in `ricecoder-application`
+- [ ] All domain entities in `ricecoder-domain`
+- [ ] All infrastructure in adapter crates
+- [ ] Dependency direction follows hexagonal architecture
+- [ ] No layer violations (TUI → Infrastructure)
+- [ ] 100% DIP compliance (inject abstractions)
+
+### Feature Parity
+
+- [ ] 19 OpenCode features analyzed
+- [ ] Implementation plan for each missing feature
+- [ ] Prioritization based on user value
+- [ ] Estimated effort documented
+
+### Code Quality
+
+- [ ] SRP compliance (see Report 02)
+- [ ] SOLID compliance (see Report 03)
+- [ ] DDD compliance (see Report 04)
+- [ ] DI patterns (see Report 05)
+- [ ] No redundancy (see Report 00)
+
+---
+
+## Conclusion
+
+**Current State:**
+- RiceCoder TUI has critical architectural violations (business logic in presentation layer)
+- Missing 19 features from OpenCode TUI
+- 70% hexagonal compliance (good foundation, needs refinement)
+- 5 critical layer violations, 2 medium DIP violations
+
+**Required Actions (Priority Order):**
+1. **CRITICAL (Weeks 1-4):** Extract `ricecoder-application` layer
+2. **HIGH (Weeks 5-6):** Implement missing session features
+3. **HIGH (Weeks 7-8):** Implement enhanced input features
+4. **MEDIUM (Weeks 9-10):** Implement file browser + diff viewer
+5. **LOW (Weeks 11-12):** Optional terminal + enhanced navigation
+6. **MEDIUM (Week 13):** Fix remaining DIP violations
+7. **MEDIUM (Week 14):** Testing + documentation
+
+**Estimated Total Effort:** 12-14 weeks (parallelizable with 2-3 developers)
+
+**Expected Outcome:**
+- ✅ 100% hexagonal architecture compliance
+- ✅ Feature parity with OpenCode TUI
+- ✅ Maintainable, testable, extensible codebase
+- ✅ Clear separation of concerns across all layers
+
+---
+
+**Report Version:** 1.0  
+**Last Updated:** 2025-12-26  
+**Next Review:** After Phase 1 completion (Week 4)

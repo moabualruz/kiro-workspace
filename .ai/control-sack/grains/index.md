@@ -85,7 +85,15 @@ Specialized steering provides detailed, enforceable implementation patterns.
 - [Registry Pattern](./architecture-registry-pattern.md) ← **NEW**: Extensibility via OCP
 
 ### Migration & Translation
-- [Faithful Translation Steering](./faithful-translation-steering.md) ← **NEW**: Migrating features between projects with ADD NOT SUBTRACT principle
+- [Faithful Translation Steering](./faithful-translation-steering.md) - Migrating features between projects with ADD NOT SUBTRACT principle
+- [Migration, Port & Integration Steering](./migration-port-integration-steering.md) ← **NEW**: Universal playbook for language/framework migrations with phase discipline
+  - [Phase 0: Context Setup](./migration-phase-0-context-checklist.md) - Establish single source of truth
+  - [Phase 1: Reference System](./migration-phase-1-reference-checklist.md) - Create faithful behavioral clone
+  - [Phase 2: Target Standards](./migration-phase-2-standards-checklist.md) - Declare explicit standards
+  - [Phase 3: Conformance Layer](./migration-phase-3-conformance-checklist.md) - Introduce isolation boundary
+  - [Phase 4: Alignment](./migration-phase-4-alignment-checklist.md) - Validate without moving code
+  - [Phase 5: Slice Migration](./migration-phase-5-slice-checklist.md) - Incremental native implementation
+  - [Phase 6: Decommission](./migration-phase-6-decommission-checklist.md) - Remove RS, cleanup
 
 ### Refactoring & Dependency Management
 - [Refactoring & Dependency Reuse Steering](./refactoring-dependency-reuse-steering.md) ← **NEW**: Language-agnostic continuous refactoring policy

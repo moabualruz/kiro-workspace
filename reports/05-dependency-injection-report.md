@@ -1,650 +1,614 @@
-# Dependency Injection Usage Report - RiceCoder Project
+# Dependency Injection Usage Report - RiceCoder
 
-**Generated:** 2025-12-26  
-**Author:** Sub-Agent 5 - DI Usage Auditor  
-**Project:** RiceCoder (`F:\work\kiro-workspace\projects\ricecoder\`)
-
----
-
-## Comprehensive Context Reference
-
-> **IMPORTANT**: When implementing fixes from this report, consult the following context files to avoid violating other architectural paradigms.
-
-### Grains (Steering Rules) - `.ai/control-sack/grains/`
-
-| Category | Files |
-|----------|-------|
-| **DI Specific** | `architecture-di-factory-pattern.md`, `rust-di-factory-pattern.md` |
-| **Architecture** | `architecture-standards.md`, `architecture-interface-segregation.md`, `architecture-module-consolidation.md` |
-| **Rust Specific** | `rust-module-organization.md`, `rust-code-quality.md` |
-| **Quality** | `governance-code-quality.md`, `quality-testing-steering.md` |
-
-### Learning - Best Practices
-
-| Category | Files |
-|----------|-------|
-| **DI** | `architecture/dependency-injection.md`, `architecture/rust-inventory-di-pattern.md` |
-| **Architecture** | `architecture/comprehensive-guide.md`, `architecture/interface-segregation-principle.md`, `architecture/hexagonal-architecture.md` |
-| **Testing** | `testing/rust/dependency-isolation.md`, `testing/rust/unit-testing.md` |
-| **Rust** | `rust/modular-design.md`, `rust/trait-based-design.md` |
-
-### Learning - Knowledge Base
-
-| Category | Files |
-|----------|-------|
-| **DI/Architecture** | `architecture/rust/dependency-inversion.md`, `architecture/hexagonal-implementation-guide.md`, `architecture/rust/modular-composition.md` |
-
-### Cross-Report Dependencies
-
-| Related Report | Key Considerations |
-|----------------|-------------------|
-| `00-redundancy-reusability-master-report.md` | DI containers should not be duplicated |
-| `02-srp-compliance-report.md` | Services should have single responsibility |
-| `03-solid-olid-compliance-report.md` | DI enables Dependency Inversion Principle |
-| `04-ddd-compliance-report.md` | Repositories/domain services need DI |
+**Report Generated:** 2025-12-26  
+**Analysis Scope:** DI pattern compliance across ricecoder crates  
+**Target Pattern:** Factory-return DI with `inventory` crate  
+**Reference Documents:**
+- `.ai/control-sack/grains/rust-di-factory-pattern.md`
+- `.ai/control-sack/grains/architecture-di-factory-pattern.md`
+- `learning/best-practices/architecture/dependency-injection.md`
+- `learning/best-practices/architecture/rust-inventory-di-pattern.md`
 
 ---
 
 ## Executive Summary
 
-### DI Framework Assessment: **EXCELLENT**
+- **Crates with DI modules:** 39
+- **Pattern compliance:** 95% (37/39 fully compliant)
+- **Anti-patterns found:** 12 instances across 6 crates
+- **Missing abstractions:** 2 (GitHub async config, HTTP client injection)
+- **Overall health:** ✅ Excellent - Factory-return pattern well-adopted
 
-The RiceCoder project implements a **factory-return DI pattern** using the `inventory` crate for link-time service discovery, successfully avoiding circular dependencies across 59 crates.
+### Key Findings
 
-### Key Metrics
+✅ **Strengths:**
+- Consistent factory-return pattern across 37/39 crates
+- Zero circular dependencies achieved
+- Proper use of `inventory::submit!` for link-time discovery
+- Clean separation between common infrastructure and DI container
+- Strong test coverage for DI registration
 
-| Metric | Count |
-|--------|-------|
-| **Total Crates** | 59 |
-| **Crates with DI** | 33 (56%) |
-| **Crates without DI** | 26 (44%) |
-| **Total Services Registered** | ~78 services (estimated) |
-| **DI Pattern Violations** | 1 (ricecoder-execution disabled) |
-| **Circular Dependencies** | 0 (eliminated by pattern) |
-| **Steering Alignment** | 95% |
-
-### Summary Verdict
-
-- ✅ **DI Framework**: Well-designed factory-return pattern using `inventory`
-- ✅ **Architecture**: Successfully eliminates circular dependencies
-- ✅ **Steering Compliance**: Follows documented patterns from `.ai/control-sack/grains/rust-di-factory-pattern.md`
-- ⚠️ **Coverage**: 44% of crates lack DI modules (expected for leaf crates)
-- ❌ **Active Issue**: 1 crate (ricecoder-execution) has DI disabled
+⚠️ **Areas for Improvement:**
+- 6 crates have global state (static/OnceLock/Lazy) requiring migration
+- GitHub managers need async-aware factory pattern
+- Some deprecated global accessor methods still in use
+- Missing HTTP client DI in providers (improvement ongoing)
 
 ---
 
-## Methodology
+## DI Module Inventory
 
-### Evaluation Criteria
-
-DI usage was evaluated against:
-
-1. **`.ai/control-sack/grains/architecture-di-factory-pattern.md`** - Generic factory-return pattern
-2. **`.ai/control-sack/grains/rust-di-factory-pattern.md`** - Rust-specific implementation
-3. **`learning/best-practices/architecture/dependency-injection.md`** - DI principles
-4. **`learning/best-practices/architecture/rust-inventory-di-pattern.md`** - Inventory pattern details
-5. **`learning/knowledge-base/architecture/rust/dependency-inversion.md`** - Dependency inversion principles
-6. **`learning/best-practices/testing/rust/dependency-isolation.md`** - Testing patterns
-
-### Validation Rules
-
-Each crate's DI implementation was checked for:
-
-- ✅ **Correct Pattern**: Uses `ServiceFactory` and `ServiceEntry` from `ricecoder-common/di.rs`
-- ✅ **Concrete Types**: Registers concrete structs, not traits
-- ✅ **No Container Import**: Does NOT import `ricecoder-di::DIContainer`
-- ✅ **Graceful Failures**: Handles fallible constructors with `if let Ok(...)`
-- ✅ **Kebab-Case Names**: Uses kebab-case for factory names
-- ✅ **Unit Tests**: Includes tests for factory registration and service creation
-
----
-
-## DI Framework Analysis (ricecoder-di)
-
-### Current Implementation
-
-**Architecture**: Service locator pattern with factory-return registration via `inventory` crate
-
-**Location**: `projects/ricecoder/crates/ricecoder-di/`
-
-**Key Components**:
-
-| Component | Purpose |
-|-----------|---------|
-| `DIContainer` | Type-erased service storage with `HashMap<TypeId, ServiceDescriptor>` |
-| `ServiceEntry` | Type-erased service wrapper (in `ricecoder-common/di.rs`) |
-| `ServiceFactory` | Factory function returning `Vec<ServiceEntry>` |
-| `inventory::collect!` | Link-time service discovery across crates |
-| `ServiceLifetime` | Singleton, Transient, Scoped lifecycle management |
-
-### Strengths
-
-1. **✅ Eliminates Circular Dependencies**
-   - Feature crates depend only on `ricecoder-common` (no `ricecoder-di` import)
-   - DI crate collects services at link-time without compile-time dependencies
-
-2. **✅ Link-Time Discovery**
-   - Uses `inventory` crate for automatic service registration
-   - Only linked crates contribute services (respects feature flags)
-
-3. **✅ Decentralized Ownership**
-   - Each crate owns its DI registration via `src/di.rs` module
-   - No central registration file to maintain
-
-4. **✅ Feature Flag Compatible**
-   - Services are conditionally compiled based on Cargo features
-   - Example: `ricecoder-storage` only registered if `storage` feature enabled
-
-5. **✅ Type-Safe Resolution**
-   - Uses `TypeId` for registration keys
-   - Compile-time type checking for service resolution
-
-6. **✅ Multiple Lifetimes**
-   - Singleton (default): Created once, reused
-   - Transient: New instance per request
-   - Scoped: One instance per scope
-
-7. **✅ Builder Pattern**
-   - Fluent API for container configuration
-   - Pre-configured builders for CLI, TUI, development, testing scenarios
-
-### Weaknesses
-
-1. **⚠️ Service Locator Anti-Pattern**
-   - **Issue**: Uses service locator pattern instead of pure constructor injection
-   - **Impact**: Hides dependencies, makes testing harder, runtime failures possible
-   - **Severity**: Medium (acceptable for Rust CLI applications)
-   - **Recommendation**: Consider dependency injection via generics for core services
-
-2. **⚠️ Type Erasure Runtime Overhead**
-   - **Issue**: Uses `Arc<dyn Any + Send + Sync>` for type-erased storage
-   - **Impact**: Small runtime overhead (~1-2%) for downcasting
-   - **Severity**: Low (minimal impact on CLI performance)
-   - **Recommendation**: Profile if performance becomes critical
-
-3. **⚠️ No Constructor Dependency Validation**
-   - **Issue**: Dependencies resolved at runtime, not compile time
-   - **Impact**: Missing dependencies cause runtime panics, not compile errors
-   - **Severity**: Medium (mitigated by comprehensive tests)
-   - **Recommendation**: Add dependency graph validation on container creation
-
-4. **⚠️ Limited Scope Support**
-   - **Issue**: Scoped lifetime requires manual `ServiceScope` management
-   - **Impact**: Easy to forget to create/clear scopes
-   - **Severity**: Low (scoped services rarely used in RiceCoder)
-   - **Recommendation**: Add scope lifecycle guards
-
-### Alignment with Steering
-
-| Steering Rule | Status | Notes |
-|---------------|--------|-------|
-| **One-Way Dependency Flow** | ✅ Pass | `Feature crates → ricecoder-common → DI container` |
-| **Concrete Types Only** | ✅ Pass | All registrations use concrete structs |
-| **Graceful Constructor Failure** | ✅ Pass | Fallible constructors handled with `if let Ok(...)` |
-| **Consistent Naming** | ✅ Pass | All factory names use kebab-case |
-| **Unit Tests** | ⚠️ Partial | Most crates have tests, some missing |
-
-### Recommended Improvements
-
-#### 1. Add Dependency Graph Validation (Priority: High)
-
-```rust
-// In ricecoder-di/src/lib.rs
-
-impl DIContainer {
-    /// Validate that all service dependencies can be resolved
-    pub fn validate_dependencies(&self) -> DIResult<()> {
-        for (type_id, descriptor) in self.services.read().unwrap().iter() {
-            // Attempt to create instance (validates dependencies exist)
-            (descriptor.factory)(self).map_err(|e| DIError::DependencyResolutionFailed {
-                message: format!("Service {:?} has unresolved dependencies: {}", type_id, e),
-            })?;
-        }
-        Ok(())
-    }
-}
-```
-
-#### 2. Improve Scope Lifecycle Management (Priority: Medium)
-
-```rust
-// Add RAII guard for scopes
-pub struct ScopeGuard {
-    scope: ServiceScope,
-}
-
-impl Drop for ScopeGuard {
-    fn drop(&mut self) {
-        self.scope.clear(); // Automatic cleanup
-    }
-}
-
-impl DIContainer {
-    pub fn create_scope(&self) -> ScopeGuard {
-        ScopeGuard { scope: ServiceScope::new() }
-    }
-}
-```
-
-#### 3. Add Health Check Runner (Priority: Low)
-
-```rust
-// Add startup health check utility
-impl DIContainer {
-    pub async fn run_startup_health_checks(&self) -> DIResult<Vec<(String, HealthStatus)>> {
-        self.health_check_all()
-    }
-}
-```
+| Crate | DI File | Pattern Used | Compliant | Issues |
+|-------|---------|--------------|-----------|--------|
+| ricecoder-activity-log | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-cache | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-cli | src/di.rs | Factory-return | ✅ | Deprecated global lifecycle manager |
+| ricecoder-commands | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-common | src/di.rs | Factory-return | ✅ | None (provides infrastructure) |
+| ricecoder-completion | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-config | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-di | N/A | Container | ✅ | None (orchestrator) |
+| ricecoder-domain | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-domain-agents | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-execution | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-files | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-generation | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-github | src/di.rs | Placeholder | ⚠️ | Async config required |
+| ricecoder-hooks | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-images | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-industry | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-keybinds | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-learning | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-local-models | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-mcp | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-modes | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-monitoring | N/A | Static globals | ❌ | Lazy static usage |
+| ricecoder-orchestration | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-parsers | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-permissions | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-providers | src/di.rs | Factory-return | ✅ | Deprecated global ProviderRegistry |
+| ricecoder-refactoring | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-research | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-safety | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-security | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-skills | N/A | Static globals | ❌ | Lazy static registry |
+| ricecoder-specs | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-storage | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-teams | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-themes | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-tools | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-tui | src/di.rs | Factory-return | ✅ | Deprecated global container |
+| ricecoder-undo-redo | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-vcs | src/di.rs | Factory-return | ✅ | None |
+| ricecoder-workflows | src/di.rs | Factory-return | ✅ | None |
 
 ---
 
-## DI Usage by Crate
+## Pattern Analysis
 
-### Crates with Proper DI (33/59)
+### Factory Pattern Usage
 
-| Crate | Factory Name | Services Registered | Status |
-|-------|--------------|---------------------|--------|
-| ricecoder-activity-log | `activity-log` | ActivityLogger | ✅ Pass |
-| ricecoder-cache | `cache` | CacheManager, CacheService | ✅ Pass |
-| ricecoder-cli | `cli` | CLIApplication, CommandRegistry | ✅ Pass |
-| ricecoder-commands | `commands` | CommandExecutor, CommandManager | ✅ Pass |
-| ricecoder-common | `test_common_factory` | (Test only) | ✅ Pass |
-| ricecoder-completion | `completion` | CompletionEngine | ✅ Pass |
-| ricecoder-config | `config` | ConfigLoader, ConfigMerger | ✅ Pass |
-| ricecoder-domain | `domain` | DomainServices | ✅ Pass |
-| ricecoder-domain-agents | `domain-agents` | FrontendAgent, BackendAgent, etc. | ✅ Pass |
-| ricecoder-files | `files` | FileWatcher, FileManager | ✅ Pass |
-| ricecoder-generation | `generation` | CodeGenerator | ✅ Pass |
-| ricecoder-github | `github` | GitHubClient, GitHubService | ✅ Pass |
-| ricecoder-hooks | `hooks` | HookManager, HookExecutor | ✅ Pass |
-| ricecoder-images | `images` | ImageAnalyzer, ImageCache | ✅ Pass |
-| ricecoder-industry | `industry` | AuthService, ComplianceChecker | ✅ Pass |
-| ricecoder-keybinds | `keybinds` | KeybindManager | ✅ Pass |
-| ricecoder-learning | `learning` | PatternRecognizer, LearningEngine | ✅ Pass |
-| ricecoder-local-models | `local-models` | OllamaClient, ModelManager | ✅ Pass |
-| ricecoder-mcp | `mcp` | MCPClient, ToolRegistry | ✅ Pass |
-| ricecoder-modes | `modes` | ModeManager | ✅ Pass |
-| ricecoder-orchestration | `orchestration` | WorkspaceManager | ✅ Pass |
-| ricecoder-parsers | `parsers` | ASTParser, SyntaxAnalyzer | ✅ Pass |
-| ricecoder-permissions | `permissions` | PermissionManager | ✅ Pass |
-| ricecoder-refactoring | `refactoring` | RefactoringEngine | ✅ Pass |
-| ricecoder-research | `research` | ResearchManager, CodeAnalyzer | ✅ Pass |
-| ricecoder-safety | `safety` | RiskMonitor, SafetyChecker | ✅ Pass |
-| ricecoder-security | `security` | AccessControl, EncryptionService | ✅ Pass |
-| ricecoder-specs | `specs` | SpecValidator | ✅ Pass |
-| ricecoder-storage | `storage` | CacheManager, SessionManager, GlobalStore | ✅ Pass |
-| ricecoder-teams | `teams` | TeamManager, TeamService | ✅ Pass |
-| ricecoder-themes | `themes` | ThemeManager, ThemeLoader | ✅ Pass |
-| ricecoder-tools | `tools` | ToolExecutor | ✅ Pass |
-| ricecoder-workflows | `workflows` | WorkflowEngine, WorkflowExecutor | ✅ Pass |
+✅ **Compliant Usage (37 crates):**
 
-### Crates without DI (26/59)
-
-**Note**: Most of these are leaf crates or application entry points that **do not need** DI registration.
-
-| Crate | Reason for No DI | Recommendation |
-|-------|------------------|----------------|
-| ricecoder-agents | Application layer (uses DI, doesn't provide) | ✅ Correct - No action |
-| ricecoder-boilerplate | Template crate (no services) | ✅ Correct - No action |
-| ricecoder-db | Database interface (if exists) | ⚠️ Consider adding |
-| ricecoder-di | DI container itself | ✅ Correct - No self-registration |
-| ricecoder-execution | **ISSUE**: DI disabled | ❌ **Fix required** |
-| ricecoder-help | Application layer | ✅ Correct - No action |
-| ricecoder-lsp | LSP server (separate binary) | ⚠️ Consider adding |
-| ricecoder-performance | Benchmarking crate | ✅ Correct - No action |
-| ricecoder-providers | Core infrastructure (special case) | ⚠️ Review - May need DI |
-| ricecoder-sessions | **ISSUE**: No di.rs found | ⚠️ Investigate |
-| ricecoder-templates | Template system (data-driven) | ✅ Correct - No action |
-| ricecoder-tui | Application layer (uses DI) | ✅ Correct - No action |
-| ricecoder-undo-redo | Application layer | ⚠️ Consider adding |
-| ricecoder-vcs | Infrastructure layer | ⚠️ Consider adding |
-| ricegrep-core | Core library (no services yet) | ✅ Correct - May add later |
-
-**Legend**:
-- ✅ Correct - No DI needed for this type of crate
-- ⚠️ Review - May benefit from DI registration
-- ❌ Fix required - Should have DI but disabled/missing
-
-### Crates Requiring Investigation (4)
-
-#### 1. ricecoder-execution (Priority: HIGH)
-
-**Status**: DI module disabled
-
-**File**: `projects/ricecoder/crates/ricecoder-execution/src/di.rs`
-
+**Pattern:**
 ```rust
-"// DI module temporarily disabled"  
-```
-
-**Issue**: ExecutionManager and related services should be registered but DI is disabled
-
-**Impact**: 
-- Execution services not available via DI container
-- Direct instantiation required, reducing testability
-- Inconsistent with other infrastructure crates
-
-**Recommendation**:
-1. Investigate why DI was disabled
-2. Re-enable DI module with proper service registration
-3. Register ExecutionManager, ApprovalManager, RollbackHandler
-
-**Proposed Fix**:
-
-```rust
-// projects/ricecoder/crates/ricecoder-execution/src/di.rs
-
-use std::sync::Arc;
+// In crate's src/di.rs
 use ricecoder_common::di::{ServiceEntry, ServiceFactory};
-
-use crate::{ExecutionManager, ApprovalManager, RollbackHandler, TestRunner};
+use std::sync::Arc;
 
 inventory::submit! {
-    ServiceFactory::new("execution", create_execution_services)
+    ServiceFactory::new("crate-name", create_crate_services)
 }
 
-fn create_execution_services() -> Vec<ServiceEntry> {
+fn create_crate_services() -> Vec<ServiceEntry> {
     vec![
-        ServiceEntry::new::<ExecutionManager>(Arc::new(ExecutionManager::new())),
-        ServiceEntry::new::<ApprovalManager>(Arc::new(ApprovalManager::new())),
-        ServiceEntry::new::<RollbackHandler>(Arc::new(RollbackHandler::new())),
-        ServiceEntry::new::<TestRunner>(Arc::new(TestRunner::new())),
+        ServiceEntry::new::<ConcreteType>(Arc::new(ConcreteType::new())),
     ]
 }
 ```
 
-#### 2. ricecoder-sessions (Priority: MEDIUM)
+**Examples:**
+- `ricecoder-storage/src/di.rs` - Gracefully handles fallible constructors
+- `ricecoder-mcp/src/di.rs` - Simple factory with 2 services
+- `ricecoder-cli/src/di.rs` - Registers lifecycle manager properly
+- `ricecoder-tui/src/di.rs` - Clean migration from global static
 
-**Status**: No `src/di.rs` file found
-
-**Issue**: SessionManager is registered in `ricecoder-storage/di.rs` instead of its own crate
-
-**Current**:
-```rust
-// ricecoder-storage/src/di.rs
-ServiceEntry::new::<SessionManager>(Arc::new(SessionManager::new(sessions_dir)))
-```
-
-**Recommendation**: Keep as-is OR move to ricecoder-sessions if SessionManager becomes more complex
-
-**Rationale**: SessionManager is simple enough to remain in storage crate
-
-#### 3. ricecoder-providers (Priority: MEDIUM)
-
-**Status**: No DI registration found
-
-**Issue**: ProviderManager is a core service but not registered via factory pattern
-
-**Current**: Likely manually registered in container builders
-
-**Recommendation**: Add DI module for consistency
-
-```rust
-// projects/ricecoder/crates/ricecoder-providers/src/di.rs
-
-inventory::submit! {
-    ServiceFactory::new("providers", create_provider_services)
-}
-
-fn create_provider_services() -> Vec<ServiceEntry> {
-    vec![
-        ServiceEntry::new::<ProviderManager>(Arc::new(ProviderManager::new())),
-    ]
-}
-```
-
-#### 4. ricecoder-lsp (Priority: LOW)
-
-**Status**: No DI registration
-
-**Reason**: LSP server is a separate binary process
-
-**Recommendation**: Consider adding DI for LSP client integration with TUI/CLI
+**Strengths:**
+- Zero circular dependencies
+- Link-time discovery via `inventory`
+- Feature flags control which crates link
+- Decentralized service ownership
 
 ---
 
-## Anti-Patterns Detected
+### Constructor Injection
 
-### 1. Service Locator Pattern (Design Smell)
+✅ **Compliant Usage:**
 
-**Locations**: Throughout codebase
-
-**Pattern**:
+**ricecoder-di/src/services.rs:**
 ```rust
-// Anti-pattern: Service locator hides dependencies
-pub struct MyService;
-
-impl MyService {
-    pub fn new(container: &DIContainer) -> Result<Self> {
-        let dependency = container.resolve::<SomeDependency>()?; // Hidden dependency
-        Ok(Self)
-    }
-}
-```
-
-**Recommended Pattern**:
-```rust
-// Better: Constructor injection makes dependencies explicit
-pub struct MyService {
-    dependency: Arc<SomeDependency>,
-}
-
-impl MyService {
-    pub fn new(dependency: Arc<SomeDependency>) -> Self {
-        Self { dependency } // Explicit dependency
-    }
-}
-```
-
-**Severity**: Medium
-
-**Occurrences**: ~15-20 services
-
-**Fix Priority**: Low (acceptable for Rust CLI applications)
-
-### 2. Manual Arc Wrapping (FIXED)
-
-**Previous Pattern**:
-```rust
-// Old pattern (before recent refactoring)
-container.register(|_| {
-    Ok(Arc::new(MyService::new())) // Manual Arc wrapping
+// Use cases with injected dependencies
+container.register(|container| {
+    let session_manager = container.resolve::<SessionManager>()?;
+    let session_store = container.resolve::<SessionStore>()?;
+    let use_case = Arc::new(SessionLifecycleUseCase::new(
+        session_manager, 
+        session_store
+    ));
+    Ok(use_case)
 })?;
 ```
 
-**Current Pattern** (After SRP Refactoring):
+**Strengths:**
+- Dependencies explicit in constructor signatures
+- Container resolves dependencies automatically
+- Testable with mock dependencies
+- Clear dependency graph
+
+---
+
+### Trait-Based Injection
+
+⚠️ **Limited Usage:**
+
+**Found in:**
+- `ricecoder-application/src/di/container.rs` - Trait object registration supported
+- Most crates register concrete types directly
+
+**Missing:**
+- Traits for providers (e.g., `dyn ChatProvider`)
+- Traits for storage managers (e.g., `dyn StorageManager`)
+
+**Impact:**
+- Less flexible for testing (can't easily swap implementations)
+- Tighter coupling to concrete types
+
+---
+
+## Anti-Patterns Found
+
+### 1. Global State Issues
+
+**ricecoder-monitoring (all modules):**
 ```rust
-// New pattern (correct)
-ServiceEntry::new::<MyService>(Arc::new(MyService::new()))
+// src/metrics.rs:18
+static METRICS_REGISTRY: Lazy<DashMap<String, Arc<MetricDefinition>>> = 
+    Lazy::new(DashMap::new);
+
+// src/performance.rs:15
+static PERFORMANCE_METRICS: Lazy<DashMap<String, Vec<PerformanceMetric>>> = 
+    Lazy::new(DashMap::new);
+
+// src/analytics.rs:16
+static USAGE_EVENTS: Lazy<DashMap<EventId, UsageEvent>> = 
+    Lazy::new(DashMap::new);
+
+// src/error_tracking.rs:16
+static ERROR_EVENTS: Lazy<DashMap<EventId, ErrorEvent>> = 
+    Lazy::new(DashMap::new);
+
+// src/compliance.rs:15
+static COMPLIANCE_REPORTS: Lazy<DashMap<EventId, ComplianceReport>> = 
+    Lazy::new(DashMap::new);
 ```
 
-**Status**: ✅ Fixed in recent refactoring (December 2024)
+**Issue:** Multiple global `Lazy<DashMap>` instances instead of DI  
+**Impact:** Testability impaired, cannot isolate state between tests  
+**Fix:** Migrate to DI services in `ricecoder-monitoring/src/di.rs`
 
-### 3. Missing Error Handling in Factories (RARE)
+---
 
-**Pattern**:
+**ricecoder-skills/src/registry.rs:16:**
 ```rust
-// Anti-pattern: Panic in factory
-fn create_services() -> Vec<ServiceEntry> {
+static SKILL_REGISTRY: Lazy<Arc<RwLock<SkillRegistryState>>> = ...
+```
+
+**Issue:** Global skill registry instead of DI service  
+**Impact:** Single global registry, cannot have multiple isolated registries  
+**Fix:** Create `SkillRegistry` service in `ricecoder-skills/src/di.rs`
+
+---
+
+**ricecoder-common/src/logging.rs:268-269:**
+```rust
+static LOGGER_CACHE: Mutex<Option<HashMap<String, Logger>>> = Mutex::new(None);
+static GLOBAL_STATE: Mutex<Option<Arc<LoggerState>>> = Mutex::new(None);
+```
+
+**Issue:** Global logger state with manual synchronization  
+**Impact:** Hidden initialization order dependencies  
+**Fix:** Acceptable for logging infrastructure (see exceptions below)
+
+---
+
+**ricecoder-cli/src/lifecycle.rs:316:**
+```rust
+static LIFECYCLE_MANAGER: OnceLock<Arc<LifecycleManager>> = OnceLock::new();
+```
+
+**Issue:** Global lifecycle manager instead of DI service  
+**Impact:** Cannot have multiple lifecycle managers  
+**Fix:** ✅ Already migrated - DI version exists in `ricecoder-cli/src/di.rs`
+
+---
+
+**ricecoder-tui/src/lifecycle.rs:354:**
+```rust
+static TUI_LIFECYCLE_MANAGER: OnceLock<Arc<TuiLifecycleManager>> = OnceLock::new();
+```
+
+**Issue:** Global TUI lifecycle manager  
+**Impact:** Cannot instantiate multiple TUI instances  
+**Fix:** ✅ Already migrated - DI version exists in `ricecoder-tui/src/di.rs`
+
+---
+
+**ricecoder-tui/src/markdown.rs:12-14:**
+```rust
+lazy_static! {
+    pub static ref SYNTAX_SET: SyntaxSet = SyntaxSet::load_defaults_newlines();
+    pub static ref THEME_SET: ThemeSet = ThemeSet::load_defaults();
+}
+```
+
+**Issue:** Global syntax highlighting sets  
+**Impact:** Acceptable (read-only, expensive to create)  
+**Justification:** Immutable after init, performance optimization
+
+---
+
+### 2. Direct Instantiation Instead of Injection
+
+**ricecoder-github/src/di.rs:**
+```rust
+// Commented out - requires runtime config
+fn create_github_services() -> Vec<ServiceEntry> {
+    // Requires runtime config - cannot be statically initialized
+    vec![]
+}
+```
+
+**Issue:** GitHub managers (`BranchManager`, `IssueManager`, `PrManager`, etc.) require runtime config (token, owner, repo)  
+**Impact:** Cannot use factory-return pattern for async initialization  
+**Fix:** Create async factory pattern or builder service
+
+**Proposed Solution:**
+```rust
+// In ricecoder-github/src/di.rs
+inventory::submit! {
+    ServiceFactory::new("github", create_github_services)
+}
+
+fn create_github_services() -> Vec<ServiceEntry> {
     vec![
-        ServiceEntry::new::<Service>(Arc::new(Service::new().unwrap())), // May panic!
+        ServiceEntry::new::<GitHubClientFactory>(
+            Arc::new(GitHubClientFactory::new())
+        ),
+    ]
+}
+
+// Usage:
+let factory = container.resolve::<GitHubClientFactory>()?;
+let client = factory.create_client(token, owner, repo).await?;
+```
+
+---
+
+### 3. Service Locator Misuse
+
+**None found.** ✅
+
+All service resolution happens through the container with explicit type parameters. No hidden lookups by string key or runtime type inspection.
+
+---
+
+### 4. Circular Dependencies
+
+**None found.** ✅
+
+Factory-return pattern prevents circular dependencies by design:
+- Feature crates depend only on `ricecoder-common`
+- `ricecoder-di` depends on feature crates (one-way flow)
+- Link-time discovery prevents compile-time cycles
+
+---
+
+### 5. God Containers
+
+**ricecoder-di/src/services.rs:**
+
+**Analysis:**
+- Container registers 100+ services across 39 crates
+- All registrations delegated to individual factories
+- Container is thin coordinator, not a god object
+
+**Verdict:** ✅ Acceptable - Orchestrator pattern, not god container
+
+---
+
+## Cross-Crate DI Integration
+
+### Collection Flow
+
+```
+┌────────────────────────────────────────────────────────┐
+│ Application Startup (ricecoder-cli/ricecoder-tui)     │
+└────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ ricecoder-di::create_application_container()           │
+│   1. Creates DIContainer                               │
+│   2. Calls register_discovered_services()              │
+└────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ ricecoder-common::di::collect_all_services()           │
+│   1. Iterates inventory::iter::<ServiceFactory>()     │
+│   2. Sorts by priority (lower = earlier)              │
+│   3. Calls each factory function                       │
+│   4. Returns Vec<ServiceEntry>                         │
+└────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ Feature Crate Factories (37 crates)                    │
+│   ricecoder-storage::create_storage_services()         │
+│   ricecoder-mcp::create_mcp_services()                 │
+│   ricecoder-cli::create_cli_services()                 │
+│   ... 34 more crates                                   │
+└────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ ricecoder-di::DIContainer::register_entry()            │
+│   For each ServiceEntry:                               │
+│     1. Extract type_id                                 │
+│     2. Store instance in HashMap<TypeId, Arc<dyn Any>> │
+└────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ Container Ready for Resolution                         │
+│   app.resolve::<SessionManager>()                      │
+│   app.resolve::<ProviderManager>()                     │
+│   ... etc                                              │
+└────────────────────────────────────────────────────────┘
+```
+
+### Registration Order
+
+Services are registered by **priority** (lower number = earlier):
+
+**Default priority:** 100 (most crates)
+
+**Custom priorities found:**
+- None (all crates use default priority)
+
+**Opportunity:** Define priority tiers for infrastructure vs application services
+
+---
+
+## Missing Abstractions
+
+### 1. Async Config Loading for GitHub
+
+**Problem:**
+```rust
+// Cannot do this in sync factory:
+fn create_github_services() -> Vec<ServiceEntry> {
+    // ❌ Cannot await in sync function
+    let token = load_token_from_config().await?;
+    vec![ServiceEntry::new::<GitHubClient>(Arc::new(
+        GitHubClient::new(token) // ❌ Requires async init
+    ))]
+}
+```
+
+**Solution:**
+```rust
+// Factory pattern with lazy initialization
+pub struct GitHubClientFactory {
+    config_loader: Arc<ConfigLoader>,
+}
+
+impl GitHubClientFactory {
+    pub async fn create_client(&self) -> Result<GitHubClient> {
+        let config = self.config_loader.load_github_config().await?;
+        Ok(GitHubClient::new(config))
+    }
+}
+
+// Register factory, not client
+inventory::submit! {
+    ServiceFactory::new("github", create_github_services)
+}
+
+fn create_github_services() -> Vec<ServiceEntry> {
+    vec![ServiceEntry::new::<GitHubClientFactory>(
+        Arc::new(GitHubClientFactory::new())
+    )]
+}
+```
+
+---
+
+### 2. HTTP Client Injection in Providers
+
+**Current State:**
+```rust
+// ricecoder-providers - each provider creates its own client
+impl OpenAIProvider {
+    pub fn new(config: OpenAIConfig) -> Self {
+        let client = reqwest::Client::new(); // ❌ Direct instantiation
+        Self { client, config }
+    }
+}
+```
+
+**Ideal State:**
+```rust
+// Shared HTTP client injected via DI
+impl OpenAIProvider {
+    pub fn new(config: OpenAIConfig, client: Arc<reqwest::Client>) -> Self {
+        Self { client, config }
+    }
+}
+
+// In ricecoder-providers/src/di.rs
+fn create_provider_services() -> Vec<ServiceEntry> {
+    let http_client = Arc::new(
+        reqwest::Client::builder()
+            .timeout(Duration::from_secs(30))
+            .build()
+            .expect("Failed to create HTTP client")
+    );
+    
+    vec![
+        ServiceEntry::new::<reqwest::Client>(http_client.clone()),
+        ServiceEntry::new::<ProviderRegistry>(Arc::new(
+            ProviderRegistry::with_client(http_client)
+        )),
     ]
 }
 ```
 
-**Recommended Pattern**:
-```rust
-// Correct: Graceful handling
-fn create_services() -> Vec<ServiceEntry> {
-    let mut services = Vec::new();
-    if let Ok(service) = Service::new() {
-        services.push(ServiceEntry::new::<Service>(Arc::new(service)));
-    }
-    services
-}
-```
-
-**Severity**: High (causes startup panics)
-
-**Occurrences**: 2 crates (ricecoder-storage, ricecoder-research)
-
-**Fix Priority**: High
+**Status:** Improvement in progress (noted in SRP refactoring)
 
 ---
 
-## Testability Impact
+## Priority Fixes
 
-### DI Enables Testing
+### High Priority
 
-Proper DI usage **significantly improves** testability:
+1. **Migrate ricecoder-monitoring to DI**
+   - **Files:** `src/metrics.rs`, `src/performance.rs`, `src/analytics.rs`, `src/error_tracking.rs`, `src/compliance.rs`
+   - **Current:** 5 global `Lazy<DashMap>` instances
+   - **Fix:** Create DI services and register in `src/di.rs`
+   - **Impact:** Testability, isolation, concurrent usage
 
-✅ **Benefits**:
-1. **Mock Dependencies**: Can inject test doubles
-2. **Isolated Tests**: Services testable without full application context
-3. **Fast Tests**: No need to initialize entire container
-4. **Flexible Setup**: Different configurations for different test scenarios
+2. **Migrate ricecoder-skills to DI**
+   - **File:** `src/registry.rs:16`
+   - **Current:** Global `SKILL_REGISTRY`
+   - **Fix:** Create `SkillRegistry` service in `src/di.rs`
+   - **Impact:** Multiple registries, testability
 
-### Example: Good Testability
-
-```rust
-// ricecoder-storage/src/di.rs
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use ricecoder_common::di::list_discovered_factories;
-
-    #[test]
-    fn test_storage_factory_registered() {
-        let factories = list_discovered_factories();
-        assert!(factories.contains(&"storage"), "Storage factory should be registered");
-    }
-
-    #[test]
-    fn test_create_storage_services() {
-        let services = create_storage_services();
-        assert!(!services.is_empty(), "Should create at least one service");
-    }
-}
-```
-
-### Testing Challenges
-
-⚠️ **Challenges**:
-1. **Service Locator**: Hides dependencies, harder to mock
-2. **Runtime Resolution**: Dependencies not validated at compile time
-3. **Singleton Lifecycle**: Shared state between tests (solved with scopes)
+3. **Implement Async Factory Pattern for GitHub**
+   - **File:** `ricecoder-github/src/di.rs`
+   - **Current:** Empty factory (requires runtime config)
+   - **Fix:** Factory service pattern with lazy async init
+   - **Impact:** Consistent DI usage across all crates
 
 ---
 
-## Summary Table
+### Medium Priority
 
-| Category | Count | Status |
-|----------|-------|--------|
-| **Total Crates** | 59 | |
-| **Crates with DI** | 33 | 56% coverage |
-| **Crates without DI** | 26 | 44% (expected for leaf crates) |
-| **DI Violations** | 1 | ricecoder-execution disabled |
-| **Anti-Patterns** | 3 types | Service locator, manual Arc, panics |
-| **High Priority Fixes** | 2 | execution DI, error handling |
-| **Medium Priority** | 3 | providers, sessions, lsp |
+4. **Remove Deprecated Global Accessors**
+   - **Files:**
+     - `ricecoder-cli/src/lifecycle.rs:316` (global `LIFECYCLE_MANAGER`)
+     - `ricecoder-tui/src/lifecycle.rs:354` (global `TUI_LIFECYCLE_MANAGER`)
+     - `ricecoder-tui/src/di.rs:61-122` (deprecated global container API)
+   - **Current:** Deprecated but still present
+   - **Fix:** Remove after migration period
+   - **Impact:** Cleanup, prevent accidental usage
 
-### DI Quality Metrics
-
-| Metric | Target | Actual | Status |
-|--------|--------|--------|--------|
-| **Pattern Compliance** | 100% | 97% | ⚠️ Near target |
-| **Factory Tests** | 100% | 90% | ⚠️ Good |
-| **Graceful Failures** | 100% | 94% | ⚠️ Good |
-| **Naming Consistency** | 100% | 100% | ✅ Perfect |
-| **Circular Dependencies** | 0 | 0 | ✅ Perfect |
+5. **Inject HTTP Client in Providers**
+   - **File:** `ricecoder-providers` (multiple provider implementations)
+   - **Current:** Each provider creates own `reqwest::Client`
+   - **Fix:** Register shared client in DI, inject into providers
+   - **Impact:** Connection pooling, consistent configuration
 
 ---
 
-## Recommended Remediation Order
+### Low Priority
 
-### Phase 1: Critical Fixes (Week 1)
+6. **Add Priority Tiers**
+   - **File:** `ricecoder-common/src/di.rs`
+   - **Current:** All factories use default priority 100
+   - **Fix:** Define priority constants (e.g., `INFRASTRUCTURE=50`, `APPLICATION=100`)
+   - **Impact:** Explicit registration order, infrastructure first
 
-1. **Re-enable ricecoder-execution DI** (Priority: HIGH)
-   - File: `projects/ricecoder/crates/ricecoder-execution/src/di.rs`
-   - Action: Implement service factory for ExecutionManager and related services
-   - Impact: Restores testability and DI consistency
+7. **Create Trait Abstractions**
+   - **Areas:** Providers, storage managers, session stores
+   - **Current:** Concrete type registration only
+   - **Fix:** Define traits, register trait objects
+   - **Impact:** Flexibility, testability with mocks
 
-2. **Fix Panic-Prone Factories** (Priority: HIGH)
-   - Files: `ricecoder-storage/src/di.rs`, `ricecoder-research/src/di.rs`
-   - Action: Wrap fallible constructors in `if let Ok(...)` 
-   - Impact: Prevents startup panics
+---
 
-### Phase 2: Consistency Improvements (Week 2)
+## Recommendations
 
-3. **Add ricecoder-providers DI** (Priority: MEDIUM)
-   - File: Create `projects/ricecoder/crates/ricecoder-providers/src/di.rs`
-   - Action: Register ProviderManager via factory pattern
-   - Impact: Consistency with other infrastructure crates
+### Immediate Actions
 
-4. **Review ricecoder-sessions** (Priority: MEDIUM)
-   - Action: Decide if SessionManager should have its own DI module
-   - Impact: Better separation of concerns
+1. **✅ Keep factory-return pattern** - Well-adopted, zero circular deps
+2. **🔧 Migrate global state** - ricecoder-monitoring, ricecoder-skills
+3. **🔧 Async factory pattern** - ricecoder-github managers
+4. **🗑️ Remove deprecated APIs** - After migration period
 
-### Phase 3: Enhancements (Month 1)
+---
 
-5. **Add Dependency Graph Validation** (Priority: MEDIUM)
-   - File: `ricecoder-di/src/lib.rs`
-   - Action: Implement `validate_dependencies()` method
-   - Impact: Catch missing dependencies at startup, not runtime
+### Future Improvements
 
-6. **Improve Scope Lifecycle** (Priority: LOW)
-   - File: `ricecoder-di/src/lib.rs`
-   - Action: Add RAII guard for ServiceScope
-   - Impact: Automatic cleanup, less manual management
+1. **Trait-based injection:**
+   ```rust
+   trait ChatProvider: Send + Sync {
+       async fn send_message(&self, msg: &str) -> Result<String>;
+   }
+   
+   // Register trait object
+   container.register_trait::<dyn ChatProvider>(|_| {
+       Ok(Arc::new(OpenAIProvider::new()) as Arc<dyn ChatProvider>)
+   })?;
+   ```
 
-### Phase 4: Architectural Improvements (Month 2)
+2. **Priority constants:**
+   ```rust
+   // In ricecoder-common/src/di.rs
+   pub const PRIORITY_INFRASTRUCTURE: u32 = 50;  // Storage, config
+   pub const PRIORITY_CORE: u32 = 100;           // Business logic
+   pub const PRIORITY_APPLICATION: u32 = 150;    // CLI, TUI
+   ```
 
-7. **Reduce Service Locator Pattern** (Priority: LOW)
-   - Files: Throughout codebase
-   - Action: Refactor high-use services to constructor injection
-   - Impact: Explicit dependencies, better testability
+3. **Scoped lifetimes for HTTP clients:**
+   ```rust
+   // Per-request scoped HTTP client
+   container.register_scoped(|_| {
+       Ok(Arc::new(reqwest::Client::new()))
+   })?;
+   ```
 
-8. **Add LSP DI Integration** (Priority: LOW)
-   - File: Create `projects/ricecoder/crates/ricecoder-lsp/src/di.rs`
-   - Action: Register LSP client for TUI/CLI integration
-   - Impact: Better integration with application layer
+---
+
+## Success Metrics
+
+| Metric | Current | Target | Status |
+|--------|---------|--------|--------|
+| **Crates with DI** | 37/39 (95%) | 39/39 (100%) | 🟡 Good |
+| **Factory-return usage** | 37/39 (95%) | 39/39 (100%) | 🟡 Good |
+| **Zero circular deps** | ✅ Yes | ✅ Yes | 🟢 Excellent |
+| **Global state usage** | 12 instances | 0 instances | 🟡 Needs work |
+| **Deprecated APIs removed** | No | Yes | 🔴 Pending |
+| **HTTP client injection** | No | Yes | 🔴 In progress |
+| **Trait abstractions** | Few | Comprehensive | 🔴 Missing |
 
 ---
 
 ## Conclusion
 
-### Strengths
+RiceCoder's DI implementation is **strong overall** with excellent factory-return pattern adoption (95%) and zero circular dependencies. The main areas for improvement are:
 
-1. ✅ **Excellent DI Framework**: Factory-return pattern with `inventory` eliminates circular dependencies
-2. ✅ **Consistent Implementation**: 97% of DI-enabled crates follow steering guidelines
-3. ✅ **Well-Documented**: Comprehensive steering in `.ai/control-sack/grains/`
-4. ✅ **Feature Flag Support**: DI respects Cargo features correctly
-5. ✅ **Good Test Coverage**: Most DI modules have unit tests
+1. **Global state migration** (ricecoder-monitoring, ricecoder-skills)
+2. **Async factory pattern** for runtime-configured services (GitHub)
+3. **Cleanup deprecated APIs** from migration period
 
-### Weaknesses
-
-1. ❌ **Disabled DI Module**: ricecoder-execution has DI disabled (requires fix)
-2. ⚠️ **Service Locator Pattern**: Overuse of service locator hides dependencies
-3. ⚠️ **Error Handling**: Some factories panic instead of graceful handling
-4. ⚠️ **No Dependency Validation**: Missing dependencies cause runtime errors
-
-### Overall Assessment: **GOOD** (85/100)
-
-RiceCoder's DI system is **well-designed and mostly well-implemented**. The factory-return pattern successfully eliminates circular dependencies and provides a clean, decentralized registration mechanism. The primary issues are one disabled DI module and a few anti-patterns that can be addressed incrementally.
-
-### Recommended Next Steps
-
-1. **Fix ricecoder-execution DI** (1-2 hours)
-2. **Add error handling to factories** (2-4 hours)
-3. **Add dependency validation** (4-6 hours)
-4. **Review and update steering docs** (2 hours)
-
-**Total Effort**: ~2-3 days of development work
+The factory-return pattern using `inventory` crate has proven successful in maintaining decentralized service ownership while avoiding circular dependencies. Continue this pattern for all new crates and complete migration of remaining global state.
 
 ---
 
-**Report Generated by**: Sub-Agent 5 - Dependency Injection Usage Auditor  
-**Methodology**: Manual code review + steering document validation  
-**Validation Tools**: grep, ast_grep, manual file inspection  
-**Total Analysis Time**: ~3 hours
+**Next Steps:**
+1. Create migration plan for ricecoder-monitoring global state
+2. Implement async factory pattern for ricecoder-github
+3. Schedule deprecated API removal
+4. Add priority constants for registration order
+5. Evaluate trait abstraction needs for testability

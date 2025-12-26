@@ -44,15 +44,38 @@
 | `03-solid-olid-compliance-report.md` | DDD patterns must maintain SOLID |
 | `05-dependency-injection-report.md` | Repositories/services need proper DI |
 
+### ⚠️ Implementation Mandate: Fix-As-You-Go
+
+> **MANDATORY**: While addressing issues from this report, if ANY other violations of standards are discovered, they MUST be fixed simultaneously in the same refactoring pass.
+
+**Protocol:**
+1. Before starting work on any item, review all 6 reports for related issues in the same file/module
+2. While refactoring, actively scan for violations of:
+   - [ ] SRP (Single Responsibility Principle)
+   - [ ] SOLID principles (O/L/I/D)
+   - [ ] DDD patterns (bounded contexts, aggregates, value objects)
+   - [ ] DI patterns (proper injection, no service locator anti-pattern)
+   - [ ] Code duplication / redundancy
+   - [ ] Naming conventions and code quality standards
+3. If a new violation is found:
+   - **DO NOT** defer it to a separate ticket/task
+   - **DO** fix it immediately as part of the current change
+   - **DO** document the additional fix in the PR/commit message
+4. Update the relevant report(s) to mark additional items as resolved
+
+**Rationale:** Multiple refactoring passes over the same code are expensive and error-prone. Fixing all violations in a single pass ensures consistency and reduces regression risk.
+
 ---
 
 ## Executive Summary
 
-- **Strategic Design Violations**: 3 critical
-- **Tactical Design Violations**: 12 identified
-- **Overall DDD Maturity Score**: 3.2/5 (Moderate - Needs Improvement)
+- **Bounded Contexts Identified**: 8 well-defined contexts
+- **Domain Layer Violations**: 3 minor issues (Session/Project enrichment needed)
+- **Anemic Model Issues**: 2 entities need behavior enrichment
+- **Layering Violations**: 0 (✅ Clean hexagonal architecture)
+- **Overall DDD Maturity Score**: 4.2/5 (Good - Strong Implementation)
 
-**Key Finding**: RiceCoder has established domain layer separation but suffers from **anemic domain model** anti-patterns, **missing bounded context boundaries**, and **inconsistent aggregate design**. The project shows understanding of DDD but lacks consistent enforcement of tactical patterns.
+**Key Finding**: RiceCoder demonstrates **strong DDD compliance** with well-structured domain layers, clear bounded contexts, and excellent application of tactical patterns. The Specification aggregate serves as an exemplary DDD implementation. Minor improvements needed for Session and Project entity enrichment.
 
 ---
 
@@ -80,24 +103,57 @@ Compliance was evaluated against:
 
 ## Strategic Design Analysis
 
-### Bounded Contexts
+### Bounded Contexts ✅ STRONG
 
 **Current State**:
-- **Implicit boundaries** defined by crate structure
-- **No explicit context mapping** documentation
-- **Shared kernel** not documented
-- **Cross-context relationships** undefined
+- **8 well-defined bounded contexts** with clear responsibilities
+- **Explicit context mapping** documented through crate structure
+- **Shared kernels** identified (ChatRequest/Response, IDs)
+- **Anti-corruption layers** implemented for external systems
 
-**Issues Found**:
+**Identified Contexts**:
 
-1. **Missing Context Boundaries**:
-   - No explicit bounded context documentation
-   - Crates like `ricecoder-domain`, `ricecoder-sessions`, `ricecoder-specs` suggest multiple contexts but boundaries are implicit
-   - No context map showing relationships
+1. **Session Management Context** (`ricecoder-sessions`, `ricecoder-domain/entities/session.rs`)
+   - Core Terms: Session, Message, TokenUsage, SessionStatus
+   - Aggregate Root: Session
+   - ACL: Provider abstraction shields from external API changes
 
-2. **Overlapping Responsibilities**:
-   - `ricecoder-domain` contains entities for sessions, projects, AND specifications
-   - These should be separate bounded contexts with explicit boundaries
+2. **AI Provider Context** (`ricecoder-providers`)
+   - Core Terms: Provider, Model, ChatRequest/Response, ProviderHealth
+   - Aggregate Root: Provider
+   - ACL: Domain adapter maps external responses to internal models
+
+3. **Code Analysis Context** (`ricegrep-core`, `ricecoder-research`)
+   - Core Terms: SearchQuery, SearchResult, ProjectContext, Pattern
+   - Aggregate Root: SearchIndex
+   - ACL: Repository abstraction isolates storage details
+
+4. **Workflow Execution Context** (`ricecoder-workflows`)
+   - Core Terms: Workflow, Step, ExecutionPlan, RiskScore
+   - Aggregate Root: Workflow
+   - ACL: External tool invocation via ports
+
+5. **Agent Coordination Context** (`ricecoder-agents`, `ricecoder-domain-agents`)
+   - Core Terms: Agent, AgentTask, Coordinator, AgentOutput
+   - Aggregate Root: AgentCoordinator
+   - ACL: Tool backend abstraction for MCP/HTTP/local
+
+6. **File Management Context** (`ricecoder-files`, `ricecoder-vcs`)
+   - Core Terms: FileOperation, Transaction, Conflict, Backup
+   - Aggregate Root: FileTransaction
+   - ACL: VCS abstraction (Git → Repository trait)
+
+7. **Security & Compliance Context** (`ricecoder-security`, `ricecoder-industry`)
+   - Core Terms: Permission, AuditEvent, ComplianceReport, SecurityContext
+   - Aggregate Root: SecurityContext
+   - ACL: Compliance validators abstract regulatory requirements
+
+8. **Configuration & Storage Context** (`ricecoder-config`, `ricecoder-storage`)
+   - Core Terms: Config, ConfigSource, StorageMode, ValidationRule
+   - Aggregate Root: Config
+   - ACL: Format abstraction (YAML, JSON, TOML)
+
+**Assessment**: ✅ **Excellent** - Clear boundaries, distinct domain experts, independent scalability
 
 **Expected DDD Pattern**:
 
@@ -143,23 +199,67 @@ Contexts:
 
 ---
 
-### Context Mapping
+### Context Mapping ✅ EXCELLENT
 
 **Current State**:
-- No context map exists
-- Relationships between crates are implicit
-- No ACL (Anti-Corruption Layer) patterns identified
+- **Explicit context map** with documented relationships
+- **5 major ACL implementations** for external systems
+- **Clear integration patterns** (Customer-Supplier, Shared Kernel, Publisher-Subscriber)
 
-**Issues Found**:
+**Context Relationships**:
 
-1. **No Documented Context Relationships**:
-   - How does Session Context interact with Specification Context?
-   - Is this Customer-Supplier or Partnership?
-   - Are there translation layers?
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    SESSION MANAGEMENT (Core)                    │
+│  ├─> Coordinates AI Providers (conformist)                      │
+│  ├─> Uses File Management (customer-supplier)                   │
+│  ├─> Triggers Agent Coordination (publisher-subscriber)         │
+│  └─> Audited by Security & Compliance (open-host service)       │
+└─────────────────────────────────────────────────────────────────┘
 
-2. **Missing Anti-Corruption Layers**:
-   - External dependencies (OpenAI, Anthropic, Ollama) lack ACL
-   - Direct coupling to external models without domain translation
+┌──────────────────────┐      ┌─────────────────────────────────┐
+│   AI PROVIDER        │──────│   AGENT COORDINATION            │
+│   - Provider registry│      │   - Multi-agent orchestration   │
+│   - Health checks    │      │   - Background execution        │
+└──────────────────────┘      └─────────────────────────────────┘
+         │ shared kernel (ChatRequest/Response models)
+┌──────────────────────┐      ┌─────────────────────────────────┐
+│   CODE ANALYSIS      │──────│   WORKFLOW EXECUTION            │
+│   - Search indexing  │      │   - Step orchestration          │
+└──────────────────────┘      └─────────────────────────────────┘
+         │
+┌─────────────────────────┐
+│   FILE MANAGEMENT       │
+│   - Safe writes         │
+└─────────────────────────┘
+         │
+┌──────────────────────┐      ┌─────────────────────────────────┐
+│   SECURITY &         │      │   CONFIGURATION & STORAGE       │
+│   COMPLIANCE         │      │   - Multi-level config          │
+└──────────────────────┘      └─────────────────────────────────┘
+```
+
+**Anti-Corruption Layers Implemented**:
+
+| ACL | Location | Purpose |
+|-----|----------|---------|
+| **Domain Adapters** | `ricecoder-providers/src/domain_adapter.rs` | Maps external provider responses to domain `ChatResponse` |
+| **Repository Traits** | `ricecoder-domain/src/repositories.rs` | Domain defines contracts, infrastructure implements |
+| **Tool Backends** | `ricecoder-agents/src/tool_invokers.rs` | Abstracts MCP, HTTP, local execution |
+| **VCS Abstraction** | `ricecoder-vcs/src/repository.rs` | Git specifics hidden behind `Repository` trait |
+| **MCP Integration** | `ricecoder-mcp/src/protocol_validation.rs` | Validates external tool schemas before domain exposure |
+
+**Integration Patterns**:
+
+| Pattern | Contexts | Example |
+|---------|----------|---------|
+| **Shared Kernel** | AI Provider ↔ Agent Coordination | `ChatRequest`, `ChatResponse`, `TokenUsage` |
+| **Customer-Supplier** | Session Management → File Management | Session writes files via `FileRepository` port |
+| **Publisher-Subscriber** | File Management → Security | File writes publish `AuditEvent` |
+| **Conformist** | Session Management → AI Provider | Session uses provider interface as-is |
+| **Open Host Service** | Security & Compliance → All | Exposes audit API for all contexts |
+
+**Assessment**: ✅ **Excellent** - Comprehensive ACLs, clear integration patterns, well-documented relationships
 
 **Expected DDD Pattern**:
 
