@@ -1,4 +1,4 @@
-# Learning Management & Knowledge Organization
+﻿# Learning Management & Knowledge Organization
 
 **Category:** Workspace Governance  
 **Version:** 1.0  
@@ -524,8 +524,8 @@ When discovering NEW domain:
 2. **Create index:** `learning/knowledge-base/healthcare/INDEX.md`
 3. **Create first doc:** `learning/knowledge-base/healthcare/hipaa-compliance.md`
 4. **Update parent INDEX:** Add reference to new domain
-5. **Create steering:** `.ai/grains/security-healthcare-compliance.md`
-6. **Update workspace INDEX:** `.ai/grains/INDEX.md`
+5. **Create steering:** `.ai/control-sack/grains/security-healthcare-compliance.md`
+6. **Update workspace INDEX:** `.ai/control-sack/grains/INDEX.md`
 
 ---
 
@@ -542,7 +542,7 @@ Create learning/best-practices/[project]-[topic].md
   ↓
 STEERING
   ↓
-Create .ai/grains/[category]-[topic].md
+Create .ai/control-sack/grains/[category]-[topic].md
   ↓
 USAGE
   ↓

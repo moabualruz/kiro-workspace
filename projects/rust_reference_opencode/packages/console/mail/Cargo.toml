@@ -1,0 +1,27 @@
+[package]
+name = "opencode-console-mail"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode Console Mail - Email templates"
+
+[lib]
+name = "opencode_console_mail"
+path = "src/lib.rs"
+
+[dependencies]
+# Email templating (@jsx-email equivalent)
+# In Rust, use template engines like askama, tera, or handlebars
+askama = { version = "0.12", features = ["with-axum"] }
+# Or use maud for compile-time HTML
+maud = "0.26"
+
+# Core
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"

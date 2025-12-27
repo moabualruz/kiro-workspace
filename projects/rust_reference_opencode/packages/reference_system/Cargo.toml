@@ -1,0 +1,319 @@
+[package]
+name = "opencode"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AI-powered development tool"
+
+[[bin]]
+name = "opencode"
+path = "src/main.rs"
+
+[lib]
+name = "opencode_lib"
+path = "src/lib.rs"
+
+[dependencies]
+# ============================================================================
+# LOCAL CRATES
+# ============================================================================
+opencode-plugin = { path = "../plugin" }
+opencode-script = { path = "../script" }
+opencode-sdk = { path = "../sdk" }
+
+# ============================================================================
+# CORE ASYNC RUNTIME
+# ============================================================================
+tokio.workspace = true
+tokio-util.workspace = true
+tokio-stream.workspace = true
+futures.workspace = true
+futures-util.workspace = true
+async-trait.workspace = true
+
+# ============================================================================
+# ERROR HANDLING
+# ============================================================================
+anyhow.workspace = true
+thiserror.workspace = true
+
+# ============================================================================
+# SERIALIZATION
+# ============================================================================
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+sonic-rs.workspace = true
+
+# ============================================================================
+# LOGGING
+# ============================================================================
+tracing.workspace = true
+tracing-subscriber.workspace = true
+log.workspace = true
+
+# ============================================================================
+# CLI (yargs equivalent)
+# ============================================================================
+clap.workspace = true
+
+# ============================================================================
+# HTTP & STREAMING
+# ============================================================================
+reqwest.workspace = true
+eventsource-stream.workspace = true
+
+# ============================================================================
+# FILE SYSTEM WATCHING (@parcel/watcher equivalent)
+# ============================================================================
+notify.workspace = true
+
+# ============================================================================
+# REGEX
+# ============================================================================
+regex.workspace = true
+
+# ============================================================================
+# PATH & FILESYSTEM
+# ============================================================================
+path-absolutize.workspace = true
+ignore.workspace = true  # Gitignore-aware walking
+walkdir.workspace = true
+globset.workspace = true
+
+# GIT INTEGRATION
+git2.workspace = true
+
+# ============================================================================
+# IDENTIFIERS & TIME
+# ============================================================================
+ulid.workspace = true
+chrono.workspace = true
+
+# ============================================================================
+# RANDOM
+# ============================================================================
+rand.workspace = true
+
+# ============================================================================
+# CONFIGURATION
+# ============================================================================
+toml.workspace = true
+config.workspace = true
+
+# ============================================================================
+# MARKDOWN (marked equivalent)
+# ============================================================================
+pulldown-cmark.workspace = true
+
+# ============================================================================
+# SYNTAX HIGHLIGHTING (shiki equivalent)
+# ============================================================================
+syntect.workspace = true
+
+# ============================================================================
+# TREE-SITTER
+# ============================================================================
+tree-sitter.workspace = true
+tree-sitter-rust.workspace = true
+tree-sitter-javascript.workspace = true
+tree-sitter-typescript.workspace = true
+tree-sitter-python.workspace = true
+tree-sitter-bash = "0.25"
+tree-sitter-json.workspace = true
+tree-sitter-toml.workspace = true
+tree-sitter-yaml.workspace = true
+tree-sitter-markdown.workspace = true
+
+# ============================================================================
+# LSP
+# ============================================================================
+tower-lsp.workspace = true
+lsp-types.workspace = true
+
+# ============================================================================
+# TERMINAL UI (ink equivalent)
+# ============================================================================
+crossterm.workspace = true
+ratatui.workspace = true
+
+# ============================================================================
+# FUZZY SEARCH (fuzzysort equivalent)
+# ============================================================================
+nucleo.workspace = true
+
+# ============================================================================
+# DIFF
+# ============================================================================
+similar.workspace = true
+
+# ============================================================================
+# JSON PARSING
+# ============================================================================
+jsonc-parser.workspace = true
+
+# ============================================================================
+# SIGNAL HANDLING
+# ============================================================================
+signal-hook.workspace = true
+
+# ============================================================================
+# PROCESS MANAGEMENT
+# ============================================================================
+sysinfo.workspace = true
+
+# ============================================================================
+# COMPRESSION
+# ============================================================================
+flate2.workspace = true
+zip.workspace = true
+
+# ============================================================================
+# ENCRYPTION
+# ============================================================================
+ring.workspace = true
+
+# ============================================================================
+# CONCURRENCY
+# ============================================================================
+parking_lot.workspace = true
+arc-swap.workspace = true
+dashmap.workspace = true
+
+# ============================================================================
+# WEB SERVER (hono equivalent)
+# ============================================================================
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+
+# ============================================================================
+# VALIDATION (zod equivalent)
+# ============================================================================
+validator.workspace = true
+
+# ============================================================================
+# AI PROVIDERS
+# ============================================================================
+# OpenAI - VERIFIED (1.8M+ downloads, full features)
+async-openai.workspace = true
+
+# Ollama - VERIFIED (local LLMs)
+ollama-rs.workspace = true
+
+# Multi-provider SDK (optional)
+genai.workspace = true
+
+# Note: For Anthropic/Google, evaluate community crates or copy Zed's implementations:
+# - Anthropic: evaluate async-anthropic, fallback to Zed's crates/anthropic
+# - Google AI: copy Zed's crates/google_ai (no mature community crate)
+
+# ============================================================================
+# CLOUD SDKs
+# ============================================================================
+aws-sdk-s3.workspace = true
+aws-config.workspace = true
+
+# ============================================================================
+# GITHUB API (@octokit equivalent)
+# ============================================================================
+octocrab.workspace = true
+
+# ============================================================================
+# PTY (Node PTY equivalent - Zed uses alacritty_terminal)
+# ============================================================================
+portable-pty.workspace = true
+vte.workspace = true
+
+# ============================================================================
+# CLIPBOARD (clipboardy equivalent)
+# ============================================================================
+arboard.workspace = true
+
+# ============================================================================
+# DECIMAL
+# ============================================================================
+rust_decimal.workspace = true
+
+# ============================================================================
+# FRONTMATTER (gray-matter equivalent)
+# ============================================================================
+# Use serde_yaml + custom parsing
+
+# ============================================================================
+# OPEN URLs/files
+# ============================================================================
+open = "5.3"
+
+# ============================================================================
+# STRIP ANSI
+# ============================================================================
+strip-ansi-escapes = "0.2"
+
+# ============================================================================
+# HTML TO MARKDOWN (turndown equivalent)
+# ============================================================================
+html2md.workspace = true
+
+# ============================================================================
+# XDG BASE DIRECTORY (xdg-basedir equivalent)
+# ============================================================================
+xdg.workspace = true
+
+# ============================================================================
+# INTERACTIVE PROMPTS (@clack/prompts equivalent)
+# ============================================================================
+inquire.workspace = true
+
+# ============================================================================
+# WEBSOCKET
+# ============================================================================
+tokio-tungstenite.workspace = true
+
+# ============================================================================
+# UTILITIES (remeda equivalent)
+# ============================================================================
+itertools.workspace = true
+rayon.workspace = true
+once_cell.workspace = true
+bitflags.workspace = true
+tempfile.workspace = true
+base64.workspace = true
+
+# ID generation
+# ASYNC UTILITIES
+
+# HTTP CLIENT
+
+# ============================================================================
+# TEXT EDITING
+# ============================================================================
+ropey.workspace = true
+unicode-segmentation.workspace = true
+unicode-width.workspace = true
+
+[dev-dependencies]
+# Testing
+tokio-test = "0.4"
+
+# Benchmarking
+criterion = { version = "0.5", features = ["html_reports"] }
+
+# Mocking
+mockall = "0.13"
+
+# Property testing
+proptest = "1.5"
+
+[features]
+default = ["full"]
+full = ["openai", "ollama", "lsp", "tui"]
+openai = []
+ollama = []
+anthropic = []  # Enable when anthropic crate is added
+google = []     # Enable when google_ai is copied from Zed
+lsp = []
+tui = []
+minimal = []    # CLI only, no TUI

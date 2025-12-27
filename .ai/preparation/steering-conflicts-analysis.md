@@ -1,4 +1,4 @@
-# Steering Documents Conflict Analysis
+﻿# Steering Documents Conflict Analysis
 
 ## Overview
 
@@ -165,7 +165,7 @@ Analysis of potential conflicts and inconsistencies across all steering and grai
 **Action Required**: Add AI Assistant Guidelines section to `python-standards.md`
 
 **Files to Update**:
-- `.ai/grains/python-standards.md` - Add AI Assistant Guidelines section for consistency with other language files
+- `.ai/control-sack/grains/python-standards.md` - Add AI Assistant Guidelines section for consistency with other language files
 
 ### 4. LOW PRIORITY: Formatting Cleanup
 

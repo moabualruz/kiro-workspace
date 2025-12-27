@@ -1,4 +1,4 @@
-# Test Organization and README Refactoring - Discovery & Hierarchy
+﻿# Test Organization and README Refactoring - Discovery & Hierarchy
 
 ## Context
 
@@ -67,6 +67,6 @@ RiceCoder is a multi-crate Rust workspace with 35+ individual crates under `crat
 
 ## Related Specifications
 
-- **Architecture Standards**: [.ai/grains/architecture-standards.md](../grains/architecture-standards.md)
-- **Quality Standards**: [.ai/grains/quality-standards.md](../grains/quality-standards.md)
-- **RiceCoder Reuse**: [.ai/grains/ricecoder-reuse.md](../grains/ricecoder-reuse.md)
+- **Architecture Standards**: [.ai/control-sack/grains/architecture-standards.md](../grains/architecture-standards.md)
+- **Quality Standards**: [.ai/control-sack/grains/quality-standards.md](../grains/quality-standards.md)
+- **RiceCoder Reuse**: [.ai/control-sack/grains/ricecoder-reuse.md](../grains/ricecoder-reuse.md)

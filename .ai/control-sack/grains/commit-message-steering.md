@@ -1,4 +1,4 @@
-# Commit Message Steering
+﻿# Commit Message Steering
 
 **Category**: Workspace Governance
 
@@ -79,4 +79,4 @@ See `learning/best-practices/version-control/commit-messaging-and-splitting.md`.
 
 ## Index Metadata (MANDATORY)
 
-This file MUST be indexed in `.ai/grains/INDEX.md` under Workspace Governance.
+This file MUST be indexed in `.ai/control-sack/grains/INDEX.md` under Workspace Governance.

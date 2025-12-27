@@ -1,0 +1,59 @@
+[package]
+name = "opencode-web"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode web application and documentation"
+
+[lib]
+name = "opencode_web"
+path = "src/lib.rs"
+
+[dependencies]
+# Web framework (Astro equivalent in Rust)
+# Using axum for server-side and dioxus for UI
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+dioxus.workspace = true
+dioxus-web.workspace = true
+
+# Markdown processing
+pulldown-cmark.workspace = true
+
+# Syntax highlighting
+syntect.workspace = true
+
+# Time
+chrono.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Core
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+
+# Diff
+similar.workspace = true
+
+# Base64
+base64.workspace = true
+
+# Language detection
+# lang-map equivalent - may need custom implementation
+
+# AI SDK
+async-openai.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["ssr"]
+ssr = []
+static = []

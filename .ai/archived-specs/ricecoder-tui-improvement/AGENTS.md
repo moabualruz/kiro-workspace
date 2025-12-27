@@ -1,4 +1,4 @@
-# Agent Context Configuration
+﻿# Agent Context Configuration
 
 **Purpose**: Defines the specific context and steering required for the RiceCoder TUI Improvement feature. Load these files to establish the working environment.
 
@@ -104,14 +104,14 @@ For the current scroll management enhancement, ensure:
 To load all necessary context for this feature, use the following paths:
 
 ```
-.ai/grains/specification-process.md
-.ai/grains/ricecoder-reuse.md
-.ai/grains/ricecoder-wiki-documentation.md
-.ai/grains/rust-code-quality.md
-.ai/grains/rust-cli-patterns.md
-.ai/grains/quality-standards.md
-.ai/grains/code-review-standards.md
-.ai/grains/architecture-standards.md
+.ai/control-sack/grains/specification-process.md
+.ai/control-sack/grains/ricecoder-reuse.md
+.ai/control-sack/grains/ricecoder-wiki-documentation.md
+.ai/control-sack/grains/rust-code-quality.md
+.ai/control-sack/grains/rust-cli-patterns.md
+.ai/control-sack/grains/quality-standards.md
+.ai/control-sack/grains/code-review-standards.md
+.ai/control-sack/grains/architecture-standards.md
 .ai/specs/ricecoder-tui-improvement/tasks.md
 .ai/specs/ricecoder-tui-improvement/requirements.md
 .ai/specs/ricecoder-tui-improvement/design.md

@@ -1,0 +1,42 @@
+[package]
+name = "opencode-function"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode serverless functions"
+
+[lib]
+name = "opencode_function"
+path = "src/lib.rs"
+
+[dependencies]
+# Web framework (Hono equivalent)
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+
+# GitHub API (@octokit/rest equivalent)
+octocrab.workspace = true
+
+# JWT (jose equivalent)
+jsonwebtoken = "9.3"
+
+# Core
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+# GitHub App authentication (@octokit/auth-app equivalent)
+# Handled by octocrab
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = []
+cloudflare = []  # For Cloudflare Workers deployment

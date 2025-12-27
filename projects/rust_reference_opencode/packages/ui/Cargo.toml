@@ -1,0 +1,56 @@
+[package]
+name = "opencode-ui"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode UI components"
+
+[lib]
+name = "opencode_ui"
+path = "src/lib.rs"
+
+[dependencies]
+# Local dependencies
+opencode-sdk = { path = "../sdk" }
+opencode-util = { path = "../util" }
+
+# UI framework (Dioxus for SolidJS-like reactive UI)
+dioxus.workspace = true
+
+# Terminal UI (ratatui for TUI components)
+ratatui.workspace = true
+crossterm.workspace = true
+
+# Syntax highlighting (Shiki equivalent)
+syntect.workspace = true
+
+# Diff display
+similar.workspace = true
+
+# Markdown rendering
+pulldown-cmark.workspace = true
+
+# Fuzzy search (fuzzysort equivalent)
+nucleo.workspace = true
+
+# Time
+chrono.workspace = true
+
+# Core
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+# Tailwind equivalent - may need custom CSS-in-Rust solution
+# For now, static CSS files can be used
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["tui"]
+tui = []
+web = ["dioxus-web"]
+desktop = ["dioxus-desktop"]

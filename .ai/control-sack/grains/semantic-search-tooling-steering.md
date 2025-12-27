@@ -1,4 +1,4 @@
-# Semantic Search Tooling Steering
+﻿# Semantic Search Tooling Steering
 
 **Category**: Development
 
@@ -87,7 +87,7 @@ Authority flows from learning, not from steering text.
 
 This file MUST be:
 
-- indexed in `.ai/grains/INDEX.md`
+- indexed in `.ai/control-sack/grains/INDEX.md`
 - placed under correct category
 - alphabetically listed
 

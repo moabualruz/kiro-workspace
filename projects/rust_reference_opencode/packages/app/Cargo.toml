@@ -1,0 +1,84 @@
+[package]
+name = "opencode-app"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode application"
+
+[lib]
+name = "opencode_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "opencode-app"
+path = "src/main.rs"
+
+[dependencies]
+# Local dependencies
+opencode-sdk = { path = "../sdk" }
+opencode-ui = { path = "../ui" }
+opencode-util = { path = "../util" }
+
+# UI framework (Dioxus for SolidJS-like reactive UI)
+dioxus.workspace = true
+dioxus-desktop.workspace = true
+dioxus-web.workspace = true
+
+# Terminal UI
+ratatui.workspace = true
+crossterm.workspace = true
+
+# Syntax highlighting
+syntect.workspace = true
+
+# Diff display
+similar.workspace = true
+
+# Markdown rendering
+pulldown-cmark.workspace = true
+
+# Fuzzy search
+nucleo.workspace = true
+
+# Time
+chrono.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Error handling
+thiserror.workspace = true
+anyhow.workspace = true
+
+# Async runtime
+tokio.workspace = true
+
+# Routing (for web)
+# dioxus-router would be added here
+
+# Storage (@solid-primitives/storage equivalent)
+# Can use platform-specific storage or implement custom
+
+# Drag and drop (@thisbeyond/solid-dnd equivalent)
+# Would need custom implementation in Dioxus
+
+# WebSocket
+tokio-tungstenite = "0.21"
+
+# Terminal emulator (ghostty-web equivalent)
+# May need custom implementation or use existing terminal crates
+vte = "0.13"  # VT100 parser
+
+# Tailwind equivalent
+# Static CSS or custom styling solution
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["desktop"]
+desktop = []
+web = []

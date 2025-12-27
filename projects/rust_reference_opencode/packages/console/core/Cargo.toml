@@ -1,0 +1,60 @@
+[package]
+name = "opencode-console-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode Console Core - Business logic and data access"
+
+[lib]
+name = "opencode_console_core"
+path = "src/lib.rs"
+
+[dependencies]
+# Local dependencies
+opencode-console-mail = { path = "../mail" }
+opencode-console-resource = { path = "../resource" }
+
+# Database (Drizzle ORM equivalent)
+sqlx.workspace = true
+
+# AWS (for STS)
+aws-sdk-sts = "1.50"
+aws-config.workspace = true
+
+# Email rendering (@jsx-email/render equivalent)
+# Use lettre for sending, custom templates
+lettre.workspace = true
+
+# Stripe
+async-stripe.workspace = true
+
+# Database drivers
+# PlanetScale equivalent - use MySQL via sqlx
+# postgres crate for direct Postgres
+
+# Core
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+# ULID
+ulid.workspace = true
+
+# Validation
+validator.workspace = true
+
+# AWS fetch
+reqwest.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["postgres"]
+postgres = []
+mysql = []

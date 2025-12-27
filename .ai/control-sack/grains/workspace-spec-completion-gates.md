@@ -1,4 +1,4 @@
-# Specification Completion Gates (Post-Review Gap Fix Workflow)
+﻿# Specification Completion Gates (Post-Review Gap Fix Workflow)
 
 **Category:** Workspace Governance
 
@@ -170,17 +170,17 @@ All gaps fixed, all tests passing, ready to document patterns.
    - Example: If gap discovered "missing error type discrimination", create `learning/knowledge-base/code-quality/error-type-discrimination.md`
 
 3. **Create/update steering doc:**
-   - Location: `.ai/grains/[category]-[pattern-name].md`
+   - Location: `.ai/control-sack/grains/[category]-[pattern-name].md`
    - Content:
      - Link to learning doc
      - Summary of pattern (for fast reference)
      - Project-specific rules/constraints
      - When to apply
      - Code examples or patterns
-   - Example: Create `.ai/grains/quality-error-handling-steering.md` linking to learning doc
+   - Example: Create `.ai/control-sack/grains/quality-error-handling-steering.md` linking to learning doc
 
 4. **Update INDEX.md:**
-   - Add new steering doc to `.ai/grains/INDEX.md`
+   - Add new steering doc to `.ai/control-sack/grains/INDEX.md`
    - Add to correct category
    - Ensure link references are correct
 
@@ -202,7 +202,7 @@ learning/knowledge-base/code-quality/error-type-discrimination.md
 - ANTI: Don't catch generic errors
 
 STEERING DOC:
-.ai/grains/quality-error-handling-steering.md
+.ai/control-sack/grains/quality-error-handling-steering.md
 - References: error-type-discrimination.md
 - Rule 1: All I/O in edit operations MUST type-discriminate
 - Rule 2: Pattern: See quality-error-handling-steering.md
@@ -215,7 +215,7 @@ STEERING DOC:
 - [ ] At least one steering doc created/updated referencing learning
 - [ ] All steering docs linked to learning docs
 - [ ] INDEX.md updated with new steering entries
-- [ ] New steering docs follow `.ai/grains/` naming conventions
+- [ ] New steering docs follow `.ai/control-sack/grains/` naming conventions
 - [ ] No duplicate docs created (verify before creating)
 
 ---

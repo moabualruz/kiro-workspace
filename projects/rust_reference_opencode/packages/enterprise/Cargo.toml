@@ -1,0 +1,69 @@
+[package]
+name = "opencode-enterprise"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode Enterprise edition"
+
+[lib]
+name = "opencode_enterprise"
+path = "src/lib.rs"
+
+[[bin]]
+name = "opencode-enterprise"
+path = "src/main.rs"
+
+[dependencies]
+# Local dependencies
+opencode-util = { path = "../util" }
+opencode-ui = { path = "../ui" }
+
+# Web framework
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+
+# UI (Dioxus for SolidJS-like)
+dioxus.workspace = true
+dioxus-web.workspace = true
+
+# AWS integration (aws4fetch equivalent)
+aws-config.workspace = true
+aws-sdk-s3.workspace = true
+
+# Diff
+similar.workspace = true
+
+# Routing
+# dioxus-router
+
+# Time
+chrono.workspace = true
+
+# Base64
+base64.workspace = true
+
+# Core
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# Validation
+validator.workspace = true
+
+# Nitro equivalent (SSR framework)
+# Would use axum with dioxus-liveview or similar
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["ssr"]
+ssr = []
+cloudflare = []

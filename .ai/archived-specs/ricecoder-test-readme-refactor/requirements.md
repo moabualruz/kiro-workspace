@@ -1,4 +1,4 @@
-# Test Organization and README Refactoring - Requirements
+﻿# Test Organization and README Refactoring - Requirements
 
 ## Overview
 
@@ -117,7 +117,7 @@ Reorganize all tests into dedicated test files and ensure every crate has proper
 
 **DEP-INT-2**: Documentation standards
 - **Description**: Follow established documentation patterns
-- **Reference**: [.ai/grains/ricecoder-wiki-documentation.md](../grains/ricecoder-wiki-documentation.md)
+- **Reference**: [.ai/control-sack/grains/ricecoder-wiki-documentation.md](../grains/ricecoder-wiki-documentation.md)
 
 ## Acceptance Criteria
 

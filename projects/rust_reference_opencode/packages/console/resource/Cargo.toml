@@ -1,0 +1,29 @@
+[package]
+name = "opencode-console-resource"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode Console Resource - Environment and resource configuration"
+
+[lib]
+name = "opencode_console_resource"
+path = "src/lib.rs"
+
+[dependencies]
+# Environment configuration
+config.workspace = true
+
+# Core
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["node"]
+node = []
+cloudflare = []

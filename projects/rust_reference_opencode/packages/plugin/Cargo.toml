@@ -1,0 +1,26 @@
+[package]
+name = "opencode-plugin"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode plugin system"
+
+[lib]
+name = "opencode_plugin"
+path = "src/lib.rs"
+
+[dependencies]
+# Local dependencies
+opencode-sdk = { path = "../sdk" }
+
+# Validation
+validator.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"

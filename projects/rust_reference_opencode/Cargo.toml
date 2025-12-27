@@ -1,0 +1,369 @@
+[workspace]
+resolver = "2"
+members = [
+    "packages/reference_system",
+    "packages/plugin",
+    "packages/script",
+    "packages/sdk",
+    "packages/slack",
+    "packages/util",
+    "packages/ui",
+    "packages/app",
+    "packages/web",
+    "packages/function",
+    "packages/console/app",
+    "packages/console/core",
+    "packages/console/function",
+    "packages/console/mail",
+    "packages/console/resource",
+]
+
+[workspace.package]
+version = "1.0.200"
+edition = "2024"
+authors = ["OpenCode Team"]
+license = "MIT"
+repository = "https://github.com/sst/opencode"
+
+[workspace.dependencies]
+# ============================================================================
+# CORE ASYNC RUNTIME (Verified: Helix, Zed use tokio)
+# ============================================================================
+tokio = { version = "1.48", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tokio-stream = "0.1"
+futures = "0.3"
+futures-util = "0.3"
+async-trait = "0.1"
+
+# ============================================================================
+# ERROR HANDLING (Verified: Universal in Rust ecosystem)
+# ============================================================================
+anyhow = "1.0.86"
+thiserror = "2.0"
+
+# ============================================================================
+# SERIALIZATION (Verified: Universal)
+# ============================================================================
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sonic-rs = "0.5"  # Fast JSON parsing (Helix uses this)
+
+# ============================================================================
+# LOGGING & TRACING (Verified: Standard)
+# ============================================================================
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+log = "0.4"
+
+# ============================================================================
+# CLI (Verified: clap is standard)
+# ============================================================================
+clap = { version = "4.5", features = ["derive", "env", "wrap_help"] }
+
+# ============================================================================
+# HTTP CLIENT & STREAMING (Verified: Zed pattern)
+# ============================================================================
+reqwest = { version = "0.12", features = ["json", "stream", "multipart"] }
+eventsource-stream = "0.2.3"  # SSE parsing
+reqwest-eventsource = "0.6"   # SSE client
+
+# ============================================================================
+# FILE SYSTEM WATCHING (Verified: Helix/Zed use notify)
+# ============================================================================
+notify = "8.0"
+
+# ============================================================================
+# REGEX (Verified: Standard)
+# ============================================================================
+regex = "1.11"
+fancy-regex = "0.14"  # Lookahead/behind support
+regex-cursor = "0.1.5"  # Regex on rope slices (Helix)
+
+# ============================================================================
+# PATH & FILESYSTEM (Verified: Standard)
+# ============================================================================
+path-absolutize = "3.1"
+ignore = "0.4.23"  # Gitignore-aware file walking (Helix/Zed)
+walkdir = "2.5"
+globset = "0.4.16"  # Glob pattern matching (Helix)
+
+# ============================================================================
+# IDENTIFIERS & TIME (Verified: Standard)
+# ============================================================================
+ulid = "1.1"
+chrono = { version = "0.4", features = ["serde"] }
+
+# ============================================================================
+# RANDOM (Verified: Standard)
+# ============================================================================
+rand = "0.8"
+
+# ============================================================================
+# CONFIGURATION (Verified: Helix uses toml)
+# ============================================================================
+toml = "0.8"
+config = "0.14"
+
+# ============================================================================
+# GIT (Verified: Zed uses git2)
+# ============================================================================
+git2 = "0.20"
+
+# ============================================================================
+# MARKDOWN (Verified: pulldown-cmark is standard)
+# ============================================================================
+pulldown-cmark = { version = "0.11", features = ["html"] }
+
+# ============================================================================
+# SYNTAX HIGHLIGHTING (Verified: bat, delta use syntect)
+# ============================================================================
+syntect = { version = "5.2", features = ["default-syntaxes", "default-themes"] }
+
+# ============================================================================
+# TREE-SITTER (Verified: Helix/Zed core dependency)
+# ============================================================================
+tree-sitter = { version = "0.26", features = ["wasm"] }
+tree-sitter-rust = "0.24"
+tree-sitter-javascript = "0.24"
+tree-sitter-typescript = "0.24"
+tree-sitter-python = "0.25"
+tree-sitter-bash = "0.24"
+tree-sitter-json = "0.24"
+tree-sitter-toml = "0.24"
+tree-sitter-yaml = "0.7"
+tree-sitter-markdown = "0.5"
+
+# ============================================================================
+# LSP (Verified: tower-lsp for servers, custom for clients like Zed)
+# ============================================================================
+tower-lsp = "0.20"
+lsp-types = "0.97"
+
+# ============================================================================
+# TERMINAL UI (Verified: ratatui is standard, Helix forks tui-rs)
+# ============================================================================
+crossterm = "0.28"
+ratatui = "0.29"
+
+# ============================================================================
+# FUZZY SEARCH (Verified: Helix's nucleo is 8x faster than fzf)
+# ============================================================================
+nucleo = "0.5"
+fuzzy-matcher = "0.3"  # Alternative: skim's matcher
+
+# ============================================================================
+# DIFF (Verified: similar is standard)
+# ============================================================================
+similar = "2.6"
+
+# ============================================================================
+# JSON PARSING (Verified: Standard)
+# ============================================================================
+jsonc-parser = "0.23"
+
+# ============================================================================
+# SIGNAL HANDLING (Verified: Standard)
+# ============================================================================
+signal-hook = "0.3"
+
+# ============================================================================
+# PROCESS MANAGEMENT (Verified: Standard)
+# ============================================================================
+sysinfo = "0.32"
+
+# ============================================================================
+# COMPRESSION (Verified: Standard)
+# ============================================================================
+flate2 = "1.0"
+zip = "2.2"
+
+# ============================================================================
+# ENCRYPTION & HASHING (Verified: Standard)
+# ============================================================================
+ring = "0.17"
+foldhash = "0.2"  # Fast hashing (Helix)
+
+# ============================================================================
+# CONCURRENCY PRIMITIVES (Verified: Helix/Zed patterns)
+# ============================================================================
+parking_lot = "0.12"
+arc-swap = "1.7"
+slotmap = "1.1"
+dashmap = "6.0"
+crossbeam = "0.8"
+
+# ============================================================================
+# DATABASE (Verified: sqlx is standard for async)
+# ============================================================================
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "mysql", "sqlite"] }
+
+# ============================================================================
+# WEB FRAMEWORK (Verified: axum is recommended, Tokio team)
+# ============================================================================
+axum = { version = "0.7", features = ["json", "multipart", "macros"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
+
+# ============================================================================
+# VALIDATION (Verified: validator is zod-like)
+# ============================================================================
+validator = { version = "0.18", features = ["derive"] }
+garde = "0.20"  # Modern alternative
+
+# ============================================================================
+# AI SDK - LLM PROVIDERS (Verified: Web search + Zed patterns)
+# ============================================================================
+# OpenAI - VERIFIED: async-openai is mature (1.8M+ downloads)
+async-openai = "0.28"
+
+# Anthropic - EVALUATE: async-anthropic first, fallback to Zed's crate
+# anthropic-sdk-rust = "0.1"  # Check if streaming/tools work
+
+# Ollama - VERIFIED: ollama-rs for local LLMs
+ollama-rs = "0.2"
+
+# Google AI - GAP: Copy Zed's google_ai crate (no mature community crate)
+# gemini-rust = "1.5"  # Basic, lacks streaming/tools
+
+# Unified SDK (optional)
+genai = "0.1"  # Multi-provider: OpenAI, Anthropic, Gemini, Ollama, Groq
+
+# ============================================================================
+# CLOUD SDKs (Verified: AWS SDK is standard)
+# ============================================================================
+aws-sdk-s3 = "1.65"
+aws-config = "1.5"
+aws-sdk-sts = "1.50"
+
+# ============================================================================
+# GITHUB API (Verified: octocrab is standard)
+# ============================================================================
+octocrab = "0.41"
+
+# ============================================================================
+# SLACK API (Verified: slack-morphism)
+# ============================================================================
+slack-morphism = "2.5"
+
+# ============================================================================
+# TAURI FOR DESKTOP (Verified: Tauri 2.x)
+# ============================================================================
+tauri = { version = "2.0", features = ["protocol-asset"] }
+tauri-build = "2.0"
+tauri-plugin-dialog = "2.0"
+tauri-plugin-shell = "2.0"
+tauri-plugin-os = "2.0"
+tauri-plugin-process = "2.0"
+tauri-plugin-store = "2.0"
+tauri-plugin-updater = "2.0"
+tauri-plugin-http = "2.0"
+tauri-plugin-window-state = "2.0"
+
+# ============================================================================
+# FRONTEND FRAMEWORKS (Verified: Dioxus for React-like, Leptos for SolidJS-like)
+# ============================================================================
+# Dioxus - React-inspired, cross-platform
+dioxus = "0.6"
+dioxus-desktop = "0.6"
+dioxus-web = "0.6"
+
+# Leptos - SolidJS-inspired, fine-grained reactivity (alternative)
+# leptos = "0.7"
+
+# ============================================================================
+# EMAIL (Verified: lettre is standard)
+# ============================================================================
+lettre = { version = "0.11", features = ["tokio1-native-tls", "builder"] }
+
+# ============================================================================
+# STRIPE (Verified: async-stripe)
+# ============================================================================
+async-stripe = { version = "0.39", features = ["runtime-tokio-hyper"] }
+
+# ============================================================================
+# CHARTS (Verified: plotters is standard)
+# ============================================================================
+plotters = "0.3"
+
+# ============================================================================
+# TEXT EDITING & ROPE (Verified: Helix uses ropey)
+# ============================================================================
+ropey = "1.6"
+unicode-segmentation = "1.12"
+unicode-width = "0.1.14"
+smartstring = "1.0"
+
+# ============================================================================
+# PTY / TERMINAL EMULATION (Verified: Zed uses alacritty_terminal)
+# ============================================================================
+alacritty_terminal = "0.25"
+portable-pty = "0.8"
+vte = "0.13"
+
+# ============================================================================
+# UTILITIES (Verified: itertools is lodash-equivalent)
+# ============================================================================
+itertools = "0.13"
+rayon = "1.10"  # Parallel iterators
+once_cell = "1.20"
+bitflags = "2.6"
+tempfile = "3.14"
+base64 = "0.22"
+
+# ============================================================================
+# JWT (Verified: jsonwebtoken is standard)
+# ============================================================================
+jsonwebtoken = "9.3"
+
+# ============================================================================
+# INTERACTIVE PROMPTS (Verified: inquire is clack-like)
+# ============================================================================
+inquire = "0.7"
+
+# ============================================================================
+# HTML TO MARKDOWN (Verified: html2md)
+# ============================================================================
+html2md = "0.2"
+
+# ============================================================================
+# XDG BASE DIRECTORY (Verified: xdg crate)
+# ============================================================================
+xdg = "2.5"
+
+# ============================================================================
+# WEBSOCKET (Verified: tokio-tungstenite)
+# ============================================================================
+tokio-tungstenite = "0.24"
+
+# ============================================================================
+# CLIPBOARD (Verified: arboard is cross-platform)
+# ============================================================================
+arboard = "3.4"
+
+# ============================================================================
+# DECIMAL (Verified: rust_decimal)
+# ============================================================================
+rust_decimal = "1.36"
+
+# ============================================================================
+# BUILD PROFILES (Verified: Helix/Zed patterns)
+# ============================================================================
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+strip = true
+
+[profile.release-fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+
+[profile.dev]
+opt-level = 0
+
+[profile.dev.package."*"]
+opt-level = 3  # Optimize dependencies in dev (Zed pattern)

@@ -1,15 +1,15 @@
-# Workspace Steering Index
+﻿# Workspace Steering Index
 
 **Purpose**: Central index of all workspace steering documents and authoritative guidance.  
-This directory is the 2nd highest priority decision source for You, after the user. All reasoning, development flow, architectural choices, and specification actions MUST reference `.ai/grains/` before checking any other location.
+This directory is the 2nd highest priority decision source for You, after the user. All reasoning, development flow, architectural choices, and specification actions MUST reference `.ai/control-sack/grains/` before checking any other location.
 
-`.ai/grains/` overrides:
+`.ai/control-sack/grains/` overrides:
 1. `.ai/steering/`
 2. `learning/knowledge-base/`
 3. external reasoning
 4. conversational assumptions
 
-If `.ai/grains/` cannot resolve the issue:
+If `.ai/control-sack/grains/` cannot resolve the issue:
 → You MUST check `learning/knowledge-base/`  
 → If still unresolved: ask the user  
 → If permitted: perform research  
@@ -133,7 +133,7 @@ Specialized steering provides detailed, enforceable implementation patterns.
 
 You must resolve answers in this priority sequence:
 
-1. `.ai/grains/*`  
+1. `.ai/control-sack/grains/*`  
    (absolute authority if topic exists)
 
 2. `.ai/steering/*`  
@@ -220,7 +220,7 @@ Load:
 
 This workspace operates as a self-expanding knowledge engine.
 
-1. `.ai/grains/` = fast answers & binding rules
+1. `.ai/control-sack/grains/` = fast answers & binding rules
 2. `learning/` = research, depth, patterns, languages, templates
 3. external data → becomes new learning docs
 4. learning → summarized into steering

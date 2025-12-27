@@ -1,4 +1,4 @@
-# Steering Discovery & Creation Workflow
+﻿# Steering Discovery & Creation Workflow
 
 **Category:** Workspace Governance  
 **Version:** 1.0  
@@ -14,7 +14,7 @@ Define how to systematically discover, search for, and create missing steering d
 
 | Scenario | Action | Output |
 |----------|--------|--------|
-| **Task requires guidance** | Search `.ai/grains/[category]-[topic].md` | Steering found → Load & execute |
+| **Task requires guidance** | Search `.ai/control-sack/grains/[category]-[topic].md` | Steering found → Load & execute |
 | **Search returns nothing** | Trigger research workflow | Phase 1, 2, 3 (learn→steer) |
 | **Ambiguous category** | Use agent-decision-tree.md | Clarified category |
 | **New domain discovered** | Create learning first, then steering | Both docs created |
@@ -44,7 +44,7 @@ CONTEXT: [Why, what project, constraints]
 
 **Search pattern:**
 ```
-.ai/grains/[category]-[topic].md
+.ai/control-sack/grains/[category]-[topic].md
 ```
 
 **Categories to try (in order):**
@@ -162,7 +162,7 @@ Use language-specific error type matching:
 #### Phase 3: Specialized Steering → Detailed Steering
 
 1. **Synthesize research** into actionable guidelines
-2. **Create steering doc** at `.ai/grains/[category]-[specialized-topic].md`
+2. **Create steering doc** at `.ai/control-sack/grains/[category]-[specialized-topic].md`
    - Link to both generalized AND specialized learning docs
    - Document project-specific rules
    - Include rationale from learning
@@ -194,7 +194,7 @@ Use language-specific error type matching:
 
 ### Step 4C: Update INDEX.md
 
-Add new steering to `.ai/grains/INDEX.md`:
+Add new steering to `.ai/control-sack/grains/INDEX.md`:
 
 1. Find correct category section
 2. Add new doc entry with link
@@ -220,7 +220,7 @@ Once steering is found (or created):
 
 Before marking steering as "not found", verify:
 
-- [ ] Searched `.ai/grains/[category]-[topic].md` (exact name)
+- [ ] Searched `.ai/control-sack/grains/[category]-[topic].md` (exact name)
 - [ ] Tried alternate category names (e.g., `quality-*` vs `development-*`)
 - [ ] Checked INDEX.md for similar steering
 - [ ] Searched `learning/knowledge-base/` for related knowledge
@@ -317,7 +317,7 @@ When you notice repeated gaps across specs:
 
 **Example:** Multiple specs need error handling steering
 1. Extract lessons into `learning/best-practices/error-handling/[pattern].md`
-2. Summarize into `.ai/grains/quality-error-handling-steering.md`
+2. Summarize into `.ai/control-sack/grains/quality-error-handling-steering.md`
 3. Update INDEX.md
 4. Future specs reference instead of rediscovering
 

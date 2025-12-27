@@ -1,0 +1,22 @@
+[package]
+name = "opencode-util"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode utility functions"
+
+[lib]
+name = "opencode_util"
+path = "src/lib.rs"
+
+[dependencies]
+# Validation (Zod equivalent)
+validator.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"

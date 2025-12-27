@@ -1,0 +1,65 @@
+[package]
+name = "opencode-console-app"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode Console App - Web application"
+
+[lib]
+name = "opencode_console_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "opencode-console-app"
+path = "src/main.rs"
+
+[dependencies]
+# Local dependencies
+opencode-console-core = { path = "../core" }
+opencode-console-mail = { path = "../mail" }
+opencode-console-resource = { path = "../resource" }
+opencode-ui = { path = "../../ui" }
+
+# UI framework (SolidJS equivalent)
+dioxus.workspace = true
+dioxus-web.workspace = true
+
+# Routing (@solidjs/router equivalent)
+# dioxus-router included in dioxus
+
+# Charts (chart.js equivalent)
+plotters.workspace = true
+
+# Web framework for SSR
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+
+# OAuth (@openauthjs/openauth equivalent)
+oauth2 = "4.4"
+
+# Email rendering
+lettre.workspace = true
+
+# Core
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+# Validation
+validator.workspace = true
+
+# Nitro/SSR equivalent - use axum with dioxus fullstack
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["ssr"]
+ssr = []
+cloudflare = []

@@ -1,4 +1,4 @@
-# Agent Execution Workflow (SSD Phase-by-Phase)
+﻿# Agent Execution Workflow (SSD Phase-by-Phase)
 
 **Category:** Workspace Governance  
 **Version:** 1.0  
@@ -148,7 +148,7 @@ If requirements are unclear:
 
 **Step 2.4: Load Applicable Architecture Steering**
 1. For each pattern identified:
-   - Search `.ai/grains/architecture-*`
+   - Search `.ai/control-sack/grains/architecture-*`
    - Load matching steering
    - Confirm design aligns with steering
 2. If no steering found:
@@ -294,7 +294,7 @@ From task description and design patterns, determine what steering is needed:
 
 For each pattern:
 
-1. Search `.ai/grains/[category]-[pattern].md`
+1. Search `.ai/control-sack/grains/[category]-[pattern].md`
 2. Categories (in priority order):
    - `development-*` (implementation patterns)
    - `quality-*` (error handling, validation)

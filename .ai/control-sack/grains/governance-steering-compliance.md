@@ -1,4 +1,4 @@
-# Steering Discovery & Compliance Law
+﻿# Steering Discovery & Compliance Law
 
 **Category:** Workspace Governance  
 **Focus:** Steering discovery and compliance enforcement  
@@ -10,7 +10,7 @@
 ## Law: Steering Index Enforcement
 
 You MUST load and follow:
-- `.ai/grains/INDEX.md` (central registry)
+- `.ai/control-sack/grains/INDEX.md` (central registry)
 
 You MUST update INDEX whenever:
 - New steering document created
@@ -24,7 +24,7 @@ You MUST update INDEX whenever:
 
 You MUST continuously:
 
-1. **Scan** `.ai/grains/` and `.ai/steering/`
+1. **Scan** `.ai/control-sack/grains/` and `.ai/steering/`
 2. **Detect** new files (compare against INDEX.md)
 3. **Check** index alignment (is it listed?)
 4. **Classify** documents (which category?)
@@ -73,7 +73,7 @@ If unclear which category:
 NEW governance documents go in **Workspace Governance** category:
 
 ```
-.ai/grains/governance-*.md
+.ai/control-sack/grains/governance-*.md
 
 Governance documents:
 - governance-ssd-workflow.md (7-phase enforcement)
@@ -176,7 +176,7 @@ Phase 2: Specialized Research
   → Create learning/best-practices/[project]/[topic].md
   ↓
 Phase 3: Steering Creation
-  → Create .ai/grains/[category]-[topic].md
+  → Create .ai/control-sack/grains/[category]-[topic].md
   → Update INDEX.md
   ↓
 RESUME WORK with new steering

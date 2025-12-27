@@ -1,4 +1,4 @@
-# Steering Authority Framework (Enforcement & Resolution Order)
+﻿# Steering Authority Framework (Enforcement & Resolution Order)
 
 **Category:** Workspace Governance  
 **Focus:** Authority hierarchy for decision-making  
@@ -12,7 +12,7 @@
 When making ANY decision, resolve through this order:
 
 ```
-1. .ai/grains/*.md (BINDING - if exists, use it)
+1. .ai/control-sack/grains/*.md (BINDING - if exists, use it)
 2. .ai/steering/*.md (SECONDARY guidance)
 3. learning/knowledge-base/*.md (DEEP knowledge)
 4. User clarification (ask if unclear)
@@ -26,7 +26,7 @@ When making ANY decision, resolve through this order:
 
 ## Law: grains is Binding
 
-If a document exists in `.ai/grains/[category]-[topic].md`:
+If a document exists in `.ai/control-sack/grains/[category]-[topic].md`:
 
 - Load it immediately
 - Follow it completely
@@ -34,7 +34,7 @@ If a document exists in `.ai/grains/[category]-[topic].md`:
 - Apply it to your current decision
 
 **Example:** Need error handling guidance?
-- Search: `.ai/grains/quality-error-handling-steering.md`
+- Search: `.ai/control-sack/grains/quality-error-handling-steering.md`
 - If found: LOAD IT, follow it, DONE
 - If not found: go to next level
 

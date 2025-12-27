@@ -1,4 +1,4 @@
-# Workspace Structure
+﻿# Workspace Structure
 
 ## Organization
 
@@ -40,7 +40,7 @@ kiro-workspace/
 ├── structure.md               # This file
 └── tech.md                    # Technology standards
 
-.ai/grains/       # Load based on task
+.ai/control-sack/grains/       # Load based on task
 ├── *-steering.md              # Parent documents (generic, conditional links)
 │   ├── development-process-steering.md    # Spec-driven development
 │   ├── quality-steering.md               # Code quality standards

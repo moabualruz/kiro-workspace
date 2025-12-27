@@ -1,4 +1,4 @@
-# Specification Lifecycle & Routing Registry
+﻿# Specification Lifecycle & Routing Registry
 # Version: 1.0
 # Purpose: Central registry for all active, paused, and completed specifications
 # Authority: workspace-spec-completion-gates.md, workspace-spec-steering.md
@@ -107,7 +107,7 @@ completed_specs:
         - ".ai/specs/ricecoder-ricegrep-fix-issues/tasks.md"
         - ".ai/specs/ricecoder-ricegrep-fix-issues/IMPLEMENTATION_COMPLETE.md"
       steering:
-        - ".ai/grains/workspace-spec-completion-gates.md"
+        - ".ai/control-sack/grains/workspace-spec-completion-gates.md"
       learning:
         - "learning/best-practices/error-handling/ricegrep-io-error-patterns.md"
     
@@ -375,11 +375,11 @@ reference_documents:
 
   - name: "workspace-spec-completion-gates.md"
     section: "5-Phase Gap Fix Workflow"
-    location: ".ai/grains/workspace-spec-completion-gates.md"
+    location: ".ai/control-sack/grains/workspace-spec-completion-gates.md"
 
   - name: "agent-execution-workflow.md"
     section: "Phase 7: Trace Update"
-    location: ".ai/grains/agent-execution-workflow.md"
+    location: ".ai/control-sack/grains/agent-execution-workflow.md"
 
   - name: ".agent-routing.json"
     section: "Single spec routing"

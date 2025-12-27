@@ -1,4 +1,4 @@
-# AI SSD Agent Guide
+﻿# AI SSD Agent Guide
 
 > **Scope:** Specification-Driven Development workflows, spec management, routing, and gap fix processes.
 > **Parent:** See root `AGENTS.md` for core agent identity and operating rules.
@@ -101,7 +101,7 @@ Follow these phases IN ORDER for each spec:
 
 **NO SPECIFICATION IS COMPLETE WITHOUT THIS WORKFLOW.**
 
-See `.ai/grains/workspace-spec-completion-gates.md` for full details.
+See `.ai/control-sack/grains/workspace-spec-completion-gates.md` for full details.
 
 ### Quick Summary (5 Phases)
 
@@ -127,7 +127,7 @@ Do NOT mark `.agent-routing.json` status as `"complete"` until:
 
 ## Steering Category Discovery
 
-Search `.ai/grains/` using these categories:
+Search `.ai/control-sack/grains/` using these categories:
 
 | Category | When to Search | Example Queries |
 |----------|----------------|-----------------|
@@ -177,7 +177,7 @@ Start every session with:
 
 - [ ] Read `.agent-routing.json` → confirm entrypoint spec
 - [ ] Load spec files → understand current work
-- [ ] Search `.ai/grains/` → load applicable rules
+- [ ] Search `.ai/control-sack/grains/` → load applicable rules
 - [ ] Search `learning/` → load domain knowledge
 - [ ] Identify next task → confirm task status
 - [ ] Load research if needed → steering missing

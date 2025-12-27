@@ -1,0 +1,51 @@
+[package]
+name = "opencode-console-function"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode Console Functions - Serverless handlers"
+
+[lib]
+name = "opencode_console_function"
+path = "src/lib.rs"
+
+[dependencies]
+# Local dependencies
+opencode-console-core = { path = "../core" }
+opencode-console-resource = { path = "../resource" }
+
+# AI SDKs
+async-openai.workspace = true
+# anthropic - use async-openai compatible or custom
+
+# Web framework (Hono equivalent)
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+
+# Validation
+validator.workspace = true
+
+# OpenAuth equivalent
+# Custom OAuth implementation or use oauth2 crate
+oauth2 = "4.4"
+
+# Core
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+# Validation (zod equivalent)
+validator.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = []
+cloudflare = []

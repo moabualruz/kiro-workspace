@@ -1,4 +1,4 @@
-# Automatic Steering Creation Law
+﻿# Automatic Steering Creation Law
 
 **Category:** Workspace Governance  
 **Focus:** Steering auto-creation workflow  
@@ -56,7 +56,7 @@ Load: `steering-discovery.md` (3-phase workflow)
 - Document: Actual code examples, locations, metrics
 
 **Phase 3:** Steering Creation
-- Create: `.ai/grains/[category]-[topic].md`
+- Create: `.ai/control-sack/grains/[category]-[topic].md`
 - Link: Both learning docs
 - Document: Actionable rules
 
@@ -98,7 +98,7 @@ New governance documents MUST:
 
 After creating steering:
 
-MUST update: `.ai/grains/INDEX.md`
+MUST update: `.ai/control-sack/grains/INDEX.md`
 
 - Add to correct category section
 - Add to document relationships tree
@@ -188,10 +188,10 @@ Research (Phase 1 & 2):
   ↓
 Phase 3 (Steering Creation):
   → Load: learning/templates/steering/TEMPLATE.md
-  → Create: .ai/grains/[category]-[topic].md
+  → Create: .ai/control-sack/grains/[category]-[topic].md
   ↓
 Index:
-  → Update: .ai/grains/INDEX.md
+  → Update: .ai/control-sack/grains/INDEX.md
   → Add to correct category
   ↓
 Verify:

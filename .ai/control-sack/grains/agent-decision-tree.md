@@ -1,4 +1,4 @@
-# Agent Decision Tree (When to Use Which Guidance)
+﻿# Agent Decision Tree (When to Use Which Guidance)
 
 **Category:** Workspace Governance  
 **Version:** 1.0  
@@ -78,7 +78,7 @@ START: What are you doing?
 │  └─ Finding existing docs → Load: INDEX.md
 │
 └─ OTHER
-   └─ Check .ai/grains/INDEX.md for full catalog
+   └─ Check .ai/control-sack/grains/INDEX.md for full catalog
 ```
 
 ---
@@ -168,10 +168,10 @@ Phase 2: Specialized Research
   → Document: Actual code examples with locations
   ↓
 Phase 3: Steering Creation
-  → Create: .ai/grains/[category]-[topic].md
+  → Create: .ai/control-sack/grains/[category]-[topic].md
   → Link to both learning docs
   ↓
-UPDATE: .ai/grains/INDEX.md
+UPDATE: .ai/control-sack/grains/INDEX.md
   ↓
 DOCUMENT: Where new steering should be loaded
 ```
@@ -241,10 +241,10 @@ Use this table to determine steering category:
 
 ```
 1. EXACT MATCH
-   .ai/grains/[category]-[topic].md
+   .ai/control-sack/grains/[category]-[topic].md
    
 2. PARENT DOCUMENT
-   .ai/grains/[category]-steering.md
+   .ai/control-sack/grains/[category]-steering.md
    
 3. LEARNING DEPTH
    learning/knowledge-base/[domain]/[topic].md

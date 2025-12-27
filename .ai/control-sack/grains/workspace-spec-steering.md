@@ -1,4 +1,4 @@
-# Workspace Spec Steering
+﻿# Workspace Spec Steering
 
 **Category**: Workspace Governance
 
@@ -33,7 +33,7 @@ Guidance for managing specifications in the workspace, including completion and 
 |--------|---------------|--------|
 | Completion check | All phases [x], user confirmation | SSD workflow |
 | Archiving | `git mv` to `.ai/archived-specs/<same-name>/` | This file |
-| Routing clear | Empty `.agent-routing.json` after move | `.ai/grains/workspace-governance-steering.md` |
+| Routing clear | Empty `.agent-routing.json` after move | `.ai/control-sack/grains/workspace-governance-steering.md` |
 
 ---
 
@@ -80,4 +80,4 @@ Move completed specs with `git mv .ai/specs/<spec-name> .ai/archived-specs/`.
 
 ## Index Metadata (MANDATORY)
 
-This file MUST be indexed in `.ai/grains/INDEX.md` under Workspace Governance.
+This file MUST be indexed in `.ai/control-sack/grains/INDEX.md` under Workspace Governance.

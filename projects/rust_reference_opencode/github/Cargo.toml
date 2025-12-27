@@ -1,0 +1,41 @@
+[package]
+name = "opencode-github"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode GitHub Action integration"
+
+[[bin]]
+name = "opencode-github"
+path = "src/main.rs"
+
+[dependencies]
+# Local dependencies
+opencode-sdk = { path = "../packages/sdk" }
+
+# GitHub Actions (@actions/core, @actions/github equivalent)
+# Use octocrab for GitHub API
+octocrab.workspace = true
+
+# GitHub GraphQL
+# octocrab supports GraphQL
+
+# Core
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# CLI
+clap.workspace = true
+
+# Environment
+config.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"

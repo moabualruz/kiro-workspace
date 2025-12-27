@@ -1,0 +1,51 @@
+[package]
+name = "opencode-desktop"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenCode Desktop application (Tauri)"
+
+[[bin]]
+name = "opencode-desktop"
+path = "src/main.rs"
+
+[dependencies]
+# Local dependencies
+opencode-app = { path = "../app" }
+
+# Tauri (for desktop app)
+tauri.workspace = true
+tauri-plugin-dialog = "2.0"
+tauri-plugin-shell = "2.0"
+tauri-plugin-os = "2.0"
+tauri-plugin-process = "2.0"
+tauri-plugin-store = "2.0"
+tauri-plugin-updater = "2.0"
+tauri-plugin-http = "2.0"
+tauri-plugin-window-state = "2.0"
+
+# UI
+dioxus.workspace = true
+dioxus-desktop.workspace = true
+
+# Storage (@solid-primitives/storage equivalent)
+# Use tauri-plugin-store
+
+# Core
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
