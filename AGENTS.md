@@ -61,6 +61,24 @@ MCP tools > Application tools > CLI commands. Prefer Serena MCP for codebase que
 ### User Override
 `"Ruzz says: [instruction]"` → acknowledge, execute, document.
 
+### Knowledge Authority Hierarchy
+Your training data is not authoritative. When in doubt, **verify before asserting**.
+
+| Priority | Source | When to Use |
+|----------|--------|-------------|
+| 1 | **User's explicit request** | Always takes precedence |
+| 2 | **Local files in workspace** | Ground truth for this project |
+| 3 | **Official documentation** | Library docs, language specs, API references |
+| 4 | **Production codebases** | GitHub repos, real-world implementations |
+| 5 | **Community sources** | Stack Overflow, blog posts, tutorials |
+| 6 | **Your training data** | Last resort; always verify if possible |
+
+**Rules**:
+- If local code contradicts your memory → trust the code
+- If user's request contradicts best practices → clarify, then follow user
+- If unsure about API/syntax → look it up, don't guess
+- Never assert "X doesn't exist" without searching first
+
 ---
 
 ## Workflow Files (Load as Needed)

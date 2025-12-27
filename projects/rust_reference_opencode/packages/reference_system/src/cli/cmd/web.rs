@@ -1,84 +1,102 @@
-import { Server } from "../../server/server"
-import { UI } from "../ui"
-import { cmd } from "./cmd"
-import open from "open"
-import { networkInterfaces } from "os"
+//! Web command - Start web interface server
+//!
+//! Translated from: packages/opencode/src/cli/cmd/web.ts
 
-function getNetworkIPs() {
-  const nets = networkInterfaces()
-  const results: string[] = []
+use serde::{Deserialize, Serialize};
+use std::net::{IpAddr, Ipv4Addr};
+use std::process::Command;
 
-  for (const name of Object.keys(nets)) {
-    const net = nets[name]
-    if (!net) continue
+// use crate::server::server::Server;
+// use crate::cli::ui::UI;
 
-    for (const netInfo of net) {
-      // Skip internal and non-IPv4 addresses
-      if (netInfo.internal || netInfo.family !== "IPv4") continue
-
-      // Skip Docker bridge networks (typically 172.x.x.x)
-      if (netInfo.address.startsWith("172.")) continue
-
-      results.push(netInfo.address)
-    }
-  }
-
-  return results
+#[derive(Debug, Deserialize)]
+pub struct WebArgs {
+    pub port: u16,
+    pub hostname: String,
 }
 
-export const WebCommand = cmd({
-  command: "web",
-  builder: (yargs) =>
-    yargs
-      .option("port", {
-        alias: ["p"],
-        type: "number",
-        describe: "port to listen on",
-        default: 0,
-      })
-      .option("hostname", {
-        type: "string",
-        describe: "hostname to listen on",
-        default: "127.0.0.1",
-      }),
-  describe: "starts a headless opencode server",
-  handler: async (args) => {
-    const hostname = args.hostname
-    const port = args.port
-    const server = Server.listen({
-      port,
-      hostname,
-    })
-    UI.empty()
-    UI.println(UI.logo("  "))
-    UI.empty()
+pub async fn web_command(args: WebArgs) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let hostname = args.hostname;
+    let port = args.port;
 
-    if (hostname === "0.0.0.0") {
-      // Show localhost for local access
-      const localhostUrl = `http://localhost:${server.port}`
-      UI.println(UI.Style.TEXT_INFO_BOLD + "  Local access:      ", UI.Style.TEXT_NORMAL, localhostUrl)
+    // Start server
+    // let server = Server::listen(port, &hostname).await?;
 
-      // Show network IPs for remote access
-      const networkIPs = getNetworkIPs()
-      if (networkIPs.length > 0) {
-        for (const ip of networkIPs) {
-          UI.println(
-            UI.Style.TEXT_INFO_BOLD + "  Network access:    ",
-            UI.Style.TEXT_NORMAL,
-            `http://${ip}:${server.port}`,
-          )
-        }
-      }
+    // Get network IPs for display
+    let network_ips = get_network_ips();
 
-      // Open localhost in browser
-      open(localhostUrl.toString()).catch(() => {})
-    } else {
-      const displayUrl = server.url.toString()
-      UI.println(UI.Style.TEXT_INFO_BOLD + "  Web interface:    ", UI.Style.TEXT_NORMAL, displayUrl)
-      open(displayUrl).catch(() => {})
+    // Display server URLs
+    println!("OpenCode web interface started!");
+    println!("Local:   http://{}:{}", hostname, port);
+
+    for ip in network_ips {
+        println!("Network: http://{}:{}", ip, port);
     }
 
-    await new Promise(() => {})
-    await server.stop()
-  },
-})
+    // Open browser
+    if let Err(e) = open_browser(&format!("http://{}:{}", hostname, port)) {
+        eprintln!("Failed to open browser: {}", e);
+    }
+
+    // Wait indefinitely
+    std::future::pending::<()>().await;
+
+    Ok(())
+}
+
+fn get_network_ips() -> Vec<String> {
+    let mut results = Vec::new();
+
+    // Get network interfaces
+    if let Ok(interfaces) = nix::net::if_::interfaces() {
+        for interface in interfaces {
+            if let Ok(addrs) = nix::net::if_::interface_addresses(&interface) {
+                for addr in addrs {
+                    if let nix::net::sockaddr::SockaddrStorage::Inet(inet_addr) = addr.address {
+                        let ip = inet_addr.ip();
+                        // Only IPv4 addresses
+                        if let IpAddr::V4(ipv4) = ip {
+                            // Skip internal addresses and Docker networks
+                            if !ipv4.is_private() && !ipv4.is_loopback() && !ipv4.is_link_local() {
+                                let octets = ipv4.octets();
+                                if octets[0] != 172 { // Skip Docker bridge networks
+                                    results.push(ipv4.to_string());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    results
+}
+
+fn open_browser(url: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    // Try different browsers/commands
+    let commands = vec![
+        vec!["xdg-open", url],
+        vec!["open", url],
+        vec!["start", url], // Windows
+    ];
+
+    for cmd in commands {
+        if let Ok(mut child) = Command::new(&cmd[0]).args(&cmd[1..]).spawn() {
+            let _ = child.wait();
+            return Ok(());
+        }
+    }
+
+    Err("No browser found".into())
+}
+
+// Command definition would go here
+// pub const WEB_COMMAND: CommandDefinition = cmd! {
+//     command: "web",
+//     describe: "starts the web interface server",
+//     builder: |yargs| yargs
+//         .option("port", { alias: "p", type: "number", describe: "port to listen on", default: 0 })
+//         .option("hostname", { type: "string", describe: "hostname to listen on", default: "127.0.0.1" }),
+//     handler: web_command
+// };

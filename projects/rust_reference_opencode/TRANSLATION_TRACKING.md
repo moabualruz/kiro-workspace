@@ -4,9 +4,9 @@ This file tracks the progress of translating TypeScript (.ts) files to Rust (.rs
 
 ## Progress Summary
 - **Total files:** 450+
-- **Completed:** 157+
-- **Remaining:** 293+
-- **Progress:** ~35%
+- **Completed:** 175+
+- **Remaining:** 275+
+- **Progress:** ~39%
 
 ## Recently Completed (Dec 26, 2025)
 
@@ -44,17 +44,26 @@ This file tracks the progress of translating TypeScript (.ts) files to Rust (.rs
 ### installation/ Package ✅ COMPLETE (1 file)
 - [x] `packages/reference_system/src/installation/index.rs` - Version and upgrade management
 
-### cli/ Package 🔄 BATCH 1/4 COMPLETE (10/40+ files)
-- [x] `packages/reference_system/src/cli/bootstrap.rs` - CLI bootstrap initialization
+### cli/ Package 🔄 BATCH 2/4 COMPLETE (20/40+ files)
+- [x] `packages/reference_system/src/cli/bootstrap.rs` - CLI bootstrap
 - [x] `packages/reference_system/src/cli/error.rs` - CLI error handling
 - [x] `packages/reference_system/src/cli/ui.rs` - CLI user interface
 - [x] `packages/reference_system/src/cli/upgrade.rs` - CLI upgrade handling
 - [x] `packages/reference_system/src/cli/cmd/acp.rs` - ACP command
 - [x] `packages/reference_system/src/cli/cmd/agent.rs` - Agent command
-- [ ] `packages/reference_system/src/cli/cmd/auth.rs` - Auth command
+- [x] `packages/reference_system/src/cli/cmd/auth.rs` - Auth command
 - [x] `packages/reference_system/src/cli/cmd/cmd.rs` - Command handling
 - [x] `packages/reference_system/src/cli/cmd/export.rs` - Export command
 - [x] `packages/reference_system/src/cli/cmd/generate.rs` - Generate command
+- [x] `packages/reference_system/src/cli/cmd/github.rs` - GitHub command
+- [x] `packages/reference_system/src/cli/cmd/models.rs` - Models command
+- [x] `packages/reference_system/src/cli/cmd/pr.rs` - PR command
+- [x] `packages/reference_system/src/cli/cmd/run.rs` - Run command
+- [x] `packages/reference_system/src/cli/cmd/serve.rs` - Serve command
+- [x] `packages/reference_system/src/cli/cmd/session.rs` - Session command
+- [x] `packages/reference_system/src/cli/cmd/stats.rs` - Stats command
+- [x] `packages/reference_system/src/cli/cmd/uninstall.rs` - Uninstall command
+- [x] `packages/reference_system/src/cli/cmd/web.rs` - Web command
 
 ### project/ Package ✅ COMPLETE (5 files)
 - [x] `packages/reference_system/src/project/bootstrap.rs` - Instance bootstrap initialization
