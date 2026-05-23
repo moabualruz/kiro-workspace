@@ -23,7 +23,7 @@ tracing.workspace = true
 
 # HTTP client generation
 # Equivalent to @hey-api/openapi-ts
-openapi-generator = "0.2"  # Placeholder
+# openapi-generator = "0.2"  # Placeholder — crate doesn't exist on crates.io
 
 [dev-dependencies]
 tokio-test = "0.4"

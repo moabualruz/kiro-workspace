@@ -40,9 +40,6 @@ serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 
-# Validation (zod equivalent)
-validator.workspace = true
-
 [dev-dependencies]
 tokio-test = "0.4"
 

@@ -18,6 +18,8 @@ opencode-util = { path = "../util" }
 
 # UI framework (Dioxus for SolidJS-like reactive UI)
 dioxus.workspace = true
+dioxus-desktop = { workspace = true, optional = true }
+dioxus-web = { workspace = true, optional = true }
 
 # Terminal UI (ratatui for TUI components)
 ratatui.workspace = true

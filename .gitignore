@@ -49,3 +49,5 @@ ricegrep-e2e-report.json
 # Cargo files.gitignore
 .cargo-home/
 **/.cargo-home/
+
+.codegraph/
