@@ -31,7 +31,7 @@ env:
 jobs:
   # Skip all jobs if GitHub Actions are disabled
   check-enabled:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     outputs:
       enabled: ${{ steps.check.outputs.enabled }}
     steps:
@@ -46,7 +46,7 @@ jobs:
   # Check if release is needed based on conventional commits
   check-release-needed:
     name: Check Release Needed
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     outputs:
       should_release: ${{ steps.check.outputs.should_release }}
       next_version: ${{ steps.version.outputs.next_version }}
@@ -131,7 +131,7 @@ jobs:
   # Create and push tag
   create-release-tag:
     name: Create Release Tag
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: check-release-needed
     if: needs.check-release-needed.outputs.should_release == 'true'
 
@@ -158,7 +158,7 @@ jobs:
   # Update version in repository after release
   update-version-post-release:
     name: Update Version Post-Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: [check-release-needed, create-release-tag]
     if: needs.check-release-needed.outputs.should_release == 'true' && needs.create-release-tag.result == 'success'
 
