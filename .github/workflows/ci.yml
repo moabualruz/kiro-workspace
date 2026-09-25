@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  automation:
+    name: Workspace tools build, test, and docs
+    runs-on: [self-hosted, linux, x64, generic]
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: projects/automation
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+
+      - name: Build
+        run: cargo build --all-features --locked
+
+      - name: Run tests
+        run: cargo test --all-features --locked
+        env:
+          WORKSPACE_TOOLS_TEST_SANDBOX: offline-provider-loopback-v1
+
+      - name: Build API documentation
+        run: cargo doc --no-deps --all-features --locked
