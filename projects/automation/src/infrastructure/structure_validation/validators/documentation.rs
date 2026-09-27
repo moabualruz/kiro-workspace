@@ -44,55 +44,55 @@ impl super::Validator for DocumentationValidator {
         for file in &self.config.documentation.required_files {
             let file_path = project_path.join(file);
 
-            if !file_path.exists() {
-                violations.push(
-                    Violation::new(
-                        "missing_documentation",
-                        ViolationSeverity::Error,
-                        format!("Required documentation file '{}' not found", file),
-                    )
-                    .with_location(file_path.display().to_string())
-                    .with_suggestion(format!("Create file: touch {}", file)),
-                );
-            } else {
-                // Check if file is empty
-                match std::fs::metadata(&file_path) {
-                    Ok(metadata) => {
-                        if metadata.len() == 0 {
-                            violations.push(
-                                Violation::new(
-                                    "empty_documentation",
-                                    ViolationSeverity::Error,
-                                    format!("Documentation file '{}' is empty", file),
-                                )
-                                .with_location(file_path.display().to_string())
-                                .with_suggestion(format!("Add content to {}", file)),
-                            );
-                        }
-                    },
-                    Err(e) => {
-                        let (error_type, suggestion) = match e.kind() {
-                            std::io::ErrorKind::PermissionDenied => (
-                                "permission_denied",
-                                format!("Check file permissions: chmod +r {}", file_path.display()),
-                            ),
-                            _ => (
-                                "documentation_read_error",
-                                format!("Verify file exists and is readable: {}", file),
-                            ),
-                        };
-
+            // `Path::exists` turns permission errors into `false`, hiding the
+            // distinction between missing files and inaccessible directories.
+            match std::fs::metadata(&file_path) {
+                Ok(metadata) => {
+                    if metadata.len() == 0 {
                         violations.push(
                             Violation::new(
-                                error_type,
+                                "empty_documentation",
                                 ViolationSeverity::Error,
-                                format!("Failed to read documentation file '{}': {}", file, e),
+                                format!("Documentation file '{}' is empty", file),
                             )
                             .with_location(file_path.display().to_string())
-                            .with_suggestion(suggestion),
+                            .with_suggestion(format!("Add content to {}", file)),
                         );
-                    },
-                }
+                    }
+                },
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                    violations.push(
+                        Violation::new(
+                            "missing_documentation",
+                            ViolationSeverity::Error,
+                            format!("Required documentation file '{}' not found", file),
+                        )
+                        .with_location(file_path.display().to_string())
+                        .with_suggestion(format!("Create file: touch {}", file)),
+                    );
+                },
+                Err(e) => {
+                    let (error_type, suggestion) = match e.kind() {
+                        std::io::ErrorKind::PermissionDenied => (
+                            "permission_denied",
+                            format!("Check file permissions: chmod +r {}", file_path.display()),
+                        ),
+                        _ => (
+                            "documentation_read_error",
+                            format!("Verify file exists and is readable: {}", file),
+                        ),
+                    };
+
+                    violations.push(
+                        Violation::new(
+                            error_type,
+                            ViolationSeverity::Error,
+                            format!("Failed to read documentation file '{}': {}", file, e),
+                        )
+                        .with_location(file_path.display().to_string())
+                        .with_suggestion(suggestion),
+                    );
+                },
             }
         }
 
@@ -210,20 +210,26 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let project_root = temp_dir.path();
 
-        // Create a file and then remove read permissions (Unix-like systems)
+        // Create a file and then remove directory traversal permissions
         let readme_path = project_root.join("README.md");
         std::fs::write(&readme_path, "# Project").unwrap();
 
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            let perms = std::fs::Permissions::from_mode(0o000);
-            std::fs::set_permissions(&readme_path, perms).unwrap();
+            let original_mode = std::fs::metadata(project_root)
+                .unwrap()
+                .permissions()
+                .mode();
+            std::fs::set_permissions(project_root, std::fs::Permissions::from_mode(0o000)).unwrap();
 
             let config = StructureValidationConfig::new(Language::Rust);
             let validator = DocumentationValidator::new(config);
 
             let result = validator.validate(project_root).await.unwrap();
+
+            std::fs::set_permissions(project_root, std::fs::Permissions::from_mode(original_mode))
+                .unwrap();
             assert!(!result.passed());
 
             // Check that we have violations related to permission denied

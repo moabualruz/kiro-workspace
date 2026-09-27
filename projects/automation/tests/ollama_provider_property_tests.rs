@@ -6,13 +6,13 @@
 //!
 //! **Feature: ricecoder-local-models**
 
+use chrono::Utc;
+use proptest::prelude::*;
 use workspace_tools::core::abstractions::{Provider, ProviderError};
 use workspace_tools::infrastructure::providers::ollama::{
     LocalModelInfo, ModelCache, ModelDetails, OllamaConfig, OllamaProvider, OllamaResponse,
     OllamaTokenUsage, PullProgress,
 };
-use chrono::Utc;
-use proptest::prelude::*;
 
 // ============================================================================
 // Property 1: Provider Trait Implementation
@@ -27,10 +27,10 @@ use proptest::prelude::*;
 async fn property_provider_trait_implementation_id_is_consistent() {
     // For any OllamaProvider instance, id() should always return "ollama"
     let provider = OllamaProvider::default().expect("Failed to create provider");
-    
+
     let id1 = provider.id();
     let id2 = provider.id();
-    
+
     assert_eq!(id1, "ollama");
     assert_eq!(id2, "ollama");
     assert_eq!(id1, id2);
@@ -40,10 +40,10 @@ async fn property_provider_trait_implementation_id_is_consistent() {
 async fn property_provider_trait_implementation_name_is_consistent() {
     // For any OllamaProvider instance, name() should always return the same value
     let provider = OllamaProvider::default().expect("Failed to create provider");
-    
+
     let name1 = provider.name();
     let name2 = provider.name();
-    
+
     assert_eq!(name1, "Ollama (Local Models)");
     assert_eq!(name2, "Ollama (Local Models)");
     assert_eq!(name1, name2);
@@ -54,7 +54,7 @@ async fn property_provider_trait_implementation_count_tokens_returns_positive() 
     // For any OllamaProvider instance and any non-empty text,
     // count_tokens should return a positive number
     let provider = OllamaProvider::default().expect("Failed to create provider");
-    
+
     let test_cases = vec![
         "hello",
         "hello world",
@@ -62,14 +62,18 @@ async fn property_provider_trait_implementation_count_tokens_returns_positive() 
         "a",
         "123456789",
     ];
-    
+
     for text in test_cases {
         let count = provider
             .count_tokens("test-model", text)
             .await
             .expect("count_tokens should not fail");
-        
-        assert!(count > 0, "Token count should be positive for text: {}", text);
+
+        assert!(
+            count > 0,
+            "Token count should be positive for text: {}",
+            text
+        );
     }
 }
 
@@ -77,20 +81,20 @@ async fn property_provider_trait_implementation_count_tokens_returns_positive() 
 async fn property_provider_trait_implementation_count_tokens_longer_text_more_tokens() {
     // For any OllamaProvider instance, longer text should result in more tokens
     let provider = OllamaProvider::default().expect("Failed to create provider");
-    
+
     let short_text = "hello";
     let long_text = "hello world this is a much longer text with many more words";
-    
+
     let short_count = provider
         .count_tokens("test-model", short_text)
         .await
         .expect("count_tokens should not fail");
-    
+
     let long_count = provider
         .count_tokens("test-model", long_text)
         .await
         .expect("count_tokens should not fail");
-    
+
     assert!(
         long_count >= short_count,
         "Longer text should have more or equal tokens"
@@ -121,13 +125,22 @@ fn property_model_listing_consistency_model_info_has_required_fields() {
             quantization_level: "Q4_0".to_string(),
         },
     };
-    
+
     assert!(!model.name.is_empty(), "Model name should not be empty");
     assert!(model.size > 0, "Model size should be positive");
-    assert!(!model.modified_at.is_empty(), "Modified timestamp should not be empty");
+    assert!(
+        !model.modified_at.is_empty(),
+        "Modified timestamp should not be empty"
+    );
     assert!(!model.digest.is_empty(), "Model digest should not be empty");
-    assert!(!model.details.format.is_empty(), "Format should not be empty");
-    assert!(!model.details.family.is_empty(), "Family should not be empty");
+    assert!(
+        !model.details.format.is_empty(),
+        "Format should not be empty"
+    );
+    assert!(
+        !model.details.family.is_empty(),
+        "Family should not be empty"
+    );
 }
 
 proptest! {
@@ -149,11 +162,11 @@ proptest! {
                 quantization_level: "Q4_0".to_string(),
             },
         };
-        
+
         let json = serde_json::to_string(&model).expect("Serialization should succeed");
         let deserialized: LocalModelInfo = serde_json::from_str(&json)
             .expect("Deserialization should succeed");
-        
+
         prop_assert_eq!(deserialized.name, model.name);
         prop_assert_eq!(deserialized.size, model.size);
         prop_assert_eq!(deserialized.digest, model.digest);
@@ -177,7 +190,7 @@ fn property_model_cache_correctness_valid_cache_is_valid() {
         cached_at: Utc::now(),
         ttl_seconds: 300,
     };
-    
+
     assert!(cache.is_valid(), "Cache created now should be valid");
 }
 
@@ -189,8 +202,11 @@ fn property_model_cache_correctness_expired_cache_is_invalid() {
         cached_at: Utc::now() - chrono::Duration::seconds(400),
         ttl_seconds: 300,
     };
-    
-    assert!(!cache.is_valid(), "Cache expired beyond TTL should be invalid");
+
+    assert!(
+        !cache.is_valid(),
+        "Cache expired beyond TTL should be invalid"
+    );
 }
 
 proptest! {
@@ -204,7 +220,7 @@ proptest! {
             cached_at: Utc::now(),
             ttl_seconds,
         };
-        
+
         prop_assert!(cache.is_valid(), "Cache should be valid immediately after creation");
     }
 }
@@ -212,27 +228,25 @@ proptest! {
 #[test]
 fn property_model_cache_correctness_preserves_model_data() {
     // For any ModelCache with models, the models should be preserved exactly
-    let models = vec![
-        LocalModelInfo {
-            name: "llama2".to_string(),
-            size: 4_000_000_000,
-            modified_at: "2025-01-01T00:00:00Z".to_string(),
-            digest: "abc123".to_string(),
-            details: ModelDetails {
-                format: "gguf".to_string(),
-                family: "llama".to_string(),
-                parameter_size: "7B".to_string(),
-                quantization_level: "Q4_0".to_string(),
-            },
+    let models = vec![LocalModelInfo {
+        name: "llama2".to_string(),
+        size: 4_000_000_000,
+        modified_at: "2025-01-01T00:00:00Z".to_string(),
+        digest: "abc123".to_string(),
+        details: ModelDetails {
+            format: "gguf".to_string(),
+            family: "llama".to_string(),
+            parameter_size: "7B".to_string(),
+            quantization_level: "Q4_0".to_string(),
         },
-    ];
-    
+    }];
+
     let cache = ModelCache {
         models: models.clone(),
         cached_at: Utc::now(),
         ttl_seconds: 300,
     };
-    
+
     assert_eq!(cache.models.len(), models.len());
     assert_eq!(cache.models[0].name, models[0].name);
     assert_eq!(cache.models[0].size, models[0].size);
@@ -259,11 +273,11 @@ fn property_chat_request_routing_response_has_token_usage() {
         eval_count: Some(10),
         prompt_eval_count: Some(5),
     };
-    
+
     let prompt_tokens = response.prompt_eval_count.unwrap_or(0) as usize;
     let completion_tokens = response.eval_count.unwrap_or(0) as usize;
     let total_tokens = prompt_tokens + completion_tokens;
-    
+
     assert_eq!(prompt_tokens, 5);
     assert_eq!(completion_tokens, 10);
     assert_eq!(total_tokens, 15);
@@ -285,11 +299,11 @@ proptest! {
             eval_count: Some(10),
             prompt_eval_count: Some(5),
         };
-        
+
         let json = serde_json::to_string(&response).expect("Serialization should succeed");
         let deserialized: OllamaResponse = serde_json::from_str(&json)
             .expect("Deserialization should succeed");
-        
+
         prop_assert_eq!(deserialized.model, response.model);
         prop_assert_eq!(deserialized.response, response.response);
         prop_assert_eq!(deserialized.done, response.done);
@@ -317,9 +331,15 @@ fn property_streaming_response_handling_response_can_be_incomplete() {
         eval_count: Some(1),
         prompt_eval_count: Some(5),
     };
-    
-    assert!(!response.done, "Response should indicate incomplete streaming");
-    assert!(response.context.is_some(), "Context should be present for streaming");
+
+    assert!(
+        !response.done,
+        "Response should indicate incomplete streaming"
+    );
+    assert!(
+        response.context.is_some(),
+        "Context should be present for streaming"
+    );
 }
 
 proptest! {
@@ -337,11 +357,11 @@ proptest! {
             eval_count: Some(1),
             prompt_eval_count: Some(5),
         };
-        
+
         let json = serde_json::to_string(&response).expect("Serialization should succeed");
         let _deserialized: OllamaResponse = serde_json::from_str(&json)
             .expect("Deserialization should succeed");
-        
+
         prop_assert!(!response.done);
     }
 }
@@ -359,16 +379,19 @@ proptest! {
 fn property_error_handling_provider_error_has_code_and_message() {
     // For any ProviderError, both code and message should be present
     let error = ProviderError::new("TEST_ERROR", "Test message");
-    
+
     assert!(!error.code.is_empty(), "Error code should not be empty");
-    assert!(!error.message.is_empty(), "Error message should not be empty");
+    assert!(
+        !error.message.is_empty(),
+        "Error message should not be empty"
+    );
 }
 
 #[test]
 fn property_error_handling_model_not_found_error() {
     // For any model not found error, it should have appropriate code
     let error = ProviderError::model_not_found("llama2");
-    
+
     assert_eq!(error.code, "MODEL_NOT_FOUND");
     assert!(error.message.contains("llama2"));
 }
@@ -377,7 +400,7 @@ fn property_error_handling_model_not_found_error() {
 fn property_error_handling_not_running_error() {
     // For any not running error, it should have appropriate code
     let error = ProviderError::not_running("http://localhost:11434");
-    
+
     assert_eq!(error.code, "NOT_RUNNING");
     assert!(error.message.contains("http://localhost:11434"));
 }
@@ -386,7 +409,7 @@ fn property_error_handling_not_running_error() {
 fn property_error_handling_context_too_large_error() {
     // For any context too large error, it should have appropriate code
     let error = ProviderError::context_too_large();
-    
+
     assert_eq!(error.code, "CONTEXT_TOO_LARGE");
 }
 
@@ -394,7 +417,7 @@ fn property_error_handling_context_too_large_error() {
 fn property_error_handling_network_error() {
     // For any network error, it should have appropriate code
     let error = ProviderError::network_error("Connection refused");
-    
+
     assert_eq!(error.code, "NETWORK_ERROR");
     assert!(error.message.contains("Connection refused"));
 }
@@ -403,7 +426,7 @@ fn property_error_handling_network_error() {
 fn property_error_handling_config_error() {
     // For any config error, it should have appropriate code
     let error = ProviderError::config_error("Invalid URL");
-    
+
     assert_eq!(error.code, "CONFIG_ERROR");
     assert!(error.message.contains("Invalid URL"));
 }
@@ -412,7 +435,7 @@ fn property_error_handling_config_error() {
 fn property_error_handling_api_error() {
     // For any API error, it should have appropriate code
     let error = ProviderError::api_error("Server error");
-    
+
     assert_eq!(error.code, "API_ERROR");
     assert!(error.message.contains("Server error"));
 }
@@ -426,7 +449,7 @@ proptest! {
         // For any ProviderError, Display should produce a formatted string
         let error = ProviderError::new(code.clone(), message.clone());
         let display_str = format!("{}", error);
-        
+
         prop_assert!(display_str.contains(&code));
         prop_assert!(display_str.contains(&message));
     }
@@ -451,7 +474,7 @@ fn property_model_management_pull_progress_has_required_fields() {
         total: 1000,
         completed: 500,
     };
-    
+
     assert!(!progress.model.is_empty());
     assert!(!progress.status.is_empty());
     assert!(!progress.digest.is_empty());
@@ -475,11 +498,11 @@ proptest! {
             total,
             completed,
         };
-        
+
         let json = serde_json::to_string(&progress).expect("Serialization should succeed");
         let deserialized: PullProgress =
             serde_json::from_str(&json).expect("Deserialization should succeed");
-        
+
         prop_assert_eq!(deserialized.model, progress.model);
         prop_assert_eq!(deserialized.completed, progress.completed);
         prop_assert_eq!(deserialized.total, progress.total);
@@ -494,7 +517,7 @@ fn property_model_management_token_usage_consistency() {
         completion_tokens: 20,
         total_tokens: 30,
     };
-    
+
     assert_eq!(
         usage.total_tokens,
         usage.prompt_tokens + usage.completion_tokens
@@ -513,11 +536,11 @@ proptest! {
             completion_tokens: completion,
             total_tokens: prompt + completion,
         };
-        
+
         let json = serde_json::to_string(&usage).expect("Serialization should succeed");
         let deserialized: OllamaTokenUsage = serde_json::from_str(&json)
             .expect("Deserialization should succeed");
-        
+
         prop_assert_eq!(deserialized.prompt_tokens, usage.prompt_tokens);
         prop_assert_eq!(deserialized.completion_tokens, usage.completion_tokens);
         prop_assert_eq!(deserialized.total_tokens, usage.total_tokens);
@@ -528,7 +551,7 @@ proptest! {
 fn property_model_management_config_has_defaults() {
     // For any OllamaConfig, default values should be sensible
     let config = OllamaConfig::default();
-    
+
     assert!(!config.base_url.is_empty());
     assert!(config.timeout_secs > 0);
     assert!(config.cache_ttl_secs > 0);
@@ -547,7 +570,7 @@ proptest! {
             cache_ttl_secs: ttl,
             default_model: None,
         };
-        
+
         prop_assert_eq!(config.timeout_secs, timeout);
         prop_assert_eq!(config.cache_ttl_secs, ttl);
     }
@@ -581,9 +604,12 @@ fn property_offline_fallback_behavior_cache_validity_check() {
         cached_at: Utc::now(),
         ttl_seconds: 300,
     };
-    
+
     assert!(valid_cache.is_valid(), "Fresh cache should be valid");
-    assert!(!valid_cache.models.is_empty(), "Cache should contain models");
+    assert!(
+        !valid_cache.models.is_empty(),
+        "Cache should contain models"
+    );
 }
 
 #[test]
@@ -605,9 +631,12 @@ fn property_offline_fallback_behavior_expired_cache_detection() {
         cached_at: Utc::now() - chrono::Duration::seconds(400),
         ttl_seconds: 300,
     };
-    
+
     assert!(!expired_cache.is_valid(), "Expired cache should be invalid");
-    assert!(!expired_cache.models.is_empty(), "Expired cache should still contain models");
+    assert!(
+        !expired_cache.models.is_empty(),
+        "Expired cache should still contain models"
+    );
 }
 
 proptest! {
@@ -631,13 +660,13 @@ proptest! {
                 },
             });
         }
-        
+
         let cache = ModelCache {
             models: models.clone(),
             cached_at: Utc::now(),
             ttl_seconds: 300,
         };
-        
+
         prop_assert_eq!(cache.models.len(), model_count);
         for (i, model) in cache.models.iter().enumerate() {
             prop_assert_eq!(&model.name, &format!("model-{}", i));
@@ -653,8 +682,11 @@ fn property_offline_fallback_behavior_empty_cache_is_still_valid() {
         cached_at: Utc::now(),
         ttl_seconds: 300,
     };
-    
-    assert!(empty_cache.is_valid(), "Empty cache within TTL should be valid");
+
+    assert!(
+        empty_cache.is_valid(),
+        "Empty cache within TTL should be valid"
+    );
     assert!(empty_cache.models.is_empty(), "Cache should be empty");
 }
 
@@ -669,7 +701,7 @@ proptest! {
             cached_at: Utc::now(),
             ttl_seconds: ttl,
         };
-        
+
         prop_assert!(cache.is_valid(), "Cache should be valid immediately after creation");
     }
 }
@@ -694,9 +726,12 @@ fn property_ollama_provider_creation_with_custom_config() {
         cache_ttl_secs: 300,
         default_model: Some("llama2".to_string()),
     };
-    
+
     let result = OllamaProvider::new(config);
-    assert!(result.is_ok(), "Provider creation with custom config should succeed");
+    assert!(
+        result.is_ok(),
+        "Provider creation with custom config should succeed"
+    );
 }
 
 #[test]
@@ -708,7 +743,7 @@ fn property_model_details_structure_consistency() {
         parameter_size: "7B".to_string(),
         quantization_level: "Q4_0".to_string(),
     };
-    
+
     assert!(!details.format.is_empty());
     assert!(!details.family.is_empty());
     assert!(!details.parameter_size.is_empty());
@@ -730,11 +765,11 @@ proptest! {
             parameter_size: param_size.clone(),
             quantization_level: quant.clone(),
         };
-        
+
         let json = serde_json::to_string(&details).expect("Serialization should succeed");
         let deserialized: ModelDetails = serde_json::from_str(&json)
             .expect("Deserialization should succeed");
-        
+
         prop_assert_eq!(deserialized.format, details.format);
         prop_assert_eq!(deserialized.family, details.family);
         prop_assert_eq!(deserialized.parameter_size, details.parameter_size);

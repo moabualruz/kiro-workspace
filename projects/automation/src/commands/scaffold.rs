@@ -165,10 +165,7 @@ pub fn run(
         format!("# {} - Overview\n\nAdd project-specific context and guidelines here for AI assistance.\n", project_name),
     )?;
 
-    success(&format!(
-        "✓ Created .ai/specs/{}/ directory",
-        project_name
-    ));
+    success(&format!("✓ Created .ai/specs/{}/ directory", project_name));
 
     // Initialize git repository
     info("Initializing git repository...");
@@ -219,10 +216,7 @@ pub fn run(
     info(&format!("  1. cd {}", loc));
     info("  2. Review the README.md");
     info("  3. Start developing!");
-    info(&format!(
-        "\nSpecs directory: .ai/specs/{}/\n",
-        project_name
-    ));
+    info(&format!("\nSpecs directory: .ai/specs/{}/\n", project_name));
 
     Ok(())
 }

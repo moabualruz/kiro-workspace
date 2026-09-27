@@ -4,9 +4,9 @@
 //! and manages the default provider selection.
 
 use crate::core::abstractions::{Provider, ProviderError, ProviderResult};
+use parking_lot::RwLock;
 use std::collections::HashMap;
 use std::sync::Arc;
-use parking_lot::RwLock;
 
 /// Provider registry for managing multiple providers
 ///
@@ -57,10 +57,9 @@ impl ProviderRegistry {
     /// Returns the provider if found, or an error if not found.
     pub fn get(&self, id: &str) -> ProviderResult<Arc<dyn Provider>> {
         let providers = self.providers.read();
-        providers
-            .get(id)
-            .cloned()
-            .ok_or_else(|| ProviderError::new("PROVIDER_NOT_FOUND", format!("Provider not found: {}", id)))
+        providers.get(id).cloned().ok_or_else(|| {
+            ProviderError::new("PROVIDER_NOT_FOUND", format!("Provider not found: {}", id))
+        })
     }
 
     /// Get the default provider
@@ -95,7 +94,7 @@ impl ProviderRegistry {
     pub fn set_default(&self, id: &str) -> ProviderResult<()> {
         // Verify the provider exists
         self.get(id)?;
-        
+
         let mut default = self.default_provider.write();
         *default = Some(id.to_string());
         Ok(())
@@ -136,14 +135,14 @@ impl ProviderRegistry {
     /// Returns `true` if the provider was removed, `false` if it wasn't found.
     pub fn unregister(&self, id: &str) -> bool {
         let mut providers = self.providers.write();
-        
+
         // If this was the default provider, clear the default
         if let Some(default_id) = self.default_provider.read().as_ref() {
             if default_id == id {
                 *self.default_provider.write() = None;
             }
         }
-        
+
         providers.remove(id).is_some()
     }
 

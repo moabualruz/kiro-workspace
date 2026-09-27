@@ -214,7 +214,7 @@ impl OllamaProvider {
         // Try to load from environment variables first
         let base_url = std::env::var("OLLAMA_BASE_URL")
             .unwrap_or_else(|_| "http://localhost:11434".to_string());
-        
+
         let timeout_secs = std::env::var("OLLAMA_TIMEOUT_SECS")
             .ok()
             .and_then(|s| s.parse().ok())
@@ -245,21 +245,16 @@ impl OllamaProvider {
     /// List models from Ollama
     async fn list_models_from_api(&self) -> Result<Vec<LocalModelInfo>, OllamaError> {
         let url = format!("{}/api/tags", self.config.base_url);
-        
-        let response = self
-            .client
-            .get(&url)
-            .send()
-            .await
-            .map_err(|e| {
-                if e.is_timeout() {
-                    OllamaError::Timeout
-                } else if e.is_connect() {
-                    OllamaError::NotRunning(self.config.base_url.clone())
-                } else {
-                    OllamaError::NetworkError(e)
-                }
-            })?;
+
+        let response = self.client.get(&url).send().await.map_err(|e| {
+            if e.is_timeout() {
+                OllamaError::Timeout
+            } else if e.is_connect() {
+                OllamaError::NotRunning(self.config.base_url.clone())
+            } else {
+                OllamaError::NetworkError(e)
+            }
+        })?;
 
         if !response.status().is_success() {
             return Err(OllamaError::ApiError(format!(
@@ -280,7 +275,7 @@ impl OllamaProvider {
     /// Check Ollama health
     async fn check_health(&self) -> Result<bool, OllamaError> {
         let url = format!("{}/", self.config.base_url);
-        
+
         match self.client.get(&url).send().await {
             Ok(response) => Ok(response.status().is_success()),
             Err(e) => {
@@ -291,7 +286,7 @@ impl OllamaProvider {
                 } else {
                     Err(OllamaError::NetworkError(e))
                 }
-            }
+            },
         }
     }
 
@@ -517,9 +512,10 @@ impl Provider for OllamaProvider {
             )));
         }
 
-        let data: OllamaResponse = response.json().await.map_err(|e| {
-            ProviderError::api_error(format!("Failed to parse response: {}", e))
-        })?;
+        let data: OllamaResponse = response
+            .json()
+            .await
+            .map_err(|e| ProviderError::api_error(format!("Failed to parse response: {}", e)))?;
 
         Ok(ChatResponse {
             model: data.model,
@@ -530,8 +526,8 @@ impl Provider for OllamaProvider {
             usage: TokenUsage {
                 prompt_tokens: data.prompt_eval_count.unwrap_or(0) as usize,
                 completion_tokens: data.eval_count.unwrap_or(0) as usize,
-                total_tokens: (data.prompt_eval_count.unwrap_or(0)
-                    + data.eval_count.unwrap_or(0)) as usize,
+                total_tokens: (data.prompt_eval_count.unwrap_or(0) + data.eval_count.unwrap_or(0))
+                    as usize,
             },
             complete: data.done,
         })
@@ -551,9 +547,7 @@ impl Provider for OllamaProvider {
     }
 
     async fn health_check(&self) -> ProviderResult<bool> {
-        self.check_health()
-            .await
-            .map_err(|e| e.to_provider_error())
+        self.check_health().await.map_err(|e| e.to_provider_error())
     }
 }
 

@@ -4,10 +4,10 @@ use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-use crate::infrastructure::llm_integration::error::LLMError;
 use super::cache::EmbeddingsCache;
-use super::compactor::{ContextCompactor, ContentItem, CompactedContext, CompactionConfig};
+use super::compactor::{CompactedContext, CompactionConfig, ContentItem, ContextCompactor};
 use super::redaction::RedactionEngine;
+use crate::infrastructure::llm_integration::error::LLMError;
 
 /// Embedding vector representation
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -81,10 +81,7 @@ pub struct EmbeddingContextCompactor {
 
 impl EmbeddingContextCompactor {
     /// Create a new embedding-based context compactor
-    pub fn new(
-        config: CompactionConfig,
-        embedding_provider: Box<dyn EmbeddingProvider>,
-    ) -> Self {
+    pub fn new(config: CompactionConfig, embedding_provider: Box<dyn EmbeddingProvider>) -> Self {
         Self {
             config,
             embeddings_cache: EmbeddingsCache::new(),
@@ -154,7 +151,9 @@ impl EmbeddingContextCompactor {
         let query_embedding = self.embedding_provider.embed(query).await?;
 
         // Calculate relevance scores
-        let relevance_scores = self.calculate_relevance_scores(&items, &query_embedding).await?;
+        let relevance_scores = self
+            .calculate_relevance_scores(&items, &query_embedding)
+            .await?;
 
         // Sort items by combined score (relevance + priority)
         let mut scored_items: Vec<_> = items

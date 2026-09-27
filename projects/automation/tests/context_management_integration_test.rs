@@ -16,9 +16,7 @@ fn test_context_loading_from_filesystem() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context directory structure
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
 
     // Create a business context file
@@ -46,9 +44,7 @@ fn test_load_all_context_types() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create multiple context types
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     let domain_dir = temp_dir.path().join(".ai/specs/project-1/context/domain");
     let technical_dir = temp_dir
         .path()
@@ -87,9 +83,7 @@ fn test_context_validation() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
@@ -117,9 +111,7 @@ fn test_context_validation_empty_content() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create empty context file
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(business_dir.join("empty.md"), "").unwrap();
 
@@ -173,9 +165,7 @@ fn test_context_application_to_workflow() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
@@ -296,9 +286,7 @@ fn test_context_workflow_integration() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
@@ -331,9 +319,7 @@ fn test_context_completeness_score() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create multiple context types
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     let domain_dir = temp_dir.path().join(".ai/specs/project-1/context/domain");
     let technical_dir = temp_dir
         .path()

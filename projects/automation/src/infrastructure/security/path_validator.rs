@@ -232,6 +232,10 @@ impl PathValidator {
             self.base_directory.join(path)
         };
 
+        // Inspect the original path before canonicalization, which dereferences
+        // the final symlink and would otherwise hide an escape from this check.
+        self.resolve_symlinks(&full_path)?;
+
         // Step 3: Canonicalize the path
         let canonical_path = self.canonicalize_path(&full_path)?;
 
@@ -264,9 +268,6 @@ impl PathValidator {
                 resolved_path: canonical_path.to_string_lossy().to_string(),
             });
         }
-
-        // Step 5: Resolve and validate symlinks
-        self.resolve_symlinks(&canonical_path)?;
 
         // Log successful validation
         let success_log = StructuredLogEntry::new(
@@ -426,8 +427,15 @@ impl PathValidator {
                 reason: e.to_string(),
             })?;
 
+            // Relative link targets are resolved from the link's parent.
+            let target_path = if target.is_absolute() {
+                target
+            } else {
+                path.parent().unwrap_or(&self.base_directory).join(target)
+            };
+
             // Canonicalize the target
-            let canonical_target = self.canonicalize_path(&target)?;
+            let canonical_target = self.canonicalize_path(&target_path)?;
 
             // Verify target is within boundaries
             if !self.is_within_boundaries(&canonical_target) {
@@ -506,8 +514,9 @@ mod tests {
         let file_path = subdir.join("file.txt");
         fs::write(&file_path, "test").unwrap();
 
-        // Validate a path within boundaries - use backslash for Windows compatibility
-        let result = validator.validate_path("subdir\\file.txt");
+        // Use the host platform's path separator for a path within the boundary.
+        let relative_path = Path::new("subdir").join("file.txt");
+        let result = validator.validate_path(&relative_path.to_string_lossy());
         assert!(
             result.is_ok(),
             "Failed to validate path: {:?}",
@@ -849,7 +858,7 @@ mod tests {
 
         // Create a symlink inside the base directory pointing outside
         let symlink = base.join("escape_link.txt");
-        unix_fs::symlink(&outside_file, &symlink).unwrap();
+        unix_fs::symlink("../outside.txt", &symlink).unwrap();
 
         // Validating the symlink should fail
         let result = validator.validate_path("escape_link.txt");

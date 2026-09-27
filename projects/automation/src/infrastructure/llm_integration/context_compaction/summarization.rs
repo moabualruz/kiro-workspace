@@ -3,10 +3,10 @@
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 
-use crate::infrastructure::llm_integration::error::LLMError;
 use super::cache::SummaryCache;
-use super::compactor::{ContextCompactor, ContentItem, CompactedContext, CompactionConfig};
+use super::compactor::{CompactedContext, CompactionConfig, ContentItem, ContextCompactor};
 use super::redaction::RedactionEngine;
+use crate::infrastructure::llm_integration::error::LLMError;
 
 /// Trait for summary providers
 #[async_trait]
@@ -37,10 +37,7 @@ pub struct SummaryContextCompactor {
 
 impl SummaryContextCompactor {
     /// Create a new summary-based context compactor
-    pub fn new(
-        config: CompactionConfig,
-        summary_provider: Box<dyn SummaryProvider>,
-    ) -> Self {
+    pub fn new(config: CompactionConfig, summary_provider: Box<dyn SummaryProvider>) -> Self {
         Self {
             config,
             summary_cache: SummaryCache::new(),
@@ -105,12 +102,8 @@ impl SummaryContextCompactor {
 
         // Only use summary if it saves tokens
         if summary_tokens < original_tokens {
-            self.summary_cache.set(
-                hash,
-                summary.clone(),
-                original_tokens,
-                summary_tokens,
-            );
+            self.summary_cache
+                .set(hash, summary.clone(), original_tokens, summary_tokens);
             item.text = summary.clone();
             item.token_count = summary_tokens;
             Ok(true)
@@ -134,11 +127,9 @@ impl SummaryContextCompactor {
         }
 
         // Sort by priority and token count
-        items.sort_by(|a, b| {
-            match b.priority.partial_cmp(&a.priority) {
-                Some(std::cmp::Ordering::Equal) => a.token_count.cmp(&b.token_count),
-                other => other.unwrap_or(std::cmp::Ordering::Equal),
-            }
+        items.sort_by(|a, b| match b.priority.partial_cmp(&a.priority) {
+            Some(std::cmp::Ordering::Equal) => a.token_count.cmp(&b.token_count),
+            other => other.unwrap_or(std::cmp::Ordering::Equal),
         });
 
         // Select items within token budget
@@ -180,9 +171,7 @@ impl ContextCompactor for SummaryContextCompactor {
         }
 
         // Step 2: Select and summarize content
-        let selected_items = self
-            .select_and_summarize(items, target_tokens)
-            .await?;
+        let selected_items = self.select_and_summarize(items, target_tokens).await?;
 
         let total_tokens: usize = selected_items.iter().map(|i| i.token_count).sum();
         let reduction_percentage = if original_tokens > 0 {

@@ -32,8 +32,7 @@ impl E2ETestWorkspace {
     pub fn init(&self) {
         // Create workspace directories
         fs::create_dir_all(self.root.join(".ai/specs")).expect("Failed to create specs dir");
-        fs::create_dir_all(self.root.join(".ai/steering"))
-            .expect("Failed to create steering dir");
+        fs::create_dir_all(self.root.join(".ai/steering")).expect("Failed to create steering dir");
         fs::create_dir_all(self.root.join("projects")).expect("Failed to create projects dir");
         fs::create_dir_all(self.root.join("templates")).expect("Failed to create templates dir");
         fs::create_dir_all(self.root.join("boilerplates"))

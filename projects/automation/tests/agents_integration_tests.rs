@@ -8,8 +8,8 @@
 
 use ricecoder_agents::{
     Agent, AgentCoordinator, AgentInput, AgentOrchestrator, AgentOutput, AgentRegistry,
-    AgentScheduler, AgentTask, CodeReviewAgent, ProjectContext, Severity, TaskOptions,
-    TaskScope, TaskTarget, TaskType,
+    AgentScheduler, AgentTask, CodeReviewAgent, ProjectContext, Severity, TaskOptions, TaskScope,
+    TaskTarget, TaskType,
 };
 use std::path::PathBuf;
 use std::sync::Arc;
