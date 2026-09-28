@@ -17,13 +17,7 @@ rustflags = ["-C", "link-arg=-fuse-ld=lld"]
 # Use default MSVC linker (link.exe) instead of lld-link.exe
 # linker = "lld-link.exe"
 
-# macOS-specific linker configuration
-[target.x86_64-apple-darwin]
-rustflags = ["-C", "link-arg=-fuse-ld=lld"]
-
-# macOS ARM64 (aarch64) linker configuration
-[target.aarch64-apple-darwin]
-rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+# macOS uses its system linker.
 
 # Linux ARM64 (aarch64) linker configuration
 [target.aarch64-unknown-linux-gnu]
