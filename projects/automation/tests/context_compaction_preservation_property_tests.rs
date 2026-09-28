@@ -95,11 +95,13 @@ async fn prop_high_priority_items_preserved() {
     let compactor = DefaultContextCompactor::new(config);
 
     proptest!(|(mut items in content_items_strategy())| {
-        // Ensure we have at least one high and one low priority item
+        // Ensure a high-priority item exists, plus a low-priority item when possible
+        if let Some(item) = items.first_mut() {
+            item.priority = 0.9;
+            item.token_count = 50;
+        }
         if items.len() >= 2 {
-            items[0].priority = 0.9;
             items[1].priority = 0.1;
-            items[0].token_count = 50;
             items[1].token_count = 50;
         }
 
@@ -109,12 +111,14 @@ async fn prop_high_priority_items_preserved() {
         prop_assert!(result.is_ok());
         let compacted = result.unwrap();
 
-        // Check if high-priority item is included
-        let high_priority_included = compacted.items.iter().any(|i| i.priority >= 0.8);
-        prop_assert!(
-            high_priority_included,
-            "High-priority items should be included when possible"
-        );
+        // Check if the high-priority item is included when one was supplied
+        if !items.is_empty() {
+            let high_priority_included = compacted.items.iter().any(|i| i.priority >= 0.8);
+            prop_assert!(
+                high_priority_included,
+                "High-priority items should be included when possible"
+            );
+        }
     });
 }
 
