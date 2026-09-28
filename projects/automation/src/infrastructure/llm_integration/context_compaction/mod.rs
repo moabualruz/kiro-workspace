@@ -25,7 +25,9 @@ pub mod redaction;
 pub mod summarization;
 
 pub use cache::{EmbeddingsCache, SummaryCache};
-pub use compactor::{CompactedContext, CompactionConfig, ContentItem, ContextCompactor};
+pub use compactor::{
+    CompactedContext, CompactionConfig, ContentItem, ContextCompactor, DefaultContextCompactor,
+};
 pub use embeddings::{
     Embedding, EmbeddingContextCompactor, EmbeddingProvider, MockEmbeddingProvider,
 };
