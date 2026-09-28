@@ -200,7 +200,7 @@ impl BackupManager {
     pub async fn list_backups(&self) -> StorageResult<Vec<BackupInfo>> {
         let backups = self.backups.lock().await;
         let mut list: Vec<_> = backups.values().cloned().collect();
-        list.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+        list.sort_by_key(|b| std::cmp::Reverse(b.created_at));
         Ok(list)
     }
 
@@ -267,8 +267,8 @@ impl BackupManager {
             .collect();
 
         // Sort by creation time (newest first)
-        full_backups.sort_by(|a, b| b.created_at.cmp(&a.created_at));
-        incremental_backups.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+        full_backups.sort_by_key(|b| std::cmp::Reverse(b.created_at));
+        incremental_backups.sort_by_key(|b| std::cmp::Reverse(b.created_at));
 
         // Remove old full backups (keep minimum)
         for (idx, backup) in full_backups.iter().enumerate() {

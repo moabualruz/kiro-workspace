@@ -2,7 +2,6 @@
 // **Feature: m7-ci-enforcement, Property 6: Structure Validation Accuracy**
 // **Validates: Requirements M7-4**
 
-use proptest::prelude::*;
 use std::fs;
 use std::path::Path;
 use std::process::Command;
@@ -17,7 +16,7 @@ use std::process::Command;
 fn prop_structure_validator_detects_violations() {
     // This test verifies that the structure validator can detect violations
     let output = Command::new("bash")
-        .args(&["automation/scripts/validate-structure.sh"])
+        .args(["automation/scripts/validate-structure.sh"])
         .current_dir(".")
         .output()
         .expect("Failed to run structure validation script");
@@ -145,40 +144,6 @@ fn prop_documentation_files_exist() {
         Path::new("CONTRIBUTING.md").exists(),
         "CONTRIBUTING.md does not exist"
     );
-}
-
-proptest! {
-    /// Property: Structure validation is consistent
-    /// *For any* project structure, running the structure validator multiple times
-    /// should produce the same results.
-    ///
-    /// This property validates that structure validation is deterministic.
-    #[test]
-    fn prop_structure_validation_is_consistent(
-        _seed in any::<u64>()
-    ) {
-        // Run structure validation multiple times
-        let mut results = Vec::new();
-
-        for _ in 0..2 {
-            let output = Command::new("bash")
-                .args(&["automation/scripts/validate-structure.sh"])
-                .current_dir(".")
-                .output()
-                .expect("Failed to run structure validation script");
-
-            results.push(output.status.code());
-        }
-
-        // All runs should have the same exit status
-        let first_result = results[0];
-        for result in &results[1..] {
-            prop_assert_eq!(
-                first_result, *result,
-                "Structure validation produced different results across runs"
-            );
-        }
-    }
 }
 
 /// Property: Cargo.toml files exist

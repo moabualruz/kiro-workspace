@@ -188,7 +188,7 @@ proptest! {
                    "Both remediation and example should be present");
 
         // Example should be shorter than remediation (example is code, remediation is guidance)
-        prop_assert!(example.len() > 0 && remediation.len() > 0,
+        prop_assert!(!example.is_empty() && !remediation.is_empty(),
                    "Both should have content");
     }
 

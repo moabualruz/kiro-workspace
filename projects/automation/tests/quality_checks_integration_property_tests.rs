@@ -4,11 +4,8 @@
 //! **Feature: f22-quality-checks, Property 3: Build Succeeds Only When All Checks Pass**
 //! **Validates: Requirements F22-1.3, F22-2.3, F22-3.3, F22-4.3, F22-1.4, F22-2.4, F22-3.4, F22-4.4**
 
-use std::path::PathBuf;
-use std::time::Duration;
 use workspace_tools::infrastructure::quality_checks::{
-    CheckResult, CheckType, DefaultQualityCheckOrchestrator, QualityCheckOrchestrator, Severity,
-    Violation,
+    DefaultQualityCheckOrchestrator, QualityCheckOrchestrator,
 };
 
 #[tokio::test]
@@ -134,19 +131,19 @@ async fn test_execution_times_tracked() {
 
     // Verify execution times are recorded
     assert!(
-        quality_result.formatting.execution_time.as_nanos() >= 0,
+        !quality_result.formatting.execution_time.is_zero(),
         "Formatting execution time should be recorded"
     );
     assert!(
-        quality_result.linting.execution_time.as_nanos() >= 0,
+        !quality_result.linting.execution_time.is_zero(),
         "Linting execution time should be recorded"
     );
     assert!(
-        quality_result.compilation.execution_time.as_nanos() >= 0,
+        !quality_result.compilation.execution_time.is_zero(),
         "Compilation execution time should be recorded"
     );
     assert!(
-        quality_result.security.execution_time.as_nanos() >= 0,
+        !quality_result.security.execution_time.is_zero(),
         "Security execution time should be recorded"
     );
 }

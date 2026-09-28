@@ -244,10 +244,10 @@ fn prop_dependency_license_compatibility() {
         prop_assert!(results.license_check.exists, "LICENSE file should exist");
         prop_assert!(results.license_check.format_valid, "LICENSE file format should be valid");
 
-        // Verify dependency check completed (even if no dependencies)
-        prop_assert!(
-            results.dependency_check.compatible_count > 0 || results.dependency_check.compatible_count == 0,
-            "Dependency check should complete successfully"
+        prop_assert_eq!(
+            results.dependency_check.incompatible_count,
+            results.dependency_check.incompatibilities.len(),
+            "Every incompatible dependency should have a recorded explanation"
         );
     });
 }

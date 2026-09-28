@@ -79,7 +79,7 @@ proptest! {
         let findings = LoggingReview::analyze_log_statements(&code);
         for finding in findings {
             prop_assert!(!finding.context.is_empty(), "Empty context");
-            prop_assert!(finding.context.len() > 0, "Context length should be > 0");
+            prop_assert!(!finding.context.is_empty(), "Context length should be > 0");
         }
     }
 
@@ -89,7 +89,7 @@ proptest! {
         let findings = LoggingReview::analyze_log_statements(&code);
         for finding in findings {
             prop_assert!(!finding.remediation.is_empty(), "Empty remediation");
-            prop_assert!(finding.remediation.len() > 0, "Remediation length should be > 0");
+            prop_assert!(!finding.remediation.is_empty(), "Remediation length should be > 0");
         }
     }
 
@@ -99,7 +99,7 @@ proptest! {
         let findings = LoggingReview::analyze_log_statements(&code);
         for finding in findings {
             prop_assert!(!finding.code_example.is_empty(), "Empty code example");
-            prop_assert!(finding.code_example.len() > 0, "Code example length should be > 0");
+            prop_assert!(!finding.code_example.is_empty(), "Code example length should be > 0");
         }
     }
 

@@ -227,7 +227,7 @@ proptest! {
         // Unix-specific checks (Linux and macOS)
         if target.os == OperatingSystem::Linux || target.os == OperatingSystem::MacOS {
             prop_assert!(!binary_name.ends_with(".exe"), "Unix binary should not end with .exe");
-            prop_assert!(target.binary_suffix.is_empty() || &target.binary_suffix == "", "Unix target should have empty suffix");
+            prop_assert!(target.binary_suffix.is_empty() || target.binary_suffix.is_empty(), "Unix target should have empty suffix");
         }
 
         // All targets should have valid rustup targets

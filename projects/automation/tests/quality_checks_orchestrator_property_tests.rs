@@ -163,21 +163,15 @@ async fn test_orchestrator_execution_times_recorded() {
 
     let quality_result = result.unwrap();
 
-    // Verify execution times are recorded (even if zero)
     assert!(
-        quality_result.formatting.execution_time.as_nanos() >= 0,
-        "Formatting execution time should be recorded"
-    );
-    assert!(
-        quality_result.linting.execution_time.as_nanos() >= 0,
-        "Linting execution time should be recorded"
-    );
-    assert!(
-        quality_result.compilation.execution_time.as_nanos() >= 0,
-        "Compilation execution time should be recorded"
-    );
-    assert!(
-        quality_result.security.execution_time.as_nanos() >= 0,
-        "Security execution time should be recorded"
+        [
+            quality_result.formatting.execution_time,
+            quality_result.linting.execution_time,
+            quality_result.compilation.execution_time,
+            quality_result.security.execution_time,
+        ]
+        .iter()
+        .any(|duration| !duration.is_zero()),
+        "At least one check should record its execution time"
     );
 }

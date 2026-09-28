@@ -455,7 +455,7 @@ pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()>
     }
 
     // Sort by timestamp (newest first)
-    sessions.sort_by(|a, b| b.1.timestamp.cmp(&a.1.timestamp));
+    sessions.sort_by_key(|b| std::cmp::Reverse(b.1.timestamp));
 
     // Display sessions
     for (session_id, session) in sessions {

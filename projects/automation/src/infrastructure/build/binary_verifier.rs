@@ -347,10 +347,7 @@ mod tests {
 
     #[test]
     fn test_default_binary_verifier_creation() {
-        let verifier = DefaultBinaryVerifier::new();
-        let _verifier2 = DefaultBinaryVerifier::default();
-        // Just verify they can be created
-        std::mem::drop(verifier);
+        let _verifier = DefaultBinaryVerifier::new();
     }
 
     #[test]

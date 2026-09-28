@@ -335,7 +335,7 @@ mod tests {
     #[test]
     fn test_default_failure_reporter_creation() {
         let _reporter = DefaultFailureReporter::new();
-        let _reporter2 = DefaultFailureReporter::default();
+        let _reporter2 = DefaultFailureReporter;
     }
 
     #[test]

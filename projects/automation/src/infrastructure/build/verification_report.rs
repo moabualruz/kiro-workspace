@@ -517,9 +517,7 @@ mod tests {
 
     #[test]
     fn test_default_verification_report_generator_creation() {
-        let generator = DefaultVerificationReportGenerator::new();
-        let _generator2 = DefaultVerificationReportGenerator::default();
-        std::mem::drop(generator);
+        let _generator = DefaultVerificationReportGenerator::new();
     }
 
     #[test]

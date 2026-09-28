@@ -59,11 +59,6 @@ fn prop_debug_macros_no_overhead_in_release() {
     workspace_tools::debug_assert!(true);
     workspace_tools::debug_assert_eq!(1, 1);
     workspace_tools::debug_print!("Test message");
-
-    // If we reach here, all macros compiled successfully
-    // In release builds, these macros expand to nothing
-    // In debug builds, these macros expand to actual code
-    assert!(true);
 }
 
 /// Property: Debug mode detection is consistent
@@ -96,20 +91,10 @@ fn prop_debug_mode_detection_consistent() {
 fn prop_debug_output_guarded_by_cfg() {
     // This property verifies that debug output is properly guarded
 
-    // In debug builds, debug output should be active
-    #[cfg(debug_assertions)]
-    {
-        assert!(cfg!(debug_assertions), "Debug assertions should be enabled");
-    }
-
-    // In release builds, debug output should be inactive
-    #[cfg(not(debug_assertions))]
-    {
-        assert!(
-            !cfg!(debug_assertions),
-            "Debug assertions should be disabled"
-        );
-    }
+    assert_eq!(
+        workspace_tools::infrastructure::security::debug_controller::is_debug_mode(),
+        cfg!(debug_assertions)
+    );
 }
 
 proptest! {

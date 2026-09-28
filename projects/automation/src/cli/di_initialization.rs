@@ -126,6 +126,6 @@ mod tests {
 
     #[test]
     fn test_initializer_default() {
-        let _initializer = CliInitializer::default();
+        let _initializer = CliInitializer;
     }
 }

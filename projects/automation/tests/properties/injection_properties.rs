@@ -33,19 +33,6 @@ struct ModuleWithDependencies {
     is_injected: bool,
 }
 
-impl ModuleWithDependencies {
-    /// Check if all dependencies are properly injected
-    fn all_dependencies_injected(&self) -> bool {
-        self.is_injected && !self.dependencies.is_empty()
-    }
-
-    /// Check if module has no direct instantiation
-    fn has_no_direct_instantiation(&self) -> bool {
-        // A module with injected dependencies should not directly instantiate them
-        self.is_injected
-    }
-}
-
 /// Strategy for generating modules with dependencies
 fn arb_module_with_dependencies() -> impl Strategy<Value = ModuleWithDependencies> {
     (
@@ -544,9 +531,8 @@ fn test_service_container_trait_objects_are_shared() {
 
     // Clone the container and verify services are still accessible
     let cloned = container.clone();
-    let _gen1 = container.get_code_generator();
-    let _gen2 = cloned.get_code_generator();
-
-    // Both should be able to access the same services
-    assert!(true, "Container trait objects are properly shared");
+    assert!(Arc::ptr_eq(
+        &container.get_code_generator(),
+        &cloned.get_code_generator()
+    ));
 }

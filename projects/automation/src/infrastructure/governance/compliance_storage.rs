@@ -396,7 +396,7 @@ impl AuditEventRepository for InMemoryComplianceStorage {
             .collect();
 
         // Sort by timestamp descending (most recent first)
-        result.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
+        result.sort_by_key(|b| std::cmp::Reverse(b.timestamp));
         Ok(result)
     }
 
@@ -461,7 +461,7 @@ impl AuditEventRepository for InMemoryComplianceStorage {
             .cloned()
             .collect();
 
-        result.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
+        result.sort_by_key(|b| std::cmp::Reverse(b.timestamp));
         Ok(result)
     }
 }

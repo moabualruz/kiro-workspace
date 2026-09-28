@@ -136,7 +136,7 @@ fn analyze_dependencies(src_dir: &Path) -> Vec<Dependency> {
         for entry in entries.flatten() {
             let path = entry.path();
 
-            if path.is_file() && path.extension().map_or(false, |ext| ext == "rs") {
+            if path.is_file() && path.extension().is_some_and(|ext| ext == "rs") {
                 if let Some(from_layer) = Layer::from_path(path.to_string_lossy().as_ref()) {
                     let imports = scan_imports(&path);
 

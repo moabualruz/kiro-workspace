@@ -207,7 +207,7 @@ mod tests {
 
     #[test]
     fn test_api_extractor_default() {
-        let extractor = ApiMetadataExtractor::default();
+        let extractor = ApiMetadataExtractor;
         assert_eq!(std::mem::size_of_val(&extractor), 0);
     }
 }

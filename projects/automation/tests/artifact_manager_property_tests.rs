@@ -134,12 +134,10 @@ proptest! {
         let manager = DefaultArtifactManager::new(base_name.clone());
         let output_dir = Path::new("/tmp");
 
-        let targets = vec![
-            BuildTarget::linux_x86_64(),
+        let targets = [BuildTarget::linux_x86_64(),
             BuildTarget::macos_x86_64(),
             BuildTarget::macos_arm64(),
-            BuildTarget::windows_x86_64(),
-        ];
+            BuildTarget::windows_x86_64()];
 
         let names: Vec<_> = targets
             .iter()
@@ -276,11 +274,9 @@ mod binary_existence_tests {
             let manager = DefaultArtifactManager::new(base_name.clone());
             let output_dir = Path::new("/tmp/nonexistent_test_dir");
 
-            let targets = vec![
-                BuildTarget::linux_x86_64(),
+            let targets = [BuildTarget::linux_x86_64(),
                 BuildTarget::macos_x86_64(),
-                BuildTarget::windows_x86_64(),
-            ];
+                BuildTarget::windows_x86_64()];
 
             let results: Vec<_> = targets
                 .iter()
@@ -301,34 +297,15 @@ mod binary_existence_tests {
             let manager = DefaultArtifactManager::new(base_name.clone());
             let output_dir = Path::new("/tmp/nonexistent_test_dir");
 
-            let targets = vec![
-                BuildTarget::linux_x86_64(),
+            let targets = [BuildTarget::linux_x86_64(),
                 BuildTarget::macos_x86_64(),
-                BuildTarget::windows_x86_64(),
+                BuildTarget::windows_x86_64()];
+
+            let results = vec![
+                BuildResult::success(targets[0].clone(), PathBuf::from("/tmp/binary"), 5000),
+                BuildResult::failed(targets[1].clone(), "error".to_string(), 3000),
+                BuildResult::success(targets[2].clone(), PathBuf::from("/tmp/binary"), 5000),
             ];
-
-            let mut results = Vec::new();
-
-            // Add successful build for first target
-            results.push(BuildResult::success(
-                targets[0].clone(),
-                PathBuf::from("/tmp/binary"),
-                5000,
-            ));
-
-            // Add failed build for second target
-            results.push(BuildResult::failed(
-                targets[1].clone(),
-                "error".to_string(),
-                3000,
-            ));
-
-            // Add successful build for third target
-            results.push(BuildResult::success(
-                targets[2].clone(),
-                PathBuf::from("/tmp/binary"),
-                5000,
-            ));
 
             let missing = manager.verify_all_binaries_exist(&results, output_dir).unwrap();
 

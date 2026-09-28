@@ -146,7 +146,7 @@ impl AuditTracker {
         }
 
         // Sort by timestamp (newest first)
-        results.sort_by(|a, b| b.imported_at.cmp(&a.imported_at));
+        results.sort_by_key(|b| std::cmp::Reverse(b.imported_at));
 
         Ok(results)
     }

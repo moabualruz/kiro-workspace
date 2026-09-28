@@ -245,7 +245,7 @@ impl ProjectRanker for DefaultProjectRanker {
                 });
             },
             RankingCriteria::LastUpdated => {
-                ranked_projects.sort_by(|a, b| b.last_updated.cmp(&a.last_updated));
+                ranked_projects.sort_by_key(|b| std::cmp::Reverse(b.last_updated));
             },
         }
 

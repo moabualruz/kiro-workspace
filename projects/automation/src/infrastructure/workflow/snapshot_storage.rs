@@ -130,7 +130,7 @@ impl SnapshotIndex {
     /// Get snapshots for a project in reverse chronological order
     pub fn get_project_snapshots_ordered(&self, project: &str) -> Vec<&SnapshotMetadata> {
         let mut snapshots = self.find_by_project(project);
-        snapshots.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
+        snapshots.sort_by_key(|b| std::cmp::Reverse(b.timestamp));
         snapshots
     }
 

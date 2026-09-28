@@ -230,7 +230,7 @@ impl WorkflowPersistence for InMemoryPersistence {
             .filter(|s| s.workflow_id == *workflow_id)
             .cloned()
             .collect();
-        result.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+        result.sort_by_key(|b| std::cmp::Reverse(b.created_at));
         Ok(result)
     }
 
@@ -246,7 +246,7 @@ impl WorkflowPersistence for InMemoryPersistence {
             .map(|(id, s)| ((*id).clone(), s.created_at))
             .collect();
 
-        workflow_snapshots.sort_by(|a, b| b.1.cmp(&a.1));
+        workflow_snapshots.sort_by_key(|b| std::cmp::Reverse(b.1));
 
         workflow_snapshots
             .iter()

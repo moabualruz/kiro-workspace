@@ -431,7 +431,7 @@ impl BackupVerifier {
     /// Get recent verification results
     pub fn get_recent_results(&self, limit: usize) -> Vec<&VerificationResult> {
         let mut results: Vec<_> = self.results.values().collect();
-        results.sort_by(|a, b| b.verified_at.cmp(&a.verified_at));
+        results.sort_by_key(|b| std::cmp::Reverse(b.verified_at));
         results.into_iter().take(limit).collect()
     }
 

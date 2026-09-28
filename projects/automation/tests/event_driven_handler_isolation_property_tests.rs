@@ -83,10 +83,10 @@ fn arb_failure_message() -> impl Strategy<Value = String> {
     "[a-zA-Z0-9 ]{5,50}".prop_map(|s| format!("Error: {}", s))
 }
 
-/// Property: Handler Isolation - Single Failing Handler
-///
-/// When one handler fails, other handlers should still execute successfully.
-/// This verifies that handler errors don't prevent other handlers from executing.
+// Property: Handler Isolation - Single Failing Handler
+//
+// When one handler fails, other handlers should still execute successfully.
+// This verifies that handler errors don't prevent other handlers from executing.
 proptest! {
     #[test]
     fn prop_handler_isolation_single_failure(
@@ -141,9 +141,9 @@ proptest! {
     }
 }
 
-/// Property: Handler Isolation - Multiple Failing Handlers
-///
-/// When multiple handlers fail, remaining handlers should still execute successfully.
+// Property: Handler Isolation - Multiple Failing Handlers
+//
+// When multiple handlers fail, remaining handlers should still execute successfully.
 proptest! {
     #[test]
     fn prop_handler_isolation_multiple_failures(
@@ -208,10 +208,10 @@ proptest! {
     }
 }
 
-/// Property: Handler Isolation - Alternating Failures
-///
-/// When handlers are mixed (some fail, some succeed), all should be executed
-/// and successful handlers should receive events.
+// Property: Handler Isolation - Alternating Failures
+//
+// When handlers are mixed (some fail, some succeed), all should be executed
+// and successful handlers should receive events.
 proptest! {
     #[test]
     fn prop_handler_isolation_alternating_failures(
@@ -260,10 +260,10 @@ proptest! {
     }
 }
 
-/// Property: Handler Isolation - No Cascade Failures
-///
-/// Handler failures should not cascade to prevent other handlers from executing.
-/// Each handler should be executed independently.
+// Property: Handler Isolation - No Cascade Failures
+//
+// Handler failures should not cascade to prevent other handlers from executing.
+// Each handler should be executed independently.
 proptest! {
     #[test]
     fn prop_handler_isolation_no_cascade_failures(
@@ -318,10 +318,10 @@ proptest! {
     }
 }
 
-/// Property: Handler Isolation - Execution Count Accuracy
-///
-/// Each handler should be executed exactly once per published event,
-/// regardless of other handlers' success or failure.
+// Property: Handler Isolation - Execution Count Accuracy
+//
+// Each handler should be executed exactly once per published event,
+// regardless of other handlers' success or failure.
 proptest! {
     #[test]
     fn prop_handler_isolation_execution_count_accuracy(

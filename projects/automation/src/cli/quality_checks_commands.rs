@@ -461,7 +461,7 @@ mod tests {
 
     #[test]
     fn test_default_handler() {
-        let handler = QualityChecksCommandHandler::default();
+        let handler = QualityChecksCommandHandler;
         assert_eq!(std::mem::size_of_val(&handler), 0);
     }
 

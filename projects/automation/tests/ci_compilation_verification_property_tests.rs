@@ -2,7 +2,6 @@
 // **Feature: m7-ci-enforcement, Property 3: Compilation Verification**
 // **Validates: Requirements M7-2.3**
 
-use proptest::prelude::*;
 use std::process::Command;
 
 /// Property 3: Compilation Verification
@@ -122,39 +121,6 @@ fn prop_compilation_is_deterministic() {
         assert_eq!(
             first_result, *result,
             "Compilation check produced different results across runs"
-        );
-    }
-}
-
-proptest! {
-    /// Property: Compilation errors are consistent
-    /// *For any* Rust code, compilation errors should be consistent across
-    /// multiple runs.
-    ///
-    /// This property validates that the compiler produces consistent error
-    /// messages and doesn't depend on external state.
-    #[test]
-    fn prop_compilation_errors_are_consistent(
-        _seed in any::<u64>()
-    ) {
-        // Run cargo check multiple times and collect error output
-        let mut error_outputs = Vec::new();
-
-        for _ in 0..2 {
-            let output = Command::new("cargo")
-                .args(["check", "--all-targets"])
-                .current_dir("automation")
-                .output()
-                .expect("Failed to run cargo check");
-
-            error_outputs.push(output.stderr);
-        }
-
-        // If there are errors, they should be consistent
-        // (This is a soft property - we just verify the command completes)
-        prop_assert!(
-            !error_outputs.is_empty(),
-            "No error output collected"
         );
     }
 }

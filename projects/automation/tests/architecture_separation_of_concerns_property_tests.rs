@@ -25,14 +25,6 @@
 
 use std::collections::HashMap;
 
-/// Represents a module in the codebase
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-struct Module {
-    name: String,
-    path: String,
-    responsibility: String,
-}
-
 /// Represents an exported type from a module
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct ExportedType {
@@ -53,7 +45,7 @@ enum TypeCategory {
     Handler,
     Command,
     Query,
-    DTO,
+    Dto,
     Adapter,
     Cache,
     Configuration,
@@ -72,7 +64,7 @@ impl TypeCategory {
             TypeCategory::Handler => "Handler",
             TypeCategory::Command => "Command",
             TypeCategory::Query => "Query",
-            TypeCategory::DTO => "DTO",
+            TypeCategory::Dto => "DTO",
             TypeCategory::Adapter => "Adapter",
             TypeCategory::Cache => "Cache",
             TypeCategory::Configuration => "Configuration",
@@ -86,7 +78,6 @@ impl TypeCategory {
 struct ModuleResponsibility {
     module: String,
     responsibility: String,
-    primary_categories: Vec<TypeCategory>,
     cohesion_score: f32,
 }
 
@@ -133,12 +124,12 @@ fn analyze_module_cohesion(
         m if m.contains("handlers") => vec![TypeCategory::Handler],
         m if m.contains("commands") => vec![TypeCategory::Command],
         m if m.contains("queries") => vec![TypeCategory::Query],
-        m if m.contains("dtos") => vec![TypeCategory::DTO],
+        m if m.contains("dtos") => vec![TypeCategory::Dto],
         m if m.contains("adapters") => vec![TypeCategory::Adapter],
         m if m.contains("cache") => vec![TypeCategory::Cache],
         m if m.contains("config") => vec![TypeCategory::Configuration],
         m if m.contains("cli") => vec![TypeCategory::Handler], // CLI commands are handlers
-        m if m == "mixed" => vec![TypeCategory::Entity],       // For test purposes
+        "mixed" => vec![TypeCategory::Entity],                 // For test purposes
         _ => vec![TypeCategory::Other],
     };
 
@@ -152,7 +143,6 @@ fn analyze_module_cohesion(
         return ModuleResponsibility {
             module: module.to_string(),
             responsibility: responsibility.to_string(),
-            primary_categories,
             cohesion_score: 1.0, // Empty modules are perfectly cohesive
         };
     }
@@ -167,7 +157,6 @@ fn analyze_module_cohesion(
     ModuleResponsibility {
         module: module.to_string(),
         responsibility: responsibility.to_string(),
-        primary_categories,
         cohesion_score,
     }
 }
@@ -187,7 +176,7 @@ mod tests {
         assert_eq!(TypeCategory::Handler.name(), "Handler");
         assert_eq!(TypeCategory::Command.name(), "Command");
         assert_eq!(TypeCategory::Query.name(), "Query");
-        assert_eq!(TypeCategory::DTO.name(), "DTO");
+        assert_eq!(TypeCategory::Dto.name(), "DTO");
         assert_eq!(TypeCategory::Adapter.name(), "Adapter");
         assert_eq!(TypeCategory::Cache.name(), "Cache");
         assert_eq!(TypeCategory::Configuration.name(), "Configuration");
@@ -199,7 +188,6 @@ mod tests {
         let good_cohesion = ModuleResponsibility {
             module: "entities".to_string(),
             responsibility: "Define domain entities".to_string(),
-            primary_categories: vec![TypeCategory::Entity],
             cohesion_score: 0.95,
         };
         assert!(good_cohesion.is_cohesive());
@@ -207,7 +195,6 @@ mod tests {
         let poor_cohesion = ModuleResponsibility {
             module: "mixed".to_string(),
             responsibility: "Mixed concerns".to_string(),
-            primary_categories: vec![TypeCategory::Entity],
             cohesion_score: 0.60,
         };
         assert!(!poor_cohesion.is_cohesive());
@@ -215,7 +202,6 @@ mod tests {
         let threshold_cohesion = ModuleResponsibility {
             module: "threshold".to_string(),
             responsibility: "At threshold".to_string(),
-            primary_categories: vec![TypeCategory::Entity],
             cohesion_score: 0.80,
         };
         assert!(threshold_cohesion.is_cohesive());
@@ -226,7 +212,6 @@ mod tests {
         let module = ModuleResponsibility {
             module: "entities".to_string(),
             responsibility: "Define domain entities".to_string(),
-            primary_categories: vec![TypeCategory::Entity],
             cohesion_score: 0.95,
         };
         let message = module.cohesion_message();
@@ -240,7 +225,6 @@ mod tests {
         let module = ModuleResponsibility {
             module: "mixed".to_string(),
             responsibility: "Mixed concerns".to_string(),
-            primary_categories: vec![TypeCategory::Entity],
             cohesion_score: 0.60,
         };
         let message = module.cohesion_message();
@@ -296,7 +280,7 @@ mod tests {
             ExportedType {
                 name: "UserDTO".to_string(),
                 module: "mixed".to_string(),
-                category: TypeCategory::DTO,
+                category: TypeCategory::Dto,
             },
         ];
 
@@ -570,7 +554,7 @@ mod tests {
                 "Implement handlers",
                 vec![TypeCategory::Handler],
             ),
-            ("application/dtos", "Define DTOs", vec![TypeCategory::DTO]),
+            ("application/dtos", "Define DTOs", vec![TypeCategory::Dto]),
             (
                 "application/services",
                 "Implement services",

@@ -423,7 +423,7 @@ impl ComplianceReporter for DefaultComplianceReporter {
 
         let mut projects = report.projects;
         // Sort by violation count (descending)
-        projects.sort_by(|a, b| b.violation_count.cmp(&a.violation_count));
+        projects.sort_by_key(|b| std::cmp::Reverse(b.violation_count));
 
         Ok(projects)
     }

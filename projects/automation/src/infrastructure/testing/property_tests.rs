@@ -82,7 +82,7 @@ mod tests {
             let covered = covered_lines.min(total_lines);
             let percentage = (covered as f64 / total_lines as f64) * 100.0;
 
-            prop_assert!(percentage >= 0.0 && percentage <= 100.0);
+            prop_assert!((0.0..=100.0).contains(&percentage));
         }
     }
 

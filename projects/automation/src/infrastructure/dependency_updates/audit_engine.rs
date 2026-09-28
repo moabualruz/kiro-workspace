@@ -312,7 +312,7 @@ impl AuditReporter for DefaultAuditReporter {
 
         // Sort by severity (highest first)
         let mut sorted = vulnerabilities.to_vec();
-        sorted.sort_by(|a, b| b.severity.cmp(&a.severity));
+        sorted.sort_by_key(|b| std::cmp::Reverse(b.severity));
 
         report.push_str("## Vulnerabilities\n\n");
 

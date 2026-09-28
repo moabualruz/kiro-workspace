@@ -349,7 +349,7 @@ impl EventBus {
         if let Some(handlers) = subscribers.get(&event_type_id) {
             // Sort handlers by priority (highest first)
             let mut sorted_handlers: Vec<_> = handlers.iter().collect();
-            sorted_handlers.sort_by(|a, b| b.1.priority.cmp(&a.1.priority));
+            sorted_handlers.sort_by_key(|b| std::cmp::Reverse(b.1.priority));
 
             let mut handler_errors = Vec::new();
 

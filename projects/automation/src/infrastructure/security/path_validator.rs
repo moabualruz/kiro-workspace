@@ -225,12 +225,16 @@ impl PathValidator {
             });
         }
 
-        // Step 2: Construct the full path
-        let full_path = if Path::new(path).is_absolute() {
-            PathBuf::from(path)
+        // Step 2: Treat either slash style as a path separator on every platform.
+        let normalized_path = path.replace('\\', std::path::MAIN_SEPARATOR_STR);
+        let full_path = if Path::new(&normalized_path).is_absolute() {
+            PathBuf::from(normalized_path)
         } else {
-            self.base_directory.join(path)
+            self.base_directory.join(normalized_path)
         };
+
+        // Check the unresolved path so canonicalization cannot hide a symlink escape.
+        self.resolve_symlinks(&full_path)?;
 
         // Step 3: Canonicalize the path
         let canonical_path = self.canonicalize_path(&full_path)?;
@@ -264,9 +268,6 @@ impl PathValidator {
                 resolved_path: canonical_path.to_string_lossy().to_string(),
             });
         }
-
-        // Step 5: Resolve and validate symlinks
-        self.resolve_symlinks(&canonical_path)?;
 
         // Log successful validation
         let success_log = StructuredLogEntry::new(
@@ -427,7 +428,12 @@ impl PathValidator {
             })?;
 
             // Canonicalize the target
-            let canonical_target = self.canonicalize_path(&target)?;
+            let target_path = if target.is_absolute() {
+                target
+            } else {
+                path.parent().unwrap_or_else(|| Path::new(".")).join(target)
+            };
+            let canonical_target = self.canonicalize_path(&target_path)?;
 
             // Verify target is within boundaries
             if !self.is_within_boundaries(&canonical_target) {

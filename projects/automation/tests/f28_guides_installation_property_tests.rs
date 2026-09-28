@@ -418,7 +418,7 @@ fn test_installation_verification_executable_binary() {
 
     for (platform, guide_path) in platforms {
         let content = fs::read_to_string(guide_path)
-            .expect(&format!("Failed to read {} installation guide", platform));
+            .unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform));
 
         // Verify that the guide mentions the binary name
         assert!(
@@ -484,7 +484,7 @@ fn test_installation_verification_expected_output() {
 
     for (platform, guide_path) in platforms {
         let content = fs::read_to_string(guide_path)
-            .expect(&format!("Failed to read {} installation guide", platform));
+            .unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform));
 
         // Verify that the guide includes expected output for verification
         assert!(
@@ -534,7 +534,7 @@ fn test_installation_verification_troubleshooting_coverage() {
 
     for (platform, guide_path) in platforms {
         let content = fs::read_to_string(guide_path)
-            .expect(&format!("Failed to read {} installation guide", platform));
+            .unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform));
 
         // Verify troubleshooting section exists
         assert!(
@@ -599,7 +599,7 @@ fn test_installation_verification_prerequisites() {
 
     for (platform, guide_path) in platforms {
         let content = fs::read_to_string(guide_path)
-            .expect(&format!("Failed to read {} installation guide", platform));
+            .unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform));
 
         // Verify prerequisites section exists
         assert!(

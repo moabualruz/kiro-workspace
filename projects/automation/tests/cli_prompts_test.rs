@@ -217,9 +217,8 @@ mod cli_prompts_tests {
         .expect("Failed to write entity metadata");
 
         // Verify relationships are stored
-        let content = workspace.read_file(&format!(
-            "projects/{project_name}/.ai/entities/Order.json"
-        ));
+        let content =
+            workspace.read_file(&format!("projects/{project_name}/.ai/entities/Order.json"));
         assert!(
             content.contains("many-to-one"),
             "Metadata should contain relationship type"

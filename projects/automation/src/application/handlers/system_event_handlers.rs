@@ -178,7 +178,7 @@ mod tests {
 
     #[test]
     fn test_system_started_handler_default() {
-        let handler = SystemStartedHandler::default();
+        let handler = SystemStartedHandler;
         assert_eq!(handler.name(), "SystemStartedHandler");
     }
 

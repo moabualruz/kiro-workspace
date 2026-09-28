@@ -51,7 +51,7 @@ async fn test_formatting_check_execution_time_recorded() {
 
     // Verify execution time is recorded (even if zero)
     assert!(
-        check_result.execution_time.as_nanos() >= 0,
+        !check_result.execution_time.is_zero(),
         "Execution time should be recorded"
     );
 }

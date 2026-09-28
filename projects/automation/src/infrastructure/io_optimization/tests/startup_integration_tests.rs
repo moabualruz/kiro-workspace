@@ -4,7 +4,7 @@
 //! and LazyModuleLoader in the startup sequence.
 
 #[cfg(test)]
-mod startup_integration_tests {
+mod startup_integration_scenarios {
     use std::sync::Arc;
     use std::time::Duration;
     use tempfile::TempDir;

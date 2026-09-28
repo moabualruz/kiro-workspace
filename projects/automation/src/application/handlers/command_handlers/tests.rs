@@ -7,7 +7,7 @@
 //! and that command execution works with various inputs.
 
 #[cfg(test)]
-mod tests {
+mod command_handlers_tests {
     use crate::application::commands::{
         ArchiveProjectCommand, CreateEntityCommand, CreateProjectCommand, DeleteEntityCommand,
         GetEntityCommand, GetProjectCommand, ListEntitiesCommand, ListProjectsCommand,

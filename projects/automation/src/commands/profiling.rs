@@ -294,11 +294,4 @@ pub async fn run(
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[tokio::test]
-    async fn test_profiling_command_help() {
-        // This test verifies the command structure is correct
-        // Actual profiling would require profiling tools to be installed
-        assert!(true);
-    }
 }

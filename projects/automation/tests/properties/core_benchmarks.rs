@@ -201,9 +201,9 @@ fn prop_pattern_extraction_completeness() {
                   "Should extract all {} structs", struct_count);
 
         // Verify patterns are in expected order
-        for i in 0..struct_count {
+        for (i, pattern) in patterns.iter().enumerate() {
             let expected = format!("Entity{}", i);
-            assert_eq!(patterns[i], expected,
+            assert_eq!(pattern, &expected,
                       "Pattern {} should be Entity{}", i, i);
         }
     });

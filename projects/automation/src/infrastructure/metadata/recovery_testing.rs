@@ -365,7 +365,7 @@ impl RecoveryTestManager {
     /// Get recent results
     pub fn get_recent_results(&self, limit: usize) -> Vec<&RecoveryTestResult> {
         let mut results: Vec<_> = self.results.values().collect();
-        results.sort_by(|a, b| b.tested_at.cmp(&a.tested_at));
+        results.sort_by_key(|b| std::cmp::Reverse(b.tested_at));
         results.into_iter().take(limit).collect()
     }
 

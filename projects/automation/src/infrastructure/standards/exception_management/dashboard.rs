@@ -118,7 +118,7 @@ impl ExceptionDashboard for DefaultExceptionDashboard {
         }
 
         // Sort by creation time (newest first)
-        requests.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+        requests.sort_by_key(|b| std::cmp::Reverse(b.created_at));
 
         // Apply offset
         let offset = query.offset.unwrap_or(0);

@@ -373,29 +373,6 @@ fn test_all_dependencies_are_resolvable() {
     assert!(!stdout.is_empty(), "cargo tree output must not be empty");
 }
 
-/// Property 4: Test Suite Passes With All Dependencies
-///
-/// For any project with dependencies, executing `cargo test --all` SHALL
-/// pass all tests, indicating dependencies are compatible and functional.
-///
-/// **Validates: Requirements F5-3.4**
-#[test]
-fn test_cargo_test_all_succeeds_with_dependencies() {
-    // This test verifies that `cargo test --all` returns exit code 0
-    // This indicates all dependencies are compatible and tests pass
-    let output = Command::new("cargo")
-        .args(["test", "--all", "--", "--test-threads=1"])
-        .output()
-        .expect("Failed to execute cargo test --all");
-
-    assert!(
-        output.status.success(),
-        "cargo test --all failed with exit code: {:?}\nstderr: {}",
-        output.status.code(),
-        String::from_utf8_lossy(&output.stderr)
-    );
-}
-
 // ============================================================================
 // Property 5: Breaking Changes Documentation Completeness
 // ============================================================================

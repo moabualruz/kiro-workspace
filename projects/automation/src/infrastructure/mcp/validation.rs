@@ -65,59 +65,47 @@ fn validate_parameter_value(name: &str, value: &Value, schema: &Value) -> Result
     let expected_type = schema.get("type").and_then(|v| v.as_str());
 
     match expected_type {
-        Some("string") => {
-            if !value.is_string() {
-                return Err(anyhow!(
-                    "Parameter '{}' must be a string, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("string") if !value.is_string() => {
+            return Err(anyhow!(
+                "Parameter '{}' must be a string, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("boolean") => {
-            if !value.is_boolean() {
-                return Err(anyhow!(
-                    "Parameter '{}' must be a boolean, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("boolean") if !value.is_boolean() => {
+            return Err(anyhow!(
+                "Parameter '{}' must be a boolean, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("integer") => {
-            if !value.is_i64() {
-                return Err(anyhow!(
-                    "Parameter '{}' must be an integer, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("integer") if !value.is_i64() => {
+            return Err(anyhow!(
+                "Parameter '{}' must be an integer, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("number") => {
-            if !value.is_number() {
-                return Err(anyhow!(
-                    "Parameter '{}' must be a number, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("number") if !value.is_number() => {
+            return Err(anyhow!(
+                "Parameter '{}' must be a number, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("array") => {
-            if !value.is_array() {
-                return Err(anyhow!(
-                    "Parameter '{}' must be an array, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("array") if !value.is_array() => {
+            return Err(anyhow!(
+                "Parameter '{}' must be an array, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("object") => {
-            if !value.is_object() {
-                return Err(anyhow!(
-                    "Parameter '{}' must be an object, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("object") if !value.is_object() => {
+            return Err(anyhow!(
+                "Parameter '{}' must be an object, got {}",
+                name,
+                value.type_str()
+            ));
         },
         _ => {},
     }
@@ -175,59 +163,47 @@ fn validate_response_field(name: &str, value: &Value, schema: &Value) -> Result<
     let expected_type = schema.get("type").and_then(|v| v.as_str());
 
     match expected_type {
-        Some("string") => {
-            if !value.is_string() {
-                return Err(anyhow!(
-                    "Response field '{}' must be a string, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("string") if !value.is_string() => {
+            return Err(anyhow!(
+                "Response field '{}' must be a string, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("boolean") => {
-            if !value.is_boolean() {
-                return Err(anyhow!(
-                    "Response field '{}' must be a boolean, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("boolean") if !value.is_boolean() => {
+            return Err(anyhow!(
+                "Response field '{}' must be a boolean, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("integer") => {
-            if !value.is_i64() {
-                return Err(anyhow!(
-                    "Response field '{}' must be an integer, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("integer") if !value.is_i64() => {
+            return Err(anyhow!(
+                "Response field '{}' must be an integer, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("number") => {
-            if !value.is_number() {
-                return Err(anyhow!(
-                    "Response field '{}' must be a number, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("number") if !value.is_number() => {
+            return Err(anyhow!(
+                "Response field '{}' must be a number, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("array") => {
-            if !value.is_array() {
-                return Err(anyhow!(
-                    "Response field '{}' must be an array, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("array") if !value.is_array() => {
+            return Err(anyhow!(
+                "Response field '{}' must be an array, got {}",
+                name,
+                value.type_str()
+            ));
         },
-        Some("object") => {
-            if !value.is_object() {
-                return Err(anyhow!(
-                    "Response field '{}' must be an object, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("object") if !value.is_object() => {
+            return Err(anyhow!(
+                "Response field '{}' must be an object, got {}",
+                name,
+                value.type_str()
+            ));
         },
         _ => {},
     }

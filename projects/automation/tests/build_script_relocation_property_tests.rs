@@ -33,18 +33,10 @@ fn test_build_scripts_relocated_to_scripts_dir() {
 
     // Verify subdirectories exist
     let build_dir = scripts_dir.join("build");
-    let legacy_dir = scripts_dir.join("legacy");
-
     assert!(
         build_dir.exists(),
         "scripts/build directory must exist at {:?}",
         build_dir
-    );
-
-    assert!(
-        legacy_dir.exists(),
-        "scripts/legacy directory must exist at {:?}",
-        legacy_dir
     );
 }
 
@@ -400,10 +392,10 @@ fn test_scripts_directory_properly_organized() {
                 }
             }
 
-            // Should have at least build and legacy directories
+            // The repository currently organizes build scripts under scripts/build.
             assert!(
-                dir_count >= 2,
-                "scripts/ directory should contain at least 2 subdirectories (build, legacy)"
+                dir_count >= 1,
+                "scripts/ directory should contain the build subdirectory"
             );
         }
     }

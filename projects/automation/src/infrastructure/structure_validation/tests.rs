@@ -1,7 +1,7 @@
 //! Unit tests for structure validation core types and configuration
 
 #[cfg(test)]
-mod tests {
+mod structure_validation_tests {
     use crate::infrastructure::structure_validation::config::*;
     use crate::infrastructure::structure_validation::error::*;
     use crate::infrastructure::structure_validation::report::*;

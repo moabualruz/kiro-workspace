@@ -399,7 +399,7 @@ mod tests {
     #[test]
     fn test_sequential_build_execution() {
         let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
-        let targets = vec![BuildTarget::linux_x86_64(), BuildTarget::windows_x86_64()];
+        let targets = [BuildTarget::linux_x86_64(), BuildTarget::windows_x86_64()];
 
         // This test verifies the coordinator can be created and accepts targets
         // Actual cargo execution would require a real project
@@ -442,7 +442,7 @@ mod tests {
 
     #[test]
     fn test_multiple_targets_tracking() {
-        let targets = vec![
+        let targets = [
             BuildTarget::linux_x86_64(),
             BuildTarget::macos_x86_64(),
             BuildTarget::windows_x86_64(),

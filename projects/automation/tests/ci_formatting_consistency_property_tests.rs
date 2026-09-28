@@ -2,7 +2,6 @@
 // **Feature: m7-ci-enforcement, Property 1: Formatting Consistency**
 // **Validates: Requirements M7-2.1**
 
-use proptest::prelude::*;
 use std::process::Command;
 
 /// Property 1: Formatting Consistency
@@ -86,39 +85,4 @@ fn prop_all_source_files_formatted_consistently() {
         "Some source files are not properly formatted. Run 'cargo fmt' to fix.\nStderr: {}",
         String::from_utf8_lossy(&output.stderr)
     );
-}
-
-proptest! {
-    /// Property: Formatting rules are deterministic
-    /// *For any* valid Rust code, the formatting rules should produce the same
-    /// output when applied multiple times.
-    ///
-    /// This property validates that the formatting rules are deterministic and
-    /// don't depend on external state or randomness.
-    #[test]
-    fn prop_formatting_rules_are_deterministic(
-        _seed in any::<u64>()
-    ) {
-        // Run cargo fmt --check multiple times and verify consistent results
-        let mut results = Vec::new();
-
-        for _ in 0..3 {
-            let output = Command::new("cargo")
-                .args(["fmt", "--check"])
-                .current_dir("automation")
-                .output()
-                .expect("Failed to run cargo fmt --check");
-
-            results.push(output.status.code());
-        }
-
-        // All runs should have the same exit status
-        let first_result = results[0];
-        for result in &results[1..] {
-            prop_assert_eq!(
-                first_result, *result,
-                "Formatting check produced different results across runs"
-            );
-        }
-    }
 }

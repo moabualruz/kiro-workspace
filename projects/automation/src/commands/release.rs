@@ -251,11 +251,4 @@ pub async fn run_full_pipeline(skip_steps: Option<Vec<String>>) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[tokio::test]
-    async fn test_release_commands_exist() {
-        // This test just verifies that the functions are defined
-        // Actual testing would require a real git repository
-        assert!(true);
-    }
 }

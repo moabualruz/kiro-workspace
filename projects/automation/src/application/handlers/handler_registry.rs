@@ -199,7 +199,7 @@ impl HandlerRegistry {
         if let Some(handler_list) = handlers.get(event_type) {
             let mut sorted = handler_list.clone();
             // Sort by priority (highest first)
-            sorted.sort_by(|a, b| b.metadata.priority.cmp(&a.metadata.priority));
+            sorted.sort_by_key(|b| std::cmp::Reverse(b.metadata.priority));
             Ok(sorted)
         } else {
             Ok(Vec::new())

@@ -422,7 +422,7 @@ mod tests {
     #[test]
     fn test_distribution_pipeline_creation() {
         let pipeline = DistributionPipeline::new();
-        let default_pipeline = DistributionPipeline::default();
+        let default_pipeline = DistributionPipeline;
         // Both should be created successfully
         let _ = (pipeline, default_pipeline);
     }

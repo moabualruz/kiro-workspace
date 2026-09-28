@@ -23,10 +23,6 @@ fn prop_debug_output_mode_verification() {
     #[cfg(debug_assertions)]
     {
         assert!(
-            cfg!(debug_assertions),
-            "Debug assertions should be enabled in debug builds"
-        );
-        assert!(
             workspace_tools::infrastructure::security::debug_controller::is_debug_mode(),
             "is_debug_mode() should return true in debug builds"
         );
@@ -151,13 +147,11 @@ fn prop_debug_output_absent_in_release_mode() {
     }
 }
 
-/// Property: Debug mode verification is consistent across all checks
-///
-/// For any debug mode check, the result must be consistent across multiple
-/// invocations and match the actual build mode.
-///
-/// **Feature: f19-logging-security, Property 10: Debug Output Mode Verification**
-/// **Validates: Requirements F19-4.4**
+// Property: Debug mode verification is consistent across all checks
+// For any debug mode check, the result must be consistent across multiple
+// invocations and match the actual build mode.
+// **Feature: f19-logging-security, Property 10: Debug Output Mode Verification**
+// **Validates: Requirements F19-4.4**
 proptest! {
     #[test]
     fn prop_debug_mode_verification_consistency(_dummy in any::<u32>()) {
@@ -212,9 +206,6 @@ fn prop_debug_features_mode_correctness() {
         workspace_tools::debug_assert!(true);
         workspace_tools::debug_assert_eq!(1, 1);
         workspace_tools::debug_print!("Test");
-
-        // Verify we're in debug mode
-        assert!(cfg!(debug_assertions));
     }
 
     // In release mode, debug features should be absent

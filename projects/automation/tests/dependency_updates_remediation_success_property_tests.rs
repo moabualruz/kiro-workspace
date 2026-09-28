@@ -298,7 +298,7 @@ proptest! {
         mut vulns in prop::collection::vec(vulnerability_with_patch_strategy(), 0..10),
     ) {
         // Sort by severity (highest first)
-        vulns.sort_by(|a, b| b.severity.cmp(&a.severity));
+        vulns.sort_by_key(|vulnerability| std::cmp::Reverse(vulnerability.severity));
 
         // Verify sorting is stable
         for i in 0..vulns.len().saturating_sub(1) {

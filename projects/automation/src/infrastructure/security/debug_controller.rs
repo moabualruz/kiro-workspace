@@ -218,9 +218,6 @@ mod tests {
         debug_assert!(true);
         debug_assert_eq!(1, 1);
         debug_print!("This should compile");
-
-        // If we reach here, all macros compiled successfully
-        assert!(true);
     }
 
     /// Test that is_debug_mode() returns correct value

@@ -38,9 +38,6 @@ fn prop_debug_features_isolated() {
         workspace_tools::debug_assert!(true);
         workspace_tools::debug_print!("This should not appear");
     }
-
-    // Verify we reached this point (test passed)
-    assert!(true);
 }
 
 /// Property: Debug-only code is guarded by conditional compilation

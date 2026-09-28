@@ -45,10 +45,7 @@ impl TrackingEventHandler {
 impl EventHandler for TrackingEventHandler {
     fn handle(&self, event: &dyn std::any::Any) -> Result<(), String> {
         if let Some(test_event) = event.downcast_ref::<TestEvent>() {
-            self.received_events
-                .lock()
-                .unwrap()
-                .push(test_event.clone());
+            self.received_events.lock().unwrap().push(*test_event);
             Ok(())
         } else {
             Err("Invalid event type".to_string())
@@ -65,10 +62,10 @@ fn arb_test_event() -> impl Strategy<Value = TestEvent> {
     (0u32..1000, prop::array::uniform20(0u8..255)).prop_map(|(id, data)| TestEvent { id, data })
 }
 
-/// Property: Event Delivery Guarantee - Single Subscriber
-///
-/// When an event is published and a handler is subscribed to that event type,
-/// the handler SHALL receive the event.
+// Property: Event Delivery Guarantee - Single Subscriber
+//
+// When an event is published and a handler is subscribed to that event type,
+// the handler SHALL receive the event.
 proptest! {
     #[test]
     fn prop_event_delivery_single_subscriber(event in arb_test_event()) {
@@ -80,7 +77,7 @@ proptest! {
         bus.subscribe::<TestEvent>(handler.clone() as Arc<dyn EventHandler>, metadata);
 
         // Publish event
-        let publish_result = bus.publish(event.clone());
+        let publish_result = bus.publish(event);
         prop_assert!(publish_result.is_ok());
 
         // Verify handler received the event
@@ -90,10 +87,10 @@ proptest! {
     }
 }
 
-/// Property: Event Delivery Guarantee - Multiple Subscribers
-///
-/// When an event is published and multiple handlers are subscribed to that event type,
-/// ALL handlers SHALL receive the event.
+// Property: Event Delivery Guarantee - Multiple Subscribers
+//
+// When an event is published and multiple handlers are subscribed to that event type,
+// ALL handlers SHALL receive the event.
 proptest! {
     #[test]
     fn prop_event_delivery_multiple_subscribers(
@@ -116,7 +113,7 @@ proptest! {
         }
 
         // Publish event
-        let publish_result = bus.publish(event.clone());
+        let publish_result = bus.publish(event);
         prop_assert!(publish_result.is_ok());
 
         // Verify ALL handlers received the event
@@ -128,10 +125,10 @@ proptest! {
     }
 }
 
-/// Property: Event Delivery Guarantee - Multiple Events
-///
-/// When multiple events are published sequentially, all subscribers SHALL receive
-/// all events in the order they were published.
+// Property: Event Delivery Guarantee - Multiple Events
+//
+// When multiple events are published sequentially, all subscribers SHALL receive
+// all events in the order they were published.
 proptest! {
     #[test]
     fn prop_event_delivery_multiple_events(
@@ -155,7 +152,7 @@ proptest! {
 
         // Publish all events
         for event in &events {
-            let publish_result = bus.publish(event.clone());
+            let publish_result = bus.publish(*event);
             prop_assert!(publish_result.is_ok());
         }
 
@@ -172,10 +169,10 @@ proptest! {
     }
 }
 
-/// Property: Event Delivery Guarantee - No Subscribers
-///
-/// When an event is published with no subscribers, publishing should still succeed
-/// (no error should occur).
+// Property: Event Delivery Guarantee - No Subscribers
+//
+// When an event is published with no subscribers, publishing should still succeed
+// (no error should occur).
 proptest! {
     #[test]
     fn prop_event_delivery_no_subscribers(event in arb_test_event()) {
@@ -187,10 +184,10 @@ proptest! {
     }
 }
 
-/// Property: Event Delivery Guarantee - Subscription After Publishing
-///
-/// When a handler is subscribed AFTER an event is published, the handler
-/// should NOT receive the previously published event (only future events).
+// Property: Event Delivery Guarantee - Subscription After Publishing
+//
+// When a handler is subscribed AFTER an event is published, the handler
+// should NOT receive the previously published event (only future events).
 proptest! {
     #[test]
     fn prop_event_delivery_subscription_after_publishing(
@@ -200,7 +197,7 @@ proptest! {
         let bus = EventBus::new();
 
         // Publish first event with no subscribers
-        let publish_result1 = bus.publish(event1.clone());
+        let publish_result1 = bus.publish(event1);
         prop_assert!(publish_result1.is_ok());
 
         // Now subscribe a handler
@@ -209,7 +206,7 @@ proptest! {
         bus.subscribe::<TestEvent>(handler.clone() as Arc<dyn EventHandler>, metadata);
 
         // Publish second event
-        let publish_result2 = bus.publish(event2.clone());
+        let publish_result2 = bus.publish(event2);
         prop_assert!(publish_result2.is_ok());
 
         // Verify handler only received the second event, not the first
@@ -219,10 +216,10 @@ proptest! {
     }
 }
 
-/// Property: Event Delivery Guarantee - Handler Priority Doesn't Affect Delivery
-///
-/// All handlers should receive events regardless of their priority setting.
-/// Priority only affects execution order, not delivery.
+// Property: Event Delivery Guarantee - Handler Priority Doesn't Affect Delivery
+//
+// All handlers should receive events regardless of their priority setting.
+// Priority only affects execution order, not delivery.
 proptest! {
     #[test]
     fn prop_event_delivery_priority_independence(
@@ -245,7 +242,7 @@ proptest! {
         }
 
         // Publish event
-        let publish_result = bus.publish(event.clone());
+        let publish_result = bus.publish(event);
         prop_assert!(publish_result.is_ok());
 
         // Verify ALL handlers received the event, regardless of priority
@@ -257,9 +254,9 @@ proptest! {
     }
 }
 
-/// Property: Event Delivery Guarantee - Unsubscribe Prevents Delivery
-///
-/// When a handler is unsubscribed, it should NOT receive future events.
+// Property: Event Delivery Guarantee - Unsubscribe Prevents Delivery
+//
+// When a handler is unsubscribed, it should NOT receive future events.
 proptest! {
     #[test]
     fn prop_event_delivery_unsubscribe_prevents_delivery(
@@ -274,7 +271,7 @@ proptest! {
         bus.subscribe::<TestEvent>(handler.clone() as Arc<dyn EventHandler>, metadata);
 
         // Publish first event
-        let publish_result1 = bus.publish(event1.clone());
+        let publish_result1 = bus.publish(event1);
         prop_assert!(publish_result1.is_ok());
 
         // Verify handler received first event
@@ -293,10 +290,10 @@ proptest! {
     }
 }
 
-/// Property: Event Delivery Guarantee - Event Immutability During Delivery
-///
-/// Events should not be modified during delivery to handlers.
-/// All handlers should receive the exact same event data.
+// Property: Event Delivery Guarantee - Event Immutability During Delivery
+//
+// Events should not be modified during delivery to handlers.
+// All handlers should receive the exact same event data.
 proptest! {
     #[test]
     fn prop_event_delivery_immutability(
@@ -319,7 +316,7 @@ proptest! {
         }
 
         // Publish event
-        let publish_result = bus.publish(event.clone());
+        let publish_result = bus.publish(event);
         prop_assert!(publish_result.is_ok());
 
         // Verify all handlers received the EXACT same event (immutable)
@@ -332,10 +329,10 @@ proptest! {
     }
 }
 
-/// Property: Event Delivery Guarantee - Concurrent Subscribers
-///
-/// When handlers are subscribed concurrently (in rapid succession),
-/// all should receive published events.
+// Property: Event Delivery Guarantee - Concurrent Subscribers
+//
+// When handlers are subscribed concurrently (in rapid succession),
+// all should receive published events.
 proptest! {
     #[test]
     fn prop_event_delivery_concurrent_subscribers(
@@ -358,7 +355,7 @@ proptest! {
         }
 
         // Publish event
-        let publish_result = bus.publish(event.clone());
+        let publish_result = bus.publish(event);
         prop_assert!(publish_result.is_ok());
 
         // Verify all handlers received the event

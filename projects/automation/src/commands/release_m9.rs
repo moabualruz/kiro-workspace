@@ -318,7 +318,7 @@ mod tests {
             timestamp: chrono::Utc::now(),
         };
 
-        let result = save_release_report(&report, &release_info, &temp_dir.path().to_path_buf());
+        let result = save_release_report(&report, &release_info, temp_dir.path());
         assert!(result.is_ok());
         assert!(report_path.exists());
 

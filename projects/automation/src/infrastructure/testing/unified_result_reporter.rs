@@ -426,7 +426,7 @@ mod tests {
     #[test]
     fn test_default_unified_result_reporter_creation() {
         let _reporter = DefaultUnifiedResultReporter::new();
-        let _reporter2 = DefaultUnifiedResultReporter::default();
+        let _reporter2 = DefaultUnifiedResultReporter;
     }
 
     #[test]

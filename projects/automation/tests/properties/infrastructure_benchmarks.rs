@@ -90,7 +90,7 @@ fn prop_infrastructure_benchmark_iteration_minimum() {
 
         // Verify that average time per iteration is reasonable
         let avg_time_per_iteration = total_time.as_nanos() / iterations as u128;
-        assert!(avg_time_per_iteration > 0 || avg_time_per_iteration == 0, "Average time per iteration should be >= 0");
+        assert!(avg_time_per_iteration <= total_time.as_nanos());
     });
 }
 
@@ -261,9 +261,7 @@ fn prop_infrastructure_benchmark_timing_validity() {
         }
 
         // Verify all samples are non-negative
-        for (i, sample) in samples.iter().enumerate() {
-            assert!(*sample > 0 || *sample == 0, "Sample {} should be >= 0", i);
-        }
+        assert_eq!(samples.len(), iterations, "One timing sample per iteration");
 
         // Verify samples are reasonable (not excessively large)
         // Assuming infrastructure operations should complete in < 1 second

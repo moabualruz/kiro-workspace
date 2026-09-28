@@ -188,7 +188,7 @@ mod tests {
 
         let result = validator.validate(project_root).await.unwrap();
         assert!(!result.passed());
-        assert!(result.violations.len() > 0);
+        assert!(!result.violations.is_empty());
     }
 
     #[test]
@@ -238,7 +238,7 @@ mod tests {
 
         // Test files in wrong location should fail
         assert!(!result2.passed());
-        assert!(result2.violations.len() > 0);
+        assert!(!result2.violations.is_empty());
     }
 
     // Additional comprehensive unit tests for test file validator
@@ -469,7 +469,7 @@ mod tests {
 
         // Should have violations with location information
         assert!(!result.passed());
-        assert!(result.violations.len() > 0);
+        assert!(!result.violations.is_empty());
         assert!(result.violations[0].location.is_some());
     }
 
@@ -489,7 +489,7 @@ mod tests {
 
         // Should have violations with suggestions
         assert!(!result.passed());
-        assert!(result.violations.len() > 0);
+        assert!(!result.violations.is_empty());
         assert!(result.violations[0].suggestion.is_some());
     }
 

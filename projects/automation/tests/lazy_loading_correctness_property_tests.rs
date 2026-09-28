@@ -212,19 +212,19 @@ proptest! {
 
         // Load first half of modules
         let half = module_names.len() / 2;
-        for i in 0..half {
-            loader.ensure_loaded(&module_names[i]).unwrap();
+        for name in module_names.iter().take(half) {
+            loader.ensure_loaded(name).unwrap();
         }
 
         let initialized = loader.initialized_modules();
         prop_assert_eq!(initialized.len(), half);
 
-        for i in 0..half {
-            prop_assert!(initialized.contains(&module_names[i]));
+        for name in module_names.iter().take(half) {
+            prop_assert!(initialized.contains(name));
         }
 
-        for i in half..module_names.len() {
-            prop_assert!(!initialized.contains(&module_names[i]));
+        for name in module_names.iter().skip(half) {
+            prop_assert!(!initialized.contains(name));
         }
     }
 
@@ -266,8 +266,8 @@ proptest! {
 
         // Load first half
         let half = module_names.len() / 2;
-        for i in 0..half {
-            loader.ensure_loaded(&module_names[i]).unwrap();
+        for name in module_names.iter().take(half) {
+            loader.ensure_loaded(name).unwrap();
         }
 
         // Clone loader
@@ -277,12 +277,12 @@ proptest! {
         prop_assert_eq!(cloned.module_count(), loader.module_count());
         prop_assert_eq!(cloned.initialized_count(), loader.initialized_count());
 
-        for i in 0..half {
-            prop_assert!(cloned.is_loaded(&module_names[i]));
+        for name in module_names.iter().take(half) {
+            prop_assert!(cloned.is_loaded(name));
         }
 
-        for i in half..module_names.len() {
-            prop_assert!(!cloned.is_loaded(&module_names[i]));
+        for name in module_names.iter().skip(half) {
+            prop_assert!(!cloned.is_loaded(name));
         }
     }
 }

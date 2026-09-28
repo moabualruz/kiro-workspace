@@ -86,8 +86,10 @@ pub struct TestStruct {
     // Verify report contains generated files
     assert!(!report.generated_files.is_empty());
 
-    // Verify report contains timing information (generation_time_ms is u64, always >= 0)
-    assert!(report.generation_time_ms > 0 || report.generation_time_ms == 0);
+    assert!(
+        report.generation_time_ms < 60_000,
+        "Generation should finish within one minute"
+    );
 }
 
 #[test]

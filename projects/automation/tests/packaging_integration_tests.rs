@@ -86,7 +86,7 @@ fn test_complete_packaging_workflow_single_platform() {
     );
 
     // Step 4: Record metadata
-    let metadata_manager = MetadataManager::new(&dist_dir.join("metadata"));
+    let metadata_manager = MetadataManager::new(dist_dir.join("metadata"));
     let metadata_path = metadata_manager
         .record_metadata(&package)
         .expect("Failed to record metadata");
@@ -97,7 +97,7 @@ fn test_complete_packaging_workflow_single_platform() {
     fs::create_dir_all(&checksum_dir).unwrap();
     let checksum_gen = ChecksumGeneratorImpl::new(&checksum_dir);
     let checksum_file = checksum_gen
-        .generate_checksums(&[package.clone()])
+        .generate_checksums(std::slice::from_ref(&package))
         .expect("Failed to generate checksums");
 
     // Save checksum file
@@ -113,7 +113,7 @@ fn test_complete_packaging_workflow_single_platform() {
 
     // Step 6: Verify checksums
     let verification_report = checksum_gen
-        .verify_checksums(&checksum_file, &[package.clone()])
+        .verify_checksums(&checksum_file, std::slice::from_ref(&package))
         .expect("Failed to verify checksums");
 
     assert!(
@@ -171,7 +171,7 @@ fn test_multi_platform_package_generation() {
     assert_eq!(packages.len(), 3, "Should have 3 packages");
 
     // Record metadata for all packages
-    let metadata_manager = MetadataManager::new(&dist_dir.join("metadata"));
+    let metadata_manager = MetadataManager::new(dist_dir.join("metadata"));
     for package in &packages {
         let metadata_path = metadata_manager
             .record_metadata(package)
@@ -236,7 +236,7 @@ fn test_checksum_generation_and_verification() {
     fs::create_dir_all(&checksum_dir).unwrap();
     let checksum_gen = ChecksumGeneratorImpl::new(&checksum_dir);
     let checksum_file = checksum_gen
-        .generate_checksums(&[package.clone()])
+        .generate_checksums(std::slice::from_ref(&package))
         .expect("Failed to generate checksums");
 
     // Save checksum file
@@ -255,7 +255,7 @@ fn test_checksum_generation_and_verification() {
 
     // Verify checksums match
     let verification_report = checksum_gen
-        .verify_checksums(&checksum_file, &[package.clone()])
+        .verify_checksums(&checksum_file, std::slice::from_ref(&package))
         .expect("Failed to verify checksums");
 
     assert!(
@@ -269,7 +269,7 @@ fn test_checksum_generation_and_verification() {
     fs::write(&modified_package_path, b"modified content").unwrap();
 
     let verification_report_after_modification = checksum_gen
-        .verify_checksums(&checksum_file, &[package.clone()])
+        .verify_checksums(&checksum_file, std::slice::from_ref(&package))
         .expect("Failed to verify checksums");
 
     assert!(
@@ -304,7 +304,7 @@ fn test_reproducibility_verification_identical_builds() {
     fs::create_dir_all(&checksum_dir1).unwrap();
     let checksum_gen1 = ChecksumGeneratorImpl::new(&checksum_dir1);
     let checksum_file1 = checksum_gen1
-        .generate_checksums(&[package1.clone()])
+        .generate_checksums(std::slice::from_ref(&package1))
         .expect("Failed to generate checksums for build 1");
 
     // Generate second build with same artifacts
@@ -319,7 +319,7 @@ fn test_reproducibility_verification_identical_builds() {
     fs::create_dir_all(&checksum_dir2).unwrap();
     let checksum_gen2 = ChecksumGeneratorImpl::new(&checksum_dir2);
     let checksum_file2 = checksum_gen2
-        .generate_checksums(&[package2.clone()])
+        .generate_checksums(std::slice::from_ref(&package2))
         .expect("Failed to generate checksums for build 2");
 
     // Verify both builds have the same checksums
@@ -448,7 +448,7 @@ fn test_checksum_file_format_standard_compliance() {
     fs::create_dir_all(&checksum_dir).unwrap();
     let checksum_gen = ChecksumGeneratorImpl::new(&checksum_dir);
     let checksum_file = checksum_gen
-        .generate_checksums(&[package.clone()])
+        .generate_checksums(std::slice::from_ref(&package))
         .expect("Failed to generate checksums");
 
     // Save checksum file

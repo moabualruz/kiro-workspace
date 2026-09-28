@@ -88,6 +88,13 @@ proptest! {
         prop_assert!(!trait_def.methods.is_empty(), "Trait must have at least one method");
     }
 
+    #[test]
+    fn prop_trait_completeness_matches_methods(trait_def in arb_trait_abstraction()) {
+        let expected = !trait_def.methods.is_empty()
+            && trait_def.methods.iter().all(|method| method.has_documentation);
+        prop_assert_eq!(trait_def.is_complete(), expected);
+    }
+
     /// Property: All trait methods have valid names
     ///
     /// For any generated trait abstraction, all method names should be valid
@@ -216,8 +223,8 @@ fn test_code_generator_trait_completeness() {
     let generator: Arc<dyn CodeGenerator> = Arc::new(MockCodeGenerator);
 
     // If this compiles, all required methods are present
-    let _gen = generator.clone();
-    assert!(true, "CodeGenerator trait has all required methods");
+    let gen = generator.clone();
+    assert!(Arc::ptr_eq(&generator, &gen));
 }
 
 /// Test that StandardsValidator trait has all required methods
@@ -288,8 +295,8 @@ fn test_standards_validator_trait_completeness() {
     }
 
     let validator: Arc<dyn StandardsValidator> = Arc::new(MockValidator);
-    let _val = validator.clone();
-    assert!(true, "StandardsValidator trait has all required methods");
+    let val = validator.clone();
+    assert!(Arc::ptr_eq(&validator, &val));
 }
 
 /// Test that StorageProvider trait has all required methods
@@ -367,6 +374,6 @@ fn test_storage_provider_trait_completeness() {
     }
 
     let storage: Arc<dyn StorageProvider> = Arc::new(MockStorage);
-    let _stor = storage.clone();
-    assert!(true, "StorageProvider trait has all required methods");
+    let stor = storage.clone();
+    assert!(Arc::ptr_eq(&storage, &stor));
 }

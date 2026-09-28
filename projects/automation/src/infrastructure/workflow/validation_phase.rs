@@ -460,9 +460,9 @@ impl ValidationPhaseHandler {
         for rule_name in rules.keys() {
             // Check if code violates this rule
             match rule_name.as_str() {
-                "naming_convention" => {
+                "naming_convention"
                     // Check naming conventions
-                    if code.contains("function_name") {
+                    if code.contains("function_name") => {
                         // Naming convention violation
                         let issue = ValidationIssue::new(
                             ValidationCategory::Governance,
@@ -473,11 +473,10 @@ impl ValidationPhaseHandler {
                         )
                         .with_suggested_fix("Rename to functionName".to_string());
                         validation = validation.add_warning(issue);
-                    }
-                },
-                "error_handling" => {
+                    },
+                "error_handling"
                     // Check error handling
-                    if code.contains("unwrap()") {
+                    if code.contains("unwrap()") => {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Quality,
                             Severity::Warning,
@@ -487,8 +486,7 @@ impl ValidationPhaseHandler {
                         )
                         .with_suggested_fix("Use ? operator or match statement".to_string());
                         validation = validation.add_warning(issue);
-                    }
-                },
+                    },
                 _ => {},
             }
         }
@@ -505,9 +503,9 @@ impl ValidationPhaseHandler {
         // Validate against compliance requirements
         for requirement_name in requirements.keys() {
             match requirement_name.as_str() {
-                "documentation" => {
+                "documentation"
                     // Check if code has documentation
-                    if !code.contains("///") && !code.contains("//!") {
+                    if !code.contains("///") && !code.contains("//!") => {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Compliance,
                             Severity::Warning,
@@ -517,11 +515,10 @@ impl ValidationPhaseHandler {
                         )
                         .with_suggested_fix("Add /// documentation comments".to_string());
                         validation = validation.add_warning(issue);
-                    }
-                },
-                "logging" => {
+                    },
+                "logging"
                     // Check if code includes logging
-                    if !code.contains("log::") && !code.contains("println!") {
+                    if !code.contains("log::") && !code.contains("println!") => {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Compliance,
                             Severity::Info,
@@ -530,8 +527,7 @@ impl ValidationPhaseHandler {
                             "logging".to_string(),
                         );
                         validation = validation.add_warning(issue);
-                    }
-                },
+                    },
                 _ => {},
             }
         }
@@ -548,12 +544,12 @@ impl ValidationPhaseHandler {
         // Validate against security constraints
         for constraint_name in constraints.keys() {
             match constraint_name.as_str() {
-                "no_hardcoded_secrets" => {
+                "no_hardcoded_secrets"
                     // Check for hardcoded secrets
-                    if code.contains("password")
+                    if (code.contains("password")
                         || code.contains("secret")
-                        || code.contains("api_key")
-                    {
+                        || code.contains("api_key"))
+                    => {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Security,
                             Severity::Error,
@@ -565,11 +561,10 @@ impl ValidationPhaseHandler {
                             "Move secrets to environment variables or secure vault".to_string(),
                         );
                         validation = validation.add_error(issue);
-                    }
-                },
-                "input_validation" => {
+                    },
+                "input_validation"
                     // Check for input validation
-                    if code.contains("fn handle_request") && !code.contains("validate") {
+                    if code.contains("fn handle_request") && !code.contains("validate") => {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Security,
                             Severity::Warning,
@@ -579,8 +574,7 @@ impl ValidationPhaseHandler {
                         )
                         .with_suggested_fix("Add input validation before processing".to_string());
                         validation = validation.add_warning(issue);
-                    }
-                },
+                    },
                 _ => {},
             }
         }
