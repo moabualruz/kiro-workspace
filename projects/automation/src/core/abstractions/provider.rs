@@ -4,9 +4,9 @@
 //! This allows high-level modules to depend on the abstraction rather than concrete implementations.
 
 use async_trait::async_trait;
+use futures::Stream;
 use serde::{Deserialize, Serialize};
 use std::pin::Pin;
-use futures::Stream;
 
 /// Error type for provider operations
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -28,17 +28,26 @@ impl ProviderError {
 
     /// Create a "not running" error
     pub fn not_running(provider: impl Into<String>) -> Self {
-        Self::new("NOT_RUNNING", format!("Provider not running: {}", provider.into()))
+        Self::new(
+            "NOT_RUNNING",
+            format!("Provider not running: {}", provider.into()),
+        )
     }
 
     /// Create a "model not found" error
     pub fn model_not_found(model: impl Into<String>) -> Self {
-        Self::new("MODEL_NOT_FOUND", format!("Model not found: {}", model.into()))
+        Self::new(
+            "MODEL_NOT_FOUND",
+            format!("Model not found: {}", model.into()),
+        )
     }
 
     /// Create a "load failed" error
     pub fn load_failed(reason: impl Into<String>) -> Self {
-        Self::new("LOAD_FAILED", format!("Model loading failed: {}", reason.into()))
+        Self::new(
+            "LOAD_FAILED",
+            format!("Model loading failed: {}", reason.into()),
+        )
     }
 
     /// Create a "context too large" error
@@ -53,7 +62,10 @@ impl ProviderError {
 
     /// Create a configuration error
     pub fn config_error(reason: impl Into<String>) -> Self {
-        Self::new("CONFIG_ERROR", format!("Configuration error: {}", reason.into()))
+        Self::new(
+            "CONFIG_ERROR",
+            format!("Configuration error: {}", reason.into()),
+        )
     }
 
     /// Create an API error

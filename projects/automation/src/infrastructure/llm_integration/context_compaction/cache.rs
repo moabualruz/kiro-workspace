@@ -1,8 +1,8 @@
 //! Caching for embeddings and summaries
 
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
-use serde::{Deserialize, Serialize};
 
 /// Cached embedding vector
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -102,14 +102,11 @@ impl SummaryCache {
 
     /// Get cached summary
     pub fn get(&self, content_hash: &str) -> Option<(String, usize)> {
-        self.cache
-            .read()
-            .ok()
-            .and_then(|cache| {
-                cache
-                    .get(content_hash)
-                    .map(|s| (s.summary.clone(), s.summary_tokens))
-            })
+        self.cache.read().ok().and_then(|cache| {
+            cache
+                .get(content_hash)
+                .map(|s| (s.summary.clone(), s.summary_tokens))
+        })
     }
 
     /// Store summary in cache

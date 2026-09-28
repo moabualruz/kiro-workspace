@@ -578,9 +578,7 @@ fn test_context_loading_during_workflow() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context directory structure
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     let domain_dir = temp_dir.path().join(".ai/specs/project-1/context/domain");
     fs::create_dir_all(&business_dir).unwrap();
     fs::create_dir_all(&domain_dir).unwrap();
@@ -619,9 +617,7 @@ fn test_context_validation_during_workflow() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
@@ -649,9 +645,7 @@ fn test_context_application_to_workflow_state() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context
-    let business_dir = temp_dir
-        .path()
-        .join(".ai/specs/project-1/context/business");
+    let business_dir = temp_dir.path().join(".ai/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),

@@ -17,7 +17,11 @@ pub struct RedactionRule {
 
 impl RedactionRule {
     /// Create a new redaction rule
-    pub fn new(name: impl Into<String>, pattern: impl Into<String>, replacement: impl Into<String>) -> Self {
+    pub fn new(
+        name: impl Into<String>,
+        pattern: impl Into<String>,
+        replacement: impl Into<String>,
+    ) -> Self {
         Self {
             name: name.into(),
             pattern: pattern.into(),
@@ -152,7 +156,7 @@ impl RedactionEngine {
             Ok(regex) => {
                 self.rules.push((rule.replacement, regex));
                 Ok(())
-            }
+            },
             Err(e) => Err(format!("Invalid regex pattern: {}", e)),
         }
     }
