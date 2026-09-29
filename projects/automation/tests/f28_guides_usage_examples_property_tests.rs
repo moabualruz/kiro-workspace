@@ -16,7 +16,7 @@ fn test_usage_examples_file_exists() {
     // The usage examples documentation file SHALL exist
     // Validates: Requirements F28-3.1, F28-3.3
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     assert!(
         Path::new(examples_path).exists(),
         "Usage examples file should exist at {}",
@@ -30,7 +30,7 @@ fn test_usage_examples_contains_multiple_examples() {
     // The documentation SHALL include at least 5 examples
     // Validates: Requirements F28-3.4
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Count examples by looking for "Example" headings
@@ -48,7 +48,7 @@ fn test_each_example_has_description() {
     // Each example SHALL include a description
     // Validates: Requirements F28-3.1, F28-3.3
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for description sections
@@ -72,7 +72,7 @@ fn test_each_example_has_command() {
     // Each example SHALL include a complete, runnable command
     // Validates: Requirements F28-3.1, F28-3.3
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for command sections
@@ -102,7 +102,7 @@ fn test_each_example_has_expected_output() {
     // Each example SHALL include expected output
     // Validates: Requirements F28-3.2
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for expected output sections
@@ -126,7 +126,7 @@ fn test_each_example_has_explanation() {
     // Each example SHALL include an explanation
     // Validates: Requirements F28-3.1, F28-3.3
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for explanation sections
@@ -150,7 +150,7 @@ fn test_usage_examples_contains_help_command() {
     // Examples should include help command
     // Validates: Requirements F28-3.2
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -165,7 +165,7 @@ fn test_usage_examples_contains_build_command() {
     // Examples should include build command
     // Validates: Requirements F28-3.2
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -180,7 +180,7 @@ fn test_usage_examples_contains_test_command() {
     // Examples should include test command
     // Validates: Requirements F28-3.2
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -195,7 +195,7 @@ fn test_usage_examples_contains_quality_checks() {
     // Examples should include quality check commands
     // Validates: Requirements F28-3.2
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -210,7 +210,7 @@ fn test_usage_examples_contains_documentation_command() {
     // Examples should include documentation generation command
     // Validates: Requirements F28-3.2
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -225,7 +225,7 @@ fn test_usage_examples_is_valid_markdown() {
     // The file should be valid Markdown
     // Validates: Requirements F28-3.1
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for markdown heading
@@ -250,7 +250,7 @@ fn test_usage_examples_contains_table_of_contents() {
     // The file should have a table of contents
     // Validates: Requirements F28-3.1
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -265,7 +265,7 @@ fn test_usage_examples_contains_next_steps() {
     // The file should include next steps
     // Validates: Requirements F28-3.1
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -280,7 +280,7 @@ fn test_usage_examples_contains_troubleshooting() {
     // The file should include troubleshooting section
     // Validates: Requirements F28-3.1
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -295,7 +295,7 @@ fn test_usage_examples_contains_common_workflows() {
     // The file should include common workflows
     // Validates: Requirements F28-3.1
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
@@ -310,7 +310,7 @@ fn test_usage_examples_has_related_commands() {
     // Examples should include related commands
     // Validates: Requirements F28-3.1
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for related commands sections
@@ -326,7 +326,7 @@ fn test_usage_examples_has_verification_sections() {
     // Examples should include verification sections
     // Validates: Requirements F28-3.2
 
-    let examples_path = "automation/docs/usage-examples.md";
+    let examples_path = "docs/usage-examples.md";
     let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for verification sections

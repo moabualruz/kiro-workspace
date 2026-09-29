@@ -332,6 +332,9 @@ fn test_service_container_enforces_injection() {
         .with_code_generator(Arc::new(MockCodeGenerator))
         .with_standards_validator(Arc::new(MockValidator))
         .with_storage_provider(Arc::new(MockStorage))
+        .with_event_bus(std::sync::Arc::new(
+            workspace_tools::application::EventBus::new(),
+        ))
         .build();
     assert!(result.is_ok(), "Container should build with all services");
 
@@ -539,6 +542,9 @@ fn test_service_container_trait_objects_are_shared() {
         .with_code_generator(Arc::new(MockCodeGenerator))
         .with_standards_validator(Arc::new(MockValidator))
         .with_storage_provider(Arc::new(MockStorage))
+        .with_event_bus(std::sync::Arc::new(
+            workspace_tools::application::EventBus::new(),
+        ))
         .build()
         .unwrap();
 

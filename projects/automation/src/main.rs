@@ -920,3 +920,16 @@ async fn main() -> Result<()> {
         },
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Cli;
+    use clap::CommandFactory;
+
+    /// Duplicate flags or mismatched argument types in the binary's command tree panic
+    /// here instead of when a user runs the affected subcommand.
+    #[test]
+    fn command_definition_is_consistent() {
+        Cli::command().debug_assert();
+    }
+}

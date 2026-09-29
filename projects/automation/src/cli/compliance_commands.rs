@@ -20,7 +20,7 @@ pub enum ComplianceCommands {
         standards: Option<String>,
 
         /// Start date for filtering (YYYY-MM-DD)
-        #[arg(short, long)]
+        #[arg(long)]
         start_date: Option<String>,
 
         /// End date for filtering (YYYY-MM-DD)
@@ -66,7 +66,7 @@ pub enum ComplianceCommands {
     /// List and rank projects by compliance
     Projects {
         /// Sort by criteria (violations, severity, compliance, updated)
-        #[arg(short, long, default_value = "violations")]
+        #[arg(long, default_value = "violations")]
         sort_by: String,
 
         /// Filter by standard IDs (comma-separated)
@@ -105,7 +105,7 @@ pub enum ComplianceCommands {
         standards: Option<String>,
 
         /// Start date for filtering (YYYY-MM-DD)
-        #[arg(short, long)]
+        #[arg(long)]
         start_date: Option<String>,
 
         /// End date for filtering (YYYY-MM-DD)
@@ -140,7 +140,7 @@ pub enum ComplianceCommands {
         action_type: Option<String>,
 
         /// Start date for filtering (YYYY-MM-DD)
-        #[arg(short, long)]
+        #[arg(long)]
         start_date: Option<String>,
 
         /// End date for filtering (YYYY-MM-DD)

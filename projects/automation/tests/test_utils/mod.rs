@@ -68,6 +68,9 @@ pub async fn create_test_container() -> DIContainerResult<ServiceContainer> {
         .with_code_generator(code_generator)
         .with_standards_validator(standards_validator)
         .with_storage_provider(storage_provider)
+        .with_event_bus(std::sync::Arc::new(
+            workspace_tools::application::EventBus::new(),
+        ))
         .build()
 }
 
@@ -171,6 +174,9 @@ impl TestContainerBuilder {
             .with_code_generator(code_generator)
             .with_standards_validator(standards_validator)
             .with_storage_provider(storage_provider)
+            .with_event_bus(std::sync::Arc::new(
+                workspace_tools::application::EventBus::new(),
+            ))
             .build()
     }
 }

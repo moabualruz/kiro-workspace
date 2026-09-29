@@ -199,7 +199,7 @@ wst scaffold --help
 
 **Cause**: The binary is not in your PATH or was not installed correctly.
 
-**Solution**:
+**Solution:**
 
 1. Verify the binary exists:
    ```powershell
@@ -226,7 +226,7 @@ wst scaffold --help
 
 **Cause**: The binary does not have execute permissions or is blocked by Windows.
 
-**Solution**:
+**Solution:**
 
 1. Check if file is blocked:
    ```powershell
@@ -248,7 +248,7 @@ wst scaffold --help
 
 **Cause**: Windows Defender is blocking the binary (security feature).
 
-**Solution**:
+**Solution:**
 
 1. Click "More info" in the SmartScreen dialog
 2. Click "Run anyway"
@@ -262,7 +262,7 @@ wst scaffold --help
 
 **Cause**: Visual C++ Redistributable is not installed.
 
-**Solution**:
+**Solution:**
 
 1. Download Visual C++ Redistributable:
    - [Visual C++ Redistributable for Visual Studio 2022](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
@@ -278,7 +278,7 @@ wst scaffold --help
 
 **Cause**: Visual Studio Build Tools are not installed (when building from source).
 
-**Solution**:
+**Solution:**
 
 1. Download Visual Studio Build Tools:
    - [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/)
@@ -301,7 +301,7 @@ wst scaffold --help
 
 **Cause**: Rust version is too old or dependencies are missing (when building from source).
 
-**Solution**:
+**Solution:**
 
 1. Update Rust:
    ```powershell

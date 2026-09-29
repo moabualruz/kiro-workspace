@@ -30,7 +30,7 @@ fn prop_cli_phase_timing_breakdown() {
 
         // Measure parsing phase
         let parse_start = Instant::now();
-        let result = CliParser::parse_from(args.clone());
+        let result = CliParser::try_parse_from(args.clone());
         let parse_duration = parse_start.elapsed();
 
         // Verify that we can measure all phases
@@ -68,7 +68,7 @@ fn prop_cli_benchmark_iteration_minimum() {
         for _ in 0..iterations {
             let start = Instant::now();
             let args = vec!["wst", "project", "list"];
-            let _ = CliParser::parse_from(args);
+            let _ = CliParser::try_parse_from(args);
             total_time += start.elapsed();
         }
 
@@ -101,7 +101,7 @@ fn prop_cli_benchmark_metrics_completeness() {
         for _ in 0..sample_count {
             let start = Instant::now();
             let args = vec!["wst", "project", "list"];
-            let _ = CliParser::parse_from(args);
+            let _ = CliParser::try_parse_from(args);
             samples.push(start.elapsed().as_nanos() as f64);
         }
 
@@ -146,7 +146,7 @@ fn prop_cli_dispatch_completeness() {
         // Measure complete dispatch
         let dispatch_start = Instant::now();
         let args = vec!["wst", &command, "list"];
-        let result = CliParser::parse_from(args);
+        let result = CliParser::try_parse_from(args);
         let dispatch_duration = dispatch_start.elapsed();
 
         // Verify dispatch completed

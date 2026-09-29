@@ -155,7 +155,7 @@ wst scaffold --help
 
 **Cause**: The binary is not in your PATH or was not installed correctly.
 
-**Solution**:
+**Solution:**
 
 1. Verify the binary exists:
    ```bash
@@ -180,7 +180,7 @@ wst scaffold --help
 
 **Cause**: The binary does not have execute permissions.
 
-**Solution**:
+**Solution:**
 
 ```bash
 # Make the binary executable
@@ -195,7 +195,7 @@ ls -la /usr/local/bin/wst
 
 **Cause**: Required SSL library is not installed.
 
-**Solution**:
+**Solution:**
 
 **Ubuntu/Debian**:
 ```bash
@@ -217,7 +217,7 @@ apk add openssl
 
 **Cause**: System glibc version is too old.
 
-**Solution**:
+**Solution:**
 
 1. Check your glibc version:
    ```bash
@@ -242,7 +242,7 @@ apk add openssl
 
 **Cause**: Build tools are not installed (when building from source).
 
-**Solution**:
+**Solution:**
 
 **Ubuntu/Debian**:
 ```bash
@@ -263,7 +263,7 @@ apk add build-base
 
 **Cause**: Rust version is too old or dependencies are missing (when building from source).
 
-**Solution**:
+**Solution:**
 
 1. Update Rust:
    ```bash

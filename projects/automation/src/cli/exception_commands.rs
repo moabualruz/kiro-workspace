@@ -33,7 +33,7 @@ pub enum ExceptionCommands {
         rationale: String,
 
         /// Exception scope (file, project, workspace)
-        #[arg(short, long, default_value = "file")]
+        #[arg(long, default_value = "file")]
         scope: String,
 
         /// Exception duration (permanent or days)
@@ -87,7 +87,7 @@ pub enum AdminExceptionCommands {
         developer: Option<String>,
 
         /// Sort by field (created, developer, standard)
-        #[arg(short, long, default_value = "created")]
+        #[arg(long, default_value = "created")]
         sort: String,
 
         /// Output format (text, json)
@@ -162,7 +162,7 @@ pub enum ReportExceptionCommands {
     /// Generate exception usage report
     Usage {
         /// Start date (YYYY-MM-DD)
-        #[arg(short, long)]
+        #[arg(long)]
         start_date: Option<String>,
 
         /// End date (YYYY-MM-DD)

@@ -1838,13 +1838,22 @@ impl CommandRouter {
                     return Ok(());
                 }
 
-                crate::commands::structure_validation::run(
+                let result = crate::commands::structure_validation::run(
                     project_root,
                     validator,
                     Some(format),
                     config,
                 )
-                .await
+                .await;
+                match result {
+                    Err(e) => match e
+                        .downcast_ref::<crate::commands::structure_validation::ValidationFailed>()
+                    {
+                        Some(failed) => std::process::exit(failed.exit_code),
+                        None => Err(e),
+                    },
+                    ok => ok,
+                }
             },
         }
     }

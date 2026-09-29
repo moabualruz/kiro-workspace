@@ -359,6 +359,9 @@ async fn test_mocks_enable_isolated_testing() {
         .with_code_generator(mock_generator.clone())
         .with_standards_validator(mock_validator.clone())
         .with_storage_provider(mock_storage.clone())
+        .with_event_bus(std::sync::Arc::new(
+            workspace_tools::application::EventBus::new(),
+        ))
         .build()
         .unwrap();
 
@@ -414,6 +417,9 @@ async fn test_multiple_isolated_tests_with_mocks() {
         .with_code_generator(mock_generator.clone())
         .with_standards_validator(mock_validator.clone())
         .with_storage_provider(mock_storage.clone())
+        .with_event_bus(std::sync::Arc::new(
+            workspace_tools::application::EventBus::new(),
+        ))
         .build()
         .unwrap();
 

@@ -185,7 +185,7 @@ wst scaffold --help
 
 **Cause**: The binary is not in your PATH or was not installed correctly.
 
-**Solution**:
+**Solution:**
 
 1. Verify the binary exists:
    ```bash
@@ -210,7 +210,7 @@ wst scaffold --help
 
 **Cause**: The binary does not have execute permissions.
 
-**Solution**:
+**Solution:**
 
 ```bash
 # Make the binary executable
@@ -225,7 +225,7 @@ ls -la /usr/local/bin/wst
 
 **Cause**: macOS Gatekeeper is blocking the binary (security feature).
 
-**Solution**:
+**Solution:**
 
 ```bash
 # Remove quarantine attribute
@@ -242,7 +242,7 @@ xattr -d com.apple.quarantine /usr/local/bin/wst
 
 **Cause**: Downloaded the wrong architecture (e.g., x64 binary on Apple Silicon).
 
-**Solution**:
+**Solution:**
 
 1. Check your architecture:
    ```bash
@@ -261,7 +261,7 @@ xattr -d com.apple.quarantine /usr/local/bin/wst
 
 **Cause**: OpenSSL library is not found (usually when building from source).
 
-**Solution**:
+**Solution:**
 
 1. Install OpenSSL via Homebrew:
    ```bash
@@ -284,7 +284,7 @@ xattr -d com.apple.quarantine /usr/local/bin/wst
 
 **Cause**: Xcode Command Line Tools are not installed (when building from source).
 
-**Solution**:
+**Solution:**
 
 ```bash
 # Install Xcode Command Line Tools
@@ -299,7 +299,7 @@ xcode-select -p
 
 **Cause**: Rust version is too old or dependencies are missing (when building from source).
 
-**Solution**:
+**Solution:**
 
 1. Update Rust:
    ```bash

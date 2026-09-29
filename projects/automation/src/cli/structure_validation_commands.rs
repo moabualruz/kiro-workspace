@@ -16,7 +16,7 @@ pub enum StructureValidationCommands {
 
         /// Specific validator to run (workspace, test_files, documentation, imports)
         /// If not specified, all validators will run
-        #[arg(short, long)]
+        #[arg(long)]
         validator: Option<String>,
 
         /// Output format (console, json, github)
