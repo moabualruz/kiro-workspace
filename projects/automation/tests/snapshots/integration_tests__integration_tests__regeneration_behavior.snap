@@ -1,6 +1,5 @@
 ---
 source: tests/integration_tests.rs
-assertion_line: 463
 expression: regeneration_result
 ---
 Regeneration test passed

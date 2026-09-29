@@ -1,6 +1,5 @@
 ---
 source: tests/integration_tests.rs
-assertion_line: 229
 expression: structure
 ---
 Allowlisted files:
