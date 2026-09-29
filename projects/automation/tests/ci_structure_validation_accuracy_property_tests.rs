@@ -17,7 +17,7 @@ use std::process::Command;
 fn prop_structure_validator_detects_violations() {
     // This test verifies that the structure validator can detect violations
     let output = Command::new("bash")
-        .args(&["automation/scripts/validate-structure.sh"])
+        .args(&["scripts/validate-structure.sh"])
         .current_dir(".")
         .output()
         .expect("Failed to run structure validation script");
@@ -44,13 +44,7 @@ fn prop_structure_validator_detects_violations() {
 #[test]
 fn prop_required_directories_exist() {
     // This test verifies that required directories exist
-    let required_dirs = vec![
-        "automation/src",
-        "automation/tests",
-        "automation/benches",
-        "automation/docs",
-        "automation/config",
-    ];
+    let required_dirs = vec!["src", "tests", "benches", "docs", "config"];
 
     for dir in required_dirs {
         assert!(
@@ -68,12 +62,7 @@ fn prop_required_directories_exist() {
 #[test]
 fn prop_required_files_exist() {
     // This test verifies that required files exist
-    let required_files = vec![
-        "Cargo.toml",
-        "automation/Cargo.toml",
-        "README.md",
-        "CONTRIBUTING.md",
-    ];
+    let required_files = vec!["Cargo.toml", "../../README.md", "../../CONTRIBUTING.md"];
 
     for file in required_files {
         assert!(
@@ -92,8 +81,8 @@ fn prop_required_files_exist() {
 #[test]
 fn prop_test_files_in_correct_locations() {
     // This test verifies that test files are in correct locations
-    let src_dir = "automation/src";
-    let tests_dir = "automation/tests";
+    let src_dir = "src";
+    let tests_dir = "tests";
 
     // Check that tests/ directory exists
     assert!(
@@ -126,7 +115,7 @@ fn prop_test_files_in_correct_locations() {
 #[test]
 fn prop_documentation_files_exist() {
     // This test verifies that documentation files exist
-    let docs_dir = "automation/docs";
+    let docs_dir = "docs";
 
     // Check that docs/ directory exists
     assert!(
@@ -162,7 +151,7 @@ proptest! {
 
         for _ in 0..2 {
             let output = Command::new("bash")
-                .args(&["automation/scripts/validate-structure.sh"])
+                .args(&["scripts/validate-structure.sh"])
                 .current_dir(".")
                 .output()
                 .expect("Failed to run structure validation script");
@@ -191,12 +180,7 @@ fn prop_cargo_toml_files_exist() {
     // This test verifies that Cargo.toml files exist
     assert!(
         Path::new("Cargo.toml").exists(),
-        "Workspace Cargo.toml does not exist"
-    );
-
-    assert!(
-        Path::new("automation/Cargo.toml").exists(),
-        "Automation Cargo.toml does not exist"
+        "Cargo.toml does not exist"
     );
 }
 
@@ -208,8 +192,8 @@ fn prop_cargo_toml_files_exist() {
 #[test]
 fn prop_module_structure_is_valid() {
     // This test verifies that module structure is valid
-    let lib_rs = "automation/src/lib.rs";
-    let main_rs = "automation/src/main.rs";
+    let lib_rs = "src/lib.rs";
+    let main_rs = "src/main.rs";
 
     // At least one of lib.rs or main.rs should exist
     let has_lib = Path::new(lib_rs).exists();
@@ -229,8 +213,8 @@ fn prop_module_structure_is_valid() {
 #[test]
 fn prop_configuration_files_present() {
     // This test verifies that configuration files are present
-    let rustfmt_toml = "automation/rustfmt.toml";
-    let clippy_toml = "automation/config/clippy.toml";
+    let rustfmt_toml = "rustfmt.toml";
+    let clippy_toml = "config/clippy.toml";
 
     // At least rustfmt.toml should exist
     assert!(

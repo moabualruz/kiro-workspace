@@ -5,14 +5,8 @@ use std::path::PathBuf;
 
 /// Helper to create a test command
 fn wst_cmd() -> Command {
-    // Use the binary from the target directory
-    Command::new(
-        std::env::current_exe()
-            .expect("Failed to get current exe")
-            .parent()
-            .expect("Failed to get parent directory")
-            .join("wst"),
-    )
+    // Cargo builds the binary and exports its exact path to integration tests
+    Command::new(env!("CARGO_BIN_EXE_wst"))
 }
 
 /// Helper to clean up build artifacts
