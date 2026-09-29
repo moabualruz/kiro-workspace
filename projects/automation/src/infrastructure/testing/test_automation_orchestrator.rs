@@ -167,7 +167,8 @@ impl TestAutomationOrchestrator for DefaultTestAutomationOrchestrator {
 
         // Calculate exit code
         result.calculate_exit_code();
-        result.total_duration_ms = start.elapsed().as_millis() as u64;
+        // A completed run reports at least 1ms rather than a misleading zero
+        result.total_duration_ms = (start.elapsed().as_millis() as u64).max(1);
 
         Ok(result)
     }

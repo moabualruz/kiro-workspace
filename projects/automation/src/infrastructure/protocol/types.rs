@@ -165,11 +165,21 @@ impl AutomationMessageType {
     /// Parses a string into an AutomationMessageType (case-insensitive)
     pub fn from_str(s: &str) -> Option<Self> {
         match s {
-            "Analysis" | "analysis" => Some(AutomationMessageType::Analysis),
-            "Clarification" | "clarification" => Some(AutomationMessageType::Clarification),
-            "Refinement" | "refinement" => Some(AutomationMessageType::Refinement),
-            "Validation" | "validation" => Some(AutomationMessageType::Validation),
-            "Approval" | "approval" => Some(AutomationMessageType::Approval),
+            "Analysis" | "analysis" | "AnalysisRequest" | "analysisrequest" => {
+                Some(AutomationMessageType::Analysis)
+            },
+            "Clarification" | "clarification" | "ClarificationRequest" | "clarificationrequest" => {
+                Some(AutomationMessageType::Clarification)
+            },
+            "Refinement" | "refinement" | "RefinementRequest" | "refinementrequest" => {
+                Some(AutomationMessageType::Refinement)
+            },
+            "Validation" | "validation" | "ValidationRequest" | "validationrequest" => {
+                Some(AutomationMessageType::Validation)
+            },
+            "Approval" | "approval" | "ApprovalRequest" | "approvalrequest" => {
+                Some(AutomationMessageType::Approval)
+            },
             _ => None,
         }
     }

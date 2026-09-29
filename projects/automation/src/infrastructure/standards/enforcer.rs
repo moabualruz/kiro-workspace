@@ -78,16 +78,16 @@ impl DefaultStandardsEnforcer {
 
     /// Determine the enforcement action based on violations and policies
     fn determine_action(&self, violations: &[StandardViolation]) -> EnforcementAction {
-        // Use iterator to find the highest priority action
-        violations
-            .iter()
-            .map(|violation| self.get_policy_for_severity(violation.severity))
-            .find_map(|policy| match policy {
-                EnforcementPolicy::Block => Some(EnforcementAction::Blocked),
-                EnforcementPolicy::Warn => Some(EnforcementAction::Warned),
-                EnforcementPolicy::Report => None,
-            })
-            .unwrap_or(EnforcementAction::Reported)
+        // The strictest policy across all violations decides: Block beats Warn beats Report
+        let mut action = EnforcementAction::Reported;
+        for violation in violations {
+            match self.get_policy_for_severity(violation.severity) {
+                EnforcementPolicy::Block => return EnforcementAction::Blocked,
+                EnforcementPolicy::Warn => action = EnforcementAction::Warned,
+                EnforcementPolicy::Report => {},
+            }
+        }
+        action
     }
 
     /// Group violations by standard for better organization
