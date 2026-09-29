@@ -201,12 +201,21 @@ async fn test_m9_report_contains_all_phases() {
 
 #[tokio::test]
 async fn test_m9_default_project_root() {
-    // Test with None project root (should use current directory)
+    // With no project root the pipeline works in the current directory and writes its
+    // report there. Run it from a scratch project so it never rewrites this crate's files.
+    // No other test in this binary depends on the working directory.
+    let temp_dir = TempDir::new().expect("Failed to create temp directory");
+    let project_root = temp_dir.path().to_path_buf();
+    initialize_test_git_repo(&project_root);
+    std::env::set_current_dir(&project_root).expect("Failed to enter scratch project");
+
     let result = m9_release::execute_m9_release(None).await;
 
-    // This may fail if current directory is not a valid project,
-    // but it should at least attempt to execute
-    let _ = result;
+    assert!(result.is_ok(), "M9 orchestration should complete");
+    assert!(
+        project_root.join("m9-release-report.md").exists(),
+        "Release report should be written to the current directory"
+    );
 }
 
 #[tokio::test]

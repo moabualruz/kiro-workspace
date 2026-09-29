@@ -191,6 +191,7 @@ pub async fn execute_m9_release(project_root: Option<PathBuf>) -> Result<M9Relea
         Err(e) => {
             report.phase_4_release.status = ReleaseStatus::Failed;
             report.phase_4_release.message = format!("Release artifacts preparation failed: {}", e);
+            report.phase_4_release.details = vec![format!("✗ Release preparation failed: {}", e)];
             if report.overall_status == ReleaseStatus::Success {
                 report.overall_status = ReleaseStatus::PartialSuccess;
             }

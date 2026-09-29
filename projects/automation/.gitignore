@@ -10,7 +10,9 @@
 *~
 
 #logs
-/logs/
+!/logs/
+/logs/*
+!/logs/.gitkeep
 
 # Profiling
 /profiling/baselines/*.json
