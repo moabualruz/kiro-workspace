@@ -1,6 +1,6 @@
 ---
 source: tests/integration_tests.rs
-assertion_line: 850
+assertion_line: 853
 expression: "\"Split-mode with empty categories handled correctly\""
 ---
 Split-mode with empty categories handled correctly

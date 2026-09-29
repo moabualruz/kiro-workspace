@@ -1,6 +1,6 @@
 ---
 source: tests/common/mod.rs
-assertion_line: 156
+assertion_line: 149
 expression: snapshot
 ---
 Exit Code: 2

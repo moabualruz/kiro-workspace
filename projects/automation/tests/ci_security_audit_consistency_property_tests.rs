@@ -5,6 +5,15 @@
 use proptest::prelude::*;
 use std::process::Command;
 
+/// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
+/// variable so it skips them: the outer run already asserts every property, and without
+/// the guard `cargo test` inside a test recurses without bound.
+const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
+
+fn nested_run() -> bool {
+    std::env::var_os(NESTED_ENV).is_some()
+}
+
 /// Property 4: Security Audit Consistency
 /// *For any* dependency set, running `cargo audit` multiple times should produce
 /// the same vulnerability report (deterministic).
@@ -12,13 +21,17 @@ use std::process::Command;
 /// This property validates that security audits are consistent and reproducible.
 #[test]
 fn prop_security_audit_is_deterministic() {
+    if nested_run() {
+        return;
+    }
     // Run cargo audit multiple times and verify consistent results
     let mut results = Vec::new();
 
     for _ in 0..3 {
         let output = Command::new("cargo")
+            .env(NESTED_ENV, "1")
             .args(["audit"])
-            .current_dir("automation")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo audit");
 
@@ -43,10 +56,14 @@ fn prop_security_audit_is_deterministic() {
 /// known vulnerabilities.
 #[test]
 fn prop_security_audit_detects_vulnerabilities() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that cargo audit can detect vulnerabilities
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["audit"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo audit");
 
@@ -68,16 +85,21 @@ fn prop_security_audit_detects_vulnerabilities() {
 /// This property validates that the audit database and results are consistent.
 #[test]
 fn prop_security_audit_consistency() {
+    if nested_run() {
+        return;
+    }
     // Run cargo audit twice and compare output
     let output1 = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["audit"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo audit (first run)");
 
     let output2 = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["audit"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo audit (second run)");
 
@@ -102,10 +124,14 @@ fn prop_security_audit_consistency() {
 /// This property validates that the security audit is comprehensive.
 #[test]
 fn prop_security_audit_covers_all_dependencies() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that cargo audit checks all dependencies
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["audit"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo audit");
 
@@ -127,6 +153,7 @@ fn prop_security_audit_covers_all_dependencies() {
 }
 
 proptest! {
+    #![proptest_config(ProptestConfig::with_cases(2))] // subject ignores its seed: repeats only re-run cargo
     /// Property: Security audit is reproducible
     /// *For any* dependency set, running `cargo audit` with the same parameters
     /// should produce identical results.
@@ -137,10 +164,13 @@ proptest! {
     fn prop_security_audit_is_reproducible(
         _seed in any::<u64>()
     ) {
+        if nested_run() {
+            return Ok(());
+        }
         // Run cargo audit and verify it completes
-        let output = Command::new("cargo")
+        let output = Command::new("cargo").env(NESTED_ENV, "1")
             .args(["audit"])
-            .current_dir("automation")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo audit");
 
@@ -160,10 +190,14 @@ proptest! {
 /// vulnerabilities are found.
 #[test]
 fn prop_security_audit_fails_on_vulnerabilities() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that cargo audit fails when vulnerabilities are found
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(&["audit"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo audit");
 

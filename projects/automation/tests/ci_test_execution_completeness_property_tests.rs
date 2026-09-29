@@ -5,6 +5,15 @@
 use proptest::prelude::*;
 use std::process::Command;
 
+/// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
+/// variable so it skips them: the outer run already asserts every property, and without
+/// the guard `cargo test` inside a test recurses without bound.
+const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
+
+fn nested_run() -> bool {
+    std::env::var_os(NESTED_ENV).is_some()
+}
+
 /// Property 5: Test Execution Completeness
 /// *For any* Rust project, running `cargo test --all` should execute all unit tests,
 /// integration tests, and property-based tests in the project.
@@ -13,10 +22,14 @@ use std::process::Command;
 /// test types.
 #[test]
 fn prop_all_tests_execute() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that cargo test --all executes all tests
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(&["test", "--all"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all");
 
@@ -41,10 +54,14 @@ fn prop_all_tests_execute() {
 /// This property validates that all test types are included in the test run.
 #[test]
 fn prop_all_test_types_execute() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that all test types are executed
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(&["test", "--all", "--", "--nocapture"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all");
 
@@ -72,13 +89,17 @@ fn prop_all_test_types_execute() {
 /// external state or randomness.
 #[test]
 fn prop_test_execution_is_deterministic() {
+    if nested_run() {
+        return;
+    }
     // Run cargo test multiple times and verify consistent results
     let mut results = Vec::new();
 
     for _ in 0..2 {
         let output = Command::new("cargo")
+            .env(NESTED_ENV, "1")
             .args(&["test", "--all"])
-            .current_dir("automation")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo test --all");
 
@@ -102,10 +123,14 @@ fn prop_test_execution_is_deterministic() {
 /// This property validates that test coverage is comprehensive.
 #[test]
 fn prop_tests_cover_all_modules() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that tests are present for all modules
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(&["test", "--all", "--", "--list"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all --list");
 
@@ -118,6 +143,7 @@ fn prop_tests_cover_all_modules() {
 }
 
 proptest! {
+    #![proptest_config(ProptestConfig::with_cases(2))] // subject ignores its seed: repeats only re-run cargo
     /// Property: Test execution is reproducible
     /// *For any* Rust project, running `cargo test --all` with the same parameters
     /// should produce identical results.
@@ -128,10 +154,13 @@ proptest! {
     fn prop_test_execution_is_reproducible(
         _seed in any::<u64>()
     ) {
+        if nested_run() {
+            return Ok(());
+        }
         // Run cargo test and verify it completes
-        let output = Command::new("cargo")
+        let output = Command::new("cargo").env(NESTED_ENV, "1")
             .args(&["test", "--all"])
-            .current_dir("automation")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo test --all");
 
@@ -150,10 +179,14 @@ proptest! {
 /// This property validates that property-based tests are included in the test run.
 #[test]
 fn prop_property_based_tests_execute() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that property-based tests execute
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(&["test", "--all", "prop_"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all prop_");
 
@@ -178,10 +211,14 @@ fn prop_property_based_tests_execute() {
 /// This property validates that integration tests are included in the test run.
 #[test]
 fn prop_integration_tests_execute() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that integration tests execute
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(&["test", "--all", "--test", "*"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all --test");
 
@@ -199,10 +236,14 @@ fn prop_integration_tests_execute() {
 /// This property validates that unit tests are included in the test run.
 #[test]
 fn prop_unit_tests_execute() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that unit tests execute
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(&["test", "--all", "--lib"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all --lib");
 

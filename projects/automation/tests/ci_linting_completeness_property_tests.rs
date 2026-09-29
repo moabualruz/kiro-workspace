@@ -5,6 +5,15 @@
 use proptest::prelude::*;
 use std::process::Command;
 
+/// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
+/// variable so it skips them: the outer run already asserts every property, and without
+/// the guard `cargo test` inside a test recurses without bound.
+const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
+
+fn nested_run() -> bool {
+    std::env::var_os(NESTED_ENV).is_some()
+}
+
 /// Property 2: Linting Completeness
 /// *For any* Rust source file with clippy violations, running `cargo clippy -- -D warnings`
 /// should detect all violations that exist in the codebase.
@@ -13,10 +22,14 @@ use std::process::Command;
 /// issues to be effective.
 #[test]
 fn prop_clippy_detects_all_violations() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that cargo clippy with deny-all warnings can detect violations
     // by running it and checking the output
 
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args([
             "clippy",
             "--all-targets",
@@ -25,7 +38,7 @@ fn prop_clippy_detects_all_violations() {
             "-D",
             "warnings",
         ])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo clippy");
 
@@ -46,8 +59,12 @@ fn prop_clippy_detects_all_violations() {
 /// across all targets (lib, bin, tests, examples).
 #[test]
 fn prop_all_targets_pass_linting() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that all targets pass linting checks
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args([
             "clippy",
             "--all-targets",
@@ -56,7 +73,7 @@ fn prop_all_targets_pass_linting() {
             "-D",
             "warnings",
         ])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo clippy");
 
@@ -77,11 +94,15 @@ fn prop_all_targets_pass_linting() {
 /// on external state or randomness.
 #[test]
 fn prop_linting_rules_are_deterministic() {
+    if nested_run() {
+        return;
+    }
     // Run cargo clippy multiple times and verify consistent results
     let mut results = Vec::new();
 
     for _ in 0..3 {
         let output = Command::new("cargo")
+            .env(NESTED_ENV, "1")
             .args([
                 "clippy",
                 "--all-targets",
@@ -90,7 +111,7 @@ fn prop_linting_rules_are_deterministic() {
                 "-D",
                 "warnings",
             ])
-            .current_dir("automation")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo clippy");
 
@@ -108,6 +129,7 @@ fn prop_linting_rules_are_deterministic() {
 }
 
 proptest! {
+    #![proptest_config(ProptestConfig::with_cases(2))] // subject ignores its seed: repeats only re-run cargo
     /// Property: Linting catches common mistakes
     /// *For any* Rust code, clippy should catch common mistakes and suggest
     /// idiomatic patterns.
@@ -118,10 +140,13 @@ proptest! {
     fn prop_linting_effectiveness(
         _seed in any::<u64>()
     ) {
+        if nested_run() {
+            return Ok(());
+        }
         // Run cargo clippy and verify it completes successfully
-        let output = Command::new("cargo")
+        let output = Command::new("cargo").env(NESTED_ENV, "1")
             .args(["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"])
-            .current_dir("automation")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo clippy");
 
@@ -141,8 +166,12 @@ proptest! {
 /// code in the project.
 #[test]
 fn prop_linting_checks_all_targets() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that linting checks all targets
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args([
             "clippy",
             "--all-targets",
@@ -151,7 +180,7 @@ fn prop_linting_checks_all_targets() {
             "-D",
             "warnings",
         ])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo clippy");
 

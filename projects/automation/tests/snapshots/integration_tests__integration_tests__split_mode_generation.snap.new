@@ -1,6 +1,6 @@
 ---
 source: tests/integration_tests.rs
-assertion_line: 814
+assertion_line: 817
 expression: split_result
 ---
 Split-mode generation completed successfully

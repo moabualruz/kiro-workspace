@@ -1,6 +1,6 @@
 ---
 source: tests/integration_tests.rs
-assertion_line: 895
+assertion_line: 898
 expression: "\"Unknown files correctly excluded from datasets\""
 ---
 Unknown files correctly excluded from datasets
