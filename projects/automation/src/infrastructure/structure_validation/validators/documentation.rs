@@ -56,7 +56,10 @@ impl super::Validator for DocumentationValidator {
                 );
             } else {
                 // Check if file is empty
-                match std::fs::metadata(&file_path) {
+                // stat succeeds on unreadable files, so also open to prove readability
+                match std::fs::metadata(&file_path)
+                    .and_then(|m| std::fs::File::open(&file_path).map(|_| m))
+                {
                     Ok(metadata) => {
                         if metadata.len() == 0 {
                             violations.push(

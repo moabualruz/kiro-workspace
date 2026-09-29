@@ -36,7 +36,7 @@ fn default_rules() -> Vec<RedactionRule> {
         // API Keys (common patterns)
         RedactionRule::new(
             "api_key",
-            "(api[_-]?key|apikey|api_secret|secret_key)\\s*[:=]\\s*['\"]?([a-zA-Z0-9_-]+)['\"]?",
+            "(?i)(api[ _-]?key|apikey|api[ _-]?secret|secret[ _-]?key)\\s*[:=]\\s*['\"]?([a-zA-Z0-9_-]+)['\"]?",
             "[REDACTED_API_KEY]",
         ),
         // AWS credentials
@@ -72,7 +72,7 @@ fn default_rules() -> Vec<RedactionRule> {
         // Passwords in common patterns
         RedactionRule::new(
             "password",
-            "(password|passwd|pwd)\\s*[:=]\\s*['\"]?([^'\"\\s;]+)['\"]?",
+            "(?i)(password|passwd|pwd)\\s*[:=]\\s*['\"]?([^'\"\\s;]+)['\"]?",
             "[REDACTED_PASSWORD]",
         ),
         // Private keys
@@ -84,7 +84,7 @@ fn default_rules() -> Vec<RedactionRule> {
         // OAuth tokens
         RedactionRule::new(
             "oauth_token",
-            "(access_token|refresh_token|bearer)\\s*[:=]\\s*['\"]?([a-zA-Z0-9_\\-.]+)['\"]?",
+            "(?i)(access_token|refresh_token|bearer)\\s*[:=]\\s*['\"]?([a-zA-Z0-9_\\-.]+)['\"]?",
             "[REDACTED_TOKEN]",
         ),
         // Database connection strings
