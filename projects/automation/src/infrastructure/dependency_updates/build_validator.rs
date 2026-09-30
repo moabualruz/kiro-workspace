@@ -123,6 +123,9 @@ impl BuildValidator for DefaultBuildValidator {
             .arg("build")
             .arg("--release")
             .current_dir(project_dir)
+            // The project builds into its own target directory: an inherited shared one lets
+            // two projects with the same package name reuse each other's fingerprints
+            .env_remove("CARGO_TARGET_DIR")
             .output()
             .map_err(|e| Error::BuildFailure(format!("Failed to execute cargo build: {}", e)))?;
 

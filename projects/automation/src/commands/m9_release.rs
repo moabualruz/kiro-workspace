@@ -112,7 +112,7 @@ pub async fn execute_m9_release(project_root: Option<PathBuf>) -> Result<M9Relea
             println!("✗ Phase 1 failed: {}", e);
         },
     }
-    report.phase_1_compliance.duration_ms = start_time.elapsed().as_millis();
+    report.phase_1_compliance.duration_ms = start_time.elapsed().as_millis().max(1);
     println!("Duration: {}ms", report.phase_1_compliance.duration_ms);
     println!();
 
@@ -141,7 +141,7 @@ pub async fn execute_m9_release(project_root: Option<PathBuf>) -> Result<M9Relea
             println!("✗ Phase 2 failed: {}", e);
         },
     }
-    report.phase_2_documentation.duration_ms = start_time.elapsed().as_millis();
+    report.phase_2_documentation.duration_ms = start_time.elapsed().as_millis().max(1);
     println!("Duration: {}ms", report.phase_2_documentation.duration_ms);
     println!();
 
@@ -169,7 +169,7 @@ pub async fn execute_m9_release(project_root: Option<PathBuf>) -> Result<M9Relea
             println!("✗ Phase 3 failed: {}", e);
         },
     }
-    report.phase_3_website.duration_ms = start_time.elapsed().as_millis();
+    report.phase_3_website.duration_ms = start_time.elapsed().as_millis().max(1);
     println!("Duration: {}ms", report.phase_3_website.duration_ms);
     println!();
 
@@ -198,7 +198,7 @@ pub async fn execute_m9_release(project_root: Option<PathBuf>) -> Result<M9Relea
             println!("✗ Phase 4 failed: {}", e);
         },
     }
-    report.phase_4_release.duration_ms = start_time.elapsed().as_millis();
+    report.phase_4_release.duration_ms = start_time.elapsed().as_millis().max(1);
     println!("Duration: {}ms", report.phase_4_release.duration_ms);
     println!();
 

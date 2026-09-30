@@ -190,6 +190,14 @@ impl EnvironmentSecurer for DefaultEnvironmentSecurer {
             }
         }
 
+        // Locale (LC_*) and Rust tooling (RUST_*) variables are whitelisted as families
+        for (key, value) in env::vars() {
+            if (key.starts_with("LC_") || key.starts_with("RUST_")) && !self.is_secret_pattern(&key)
+            {
+                result.entry(key).or_insert(value);
+            }
+        }
+
         result
     }
 

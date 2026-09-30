@@ -20,8 +20,8 @@ impl ReproducibleBuild {
     /// - `Ok(Self)` if the instance is created successfully
     /// - `Err` if there are issues with the paths
     pub fn new() -> Result<Self> {
-        let toolchain_path = PathBuf::from("automation/config/rust-toolchain.toml");
-        let lock_file = PathBuf::from("automation/Cargo.lock");
+        let toolchain_path = PathBuf::from("config/rust-toolchain.toml");
+        let lock_file = PathBuf::from("Cargo.lock");
 
         Ok(Self {
             toolchain_path,
@@ -122,7 +122,6 @@ impl ReproducibleBuild {
         let output = Command::new("cargo")
             .arg("build")
             .arg("--release")
-            .current_dir("automation")
             .output()
             .context("Failed to execute cargo build")?;
 
@@ -132,9 +131,9 @@ impl ReproducibleBuild {
 
         // Find the artifact (wst binary)
         #[cfg(not(windows))]
-        let artifact_path = PathBuf::from("automation/target/release/wst");
+        let artifact_path = PathBuf::from("target/release/wst");
         #[cfg(windows)]
-        let artifact_path = PathBuf::from("automation/target/release/wst.exe");
+        let artifact_path = PathBuf::from("target/release/wst.exe");
 
         if !artifact_path.exists() {
             anyhow::bail!("Build artifact not found at {}", artifact_path.display());
@@ -148,7 +147,6 @@ impl ReproducibleBuild {
     async fn clean(&self) -> Result<()> {
         let output = Command::new("cargo")
             .arg("clean")
-            .current_dir("automation")
             .output()
             .context("Failed to execute cargo clean")?;
 

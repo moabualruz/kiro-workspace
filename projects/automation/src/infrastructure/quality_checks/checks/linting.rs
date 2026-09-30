@@ -28,7 +28,6 @@ impl LintingCheck {
             .arg("--")
             .arg("-D")
             .arg("warnings")
-            .current_dir("automation")
             .env("RUSTFLAGS", "-D warnings");
 
         let output = cmd.output().map_err(|_| {

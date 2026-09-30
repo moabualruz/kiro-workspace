@@ -19,8 +19,17 @@ fn build_target_strategy() -> impl Strategy<Value = BuildTarget> {
 }
 
 /// Strategy for generating sequences of build targets
+///
+/// Configured targets are distinct platforms, so a sequence is an ordered selection from the
+/// supported targets without repeats.
 fn build_targets_sequence_strategy() -> impl Strategy<Value = Vec<BuildTarget>> {
-    prop::collection::vec(build_target_strategy(), 1..=4)
+    let supported = vec![
+        BuildTarget::linux_x86_64(),
+        BuildTarget::macos_x86_64(),
+        BuildTarget::macos_arm64(),
+        BuildTarget::windows_x86_64(),
+    ];
+    prop::sample::subsequence(supported, 1..=4)
 }
 
 /// Property 8: Sequential Build Execution

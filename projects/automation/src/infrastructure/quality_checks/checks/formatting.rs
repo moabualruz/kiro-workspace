@@ -35,8 +35,6 @@ impl FormattingCheck {
             cmd.arg(file);
         }
 
-        cmd.current_dir("automation");
-
         let output = cmd.output().map_err(|_| {
             crate::infrastructure::quality_checks::error::Error::tool_not_found("rustfmt")
         })?;
@@ -65,7 +63,7 @@ impl FormattingCheck {
     /// Find all Rust files in the project
     fn find_rust_files(&self) -> Result<Vec<String>> {
         let output = Command::new("find")
-            .arg("automation/src")
+            .arg("src")
             .arg("-name")
             .arg("*.rs")
             .arg("-type")

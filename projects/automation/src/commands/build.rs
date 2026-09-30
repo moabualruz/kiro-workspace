@@ -19,7 +19,7 @@ pub async fn run(
     let lint_config = LintConfig::load().context("Failed to load lint configuration")?;
 
     // Set up logs directory
-    let logs_dir = PathBuf::from("automation/logs");
+    let logs_dir = PathBuf::from("logs");
     std::fs::create_dir_all(&logs_dir).context("Failed to create logs directory")?;
 
     // Create build executor
@@ -62,7 +62,7 @@ pub async fn run(
     if should_report {
         let report_generator = ReportGenerator::new(metrics.clone());
         let report_path = PathBuf::from(format!(
-            "automation/logs/build-{}.json",
+            "logs/build-{}.json",
             chrono::Utc::now().format("%Y%m%d-%H%M%S")
         ));
         report_generator

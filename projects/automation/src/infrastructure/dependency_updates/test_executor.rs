@@ -189,6 +189,9 @@ impl TestExecutor for DefaultTestExecutor {
             .arg("test")
             .arg("--all")
             .current_dir(project_dir)
+            // Own target directory, so a shared inherited one cannot leak fingerprints between
+            // projects that share a package name
+            .env_remove("CARGO_TARGET_DIR")
             .output()
             .map_err(|e| Error::TestFailure(format!("Failed to execute cargo test: {}", e)))?;
 

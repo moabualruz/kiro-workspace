@@ -157,7 +157,6 @@ impl BuildExecutor {
         }
 
         // Set working directory to automation folder
-        cmd.current_dir("automation");
 
         // Execute and capture output
         let output = cmd
@@ -293,7 +292,6 @@ impl BuildExecutor {
         }
 
         // Set working directory to automation folder
-        cmd.current_dir("automation");
 
         // Execute and capture output
         let output = cmd
@@ -345,7 +343,6 @@ impl BuildExecutor {
         }
 
         // Set working directory to automation folder
-        cmd.current_dir("automation");
 
         // Execute and capture output
         let output = cmd
