@@ -52,7 +52,8 @@ impl ModuleWithDependencies {
 fn arb_module_with_dependencies() -> impl Strategy<Value = ModuleWithDependencies> {
     (
         "[a-zA-Z][a-zA-Z0-9]*",
-        prop::collection::vec("[a-zA-Z][a-zA-Z0-9]*", 1..3),
+        prop::collection::hash_set("[a-zA-Z][a-zA-Z0-9]*", 1..3)
+            .prop_map(|dependencies| dependencies.into_iter().collect()),
         any::<bool>(),
     )
         .prop_map(|(name, dependencies, is_injected)| ModuleWithDependencies {

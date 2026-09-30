@@ -8,7 +8,7 @@ use std::process::Command;
 /// Helper to run quality checks CLI command
 fn run_quality_checks_command(args: &[&str]) -> std::process::Output {
     // Cargo builds the binary and exports its exact path to integration tests
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_wst"));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_autohelper"));
     cmd.args(["quality-checks"]).args(args);
 
     cmd.output()

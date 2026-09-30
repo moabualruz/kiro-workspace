@@ -126,10 +126,7 @@ fn prop_test_execution_is_deterministic() {
         return;
     }
     // Run cargo test multiple times and verify consistent results
-    let mut results = Vec::new();
-
-    results.push(full_suite().status);
-    results.push(full_suite_repeat().status);
+    let results = [full_suite().status, full_suite_repeat().status];
 
     // All runs should have the same exit status
     let first_result = results[0];
