@@ -94,12 +94,12 @@ fn project_metadata_strategy() -> impl Strategy<Value = ProjectMetadata> {
         )
 }
 
-/// Property 2: Documentation Presence and Completeness
-///
-/// For any project, after `create_all()` completes, all required documentation files
-/// SHALL exist with correct content.
-///
-/// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
+// Property 2: Documentation Presence and Completeness
+//
+// For any project, after `create_all()` completes, all required documentation files
+// SHALL exist with correct content.
+//
+// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
 proptest! {
     #[test]
     fn prop_documentation_files_created_after_create_all(metadata in project_metadata_strategy()) {
@@ -144,12 +144,12 @@ proptest! {
     }
 }
 
-/// Property: Documentation files contain expected content
-///
-/// For any project, after `create_all()` completes, all documentation files
-/// SHALL contain expected content sections.
-///
-/// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
+// Property: Documentation files contain expected content
+//
+// For any project, after `create_all()` completes, all documentation files
+// SHALL contain expected content sections.
+//
+// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
 proptest! {
     #[test]
     fn prop_documentation_content_is_correct(metadata in project_metadata_strategy()) {
@@ -208,12 +208,12 @@ proptest! {
     }
 }
 
-/// Property: Verification detects all created files
-///
-/// For any project, after `create_all()` completes, `verify_documentation()`
-/// SHALL detect all created files.
-///
-/// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
+// Property: Verification detects all created files
+//
+// For any project, after `create_all()` completes, `verify_documentation()`
+// SHALL detect all created files.
+//
+// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
 proptest! {
     #[test]
     fn prop_verification_detects_created_files(metadata in project_metadata_strategy()) {
@@ -245,12 +245,12 @@ proptest! {
     }
 }
 
-/// Property: Documentation creator is idempotent
-///
-/// For any project, calling `create_all()` multiple times should produce
-/// the same result (idempotent operation).
-///
-/// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
+// Property: Documentation creator is idempotent
+//
+// For any project, calling `create_all()` multiple times should produce
+// the same result (idempotent operation).
+//
+// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
 proptest! {
     #[test]
     fn prop_documentation_creation_is_idempotent(metadata in project_metadata_strategy()) {
@@ -290,12 +290,12 @@ proptest! {
     }
 }
 
-/// Property: Documentation files are readable
-///
-/// For any project, after `create_all()` completes, all documentation files
-/// SHALL be readable and contain valid UTF-8 content.
-///
-/// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
+// Property: Documentation files are readable
+//
+// For any project, after `create_all()` completes, all documentation files
+// SHALL be readable and contain valid UTF-8 content.
+//
+// **Validates: Requirements M9-2.1, M9-2.2, M9-2.3, M9-2.4**
 proptest! {
     #[test]
     fn prop_documentation_files_are_readable(metadata in project_metadata_strategy()) {
@@ -312,7 +312,7 @@ proptest! {
         // Property: All created files should be readable
         for file_path in &report.files_created {
             let content = std::fs::read_to_string(file_path)
-                .expect(&format!("Failed to read file: {:?}", file_path));
+                .unwrap_or_else(|_| panic!("Failed to read file: {:?}", file_path));
             prop_assert!(!content.is_empty(), "File should not be empty: {:?}", file_path);
         }
     }

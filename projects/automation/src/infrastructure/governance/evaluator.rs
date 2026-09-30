@@ -232,7 +232,7 @@ impl RuleEvaluator {
         // Multiple rules matched, use priority-based resolution
         // Sort by priority (descending)
         let mut sorted = results.to_vec();
-        sorted.sort_by(|a, b| b.priority.cmp(&a.priority));
+        sorted.sort_by_key(|a| std::cmp::Reverse(a.priority));
 
         // Check for contradictions
         let has_allow = sorted.iter().any(|r| {

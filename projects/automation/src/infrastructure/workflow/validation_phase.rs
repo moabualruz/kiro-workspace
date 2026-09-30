@@ -475,9 +475,9 @@ impl ValidationPhaseHandler {
                         validation = validation.add_warning(issue);
                     }
                 },
-                "error_handling" => {
+                "error_handling"
                     // Check error handling
-                    if code.contains("unwrap()") {
+                    if code.contains("unwrap()") => {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Quality,
                             Severity::Warning,
@@ -487,8 +487,7 @@ impl ValidationPhaseHandler {
                         )
                         .with_suggested_fix("Use ? operator or match statement".to_string());
                         validation = validation.add_warning(issue);
-                    }
-                },
+                    },
                 _ => {},
             }
         }
@@ -519,9 +518,9 @@ impl ValidationPhaseHandler {
                         validation = validation.add_warning(issue);
                     }
                 },
-                "logging" => {
+                "logging"
                     // Check if code includes logging
-                    if !code.contains("log::") && !code.contains("println!") {
+                    if !code.contains("log::") && !code.contains("println!") => {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Compliance,
                             Severity::Info,
@@ -530,8 +529,7 @@ impl ValidationPhaseHandler {
                             "logging".to_string(),
                         );
                         validation = validation.add_warning(issue);
-                    }
-                },
+                    },
                 _ => {},
             }
         }
@@ -567,9 +565,9 @@ impl ValidationPhaseHandler {
                         validation = validation.add_error(issue);
                     }
                 },
-                "input_validation" => {
+                "input_validation"
                     // Check for input validation
-                    if code.contains("fn handle_request") && !code.contains("validate") {
+                    if code.contains("fn handle_request") && !code.contains("validate") => {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Security,
                             Severity::Warning,
@@ -579,8 +577,7 @@ impl ValidationPhaseHandler {
                         )
                         .with_suggested_fix("Add input validation before processing".to_string());
                         validation = validation.add_warning(issue);
-                    }
-                },
+                    },
                 _ => {},
             }
         }

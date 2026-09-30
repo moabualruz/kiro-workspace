@@ -28,7 +28,7 @@ fn test_audit_workflow_creates_report() {
 
     // Generate report
     let report = reporter
-        .generate_report(&[vulnerability.clone()])
+        .generate_report(std::slice::from_ref(&vulnerability))
         .expect("Report generation should succeed");
 
     // Verify report contains vulnerability information

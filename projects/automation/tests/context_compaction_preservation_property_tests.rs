@@ -8,7 +8,7 @@
 use proptest::prelude::*;
 use workspace_tools::infrastructure::llm_integration::context_compaction::{
     CompactionConfig, ContentItem, ContextCompactor, DefaultContextCompactor,
-    EmbeddingContextCompactor, MockEmbeddingProvider, MockSummaryProvider, SummaryContextCompactor,
+    EmbeddingContextCompactor, SummaryContextCompactor,
 };
 
 /// Strategy for generating valid content items
@@ -190,7 +190,7 @@ async fn prop_reduction_percentage_accurate() {
 /// also respect the token budget.
 #[tokio::test]
 async fn prop_embedding_compaction_respects_budget() {
-    let config = CompactionConfig::default();
+    let _config = CompactionConfig::default();
     let compactor = EmbeddingContextCompactor::with_mock();
 
     proptest!(|(items in content_items_strategy(), target_tokens in 100usize..=5000usize)| {
@@ -211,7 +211,7 @@ async fn prop_embedding_compaction_respects_budget() {
 /// also respect the token budget.
 #[tokio::test]
 async fn prop_summary_compaction_respects_budget() {
-    let config = CompactionConfig::default();
+    let _config = CompactionConfig::default();
     let compactor = SummaryContextCompactor::with_mock();
 
     proptest!(|(items in content_items_strategy(), target_tokens in 100usize..=5000usize)| {

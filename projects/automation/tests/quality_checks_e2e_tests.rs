@@ -3,7 +3,6 @@
 //! Tests the full quality checks pipeline through the CLI interface,
 //! including command parsing, output formatting, and exit codes.
 
-use std::path::PathBuf;
 use std::process::Command;
 
 /// Helper to run quality checks CLI command
@@ -13,7 +12,7 @@ fn run_quality_checks_command(args: &[&str]) -> std::process::Output {
         .arg("--bin")
         .arg("workspace-tools")
         .arg("--")
-        .args(&["quality-checks"])
+        .args(["quality-checks"])
         .args(args);
 
     cmd.output()

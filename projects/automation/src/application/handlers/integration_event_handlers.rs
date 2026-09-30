@@ -178,7 +178,7 @@ mod tests {
 
     #[test]
     fn test_external_api_called_handler_default() {
-        let handler = ExternalApiCalledHandler::default();
+        let handler = ExternalApiCalledHandler;
         assert_eq!(handler.name(), "ExternalApiCalledHandler");
     }
 

@@ -28,7 +28,7 @@ fn prop_all_tests_execute() {
     // This test verifies that cargo test --all executes all tests
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["test", "--all"])
+        .args(["test", "--all"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all");
@@ -60,7 +60,7 @@ fn prop_all_test_types_execute() {
     // This test verifies that all test types are executed
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["test", "--all", "--", "--nocapture"])
+        .args(["test", "--all", "--", "--nocapture"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all");
@@ -98,7 +98,7 @@ fn prop_test_execution_is_deterministic() {
     for _ in 0..2 {
         let output = Command::new("cargo")
             .env(NESTED_ENV, "1")
-            .args(&["test", "--all"])
+            .args(["test", "--all"])
             .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo test --all");
@@ -129,7 +129,7 @@ fn prop_tests_cover_all_modules() {
     // This test verifies that tests are present for all modules
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["test", "--all", "--", "--list"])
+        .args(["test", "--all", "--", "--list"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all --list");
@@ -159,7 +159,7 @@ proptest! {
         }
         // Run cargo test and verify it completes
         let output = Command::new("cargo").env(NESTED_ENV, "1")
-            .args(&["test", "--all"])
+            .args(["test", "--all"])
             .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo test --all");
@@ -185,7 +185,7 @@ fn prop_property_based_tests_execute() {
     // This test verifies that property-based tests execute
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["test", "--all", "prop_"])
+        .args(["test", "--all", "prop_"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all prop_");
@@ -217,7 +217,7 @@ fn prop_integration_tests_execute() {
     // This test verifies that integration tests execute
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["test", "--all", "--test", "*"])
+        .args(["test", "--all", "--test", "*"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all --test");
@@ -242,7 +242,7 @@ fn prop_unit_tests_execute() {
     // This test verifies that unit tests execute
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["test", "--all", "--lib"])
+        .args(["test", "--all", "--lib"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test --all --lib");

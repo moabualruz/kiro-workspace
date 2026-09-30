@@ -68,12 +68,10 @@ impl InitializationConfig {
                     ));
                 }
             },
-            WorkspaceType::OpenSource => {
-                if self.community.is_none() {
-                    return Err(CoreError::InvalidIdentity(
-                        "Open-source workspace requires community name".to_string(),
-                    ));
-                }
+            WorkspaceType::OpenSource if self.community.is_none() => {
+                return Err(CoreError::InvalidIdentity(
+                    "Open-source workspace requires community name".to_string(),
+                ));
             },
             _ => {},
         }

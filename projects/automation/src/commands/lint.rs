@@ -216,9 +216,9 @@ fn get_lint_command(
             #[cfg(not(target_os = "windows"))]
             {
                 if should_fix {
-                    return ("./gradlew", vec!["ktlintFormat"]);
+                    ("./gradlew", vec!["ktlintFormat"])
                 } else {
-                    return ("./gradlew", vec!["ktlintCheck"]);
+                    ("./gradlew", vec!["ktlintCheck"])
                 }
             }
         },

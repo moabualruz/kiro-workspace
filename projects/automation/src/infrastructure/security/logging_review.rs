@@ -420,7 +420,7 @@ impl LoggingReview {
     /// Get all findings sorted by risk level (highest first).
     pub fn findings_by_risk(&self) -> Vec<&LoggingFinding> {
         let mut findings: Vec<_> = self.findings.iter().collect();
-        findings.sort_by(|a, b| b.risk_level.cmp(&a.risk_level));
+        findings.sort_by_key(|a| std::cmp::Reverse(a.risk_level));
         findings
     }
 

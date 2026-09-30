@@ -159,7 +159,7 @@ mod tests {
 
     impl PrivateRefScanner for MockPrivateRefScanner {
         fn scan_private_refs(&self, _project_root: &Path) -> LegalResult<Vec<PrivateReference>> {
-            Ok(self.result.lock().unwrap().take().unwrap_or_else(Vec::new))
+            Ok(self.result.lock().unwrap().take().unwrap_or_default())
         }
 
         fn remove_private_refs(&self, _project_root: &Path) -> LegalResult<Vec<PrivateReference>> {

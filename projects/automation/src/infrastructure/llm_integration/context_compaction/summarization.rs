@@ -236,7 +236,7 @@ mod tests {
         let compactor = SummaryContextCompactor::new(config, Box::new(MockSummaryProvider));
 
         assert!(compactor.should_summarize(&"a".repeat(200)));
-        assert!(!compactor.should_summarize(&"short"));
+        assert!(!compactor.should_summarize("short"));
     }
 
     #[test]

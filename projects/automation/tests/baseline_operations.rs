@@ -250,7 +250,7 @@ fn test_baseline_roundtrip_preserves_data() {
     for (name, result) in &baseline.benchmarks {
         let deserialized_result = deserialized
             .get_result(name)
-            .expect(&format!("Missing result: {}", name));
+            .unwrap_or_else(|| panic!("Missing result: {}", name));
         assert_eq!(result, deserialized_result);
     }
 }
@@ -286,7 +286,7 @@ fn test_baseline_multiple_results() {
     for i in 0..10 {
         let result = baseline
             .get_result(&format!("benchmark_{}", i))
-            .expect(&format!("Missing benchmark_{}", i));
+            .unwrap_or_else(|| panic!("Missing benchmark_{}", i));
         assert_eq!(result.mean_us, 1000.0 + (i as f64 * 100.0));
     }
 }

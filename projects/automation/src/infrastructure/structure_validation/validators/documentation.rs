@@ -151,7 +151,7 @@ mod tests {
 
         let result = validator.validate(project_root).await.unwrap();
         assert!(!result.passed());
-        assert!(result.violations.len() > 0);
+        assert!(!result.violations.is_empty());
     }
 
     #[tokio::test]
@@ -168,7 +168,7 @@ mod tests {
 
         let result = validator.validate(project_root).await.unwrap();
         assert!(!result.passed());
-        assert!(result.violations.len() > 0);
+        assert!(!result.violations.is_empty());
     }
 
     // Property-based test: Documentation Completeness Verification

@@ -8,7 +8,6 @@
 // NOTE: The GenerateDocsCommandHandler module is not yet implemented
 // These tests are placeholders for future implementation
 // use workspace_tools::commands::documentation::GenerateDocsCommandHandler;
-use std::fs;
 use tempfile::TempDir;
 
 #[test]

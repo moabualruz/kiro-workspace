@@ -27,6 +27,7 @@ use std::collections::HashMap;
 
 /// Represents a module in the codebase
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[allow(dead_code)]
 struct Module {
     name: String,
     path: String,
@@ -53,7 +54,7 @@ enum TypeCategory {
     Handler,
     Command,
     Query,
-    DTO,
+    Dto,
     Adapter,
     Cache,
     Configuration,
@@ -72,7 +73,7 @@ impl TypeCategory {
             TypeCategory::Handler => "Handler",
             TypeCategory::Command => "Command",
             TypeCategory::Query => "Query",
-            TypeCategory::DTO => "DTO",
+            TypeCategory::Dto => "Dto",
             TypeCategory::Adapter => "Adapter",
             TypeCategory::Cache => "Cache",
             TypeCategory::Configuration => "Configuration",
@@ -86,6 +87,7 @@ impl TypeCategory {
 struct ModuleResponsibility {
     module: String,
     responsibility: String,
+    #[allow(dead_code)]
     primary_categories: Vec<TypeCategory>,
     cohesion_score: f32,
 }
@@ -133,12 +135,12 @@ fn analyze_module_cohesion(
         m if m.contains("handlers") => vec![TypeCategory::Handler],
         m if m.contains("commands") => vec![TypeCategory::Command],
         m if m.contains("queries") => vec![TypeCategory::Query],
-        m if m.contains("dtos") => vec![TypeCategory::DTO],
+        m if m.contains("dtos") => vec![TypeCategory::Dto],
         m if m.contains("adapters") => vec![TypeCategory::Adapter],
         m if m.contains("cache") => vec![TypeCategory::Cache],
         m if m.contains("config") => vec![TypeCategory::Configuration],
         m if m.contains("cli") => vec![TypeCategory::Handler], // CLI commands are handlers
-        m if m == "mixed" => vec![TypeCategory::Entity],       // For test purposes
+        "mixed" => vec![TypeCategory::Entity],                 // For test purposes
         _ => vec![TypeCategory::Other],
     };
 
@@ -187,7 +189,7 @@ mod tests {
         assert_eq!(TypeCategory::Handler.name(), "Handler");
         assert_eq!(TypeCategory::Command.name(), "Command");
         assert_eq!(TypeCategory::Query.name(), "Query");
-        assert_eq!(TypeCategory::DTO.name(), "DTO");
+        assert_eq!(TypeCategory::Dto.name(), "Dto");
         assert_eq!(TypeCategory::Adapter.name(), "Adapter");
         assert_eq!(TypeCategory::Cache.name(), "Cache");
         assert_eq!(TypeCategory::Configuration.name(), "Configuration");
@@ -296,7 +298,7 @@ mod tests {
             ExportedType {
                 name: "UserDTO".to_string(),
                 module: "mixed".to_string(),
-                category: TypeCategory::DTO,
+                category: TypeCategory::Dto,
             },
         ];
 
@@ -570,7 +572,7 @@ mod tests {
                 "Implement handlers",
                 vec![TypeCategory::Handler],
             ),
-            ("application/dtos", "Define DTOs", vec![TypeCategory::DTO]),
+            ("application/dtos", "Define DTOs", vec![TypeCategory::Dto]),
             (
                 "application/services",
                 "Implement services",

@@ -41,17 +41,20 @@ struct TraitAbstraction {
 
 impl TraitAbstraction {
     /// Check if the trait has all required methods
+    #[allow(dead_code)]
     fn has_all_required_methods(&self) -> bool {
         // All methods should be present
         !self.methods.is_empty()
     }
 
     /// Check if all methods are documented
+    #[allow(dead_code)]
     fn all_methods_documented(&self) -> bool {
         self.methods.iter().all(|m| m.has_documentation)
     }
 
     /// Check if trait is complete
+    #[allow(dead_code)]
     fn is_complete(&self) -> bool {
         self.has_all_required_methods() && self.all_methods_documented()
     }
@@ -217,7 +220,6 @@ fn test_code_generator_trait_completeness() {
 
     // If this compiles, all required methods are present
     let _gen = generator.clone();
-    assert!(true, "CodeGenerator trait has all required methods");
 }
 
 /// Test that StandardsValidator trait has all required methods
@@ -289,7 +291,6 @@ fn test_standards_validator_trait_completeness() {
 
     let validator: Arc<dyn StandardsValidator> = Arc::new(MockValidator);
     let _val = validator.clone();
-    assert!(true, "StandardsValidator trait has all required methods");
 }
 
 /// Test that StorageProvider trait has all required methods
@@ -368,5 +369,4 @@ fn test_storage_provider_trait_completeness() {
 
     let storage: Arc<dyn StorageProvider> = Arc::new(MockStorage);
     let _stor = storage.clone();
-    assert!(true, "StorageProvider trait has all required methods");
 }

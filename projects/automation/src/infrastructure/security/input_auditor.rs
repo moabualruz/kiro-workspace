@@ -849,7 +849,7 @@ impl InputAuditor {
         }
 
         // Sort recommendations by priority
-        recommendations.sort_by(|a, b| b.priority.cmp(&a.priority));
+        recommendations.sort_by_key(|a| std::cmp::Reverse(a.priority));
 
         Ok(recommendations)
     }
@@ -1076,7 +1076,7 @@ mod tests {
 
     #[test]
     fn test_input_auditor_default() {
-        let auditor = InputAuditor::default();
+        let auditor = InputAuditor;
         assert_eq!(format!("{:?}", auditor), "InputAuditor");
     }
 }

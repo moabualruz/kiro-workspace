@@ -88,7 +88,7 @@ impl StandardsFileWatcher {
 
         // Check for deleted files
         let mut deleted = Vec::new();
-        for (path, _) in last_modified.iter() {
+        for path in last_modified.keys() {
             if !path.exists() {
                 deleted.push(path.clone());
                 let _ = tx.send(WatchEvent::Deleted(path.clone()));

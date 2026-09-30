@@ -262,7 +262,7 @@ mod tests {
 
     #[test]
     fn test_workspace_created_handler_default() {
-        let handler = WorkspaceCreatedHandler::default();
+        let handler = WorkspaceCreatedHandler;
         assert_eq!(handler.name(), "WorkspaceCreatedHandler");
     }
 

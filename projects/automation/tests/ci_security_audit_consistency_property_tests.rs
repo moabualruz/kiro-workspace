@@ -196,7 +196,7 @@ fn prop_security_audit_fails_on_vulnerabilities() {
     // This test verifies that cargo audit fails when vulnerabilities are found
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["audit"])
+        .args(["audit"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo audit");

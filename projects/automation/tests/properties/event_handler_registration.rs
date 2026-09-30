@@ -30,6 +30,7 @@ struct TestEvent {
 /// Handler that tracks calls
 struct TrackingHandler {
     call_count: Arc<AtomicUsize>,
+    #[allow(dead_code)]
     handler_id: u32,
 }
 
@@ -41,6 +42,7 @@ impl TrackingHandler {
         }
     }
 
+    #[allow(dead_code)]
     fn get_call_count(&self) -> usize {
         self.call_count.load(Ordering::SeqCst)
     }
@@ -321,8 +323,7 @@ fn test_multiple_handlers_different_priorities() {
 
     for i in 0..3 {
         let handler = Arc::new(TrackingHandler::new(i));
-        let metadata =
-            HandlerMetadata::new(format!("Handler{}", i), "TestEvent".to_string(), i as u32);
+        let metadata = HandlerMetadata::new(format!("Handler{}", i), "TestEvent".to_string(), i);
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
     }
 

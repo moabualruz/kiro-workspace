@@ -7,6 +7,7 @@
 //! and that command execution works with various inputs.
 
 #[cfg(test)]
+#[allow(clippy::module_inception)]
 mod tests {
     use crate::application::commands::{
         ArchiveProjectCommand, CreateEntityCommand, CreateProjectCommand, DeleteEntityCommand,

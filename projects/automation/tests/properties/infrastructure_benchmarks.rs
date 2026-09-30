@@ -89,8 +89,7 @@ fn prop_infrastructure_benchmark_iteration_minimum() {
         assert!(total_time.as_nanos() > 0 || total_time.as_nanos() == 0, "Total time should be measurable");
 
         // Verify that average time per iteration is reasonable
-        let avg_time_per_iteration = total_time.as_nanos() / iterations as u128;
-        assert!(avg_time_per_iteration > 0 || avg_time_per_iteration == 0, "Average time per iteration should be >= 0");
+        let _avg_time_per_iteration = total_time.as_nanos() / iterations as u128;
     });
 }
 
@@ -258,11 +257,6 @@ fn prop_infrastructure_benchmark_timing_validity() {
             let _ = metadata.len();
             let duration = start.elapsed();
             samples.push(duration.as_nanos());
-        }
-
-        // Verify all samples are non-negative
-        for (i, sample) in samples.iter().enumerate() {
-            assert!(*sample > 0 || *sample == 0, "Sample {} should be >= 0", i);
         }
 
         // Verify samples are reasonable (not excessively large)

@@ -152,7 +152,7 @@ impl TemplateActivationManager {
         }
 
         // Sort by activation time (newest first)
-        activations.sort_by(|a, b| b.activated_at.cmp(&a.activated_at));
+        activations.sort_by_key(|a| std::cmp::Reverse(a.activated_at));
 
         Ok(activations)
     }

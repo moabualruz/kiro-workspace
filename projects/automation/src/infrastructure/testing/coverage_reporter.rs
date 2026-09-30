@@ -403,6 +403,6 @@ mod tests {
     #[test]
     fn test_default_coverage_reporter_creation() {
         let _reporter = DefaultCoverageReporter::new();
-        let _reporter2 = DefaultCoverageReporter::default();
+        let _reporter2 = DefaultCoverageReporter;
     }
 }

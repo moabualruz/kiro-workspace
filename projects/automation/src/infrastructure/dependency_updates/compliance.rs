@@ -854,6 +854,6 @@ mod tests {
 
         let cert = generator.generate(&report).unwrap();
         assert!(!cert.signature.is_empty());
-        assert!(cert.signature.len() > 0);
+        assert!(!cert.signature.is_empty());
     }
 }

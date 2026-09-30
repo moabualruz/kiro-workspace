@@ -28,7 +28,7 @@ fn prop_compilation_succeeds() {
     // This test verifies that compilation succeeds on the current platform
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["check", "--all-targets"])
+        .args(["check", "--all-targets"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo check");
@@ -53,7 +53,7 @@ fn prop_tests_pass_on_current_platform() {
     // This test verifies that tests pass on the current platform
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["test", "--all"])
+        .args(["test", "--all"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test");
@@ -79,7 +79,7 @@ fn prop_formatting_consistent_across_platforms() {
     // This test verifies that formatting is consistent
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["fmt", "--check"])
+        .args(["fmt", "--check"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo fmt");
@@ -106,7 +106,7 @@ fn prop_linting_consistent_across_platforms() {
     // This test verifies that linting is consistent
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&[
+        .args([
             "clippy",
             "--all-targets",
             "--all-features",
@@ -145,7 +145,7 @@ proptest! {
 
         for _ in 0..2 {
             let output = Command::new("cargo").env(NESTED_ENV, "1")
-                .args(&["build", "--all-targets"])
+                .args(["build", "--all-targets"])
                 .current_dir(env!("CARGO_MANIFEST_DIR"))
                 .output()
                 .expect("Failed to run cargo build");
@@ -179,7 +179,7 @@ fn prop_no_platform_specific_code_in_core() {
 
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["check", "--all-targets"])
+        .args(["check", "--all-targets"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo check");
@@ -204,7 +204,7 @@ fn prop_dependencies_are_platform_independent() {
     // This test verifies that dependencies work on the current platform
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["build", "--all-targets"])
+        .args(["build", "--all-targets"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo build");
@@ -229,7 +229,7 @@ fn prop_tests_are_platform_independent() {
     // This test verifies that tests are platform-independent
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["test", "--all", "--", "--nocapture"])
+        .args(["test", "--all", "--", "--nocapture"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test");
@@ -255,7 +255,7 @@ fn prop_benchmarks_run_on_current_platform() {
     // This test verifies that benchmarks run on the current platform
     let output = Command::new("cargo")
         .env(NESTED_ENV, "1")
-        .args(&["bench"])
+        .args(["bench"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo bench");

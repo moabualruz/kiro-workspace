@@ -4,6 +4,7 @@
 //! and LazyModuleLoader in the startup sequence.
 
 #[cfg(test)]
+#[allow(clippy::module_inception)]
 mod startup_integration_tests {
     use std::sync::Arc;
     use std::time::Duration;

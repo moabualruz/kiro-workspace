@@ -17,7 +17,7 @@ use std::process::Command;
 fn prop_structure_validator_detects_violations() {
     // This test verifies that the structure validator can detect violations
     let output = Command::new("bash")
-        .args(&["scripts/validate-structure.sh"])
+        .args(["scripts/validate-structure.sh"])
         .current_dir(".")
         .output()
         .expect("Failed to run structure validation script");
@@ -151,7 +151,7 @@ proptest! {
 
         for _ in 0..2 {
             let output = Command::new("bash")
-                .args(&["scripts/validate-structure.sh"])
+                .args(["scripts/validate-structure.sh"])
                 .current_dir(".")
                 .output()
                 .expect("Failed to run structure validation script");

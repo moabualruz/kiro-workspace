@@ -1,6 +1,7 @@
 //! Unit tests for structure validation core types and configuration
 
 #[cfg(test)]
+#[allow(clippy::module_inception)]
 mod tests {
     use crate::infrastructure::structure_validation::config::*;
     use crate::infrastructure::structure_validation::error::*;

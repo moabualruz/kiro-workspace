@@ -175,7 +175,7 @@ impl AnalyticsReporter {
 
         // Sort templates by usage
         let mut top_templates_vec: Vec<_> = top_templates.into_iter().collect();
-        top_templates_vec.sort_by(|a, b| b.1.cmp(&a.1));
+        top_templates_vec.sort_by_key(|a| std::cmp::Reverse(a.1));
         let top_templates = top_templates_vec.into_iter().take(5).collect();
 
         Ok(ExecutiveSummary {

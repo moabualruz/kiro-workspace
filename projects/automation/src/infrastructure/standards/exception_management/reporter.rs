@@ -331,7 +331,7 @@ impl ExceptionReporter for DefaultExceptionReporter {
             .collect();
 
         // Sort by exception count (descending)
-        stats.sort_by(|a, b| b.exception_count.cmp(&a.exception_count));
+        stats.sort_by_key(|a| std::cmp::Reverse(a.exception_count));
 
         // Limit results
         stats.truncate(limit);

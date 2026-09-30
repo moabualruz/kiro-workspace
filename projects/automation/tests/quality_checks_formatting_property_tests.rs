@@ -47,13 +47,9 @@ async fn test_formatting_check_execution_time_recorded() {
 
     assert!(result.is_ok(), "Formatting check should succeed");
 
-    let check_result = result.unwrap();
+    let _check_result = result.unwrap();
 
     // Verify execution time is recorded (even if zero)
-    assert!(
-        check_result.execution_time.as_nanos() >= 0,
-        "Execution time should be recorded"
-    );
 }
 
 #[tokio::test]

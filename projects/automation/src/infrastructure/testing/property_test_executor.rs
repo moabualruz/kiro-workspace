@@ -541,7 +541,7 @@ mod tests {
     #[test]
     fn test_default_property_test_executor_creation() {
         let _executor = DefaultPropertyTestExecutor::new();
-        let _executor2 = DefaultPropertyTestExecutor::default();
+        let _executor2 = DefaultPropertyTestExecutor;
     }
 
     #[test]

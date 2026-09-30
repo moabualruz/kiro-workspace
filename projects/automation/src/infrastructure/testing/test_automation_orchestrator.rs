@@ -204,7 +204,7 @@ mod tests {
     #[test]
     fn test_default_test_automation_orchestrator_creation() {
         let _orchestrator = DefaultTestAutomationOrchestrator::new();
-        let _orchestrator2 = DefaultTestAutomationOrchestrator::default();
+        let _orchestrator2 = DefaultTestAutomationOrchestrator;
     }
 
     #[test]

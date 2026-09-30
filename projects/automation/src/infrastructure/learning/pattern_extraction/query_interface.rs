@@ -278,7 +278,7 @@ impl PatternQueryInterface {
     pub async fn get_trending_patterns(&self, limit: usize) -> Result<Vec<ExtractedPattern>> {
         let all_patterns = self.storage.query_by_type(PatternType::Naming).await?;
         let mut sorted = all_patterns;
-        sorted.sort_by(|a, b| b.frequency.cmp(&a.frequency));
+        sorted.sort_by_key(|a| std::cmp::Reverse(a.frequency));
         Ok(sorted.into_iter().take(limit).collect())
     }
 

@@ -229,7 +229,7 @@ mod command_bus_properties {
         for i in 0..3 {
             let command = TestCommand {
                 id: format!("test-{}", i),
-                value: i as i32,
+                value: i,
             };
             let result = bus.dispatch(command).await;
             assert!(result.is_ok());
@@ -310,7 +310,7 @@ mod command_bus_properties {
             for i in 0..5 {
                 let command = TestCommand {
                     id: format!("test-{}", i),
-                    value: i as i32,
+                    value: i,
                 };
                 let result = bus.dispatch(command).await;
                 assert!(result.is_ok());
@@ -557,7 +557,7 @@ mod command_bus_properties {
             for i in 0..5 {
                 let command = TestCommand {
                     id: format!("test-{}", i),
-                    value: i as i32,
+                    value: i,
                 };
                 let result = bus.dispatch(command).await;
 

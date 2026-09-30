@@ -73,7 +73,7 @@ async fn test_orchestrator_missing_directory() {
     let config = StructureValidationConfig::new(Language::Rust);
     let orchestrator = DefaultStructureValidationOrchestrator::new(config);
 
-    let result = orchestrator.validate(&project_root).await;
+    let result = orchestrator.validate(project_root).await;
     assert!(result.is_ok());
 
     let report = result.unwrap();
@@ -229,7 +229,7 @@ async fn test_orchestrator_exit_code_failure() {
     let config = StructureValidationConfig::new(Language::Rust);
     let orchestrator = DefaultStructureValidationOrchestrator::new(config);
 
-    let report = orchestrator.validate(&project_root).await.unwrap();
+    let report = orchestrator.validate(project_root).await.unwrap();
     let exit_code = orchestrator.get_exit_code(Some(&report), None);
 
     assert_eq!(exit_code, 1);
@@ -285,7 +285,7 @@ async fn test_orchestrator_multiple_validators_mixed_results() {
     let config = StructureValidationConfig::new(Language::Rust);
     let orchestrator = DefaultStructureValidationOrchestrator::new(config);
 
-    let report = orchestrator.validate(&project_root).await.unwrap();
+    let report = orchestrator.validate(project_root).await.unwrap();
 
     // Should have results from all 4 validators
     assert_eq!(report.results.len(), 4);

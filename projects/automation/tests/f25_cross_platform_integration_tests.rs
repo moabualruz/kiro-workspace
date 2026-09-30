@@ -388,7 +388,7 @@ mod tests {
 
             // Empty binary should fail integrity check
             assert!(
-                !verification_result.binary_exists || verification_result.errors.len() > 0,
+                !verification_result.binary_exists || !verification_result.errors.is_empty(),
                 "Empty binary for target {} should fail verification",
                 target.name
             );

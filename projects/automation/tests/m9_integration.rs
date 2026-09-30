@@ -11,7 +11,6 @@
 //!
 //! Implements Requirements M9-1, M9-2, M9-3, M9-4
 
-use std::path::PathBuf;
 use tempfile::TempDir;
 use workspace_tools::commands::m9_release;
 
@@ -231,7 +230,7 @@ async fn test_m9_report_timestamp() {
     let report = result.unwrap();
 
     // Verify timestamp is set
-    assert!(report.timestamp.to_rfc3339().len() > 0);
+    assert!(!report.timestamp.to_rfc3339().is_empty());
 
     // Verify timestamp is in the report file
     let report_path = project_root.join("m9-release-report.md");
@@ -266,7 +265,7 @@ async fn test_m9_phase_durations_recorded() {
 }
 
 // Helper function to initialize a test git repository
-fn initialize_test_git_repo(path: &PathBuf) {
+fn initialize_test_git_repo(path: &std::path::Path) {
     // Create minimal git repository structure
     let git_dir = path.join(".git");
     std::fs::create_dir_all(&git_dir).expect("Failed to create .git directory");
