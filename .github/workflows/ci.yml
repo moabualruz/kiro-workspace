@@ -135,8 +135,11 @@ jobs:
         working-directory: .
       - name: Isolate Cargo output
         run: printf 'CARGO_TARGET_DIR=%s/cargo-%s-%s-test\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      # The suite drives cargo fmt and cargo clippy through the CLI and its quality-check tests
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --all-features --locked
+        with:
+          components: clippy, rustfmt
+      - run: cargo test --all-features --locked --no-fail-fast
         env:
           WORKSPACE_TOOLS_TEST_SANDBOX: offline-provider-loopback-v1
 
@@ -190,7 +193,7 @@ jobs:
           mkdir -p "$root/fmt" "$root/clippy" "$root/test" "$root/docs"
           (cargo fmt --all -- --check >"$root/fmt/result.log" 2>&1) & fmt_pid=$!
           (CARGO_TARGET_DIR="$root/clippy/target" cargo clippy --all-targets --all-features --locked -- -D warnings >"$root/clippy/result.log" 2>&1) & clippy_pid=$!
-          (CARGO_TARGET_DIR="$root/test/target" WORKSPACE_TOOLS_TEST_SANDBOX=offline-provider-loopback-v1 cargo test --all-features --locked >"$root/test/result.log" 2>&1) & test_pid=$!
+          (CARGO_TARGET_DIR="$root/test/target" WORKSPACE_TOOLS_TEST_SANDBOX=offline-provider-loopback-v1 cargo test --all-features --locked --no-fail-fast >"$root/test/result.log" 2>&1) & test_pid=$!
           (cargo doc --no-deps --all-features --locked >"$root/docs/result.log" 2>&1) & docs_pid=$!
           fmt_status=0; wait "$fmt_pid" || fmt_status=$?
           clippy_status=0; wait "$clippy_pid" || clippy_status=$?
