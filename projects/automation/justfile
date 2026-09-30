@@ -1,0 +1,7 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+ci:
+    cargo fmt --all -- --check
+    cargo clippy --all-targets --all-features --locked -- -D warnings
+    WORKSPACE_TOOLS_TEST_SANDBOX=offline-provider-loopback-v1 cargo test --all-features --locked --no-fail-fast
+    cargo doc --no-deps --all-features --locked
