@@ -206,7 +206,7 @@ jobs:
     name: Required CI gate
     needs: [prepare, fmt, clippy, test, docs, fork-pr]
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     steps:
       - name: Require every applicable gate to pass
         env:

@@ -57,6 +57,7 @@ abort "fork gates must run in parallel" unless fork_run.scan(/& [a-z_]+_pid=\$!/
 aggregate = jobs.fetch("required-gate")
 abort "required aggregate must always run" unless aggregate.fetch("if").include?("always()")
 abort "required aggregate must include every gate" unless Array(aggregate.fetch("needs")) == %w[prepare fmt clippy test docs fork-pr]
+abort "required aggregate must run on the self-hosted pool, hosted minutes are billing-blocked" unless aggregate.fetch("runs-on") == %w[self-hosted linux x64 generic]
 aggregate_run = aggregate.fetch("steps").find { |step| step["name"] == "Require every applicable gate to pass" }.fetch("run")
 Dir.mktmpdir("ci-runner-contract-") do |repo|
   good = { "IS_FORK_PR" => "false", "PREPARE_RESULT" => "success", "FMT_RESULT" => "success", "CLIPPY_RESULT" => "success", "TEST_RESULT" => "success", "DOCS_RESULT" => "success", "FORK_RESULT" => "skipped" }
