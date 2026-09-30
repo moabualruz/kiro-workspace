@@ -58,12 +58,17 @@ fn prop_core_benchmark_metrics_completeness() {
         let template = create_test_template();
         let context = create_test_context("User");
 
-        // Collect timing samples
+        // Collect timing samples. Each sample times a batch of renders and reports the
+        // per-render mean so a single preempted render cannot dominate the distribution
+        // when the suite runs many tests in parallel.
+        const BATCH: u32 = 25;
         let mut samples = Vec::new();
         for _ in 0..sample_count {
             let start = Instant::now();
-            let _ = TemplateRenderer::render(&template, &context);
-            samples.push(start.elapsed().as_nanos() as f64);
+            for _ in 0..BATCH {
+                let _ = TemplateRenderer::render(&template, &context);
+            }
+            samples.push(start.elapsed().as_nanos() as f64 / f64::from(BATCH));
         }
 
         // Calculate mean
