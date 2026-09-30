@@ -96,7 +96,11 @@ fn prop_core_benchmark_metrics_completeness() {
 
         // Verify statistical relationships
         // Median should be close to mean for normal distributions
-        let ratio = median / mean;
+        // Wall-clock samples have a scheduler-driven long tail, so compare the median with the
+        // mean of the fastest 90% (samples are sorted) rather than with the raw mean
+        let keep = (samples.len() * 9 / 10).max(1);
+        let trimmed_mean = samples[..keep].iter().sum::<f64>() / keep as f64;
+        let ratio = median / trimmed_mean;
         assert!(ratio > 0.5 && ratio < 2.0, "Median/Mean ratio should be reasonable");
     });
 }

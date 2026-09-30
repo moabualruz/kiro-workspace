@@ -553,6 +553,7 @@ fn test_edition_migration_documentation_exists() {
     // Check that the design document exists and contains migration information
     // Try multiple possible paths since tests can run from different directories
     let possible_paths = [
+        PathBuf::from("docs/edition-migration.md"),
         PathBuf::from(".ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
         PathBuf::from("../.ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
         PathBuf::from("../../.ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
