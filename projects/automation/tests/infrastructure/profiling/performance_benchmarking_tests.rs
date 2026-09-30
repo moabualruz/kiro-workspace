@@ -8,7 +8,7 @@
 
 #[cfg(test)]
 mod performance_benchmarking {
-    use std::time::{Duration, Instant};
+    use std::time::Duration;
     use workspace_tools::infrastructure::profiling::performance_measurement::BaselineMetrics as PerfBaselineMetrics;
     use workspace_tools::infrastructure::profiling::PerformanceMeasurement;
 

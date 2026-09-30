@@ -7,13 +7,9 @@ use std::process::Command;
 
 /// Helper to run quality checks CLI command
 fn run_quality_checks_command(args: &[&str]) -> std::process::Output {
-    let mut cmd = Command::new("cargo");
-    cmd.arg("run")
-        .arg("--bin")
-        .arg("workspace-tools")
-        .arg("--")
-        .args(["quality-checks"])
-        .args(args);
+    // Cargo builds the binary and exports its exact path to integration tests
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_wst"));
+    cmd.args(["quality-checks"]).args(args);
 
     cmd.output()
         .expect("Failed to execute quality-checks command")

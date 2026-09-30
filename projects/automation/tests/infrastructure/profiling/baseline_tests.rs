@@ -10,8 +10,7 @@ use std::time::Duration;
 use workspace_tools::infrastructure::profiling::baseline::BaselineManager;
 use workspace_tools::infrastructure::profiling::baseline_impl::ConcreteBaselineManager;
 use workspace_tools::infrastructure::profiling::models::{
-    AnalysisResult, BaselineMetadata, Bottleneck, FunctionMetrics, OptimizationRecommendation,
-    OptimizationStrategy, SystemConfig, WorkloadParams,
+    AnalysisResult, BaselineMetadata, FunctionMetrics, SystemConfig, WorkloadParams,
 };
 
 /// Strategy for generating valid function metrics

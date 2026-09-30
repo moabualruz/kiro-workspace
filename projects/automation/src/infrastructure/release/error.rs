@@ -6,7 +6,7 @@
 //! # Examples
 //!
 //! ```no_run
-//! use automation::infrastructure::release::{ReleaseManager, ReleaseError};
+//! use workspace_tools::infrastructure::release::{ReleaseManager, ReleaseError};
 //! use std::path::PathBuf;
 //!
 //! # async fn example() {
@@ -27,7 +27,7 @@ use std::fmt;
 /// # Examples
 ///
 /// ```no_run
-/// use automation::infrastructure::release::{ReleaseManager, Result};
+/// use workspace_tools::infrastructure::release::{ReleaseManager, Result};
 /// use std::path::PathBuf;
 ///
 /// fn create_release() -> Result<String> {
@@ -45,7 +45,7 @@ pub type Result<T> = std::result::Result<T, ReleaseError>;
 /// # Examples
 ///
 /// ```no_run
-/// use automation::infrastructure::release::{ReleaseManager, ReleaseError};
+/// use workspace_tools::infrastructure::release::{ReleaseManager, ReleaseError};
 /// use std::path::PathBuf;
 ///
 /// # async fn example() {

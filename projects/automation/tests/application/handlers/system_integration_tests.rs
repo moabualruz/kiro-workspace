@@ -10,7 +10,7 @@ mod tests {
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
     use workspace_tools::application::handlers::{
-        domain_event_handlers::*, integration_event_handlers::*, system_event_handlers::*,
+        domain_event_handlers::*, system_event_handlers::*,
     };
     use workspace_tools::application::{event_bus::HandlerMetadata, EventBus};
     use workspace_tools::domain::events::*;

@@ -85,7 +85,7 @@ pub use value_objects::*;
 /// # Examples
 ///
 /// ```
-/// use crate::domain::prelude::*;
+/// use workspace_tools::domain::prelude::*;
 /// ```
 pub mod prelude {
     #[allow(unused_imports)]

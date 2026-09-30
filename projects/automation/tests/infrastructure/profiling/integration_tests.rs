@@ -15,68 +15,9 @@ mod tests {
     use workspace_tools::infrastructure::profiling::{
         AnalysisResult, Analyzer, BaselineManager, BaselineMetadata, BaselineMetrics, Bottleneck,
         ComparisonResult, FunctionImprovement, FunctionMetrics, FunctionRegression,
-        OptimizationRecommendation, OptimizationStrategy, Profiler, ProfilingConfig, ProfilingData,
-        ProfilingDocumentation, ProfilingPipeline, ProfilingSession, Reporter, SystemConfig,
-        ToolValidation, WorkloadParams,
+        OptimizationRecommendation, OptimizationStrategy, ProfilingConfig, ProfilingData,
+        ProfilingDocumentation, ProfilingPipeline, Reporter, SystemConfig, WorkloadParams,
     };
-
-    /// Mock Profiler for testing
-    struct MockProfiler {
-        tools_available: bool,
-    }
-
-    impl MockProfiler {
-        fn new(tools_available: bool) -> Self {
-            Self { tools_available }
-        }
-    }
-
-    impl Profiler for MockProfiler {
-        fn validate_tools(&self) -> Result<ToolValidation> {
-            Ok(ToolValidation {
-                flamegraph_available: self.tools_available,
-                perf_available: self.tools_available,
-                sample_profile_successful: self.tools_available,
-            })
-        }
-
-        fn start_profiling(&mut self, workflow_id: &str) -> Result<ProfilingSession> {
-            Ok(ProfilingSession {
-                id: format!("session-{}", workflow_id),
-                workflow_id: workflow_id.to_string(),
-                start_time: Utc::now(),
-                perf_pid: 1234,
-            })
-        }
-
-        fn stop_profiling(&mut self, session_id: &str) -> Result<ProfilingData> {
-            Ok(ProfilingData {
-                session_id: session_id.to_string(),
-                raw_data: vec![1, 2, 3, 4, 5],
-                perf_output: "function1 100\nfunction2 50\nfunction3 30".to_string(),
-                collection_duration: Duration::from_secs(5),
-            })
-        }
-
-        fn profile_operation<F, R>(
-            &self,
-            operation: F,
-        ) -> Result<workspace_tools::infrastructure::profiling::OperationMetrics>
-        where
-            F: FnOnce() -> R,
-        {
-            let _ = operation();
-            Ok(
-                workspace_tools::infrastructure::profiling::OperationMetrics {
-                    operation_name: "test_op".to_string(),
-                    duration: Duration::from_millis(100),
-                    memory_peak: 1024 * 1024,
-                    memory_allocated: 2 * 1024 * 1024,
-                    memory_freed: 1024 * 1024,
-                },
-            )
-        }
-    }
 
     /// Mock Analyzer for testing
     struct MockAnalyzer;

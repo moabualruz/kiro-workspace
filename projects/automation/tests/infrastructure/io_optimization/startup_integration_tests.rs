@@ -11,8 +11,8 @@ mod startup_integration_tests {
     use tempfile::TempDir;
 
     use workspace_tools::infrastructure::io_optimization::{
-        ConfigurationManager, IOOptimizer, LazyLoadingIntegration, LazyModuleLoader,
-        OptimizedFileOperations, StartupOptimizationContext,
+        ConfigurationManager, IOOptimizer, LazyLoadingIntegration, OptimizedFileOperations,
+        StartupOptimizationContext,
     };
 
     #[test]

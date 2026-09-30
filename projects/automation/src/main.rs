@@ -397,6 +397,10 @@ enum Commands {
         command: MigrateCommands,
     },
 
+    /// Run quality checks (formatting, linting, compilation, security audit)
+    #[command(subcommand, name = "quality-checks")]
+    QualityChecks(cli::quality_checks_commands::QualityChecksCommands),
+
     /// Build the automation tool with quality checks
     ///
     /// Executes cargo build with comprehensive monitoring, metrics collection,
@@ -909,6 +913,12 @@ async fn main() -> Result<()> {
             SnapshotCommands::Accept { pattern } => commands::snapshot::accept(pattern),
             SnapshotCommands::Reject { pattern } => commands::snapshot::reject(pattern),
             SnapshotCommands::Test { filter } => commands::snapshot::test(filter),
+        },
+
+        Commands::QualityChecks(command) => {
+            cli::quality_checks_commands::QualityChecksCommandHandler::new()
+                .handle(command)
+                .await
         },
 
         Commands::Release(command) => match command {

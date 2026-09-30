@@ -4,11 +4,10 @@
 //! and top-10 functions ranking using proptest.
 
 use proptest::prelude::*;
-use std::time::Duration;
 
 use workspace_tools::infrastructure::profiling::analyzer::Analyzer;
 use workspace_tools::infrastructure::profiling::analyzer_impl::ConcreteAnalyzer;
-use workspace_tools::infrastructure::profiling::models::{FunctionMetrics, ProfilingData};
+use workspace_tools::infrastructure::profiling::models::FunctionMetrics;
 
 /// Strategy for generating valid function metrics
 fn function_metrics_strategy() -> impl Strategy<Value = FunctionMetrics> {
@@ -24,30 +23,6 @@ fn function_metrics_strategy() -> impl Strategy<Value = FunctionMetrics> {
             call_count,
             memory_bytes: memory,
             percentage_of_total: 0.0,
-        })
-}
-
-/// Strategy for generating profiling data
-fn profiling_data_strategy() -> impl Strategy<Value = ProfilingData> {
-    (
-        "[a-z0-9]{8}",
-        prop::collection::vec(function_metrics_strategy(), 1..50),
-    )
-        .prop_map(|(session_id, metrics)| {
-            let mut perf_output = String::new();
-            for metric in metrics {
-                perf_output.push_str(&format!(
-                    "{} {}\n",
-                    metric.cpu_time_ms, metric.function_name
-                ));
-            }
-
-            ProfilingData {
-                session_id,
-                raw_data: vec![],
-                perf_output,
-                collection_duration: Duration::from_secs(5),
-            }
         })
 }
 
@@ -167,7 +142,6 @@ proptest! {
 
 #[cfg(test)]
 mod unit_tests {
-    use super::*;
     use std::time::Duration;
     use workspace_tools::infrastructure::profiling::analyzer::Analyzer;
     use workspace_tools::infrastructure::profiling::analyzer_impl::ConcreteAnalyzer;

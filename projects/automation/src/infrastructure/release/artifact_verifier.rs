@@ -14,11 +14,16 @@
 //! # Examples
 //!
 //! ```no_run
-//! use automation::infrastructure::release::ArtifactVerifier;
+//! use workspace_tools::infrastructure::release::ArtifactVerifier;
 //! use std::path::PathBuf;
 //!
 //! let verifier = ArtifactVerifier::new(PathBuf::from("target/release-artifacts"));
-//! let report = verifier.verify_all()?;
+//! let report = verifier.generate_verification_report(
+//!     "1.2.3",
+//!     std::path::Path::new("target/release-artifacts/wst"),
+//!     std::path::Path::new("."),
+//!     None,
+//! )?;
 //!
 //! if report.passed {
 //!     println!("All verification checks passed!");
@@ -68,11 +73,16 @@ pub struct VerificationCheck {
 /// # Examples
 ///
 /// ```no_run
-/// use automation::infrastructure::release::ArtifactVerifier;
+/// use workspace_tools::infrastructure::release::ArtifactVerifier;
 /// use std::path::PathBuf;
 ///
 /// let verifier = ArtifactVerifier::new(PathBuf::from("target/release-artifacts"));
-/// let report = verifier.verify_all()?;
+/// let report = verifier.generate_verification_report(
+///     "1.2.3",
+///     std::path::Path::new("target/release-artifacts/wst"),
+///     std::path::Path::new("."),
+///     None,
+/// )?;
 ///
 /// println!("Verification timestamp: {}", report.timestamp);
 /// println!("Version: {}", report.version);
@@ -106,13 +116,18 @@ pub struct VerificationReport {
 /// # Examples
 ///
 /// ```no_run
-/// use automation::infrastructure::release::ArtifactVerifier;
+/// use workspace_tools::infrastructure::release::ArtifactVerifier;
 /// use std::path::PathBuf;
 ///
 /// let verifier = ArtifactVerifier::new(PathBuf::from("target/release-artifacts"));
 ///
 /// // Run all verification checks
-/// let report = verifier.verify_all()?;
+/// let report = verifier.generate_verification_report(
+///     "1.2.3",
+///     std::path::Path::new("target/release-artifacts/wst"),
+///     std::path::Path::new("."),
+///     None,
+/// )?;
 ///
 /// // Check individual results
 /// for check in &report.checks {

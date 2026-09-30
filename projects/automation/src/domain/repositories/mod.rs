@@ -13,8 +13,8 @@
 //! # Examples
 //!
 //! ```
-//! use crate::domain::repositories::WorkspaceRepository;
-//! use crate::domain::Workspace;
+//! use workspace_tools::domain::repositories::WorkspaceRepository;
+//! use workspace_tools::domain::Workspace;
 //!
 //! // Trait is implemented by infrastructure layer
 //! // let repo: Arc<dyn WorkspaceRepository> = ...;

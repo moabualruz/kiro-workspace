@@ -144,14 +144,14 @@ impl DatasetWriter {
     /// # Example
     ///
     /// ```no_run
-    /// use std::path::PathBuf;
+    /// use std::path::Path;
     /// use workspace_tools::commands::dataset_builder::DatasetWriter;
     ///
     /// // Combined mode (default)
-    /// let writer = DatasetWriter::new(PathBuf::from("."), false);
+    /// let writer = DatasetWriter::new(Path::new("."), false);
     ///
     /// // Split mode
-    /// let writer = DatasetWriter::new(PathBuf::from("."), true);
+    /// let writer = DatasetWriter::new(Path::new("."), true);
     /// ```
     pub fn new(output_dir: &Path, split_mode: bool) -> Self {
         Self {
@@ -381,10 +381,10 @@ impl DatasetWriter {
     /// # Example
     ///
     /// ```no_run
-    /// # use std::path::PathBuf;
+    /// # use std::path::Path;
     /// # use workspace_tools::commands::dataset_builder::{DatasetWriter, DatasetEntry, UnknownReport};
     /// # use workspace_tools::commands::dataset_builder::models::FileType;
-    /// # let writer = DatasetWriter::new(PathBuf::from("."), false);
+    /// # let writer = DatasetWriter::new(Path::new("."), false);
     /// # let entries = vec![];
     /// # let report = UnknownReport::new();
     /// let result = writer.write_all(entries, &report)?;

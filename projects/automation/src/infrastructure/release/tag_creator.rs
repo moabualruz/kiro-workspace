@@ -7,7 +7,7 @@
 //! # Examples
 //!
 //! ```no_run
-//! use automation::infrastructure::release::TagCreator;
+//! use workspace_tools::infrastructure::release::TagCreator;
 //! use std::path::PathBuf;
 //!
 //! let creator = TagCreator::new(PathBuf::from("."));
@@ -32,7 +32,7 @@ use std::process::Command;
 /// # Examples
 ///
 /// ```no_run
-/// use automation::infrastructure::release::TagCreator;
+/// use workspace_tools::infrastructure::release::TagCreator;
 /// use std::path::PathBuf;
 ///
 /// let creator = TagCreator::new(PathBuf::from("."));

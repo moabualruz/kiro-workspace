@@ -19,13 +19,90 @@ use workspace_tools::protocol::handlers::PhaseHandler;
 use workspace_tools::protocol::llm_refinement_handler::LLMRefinementHandler;
 use workspace_tools::protocol::{Artifact, Message, RefinementRequest, RefinementResponse};
 
+/// Loopback stand-in for Ollama on an ephemeral 127.0.0.1 port.
+///
+/// Fails closed: without the offline sandbox marker the test refuses to run, so a
+/// misconfigured harness can never fall through to a live provider.
+async fn spawn_loopback_ollama() -> String {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+    assert_eq!(
+        std::env::var("WORKSPACE_TOOLS_TEST_SANDBOX").as_deref(),
+        Ok("offline-provider-loopback-v1"),
+        "refusing to run: WORKSPACE_TOOLS_TEST_SANDBOX must be offline-provider-loopback-v1"
+    );
+
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+        .await
+        .expect("Failed to bind loopback provider");
+    let addr = listener.local_addr().expect("Loopback address");
+
+    tokio::spawn(async move {
+        while let Ok((mut socket, _)) = listener.accept().await {
+            tokio::spawn(async move {
+                let mut buf = Vec::new();
+                let mut chunk = [0u8; 4096];
+                let head_end = loop {
+                    let n = match socket.read(&mut chunk).await {
+                        Ok(0) | Err(_) => return,
+                        Ok(n) => n,
+                    };
+                    buf.extend_from_slice(&chunk[..n]);
+                    if let Some(pos) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+                        break pos + 4;
+                    }
+                };
+                let head = String::from_utf8_lossy(&buf[..head_end]).to_string();
+                let content_length = head
+                    .lines()
+                    .find_map(|l| {
+                        let (name, value) = l.split_once(':')?;
+                        name.eq_ignore_ascii_case("content-length")
+                            .then(|| value.trim().parse::<usize>().ok())
+                            .flatten()
+                    })
+                    .unwrap_or(0);
+                while buf.len() < head_end + content_length {
+                    match socket.read(&mut chunk).await {
+                        Ok(0) | Err(_) => return,
+                        Ok(n) => buf.extend_from_slice(&chunk[..n]),
+                    }
+                }
+                let request_line = head.lines().next().unwrap_or_default();
+                let (status, body) = if request_line.starts_with("GET /api/tags") {
+                    (
+                        "200 OK",
+                        r#"{"models":[{"name":"loopback-model"}]}"#.to_string(),
+                    )
+                } else if request_line.starts_with("POST /api/generate") {
+                    let generated = "```rust\nfn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n```";
+                    (
+                        "200 OK",
+                        serde_json::json!({ "response": generated, "done": true }).to_string(),
+                    )
+                } else {
+                    ("404 Not Found", "{}".to_string())
+                };
+                let reply = format!(
+                    "HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
+                let _ = socket.write_all(reply.as_bytes()).await;
+                let _ = socket.shutdown().await;
+            });
+        }
+    });
+
+    format!("http://{addr}")
+}
+
 #[tokio::test]
 async fn test_end_to_end_refinement_workflow() {
     // Create LLM configuration
     let config = LLMConfig {
         enabled: true,
         platform: LLMPlatform::Ollama,
-        endpoint: "http://localhost:11434".to_string(),
+        endpoint: spawn_loopback_ollama().await,
         timeout_ms: 30000,
         confidence_threshold: 0.6,
         max_retries: 3,
@@ -72,7 +149,7 @@ async fn test_integration_with_code_generation() {
     let config = LLMConfig {
         enabled: true,
         platform: LLMPlatform::Ollama,
-        endpoint: "http://localhost:11434".to_string(),
+        endpoint: spawn_loopback_ollama().await,
         timeout_ms: 30000,
         confidence_threshold: 0.6,
         max_retries: 3,
@@ -136,7 +213,7 @@ async fn test_integration_with_protocol_layer() {
     let config = LLMConfig {
         enabled: true,
         platform: LLMPlatform::Ollama,
-        endpoint: "http://localhost:11434".to_string(),
+        endpoint: spawn_loopback_ollama().await,
         timeout_ms: 30000,
         confidence_threshold: 0.6,
         max_retries: 3,

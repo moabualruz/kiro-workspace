@@ -19,7 +19,7 @@
 //!
 //! ```no_run
 //! use std::path::PathBuf;
-//! use automation::infrastructure::release::ReleaseManager;
+//! use workspace_tools::infrastructure::release::ReleaseManager;
 //!
 //! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
 //! let manager = ReleaseManager::new(PathBuf::from("."))?;
@@ -49,7 +49,7 @@
 //!
 //! ```no_run
 //! use std::path::PathBuf;
-//! use automation::infrastructure::release::ReleaseManager;
+//! use workspace_tools::infrastructure::release::ReleaseManager;
 //!
 //! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
 //! let manager = ReleaseManager::new(PathBuf::from("."))?;
@@ -63,7 +63,7 @@
 //!
 //! ```no_run
 //! use std::path::PathBuf;
-//! use automation::infrastructure::release::ReleaseManager;
+//! use workspace_tools::infrastructure::release::ReleaseManager;
 //!
 //! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
 //! let manager = ReleaseManager::new(PathBuf::from("."))?;
