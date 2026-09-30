@@ -78,6 +78,11 @@ fn arb_trait_abstraction() -> impl Strategy<Value = TraitAbstraction> {
 
             TraitAbstraction { name, methods }
         })
+        // A trait cannot declare the same method twice, so only generate valid abstractions
+        .prop_filter("method names must be unique", |t| {
+            let mut names = std::collections::HashSet::new();
+            t.methods.iter().all(|m| names.insert(m.name.clone()))
+        })
 }
 
 proptest! {
