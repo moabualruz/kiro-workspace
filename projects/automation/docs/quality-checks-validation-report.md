@@ -25,7 +25,7 @@
 
 **Implementation Details:**
 - Module: `infrastructure/quality_checks/checks/formatting.rs`
-- CLI Command: `cargo run --bin workspace-tools -- quality-checks format`
+- CLI Command: `cargo run --bin wst -- quality-checks format`
 - Configuration: `rustfmt.toml` with standard settings
 - Output: File paths and remediation suggestions
 
@@ -46,7 +46,7 @@
 
 **Implementation Details:**
 - Module: `infrastructure/quality_checks/checks/linting.rs`
-- CLI Command: `cargo run --bin workspace-tools -- quality-checks lint`
+- CLI Command: `cargo run --bin wst -- quality-checks lint`
 - Configuration: `Cargo.toml` with `[lints.clippy]` deny-all policy
 - Output: Warnings with severity levels and remediation guidance
 
@@ -67,7 +67,7 @@
 
 **Implementation Details:**
 - Module: `infrastructure/quality_checks/checks/compilation.rs`
-- CLI Command: `cargo run --bin workspace-tools -- quality-checks compile`
+- CLI Command: `cargo run --bin wst -- quality-checks compile`
 - Configuration: Runs with `--all-targets --all-features`
 - Output: Error messages with line/column information
 
@@ -88,7 +88,7 @@
 
 **Implementation Details:**
 - Module: `infrastructure/quality_checks/checks/security.rs`
-- CLI Command: `cargo run --bin workspace-tools -- quality-checks audit`
+- CLI Command: `cargo run --bin wst -- quality-checks audit`
 - Configuration: Uses official RUSTSEC database
 - Output: Vulnerabilities with severity levels and remediation guidance
 

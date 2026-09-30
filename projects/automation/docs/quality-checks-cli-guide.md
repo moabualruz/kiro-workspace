@@ -10,7 +10,7 @@ The quality checks CLI is built into the workspace-tools binary:
 
 ```bash
 cd automation
-cargo build --bin workspace-tools
+cargo build --bin wst
 ```
 
 ## Basic Usage
@@ -18,7 +18,7 @@ cargo build --bin workspace-tools
 ### Run All Checks
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 ```
 
 This executes all four checks (formatting, linting, compilation, security) in parallel and reports results.
@@ -51,34 +51,34 @@ Total violations: 0
 Run only the formatting check:
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks format
+cargo run --bin wst -- quality-checks format
 ```
 
 Run only the linting check:
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks lint
+cargo run --bin wst -- quality-checks lint
 ```
 
 Run only the compilation check:
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks compile
+cargo run --bin wst -- quality-checks compile
 ```
 
 Run only the security audit:
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks audit
+cargo run --bin wst -- quality-checks audit
 ```
 
 ### Run Specific Check via `run` Command
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks run --check formatting
-cargo run --bin workspace-tools -- quality-checks run --check linting
-cargo run --bin workspace-tools -- quality-checks run --check compilation
-cargo run --bin workspace-tools -- quality-checks run --check security
+cargo run --bin wst -- quality-checks run --check formatting
+cargo run --bin wst -- quality-checks run --check linting
+cargo run --bin wst -- quality-checks run --check compilation
+cargo run --bin wst -- quality-checks run --check security
 ```
 
 ## Command Reference
@@ -89,7 +89,7 @@ Run all quality checks or a specific check.
 
 **Syntax**:
 ```bash
-cargo run --bin workspace-tools -- quality-checks run [OPTIONS]
+cargo run --bin wst -- quality-checks run [OPTIONS]
 ```
 
 **Options**:
@@ -104,19 +104,19 @@ cargo run --bin workspace-tools -- quality-checks run [OPTIONS]
 
 ```bash
 # Run all checks with default output
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 
 # Run specific check
-cargo run --bin workspace-tools -- quality-checks run --check linting
+cargo run --bin wst -- quality-checks run --check linting
 
 # Run with verbose output
-cargo run --bin workspace-tools -- quality-checks run --verbose
+cargo run --bin wst -- quality-checks run --verbose
 
 # Run with JSON output
-cargo run --bin workspace-tools -- quality-checks run --format json
+cargo run --bin wst -- quality-checks run --format json
 
 # Run specific check with verbose JSON output
-cargo run --bin workspace-tools -- quality-checks run --check formatting --verbose --format json
+cargo run --bin wst -- quality-checks run --check formatting --verbose --format json
 ```
 
 ### `quality-checks format`
@@ -125,7 +125,7 @@ Run formatting check only.
 
 **Syntax**:
 ```bash
-cargo run --bin workspace-tools -- quality-checks format [OPTIONS]
+cargo run --bin wst -- quality-checks format [OPTIONS]
 ```
 
 **Options**:
@@ -139,13 +139,13 @@ cargo run --bin workspace-tools -- quality-checks format [OPTIONS]
 
 ```bash
 # Run formatting check
-cargo run --bin workspace-tools -- quality-checks format
+cargo run --bin wst -- quality-checks format
 
 # Run with verbose output
-cargo run --bin workspace-tools -- quality-checks format --verbose
+cargo run --bin wst -- quality-checks format --verbose
 
 # Run with JSON output
-cargo run --bin workspace-tools -- quality-checks format --format json
+cargo run --bin wst -- quality-checks format --format json
 ```
 
 ### `quality-checks lint`
@@ -154,7 +154,7 @@ Run linting check only.
 
 **Syntax**:
 ```bash
-cargo run --bin workspace-tools -- quality-checks lint [OPTIONS]
+cargo run --bin wst -- quality-checks lint [OPTIONS]
 ```
 
 **Options**:
@@ -168,13 +168,13 @@ cargo run --bin workspace-tools -- quality-checks lint [OPTIONS]
 
 ```bash
 # Run linting check
-cargo run --bin workspace-tools -- quality-checks lint
+cargo run --bin wst -- quality-checks lint
 
 # Run with verbose output
-cargo run --bin workspace-tools -- quality-checks lint --verbose
+cargo run --bin wst -- quality-checks lint --verbose
 
 # Run with JSON output
-cargo run --bin workspace-tools -- quality-checks lint --format json
+cargo run --bin wst -- quality-checks lint --format json
 ```
 
 ### `quality-checks compile`
@@ -183,7 +183,7 @@ Run compilation check only.
 
 **Syntax**:
 ```bash
-cargo run --bin workspace-tools -- quality-checks compile [OPTIONS]
+cargo run --bin wst -- quality-checks compile [OPTIONS]
 ```
 
 **Options**:
@@ -197,13 +197,13 @@ cargo run --bin workspace-tools -- quality-checks compile [OPTIONS]
 
 ```bash
 # Run compilation check
-cargo run --bin workspace-tools -- quality-checks compile
+cargo run --bin wst -- quality-checks compile
 
 # Run with verbose output
-cargo run --bin workspace-tools -- quality-checks compile --verbose
+cargo run --bin wst -- quality-checks compile --verbose
 
 # Run with JSON output
-cargo run --bin workspace-tools -- quality-checks compile --format json
+cargo run --bin wst -- quality-checks compile --format json
 ```
 
 ### `quality-checks audit`
@@ -212,7 +212,7 @@ Run security audit only.
 
 **Syntax**:
 ```bash
-cargo run --bin workspace-tools -- quality-checks audit [OPTIONS]
+cargo run --bin wst -- quality-checks audit [OPTIONS]
 ```
 
 **Options**:
@@ -226,13 +226,13 @@ cargo run --bin workspace-tools -- quality-checks audit [OPTIONS]
 
 ```bash
 # Run security audit
-cargo run --bin workspace-tools -- quality-checks audit
+cargo run --bin wst -- quality-checks audit
 
 # Run with verbose output
-cargo run --bin workspace-tools -- quality-checks audit --verbose
+cargo run --bin wst -- quality-checks audit --verbose
 
 # Run with JSON output
-cargo run --bin workspace-tools -- quality-checks audit --format json
+cargo run --bin wst -- quality-checks audit --format json
 ```
 
 ## Output Formats
@@ -323,7 +323,7 @@ The CLI uses standard exit codes:
 **Example**:
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 echo $?  # Prints 0 if all checks passed, 1 if any failed
 ```
 
@@ -338,7 +338,7 @@ Run checks before committing:
 # .git/hooks/pre-commit
 
 cd automation
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 if [ $? -ne 0 ]; then
   echo "Quality checks failed. Fix issues and try again."
   exit 1
@@ -352,7 +352,7 @@ Run checks in CI/CD pipeline:
 ```bash
 # In your CI/CD script
 cd automation
-cargo run --bin workspace-tools -- quality-checks run --format json > quality-check-results.json
+cargo run --bin wst -- quality-checks run --format json > quality-check-results.json
 
 # Check exit code
 if [ $? -ne 0 ]; then
@@ -374,7 +374,7 @@ cargo fmt --all
 cargo clippy --fix
 
 # Re-run checks
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 ```
 
 ### Verbose Debugging
@@ -382,7 +382,7 @@ cargo run --bin workspace-tools -- quality-checks run
 Get detailed output for troubleshooting:
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks run --verbose
+cargo run --bin wst -- quality-checks run --verbose
 ```
 
 ### JSON Output for Parsing
@@ -391,7 +391,7 @@ Get machine-readable output for automation:
 
 ```bash
 # Run checks and save JSON output
-cargo run --bin workspace-tools -- quality-checks run --format json > results.json
+cargo run --bin wst -- quality-checks run --format json > results.json
 
 # Parse with jq
 cat results.json | jq '.total_violations'
@@ -409,10 +409,10 @@ cat results.json | jq '.total_violations'
 cd automation
 
 # Build the binary
-cargo build --bin workspace-tools
+cargo build --bin wst
 
 # Run with full path
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 ```
 
 ### Invalid Check Type
@@ -422,7 +422,7 @@ cargo run --bin workspace-tools -- quality-checks run
 **Solution**:
 ```bash
 # Use valid check types: formatting, linting, compilation, security
-cargo run --bin workspace-tools -- quality-checks run --check formatting
+cargo run --bin wst -- quality-checks run --check formatting
 ```
 
 ### Tool Not Found
@@ -449,7 +449,7 @@ cargo install cargo-audit
 chmod -R u+rw .
 
 # Or run with appropriate permissions
-sudo cargo run --bin workspace-tools -- quality-checks run
+sudo cargo run --bin wst -- quality-checks run
 ```
 
 ## See Also

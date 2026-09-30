@@ -19,6 +19,38 @@ use workspace_tools::protocol::handlers::PhaseHandler;
 use workspace_tools::protocol::llm_refinement_handler::LLMRefinementHandler;
 use workspace_tools::protocol::{Artifact, Message, RefinementRequest, RefinementResponse};
 
+/// Refuse to run unless the harness declared the offline provider sandbox.
+fn require_offline_sandbox(marker: Option<&str>) {
+    assert_eq!(
+        marker,
+        Some("offline-provider-loopback-v1"),
+        "refusing to run: WORKSPACE_TOOLS_TEST_SANDBOX must be offline-provider-loopback-v1"
+    );
+}
+
+#[test]
+#[should_panic(expected = "refusing to run")]
+fn test_sandbox_guard_refuses_unset_marker() {
+    require_offline_sandbox(None);
+}
+
+#[test]
+#[should_panic(expected = "refusing to run")]
+fn test_sandbox_guard_refuses_mismatched_marker() {
+    require_offline_sandbox(Some("live"));
+}
+
+#[test]
+#[should_panic(expected = "refusing to run")]
+fn test_sandbox_guard_refuses_empty_marker() {
+    require_offline_sandbox(Some(""));
+}
+
+#[test]
+fn test_sandbox_guard_accepts_declared_marker() {
+    require_offline_sandbox(Some("offline-provider-loopback-v1"));
+}
+
 /// Loopback stand-in for Ollama on an ephemeral 127.0.0.1 port.
 ///
 /// Fails closed: without the offline sandbox marker the test refuses to run, so a
@@ -26,10 +58,10 @@ use workspace_tools::protocol::{Artifact, Message, RefinementRequest, Refinement
 async fn spawn_loopback_ollama() -> String {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
-    assert_eq!(
-        std::env::var("WORKSPACE_TOOLS_TEST_SANDBOX").as_deref(),
-        Ok("offline-provider-loopback-v1"),
-        "refusing to run: WORKSPACE_TOOLS_TEST_SANDBOX must be offline-provider-loopback-v1"
+    require_offline_sandbox(
+        std::env::var("WORKSPACE_TOOLS_TEST_SANDBOX")
+            .ok()
+            .as_deref(),
     );
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0")

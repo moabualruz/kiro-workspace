@@ -419,12 +419,12 @@ Security: ✗ FAILED
 1. **Build the binary**:
    ```bash
    cd automation
-   cargo build --bin workspace-tools
+   cargo build --bin wst
    ```
 
 2. **Use full command**:
    ```bash
-   cargo run --bin workspace-tools -- quality-checks run
+   cargo run --bin wst -- quality-checks run
    ```
 
 3. **Check binary exists**:
@@ -441,18 +441,18 @@ Security: ✗ FAILED
 1. **Use valid check types**:
    ```bash
    # Valid
-   cargo run --bin workspace-tools -- quality-checks run --check formatting
-   cargo run --bin workspace-tools -- quality-checks run --check linting
-   cargo run --bin workspace-tools -- quality-checks run --check compilation
-   cargo run --bin workspace-tools -- quality-checks run --check security
+   cargo run --bin wst -- quality-checks run --check formatting
+   cargo run --bin wst -- quality-checks run --check linting
+   cargo run --bin wst -- quality-checks run --check compilation
+   cargo run --bin wst -- quality-checks run --check security
    ```
 
 2. **Use subcommands instead**:
    ```bash
-   cargo run --bin workspace-tools -- quality-checks format
-   cargo run --bin workspace-tools -- quality-checks lint
-   cargo run --bin workspace-tools -- quality-checks compile
-   cargo run --bin workspace-tools -- quality-checks audit
+   cargo run --bin wst -- quality-checks format
+   cargo run --bin wst -- quality-checks lint
+   cargo run --bin wst -- quality-checks compile
+   cargo run --bin wst -- quality-checks audit
    ```
 
 #### Issue: "Permission denied"
@@ -468,7 +468,7 @@ Security: ✗ FAILED
 
 2. **Run with appropriate permissions**:
    ```bash
-   sudo cargo run --bin workspace-tools -- quality-checks run
+   sudo cargo run --bin wst -- quality-checks run
    ```
 
 3. **Check file ownership**:
@@ -501,10 +501,10 @@ Security: ✗ FAILED
 
 3. **Run checks individually**:
    ```bash
-   cargo run --bin workspace-tools -- quality-checks format
-   cargo run --bin workspace-tools -- quality-checks lint
-   cargo run --bin workspace-tools -- quality-checks compile
-   cargo run --bin workspace-tools -- quality-checks audit
+   cargo run --bin wst -- quality-checks format
+   cargo run --bin wst -- quality-checks lint
+   cargo run --bin wst -- quality-checks compile
+   cargo run --bin wst -- quality-checks audit
    ```
 
 4. **Check for background processes**:
@@ -566,7 +566,7 @@ Security: ✗ FAILED
 2. **Run in Docker**:
    ```bash
    docker run --rm -v $(pwd):/workspace -w /workspace rust:latest \
-     cargo run --bin workspace-tools -- quality-checks run
+     cargo run --bin wst -- quality-checks run
    ```
 
 3. **Check for environment variables**:
@@ -608,12 +608,12 @@ If you encounter an issue not covered here:
 
 2. **Run with verbose output**:
    ```bash
-   cargo run --bin workspace-tools -- quality-checks run --verbose
+   cargo run --bin wst -- quality-checks run --verbose
    ```
 
 3. **Check logs**:
    ```bash
-   cargo run --bin workspace-tools -- quality-checks run --format json
+   cargo run --bin wst -- quality-checks run --format json
    ```
 
 4. **Report issue** with:

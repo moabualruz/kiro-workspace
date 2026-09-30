@@ -281,16 +281,16 @@ Developers can run quality checks locally before pushing:
 
 ```bash
 # Run all checks
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 
 # Run specific check
-cargo run --bin workspace-tools -- quality-checks format
-cargo run --bin workspace-tools -- quality-checks lint
-cargo run --bin workspace-tools -- quality-checks compile
-cargo run --bin workspace-tools -- quality-checks audit
+cargo run --bin wst -- quality-checks format
+cargo run --bin wst -- quality-checks lint
+cargo run --bin wst -- quality-checks compile
+cargo run --bin wst -- quality-checks audit
 
 # Get JSON output for automation
-cargo run --bin workspace-tools -- quality-checks run --format json
+cargo run --bin wst -- quality-checks run --format json
 ```
 
 ### Pre-Commit Hook
@@ -299,7 +299,7 @@ Developers can set up a pre-commit hook to run checks before committing:
 
 ```bash
 #!/bin/bash
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 if [ $? -ne 0 ]; then
   echo "Quality checks failed. Fix issues and try again."
   exit 1

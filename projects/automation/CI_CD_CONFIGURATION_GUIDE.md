@@ -92,7 +92,7 @@ RUST_BACKTRACE: 1
   7. Run linting check: `cargo clippy --all-targets --all-features -- -D warnings`
   8. Run compilation check: `cargo check --all-targets --all-features`
   9. Run security audit: `cargo audit` (continue on error)
-  10. Run quality checks CLI: `cargo run --bin workspace-tools -- quality-checks run --format json` (continue on error)
+  10. Run quality checks CLI: `cargo run --bin wst -- quality-checks run --format json` (continue on error)
   11. Comment PR with results (if PR event)
 
 **PR Commenting**:

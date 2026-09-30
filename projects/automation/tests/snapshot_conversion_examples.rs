@@ -99,7 +99,7 @@ fn test_list_command() {
     // Create real project state for the command to report on
     scaffold_test_project(&workspace);
 
-    workspace.assert_command_snapshot("list_command_json", &["spec", "status"]);
+    workspace.assert_command_snapshot("spec_status_listing", &["spec", "status"]);
 }
 
 // ============================================================================
@@ -309,7 +309,7 @@ fn test_with_custom_normalization() {
     // In Phase 2, we can add custom normalization rules per test
     scaffold_test_project(&workspace);
     workspace.assert_command_snapshot(
-        "custom_normalized",
+        "spec_status_detailed",
         &["spec", "status", "test-project", "--is-detailed"],
     );
 
@@ -317,7 +317,7 @@ fn test_with_custom_normalization() {
     // let mut normalizer = Normalizer::new();
     // normalizer.add_rule(r"port: \d+", "port: [PORT]", "Port numbers");
     // workspace.assert_command_snapshot_with_normalizer(
-    //     "custom_normalized",
+    //     "spec_status_detailed",
     //     &["spec", "status", "test-project", "--is-detailed"],
     //     &normalizer
     // );

@@ -16,36 +16,36 @@ All checks execute in parallel for efficiency and implement a fail-fast strategy
 ### Run All Quality Checks
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 ```
 
 ### Run Specific Check
 
 ```bash
 # Formatting check only
-cargo run --bin workspace-tools -- quality-checks format
+cargo run --bin wst -- quality-checks format
 
 # Linting check only
-cargo run --bin workspace-tools -- quality-checks lint
+cargo run --bin wst -- quality-checks lint
 
 # Compilation check only
-cargo run --bin workspace-tools -- quality-checks compile
+cargo run --bin wst -- quality-checks compile
 
 # Security audit only
-cargo run --bin workspace-tools -- quality-checks audit
+cargo run --bin wst -- quality-checks audit
 ```
 
 ### Output Formats
 
 ```bash
 # Human-readable text (default)
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 
 # JSON format for automation
-cargo run --bin workspace-tools -- quality-checks run --format json
+cargo run --bin wst -- quality-checks run --format json
 
 # Verbose output with detailed information
-cargo run --bin workspace-tools -- quality-checks run --verbose
+cargo run --bin wst -- quality-checks run --verbose
 ```
 
 ## CLI Commands
@@ -62,16 +62,16 @@ Run all quality checks or a specific check.
 **Examples:**
 ```bash
 # Run all checks
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 
 # Run formatting check only
-cargo run --bin workspace-tools -- quality-checks run --check formatting
+cargo run --bin wst -- quality-checks run --check formatting
 
 # Run with verbose output
-cargo run --bin workspace-tools -- quality-checks run --verbose
+cargo run --bin wst -- quality-checks run --verbose
 
 # Output as JSON
-cargo run --bin workspace-tools -- quality-checks run --format json
+cargo run --bin wst -- quality-checks run --format json
 ```
 
 ### `quality-checks format`
@@ -84,8 +84,8 @@ Run formatting check only (rustfmt).
 
 **Examples:**
 ```bash
-cargo run --bin workspace-tools -- quality-checks format
-cargo run --bin workspace-tools -- quality-checks format --verbose
+cargo run --bin wst -- quality-checks format
+cargo run --bin wst -- quality-checks format --verbose
 ```
 
 ### `quality-checks lint`
@@ -98,8 +98,8 @@ Run linting check only (clippy).
 
 **Examples:**
 ```bash
-cargo run --bin workspace-tools -- quality-checks lint
-cargo run --bin workspace-tools -- quality-checks lint --format json
+cargo run --bin wst -- quality-checks lint
+cargo run --bin wst -- quality-checks lint --format json
 ```
 
 ### `quality-checks compile`
@@ -112,8 +112,8 @@ Run compilation check only (cargo check).
 
 **Examples:**
 ```bash
-cargo run --bin workspace-tools -- quality-checks compile
-cargo run --bin workspace-tools -- quality-checks compile --verbose
+cargo run --bin wst -- quality-checks compile
+cargo run --bin wst -- quality-checks compile --verbose
 ```
 
 ### `quality-checks audit`
@@ -126,8 +126,8 @@ Run security audit only (cargo audit).
 
 **Examples:**
 ```bash
-cargo run --bin workspace-tools -- quality-checks audit
-cargo run --bin workspace-tools -- quality-checks audit --format json
+cargo run --bin wst -- quality-checks audit
+cargo run --bin wst -- quality-checks audit --format json
 ```
 
 ## Configuration
@@ -285,7 +285,7 @@ Quality checks are automatically run on pull requests and commits to main branch
 
 ```yaml
 - name: Run quality checks
-  run: cargo run --bin workspace-tools -- quality-checks run --format json
+  run: cargo run --bin wst -- quality-checks run --format json
 ```
 
 The workflow:
@@ -302,7 +302,7 @@ To run quality checks before committing:
 #!/bin/bash
 # .git/hooks/pre-commit
 
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 if [ $? -ne 0 ]; then
     echo "Quality checks failed. Commit aborted."
     exit 1
