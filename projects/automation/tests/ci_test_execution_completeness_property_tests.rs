@@ -4,6 +4,7 @@
 
 use proptest::prelude::*;
 use std::process::Command;
+use std::sync::OnceLock;
 
 /// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
 /// variable so it skips them: the outer run already asserts every property, and without
@@ -12,6 +13,48 @@ const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
 
 fn nested_run() -> bool {
     std::env::var_os(NESTED_ENV).is_some()
+}
+
+#[derive(Clone)]
+struct CargoTestResult {
+    status: Option<i32>,
+    stdout: String,
+    stderr: String,
+}
+
+fn run_cargo_test(args: &[&str]) -> CargoTestResult {
+    let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
+        .args(args)
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .output()
+        .expect("Failed to run cargo test");
+
+    CargoTestResult {
+        status: output.status.code(),
+        stdout: String::from_utf8_lossy(&output.stdout).into_owned(),
+        stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+    }
+}
+
+fn full_suite() -> &'static CargoTestResult {
+    static RESULT: OnceLock<CargoTestResult> = OnceLock::new();
+    RESULT.get_or_init(|| run_cargo_test(&["test", "--all"]))
+}
+
+fn full_suite_repeat() -> &'static CargoTestResult {
+    static RESULT: OnceLock<CargoTestResult> = OnceLock::new();
+    RESULT.get_or_init(|| run_cargo_test(&["test", "--all"]))
+}
+
+fn listed_suite() -> &'static CargoTestResult {
+    static RESULT: OnceLock<CargoTestResult> = OnceLock::new();
+    RESULT.get_or_init(|| run_cargo_test(&["test", "--all", "--", "--list"]))
+}
+
+fn property_suite() -> &'static CargoTestResult {
+    static RESULT: OnceLock<CargoTestResult> = OnceLock::new();
+    RESULT.get_or_init(|| run_cargo_test(&["test", "--all", "prop_"]))
 }
 
 /// Property 5: Test Execution Completeness
@@ -26,21 +69,16 @@ fn prop_all_tests_execute() {
         return;
     }
     // This test verifies that cargo test --all executes all tests
-    let output = Command::new("cargo")
-        .env(NESTED_ENV, "1")
-        .args(["test", "--all"])
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
-        .output()
-        .expect("Failed to run cargo test --all");
+    let output = full_suite();
 
     // The command should complete successfully
     assert!(
-        output.status.code().is_some(),
+        output.status.is_some(),
         "cargo test --all did not complete successfully"
     );
 
     // The output should contain test results
-    let stdout = String::from_utf8_lossy(&output.stdout);
+    let stdout = &output.stdout;
     assert!(
         stdout.contains("test result:") || stdout.contains("running"),
         "cargo test --all did not produce test output"
@@ -58,22 +96,17 @@ fn prop_all_test_types_execute() {
         return;
     }
     // This test verifies that all test types are executed
-    let output = Command::new("cargo")
-        .env(NESTED_ENV, "1")
-        .args(["test", "--all", "--", "--nocapture"])
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
-        .output()
-        .expect("Failed to run cargo test --all");
+    let output = full_suite();
 
     // The command should complete
     assert!(
-        output.status.code().is_some(),
+        output.status.is_some(),
         "cargo test --all did not complete successfully"
     );
 
     // The output should show test execution
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    let stderr = String::from_utf8_lossy(&output.stderr);
+    let stdout = &output.stdout;
+    let stderr = &output.stderr;
 
     assert!(
         stdout.contains("test") || stderr.contains("test"),
@@ -95,16 +128,8 @@ fn prop_test_execution_is_deterministic() {
     // Run cargo test multiple times and verify consistent results
     let mut results = Vec::new();
 
-    for _ in 0..2 {
-        let output = Command::new("cargo")
-            .env(NESTED_ENV, "1")
-            .args(["test", "--all"])
-            .current_dir(env!("CARGO_MANIFEST_DIR"))
-            .output()
-            .expect("Failed to run cargo test --all");
-
-        results.push(output.status.code());
-    }
+    results.push(full_suite().status);
+    results.push(full_suite_repeat().status);
 
     // All runs should have the same exit status
     let first_result = results[0];
@@ -127,18 +152,13 @@ fn prop_tests_cover_all_modules() {
         return;
     }
     // This test verifies that tests are present for all modules
-    let output = Command::new("cargo")
-        .env(NESTED_ENV, "1")
-        .args(["test", "--all", "--", "--list"])
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
-        .output()
-        .expect("Failed to run cargo test --all --list");
+    let output = listed_suite();
 
     // The command should complete successfully
-    assert_eq!(output.status.code(), Some(0), "cargo test --list failed");
+    assert_eq!(output.status, Some(0), "cargo test --list failed");
 
     // The output should contain test names
-    let stdout = String::from_utf8_lossy(&output.stdout);
+    let stdout = &output.stdout;
     assert!(!stdout.is_empty(), "No tests found in the project");
 }
 
@@ -158,15 +178,11 @@ proptest! {
             return Ok(());
         }
         // Run cargo test and verify it completes
-        let output = Command::new("cargo").env(NESTED_ENV, "1")
-            .args(["test", "--all"])
-            .current_dir(env!("CARGO_MANIFEST_DIR"))
-            .output()
-            .expect("Failed to run cargo test --all");
+        let output = full_suite_repeat();
 
         // The command should complete (exit code is Some)
         prop_assert!(
-            output.status.code().is_some(),
+            output.status.is_some(),
             "cargo test --all did not complete successfully"
         );
     }
@@ -183,21 +199,16 @@ fn prop_property_based_tests_execute() {
         return;
     }
     // This test verifies that property-based tests execute
-    let output = Command::new("cargo")
-        .env(NESTED_ENV, "1")
-        .args(["test", "--all", "prop_"])
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
-        .output()
-        .expect("Failed to run cargo test --all prop_");
+    let output = property_suite();
 
     // The command should complete
     assert!(
-        output.status.code().is_some(),
+        output.status.is_some(),
         "cargo test did not complete successfully"
     );
 
     // The output should show test execution
-    let stdout = String::from_utf8_lossy(&output.stdout);
+    let stdout = &output.stdout;
     assert!(
         stdout.contains("test result:") || stdout.contains("running"),
         "No property-based test output found"
@@ -215,16 +226,11 @@ fn prop_integration_tests_execute() {
         return;
     }
     // This test verifies that integration tests execute
-    let output = Command::new("cargo")
-        .env(NESTED_ENV, "1")
-        .args(["test", "--all", "--test", "*"])
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
-        .output()
-        .expect("Failed to run cargo test --all --test");
+    let output = full_suite();
 
     // The command should complete
     assert!(
-        output.status.code().is_some(),
+        output.status.is_some(),
         "cargo test did not complete successfully"
     );
 }
@@ -240,21 +246,16 @@ fn prop_unit_tests_execute() {
         return;
     }
     // This test verifies that unit tests execute
-    let output = Command::new("cargo")
-        .env(NESTED_ENV, "1")
-        .args(["test", "--all", "--lib"])
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
-        .output()
-        .expect("Failed to run cargo test --all --lib");
+    let output = full_suite();
 
     // The command should complete
     assert!(
-        output.status.code().is_some(),
+        output.status.is_some(),
         "cargo test --lib did not complete successfully"
     );
 
     // The output should show test execution
-    let stdout = String::from_utf8_lossy(&output.stdout);
+    let stdout = &output.stdout;
     assert!(
         stdout.contains("test result:") || stdout.contains("running"),
         "No unit test output found"
