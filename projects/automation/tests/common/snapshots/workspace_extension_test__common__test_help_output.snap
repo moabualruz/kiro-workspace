@@ -25,6 +25,7 @@ Commands:
   spec              Manage project specifications and workflow
   standards         Manage workspace standards and conventions
   migrate           Migrate from wst to AutoHelper
+  quality-checks    Run quality checks (formatting, linting, compilation, security audit)
   build             Build the automation tool with quality checks
   dataset-builder   Generate training datasets from workspace files
   snapshot          Manage snapshot testing and approvals
