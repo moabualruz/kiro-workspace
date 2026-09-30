@@ -1,0 +1,26 @@
+---
+source: tests/common/mod.rs
+expression: snapshot
+---
+Exit Code: 0
+
+--- STDOUT ---
+Creating specifications for project: test-project
+Overwriting existing specification...
+✓ Specification created for project: test-project
+  Location: .ai/specs/test-project
+
+Next steps:
+1. Edit requirements: .ai/specs/test-project/requirements.md
+2. Edit design: .ai/specs/test-project/design.md
+3. Edit tasks: .ai/specs/test-project/tasks.md
+4. Review spec: wst spec review test-project
+
+
+--- STDERR ---
+
+⚠️  DEPRECATION WARNING
+  The 'wst' command is deprecated and will be removed in a future version.
+  Please migrate to 'autohelper' for continued support.
+
+  Migration guide: https://docs.workspace.dev/migration

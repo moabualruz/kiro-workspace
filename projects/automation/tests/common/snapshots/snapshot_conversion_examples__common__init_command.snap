@@ -1,0 +1,49 @@
+---
+source: tests/common/mod.rs
+expression: snapshot
+---
+Exit Code: 0
+
+--- STDOUT ---
+
+==================================================
+Project Scaffolding Tool
+==================================================
+
+Selected technology: rust-lib
+Project name: test-project
+
+Creating project at: projects/test-project
+✓ Created directory
+Copying boilerplate files...
+✓ Copied boilerplate files
+Replacing placeholders...
+✓ Replaced placeholders in 1 files
+✓ Created .ai/specs/test-project/ directory
+Initializing git repository...
+✓ Initialized git repository
+
+==================================================
+Project scaffolding complete!
+==================================================
+
+Project: test-project
+Technology: rust-lib
+Location: projects/test-project
+
+Next steps:
+  1. cd projects/test-project
+  2. Review the README.md
+  3. Start developing!
+
+Specs directory: .ai/specs/test-project/
+
+
+
+--- STDERR ---
+
+⚠️  DEPRECATION WARNING
+  The 'wst' command is deprecated and will be removed in a future version.
+  Please migrate to 'autohelper' for continued support.
+
+  Migration guide: https://docs.workspace.dev/migration

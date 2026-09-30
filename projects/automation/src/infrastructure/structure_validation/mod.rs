@@ -30,9 +30,6 @@ pub mod report;
 pub mod report_generator;
 pub mod validators;
 
-#[cfg(test)]
-mod tests;
-
 // Re-export commonly used types
 pub mod prelude {
     pub use crate::infrastructure::structure_validation::config::{

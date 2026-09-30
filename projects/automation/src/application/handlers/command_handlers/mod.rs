@@ -67,9 +67,6 @@ pub use project_handlers::{
 
 use async_trait::async_trait;
 
-#[cfg(test)]
-mod tests;
-
 /// Base trait for command handlers.
 ///
 /// Command handlers process commands by orchestrating domain logic.

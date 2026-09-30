@@ -13,9 +13,6 @@ pub mod startup;
 pub mod startup_optimization;
 pub mod stats;
 
-#[cfg(test)]
-pub mod tests;
-
 pub use config_manager::ConfigurationManager;
 pub use file_operations::OptimizedFileOperations;
 pub use lazy_loader::{LazyLoadError, LazyLoadResult, LazyModule, LazyModuleLoader};

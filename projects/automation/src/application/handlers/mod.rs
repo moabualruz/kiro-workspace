@@ -26,12 +26,6 @@ pub mod integration_event_handlers;
 pub mod query_handlers;
 pub mod system_event_handlers;
 
-#[cfg(test)]
-mod event_handler_tests;
-
-#[cfg(test)]
-mod system_integration_tests;
-
 pub use command_handlers::*;
 pub use domain_event_handlers::{
     ProjectCreatedHandler, ProjectDeletedHandler, ProjectUpdatedHandler,

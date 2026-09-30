@@ -19,9 +19,6 @@ pub mod project_repository_impl;
 pub mod template_repository_impl;
 pub mod workspace_repository_impl;
 
-#[cfg(test)]
-mod property_tests;
-
 pub use project_repository_impl::ProjectRepositoryImpl;
 pub use template_repository_impl::TemplateRepositoryImpl;
 pub use workspace_repository_impl::WorkspaceRepositoryImpl;

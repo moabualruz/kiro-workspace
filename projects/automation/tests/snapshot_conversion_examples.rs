@@ -8,6 +8,28 @@ mod common;
 
 use common::E2ETestWorkspace;
 
+/// Install a minimal `rust-lib` boilerplate so `wst scaffold` has real input.
+fn install_boilerplate(workspace: &E2ETestWorkspace) {
+    workspace.create_file("boilerplates/rust-lib/README.md", "# {{PROJECT_NAME}}\n");
+}
+
+/// Scaffold `test-project` through the real `wst scaffold` command.
+fn scaffold_test_project(workspace: &E2ETestWorkspace) {
+    install_boilerplate(workspace);
+    let output = workspace.run_command(&[
+        "scaffold",
+        "--name",
+        "test-project",
+        "--technology",
+        "rust-lib",
+        "--location",
+        "projects/test-project",
+        "--should-skip-deps",
+        "--should-skip-tests",
+    ]);
+    assert_eq!(output.exit_code, 0, "scaffold failed: {}", output.stderr);
+}
+
 // ============================================================================
 // EXAMPLE 1: Simple CLI Output Test (Task 5.1)
 // ============================================================================
@@ -62,10 +84,10 @@ fn test_help_output() {
 //
 // BEFORE:
 // fn test_list_command_old() {
-//     let output = run_command(&["list", "--format", "json"]);
+//     let output = run_command(&["spec", "status"]);
 //     assert_eq!(output.exit_code, 0);
-//     assert!(output.stdout.starts_with("["));
-//     assert!(output.stdout.ends_with("]"));
+//     assert!(output.stdout.contains("test-project"));
+//     assert!(output.stdout.contains("Pending approval"));
 // }
 ///
 /// AFTER:
@@ -74,10 +96,10 @@ fn test_list_command() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
 
-    // Create some test data
-    workspace.create_file("test-data.txt", "sample data");
+    // Create real project state for the command to report on
+    scaffold_test_project(&workspace);
 
-    workspace.assert_command_snapshot("list_command_json", &["list", "--format", "json"]);
+    workspace.assert_command_snapshot("list_command_json", &["spec", "status"]);
 }
 
 // ============================================================================
@@ -112,12 +134,11 @@ fn test_invalid_command() {
 //
 // BEFORE:
 // fn test_init_command_old() {
-//     let output = run_command(&["init", "--name", "test-project"]);
+//     let output = run_command(&["scaffold", "--name", "test-project", ...]);
 //     assert_eq!(output.exit_code, 0);
-//     assert!(output.stdout.contains("Initialized"));
+//     assert!(output.stdout.contains("Project scaffolding complete!"));
 //     assert!(output.stdout.contains("test-project"));
-//     assert!(output.stderr.is_empty());
-//     assert!(workspace.file_exists("test-project/README.md"));
+//     assert!(workspace.file_exists("projects/test-project/README.md"));
 // }
 //
 // AFTER:
@@ -126,12 +147,31 @@ fn test_init_command() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
 
-    // Snapshot captures exit code, stdout, stderr automatically
-    workspace.assert_command_snapshot("init_command", &["init", "--name", "test-project"]);
+    install_boilerplate(&workspace);
 
-    // File existence can still be checked separately
-    // (or use file snapshots in Phase 2)
-    assert!(workspace.file_exists("test-project/README.md"));
+    // Snapshot captures exit code, stdout, stderr automatically
+    workspace.assert_command_snapshot(
+        "init_command",
+        &[
+            "scaffold",
+            "--name",
+            "test-project",
+            "--technology",
+            "rust-lib",
+            "--location",
+            "projects/test-project",
+            "--should-skip-deps",
+            "--should-skip-tests",
+        ],
+    );
+
+    // File effects can still be checked separately
+    // (or use file snapshots in Phase 2); placeholders must be replaced
+    assert_eq!(
+        workspace.read_file("projects/test-project/README.md"),
+        "# test-project\n"
+    );
+    assert!(workspace.file_exists(".ai/specs/test-project/requirements.md"));
 }
 
 // ============================================================================
@@ -198,11 +238,10 @@ fn test_comprehensive_output_capture() {
 //
 // BEFORE (Manual Assertions with Hardcoded Values):
 // fn test_create_project_old() {
-//     let output = run_command(&["create", "--name", "test-project"]);
+//     let output = run_command(&["spec", "create", "test-project", "--should-force"]);
 //     assert_eq!(output.exit_code, 0);
-//     // Problem: These assertions will fail if timestamp or ID changes
-//     assert!(output.stdout.contains("Created at"));
-//     assert!(output.stdout.contains("Project ID:"));
+//     // Problem: These assertions will fail if a path, timestamp or ID changes
+//     assert!(output.stdout.contains("Location: .ai/specs/test-project"));
 // }
 //
 // AFTER (Snapshot Testing with Normalization):
@@ -214,9 +253,11 @@ fn test_create_project_with_timestamps() {
     // Normalization is applied automatically by assert_command_snapshot
     // Timestamps like "2024-11-18T10:30:00Z" become "[timestamp]"
     // UUIDs like "550e8400-e29b-41d4-a716-446655440000" become "[uuid]"
+    scaffold_test_project(&workspace);
+
     workspace.assert_command_snapshot(
         "create_project_normalized",
-        &["create", "--name", "test-project"],
+        &["spec", "create", "test-project", "--should-force"],
     );
 
     // Benefits:
@@ -230,7 +271,7 @@ fn test_create_project_with_timestamps() {
 //
 // BEFORE:
 // fn test_status_report_old() {
-//     let output = run_command(&["status", "--verbose"]);
+//     let output = run_command(&["spec", "status", "test-project"]);
 //     // Can't assert on exact output due to timestamps, paths, IDs
 //     assert!(output.stdout.contains("Status:"));
 // }
@@ -242,14 +283,17 @@ fn test_status_report_with_normalization() {
     workspace.init();
 
     // Create some test state
-    workspace.create_file("project.toml", "[project]\nname = \"test\"\n");
+    scaffold_test_project(&workspace);
 
     // All volatile data is normalized automatically:
     // - Timestamps: 2024-11-18T10:30:00Z → [timestamp]
     // - UUIDs: 550e8400-... → [uuid]
     // - Paths: /home/user/... → [home]/...
     // - Temp dirs: /tmp/abc123 → [temp]
-    workspace.assert_command_snapshot("status_report_normalized", &["status", "--verbose"]);
+    workspace.assert_command_snapshot(
+        "status_report_normalized",
+        &["spec", "status", "test-project"],
+    );
 }
 
 /// Example: Custom normalization for test-specific data
@@ -263,14 +307,18 @@ fn test_with_custom_normalization() {
 
     // For now, default normalization is applied
     // In Phase 2, we can add custom normalization rules per test
-    workspace.assert_command_snapshot("custom_normalized", &["generate", "--type", "api"]);
+    scaffold_test_project(&workspace);
+    workspace.assert_command_snapshot(
+        "custom_normalized",
+        &["spec", "status", "test-project", "--is-detailed"],
+    );
 
     // Future enhancement: Custom normalization
     // let mut normalizer = Normalizer::new();
     // normalizer.add_rule(r"port: \d+", "port: [PORT]", "Port numbers");
     // workspace.assert_command_snapshot_with_normalizer(
     //     "custom_normalized",
-    //     &["generate", "--type", "api"],
+    //     &["spec", "status", "test-project", "--is-detailed"],
     //     &normalizer
     // );
 }
