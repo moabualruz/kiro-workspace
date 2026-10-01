@@ -7,31 +7,38 @@ use workspace_tools::standards::exception_management::{
     ExceptionReporter, ExceptionScope, InMemoryExceptionRegistry,
 };
 
-// Strategy for generating valid exception records
-fn arb_exception_record(workspace_id: String) -> impl Strategy<Value = ApprovedExceptionRecord> {
-    (
-        0u64..1000000u64,
-        "[a-z0-9]{1,10}",
-        "[a-z0-9]{1,10}",
-        "[a-z0-9]{1,10}",
-        "src/[a-z0-9_]+\\.rs",
-    )
-        .prop_map(move |(unique_id, dev_id, std_id, std_name, file)| {
-            ApprovedExceptionRecord::new(
-                format!("exc-{}", unique_id),
-                format!("req-{}", unique_id),
-                dev_id.to_string(),
-                workspace_id.clone(),
-                std_id.to_string(),
-                std_name.to_string(),
-                CodeLocation::new(file.to_string(), 10, 5, "context".to_string()),
-                "This is a valid rationale for the exception".to_string(),
-                ExceptionScope::SingleFile(format!("src/{}.rs", unique_id)),
-                ExceptionDuration::Permanent,
-                "admin-1".to_string(),
-                None,
-            )
-        })
+// The registry rejects duplicate IDs, so generate the identity set first and
+// build one valid record per ID. Other record fields are still valid fixtures.
+fn arb_exception_records(
+    workspace_id: String,
+    size: std::ops::Range<usize>,
+) -> impl Strategy<Value = Vec<ApprovedExceptionRecord>> {
+    prop::collection::btree_set(0u64..1000000u64, size).prop_map(move |unique_ids| {
+        unique_ids
+            .into_iter()
+            .map(|unique_id| {
+                ApprovedExceptionRecord::new(
+                    format!("exc-{}", unique_id),
+                    format!("req-{}", unique_id),
+                    "developer-1".to_string(),
+                    workspace_id.clone(),
+                    "standard-1".to_string(),
+                    "standard".to_string(),
+                    CodeLocation::new(
+                        format!("src/{}.rs", unique_id),
+                        10,
+                        5,
+                        "context".to_string(),
+                    ),
+                    "This is a valid rationale for the exception".to_string(),
+                    ExceptionScope::SingleFile(format!("src/{}.rs", unique_id)),
+                    ExceptionDuration::Permanent,
+                    "admin-1".to_string(),
+                    None,
+                )
+            })
+            .collect()
+    })
 }
 
 proptest! {
@@ -40,7 +47,7 @@ proptest! {
     /// **Validates: Requirements F4-5-5.4**
     #[test]
     fn prop_approval_metrics_calculation(
-        exceptions in prop::collection::vec(arb_exception_record("ws-1".to_string()), 1..20)
+        exceptions in arb_exception_records("ws-1".to_string(), 1..20)
     ) {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
@@ -96,7 +103,7 @@ proptest! {
     /// **Validates: Requirements F4-5-5.4**
     #[test]
     fn prop_approval_metrics_rate_calculation(
-        exceptions in prop::collection::vec(arb_exception_record("ws-1".to_string()), 1..10)
+        exceptions in arb_exception_records("ws-1".to_string(), 1..10)
     ) {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
@@ -163,7 +170,7 @@ proptest! {
     /// **Validates: Requirements F4-5-5.4**
     #[test]
     fn prop_approval_metrics_date_range_filtering(
-        exceptions in prop::collection::vec(arb_exception_record("ws-1".to_string()), 1..10)
+        exceptions in arb_exception_records("ws-1".to_string(), 1..10)
     ) {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
@@ -211,7 +218,7 @@ proptest! {
     /// **Validates: Requirements F4-5-5.4**
     #[test]
     fn prop_approval_metrics_consistent(
-        exceptions in prop::collection::vec(arb_exception_record("ws-1".to_string()), 1..10)
+        exceptions in arb_exception_records("ws-1".to_string(), 1..10)
     ) {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
