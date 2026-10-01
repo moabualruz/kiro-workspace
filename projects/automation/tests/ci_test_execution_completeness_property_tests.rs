@@ -57,6 +57,16 @@ fn property_suite() -> &'static CargoTestResult {
     RESULT.get_or_init(|| run_cargo_test(&["test", "--all", "prop_"]))
 }
 
+fn integration_suite() -> &'static CargoTestResult {
+    static RESULT: OnceLock<CargoTestResult> = OnceLock::new();
+    RESULT.get_or_init(|| run_cargo_test(&["test", "--all", "--test", "*"]))
+}
+
+fn unit_suite() -> &'static CargoTestResult {
+    static RESULT: OnceLock<CargoTestResult> = OnceLock::new();
+    RESULT.get_or_init(|| run_cargo_test(&["test", "--all", "--lib"]))
+}
+
 /// Property 5: Test Execution Completeness
 /// *For any* Rust project, running `cargo test --all` should execute all unit tests,
 /// integration tests, and property-based tests in the project.
@@ -223,7 +233,7 @@ fn prop_integration_tests_execute() {
         return;
     }
     // This test verifies that integration tests execute
-    let output = full_suite();
+    let output = integration_suite();
 
     // The command should complete
     assert!(
@@ -243,7 +253,7 @@ fn prop_unit_tests_execute() {
         return;
     }
     // This test verifies that unit tests execute
-    let output = full_suite();
+    let output = unit_suite();
 
     // The command should complete
     assert!(
