@@ -6,6 +6,7 @@
 use chrono::Utc;
 use proptest::prelude::*;
 use std::time::Duration;
+use tempfile::tempdir;
 
 use workspace_tools::infrastructure::profiling::baseline::BaselineManager;
 use workspace_tools::infrastructure::profiling::baseline_impl::ConcreteBaselineManager;
@@ -195,7 +196,10 @@ proptest! {
         analysis in analysis_result_strategy(),
         metadata in baseline_metadata_strategy()
     ) {
-        let manager = ConcreteBaselineManager::new();
+        let temp_dir = tempdir().expect("temporary baseline directory should be created");
+        let manager = ConcreteBaselineManager::with_directory(
+            temp_dir.path().join("profiling/baselines")
+        );
 
         // Record baseline
         let baseline_info = manager.record_baseline(&analysis, &metadata)
