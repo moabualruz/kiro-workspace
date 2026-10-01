@@ -197,9 +197,8 @@ proptest! {
         metadata in baseline_metadata_strategy()
     ) {
         let temp_dir = tempdir().expect("temporary baseline directory should be created");
-        let manager = ConcreteBaselineManager::with_directory(
-            temp_dir.path().join("profiling/baselines")
-        );
+        let baseline_dir = temp_dir.path().join("profiling/baselines");
+        let manager = ConcreteBaselineManager::with_directory(baseline_dir.clone());
 
         // Record baseline
         let baseline_info = manager.record_baseline(&analysis, &metadata)
@@ -209,6 +208,11 @@ proptest! {
         prop_assert!(!baseline_info.id.is_empty(), "Baseline ID should not be empty");
         prop_assert!(!baseline_info.workflow_type.is_empty(), "Workflow type should not be empty");
         prop_assert!(!baseline_info.file_path.as_os_str().is_empty(), "File path should not be empty");
+        prop_assert!(
+            baseline_info.file_path.starts_with(&baseline_dir),
+            "Baseline file should be written under the test-owned directory: {}",
+            baseline_info.file_path.display()
+        );
 
         // Load baseline and verify completeness
         let baseline = manager.load_baseline(&baseline_info.id)
