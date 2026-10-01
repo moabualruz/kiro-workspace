@@ -1,0 +1,21 @@
+---
+source: tests/common/mod.rs
+expression: snapshot
+---
+Exit Code: 0
+
+--- STDOUT ---
+Workflow status for project: test-project
+
+Phase: Specification
+  Status: Created
+  Approval: ⏳ Pending
+
+
+--- STDERR ---
+
+⚠️  DEPRECATION WARNING
+  The 'wst' command is deprecated and will be removed in a future version.
+  Please migrate to 'autohelper' for continued support.
+
+  Migration guide: https://docs.workspace.dev/migration

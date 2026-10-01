@@ -223,7 +223,7 @@ wst test --stop-on-failure
 **Supported Technologies:**
 
 - Node.js: `npm test`
-- Rust: `cargo test`
+- Rust: `cargo test` (this crate's own suite talks to loopback provider fakes only and refuses to run unless `WORKSPACE_TOOLS_TEST_SANDBOX=offline-provider-loopback-v1` is exported, as CI does)
 - Go: `go test ./...`
 - Python: `pytest` or `unittest`
 - Gradle (Kotlin/Java): `./gradlew test`

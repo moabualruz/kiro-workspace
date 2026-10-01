@@ -9,6 +9,20 @@ use std::path::PathBuf;
 use crate::infrastructure::structure_validation::prelude::*;
 use crate::utils::*;
 
+/// Structure validation found violations; carries the process exit code the CLI should use.
+#[derive(Debug)]
+pub struct ValidationFailed {
+    pub exit_code: i32,
+}
+
+impl std::fmt::Display for ValidationFailed {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "Validation failed with exit code {}", self.exit_code)
+    }
+}
+
+impl std::error::Error for ValidationFailed {}
+
 /// Run structure validation on a project
 ///
 /// # Arguments
@@ -80,18 +94,10 @@ pub async fn run(
     let report_output = ReportGenerator::generate(&report, output_format);
     println!("{}", report_output);
 
-    // Return appropriate exit code
+    // Report failure to the caller; only the CLI boundary turns it into a process exit.
     let exit_code = report.exit_code();
     if exit_code != 0 {
-        // In tests, we return an error instead of calling exit
-        #[cfg(not(test))]
-        std::process::exit(exit_code);
-
-        #[cfg(test)]
-        return Err(anyhow::anyhow!(
-            "Validation failed with exit code {}",
-            exit_code
-        ));
+        return Err(ValidationFailed { exit_code }.into());
     }
 
     Ok(())

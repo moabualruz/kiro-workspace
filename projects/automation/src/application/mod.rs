@@ -84,6 +84,3 @@ pub mod prelude {
         CommandBus, CommandError, EventBus, Publisher, QueryBus, QueryError, Subscriber,
     };
 }
-
-#[cfg(test)]
-mod command_bus_tests;

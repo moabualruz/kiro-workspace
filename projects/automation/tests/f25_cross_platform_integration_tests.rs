@@ -71,7 +71,7 @@ mod tests {
             .iter()
             .filter(|t| {
                 toolchain_status
-                    .get(&t.rustup_target)
+                    .get(&t.name)
                     .map(|info| info.is_available())
                     .unwrap_or(false)
             })
@@ -207,15 +207,15 @@ mod tests {
                 target.name
             );
 
-            // Verify binary name follows convention: automation-{platform}-{arch}{suffix}
+            // Verify binary name follows convention: {app name}-{platform}-{arch}{suffix}
             let file_name = binary_path
                 .file_name()
                 .expect("Failed to get file name")
                 .to_string_lossy();
 
             assert!(
-                file_name.starts_with("automation-"),
-                "Binary name should start with 'automation-' for target {}",
+                file_name.starts_with("test-binary-"),
+                "Binary name should start with the app name 'test-binary-' for target {}",
                 target.name
             );
 
@@ -388,7 +388,7 @@ mod tests {
 
             // Empty binary should fail integrity check
             assert!(
-                !verification_result.binary_exists || verification_result.errors.len() > 0,
+                !verification_result.binary_exists || !verification_result.errors.is_empty(),
                 "Empty binary for target {} should fail verification",
                 target.name
             );

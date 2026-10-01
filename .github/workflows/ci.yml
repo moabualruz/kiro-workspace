@@ -1,0 +1,225 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare source route
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && fromJSON(format('["self-hosted","linux","x64","generic","pr-{0}-{1}-run-{2}-attempt-{3}"]', github.repository_id, github.event.pull_request.number, github.run_id, github.run_attempt)) || github.event_name == 'pull_request' && 'ubuntu-latest' || fromJSON('["self-hosted","linux","x64","generic"]') }}
+    outputs:
+      runner: ${{ steps.route.outputs.runner }}
+    steps:
+      - id: route
+        name: Select runner route
+        env:
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || '' }}
+          BASE_REPOSITORY: ${{ github.repository }}
+          REPOSITORY_ID: ${{ github.repository_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          if [[ "$HEAD_REPOSITORY" == "$BASE_REPOSITORY" ]]; then
+            printf 'runner=["self-hosted","linux","x64","generic","pr-%s-%s-run-%s-attempt-%s"]\n' "$REPOSITORY_ID" "$PR_NUMBER" "$RUN_ID" "$RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$HEAD_REPOSITORY" ]]; then
+            printf 'runner=["ubuntu-latest"]\n' >> "$GITHUB_OUTPUT"
+          else
+            printf 'runner=["self-hosted","linux","x64","generic"]\n' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check out non-PR source
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Refuse contaminated prepared PR worktree
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          status="$(git status --porcelain=v1 --untracked-files=all)"
+          if [[ -n "$status" ]]; then
+            printf '%s\n' "$status" >&2
+            exit 1
+          fi
+      - name: Verify broker-prepared PR source
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Check runner contract
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        run: ruby .github/scripts/test_ci_runner_contract.rb
+
+  fmt:
+    name: Format
+    needs: prepare
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ${{ fromJSON(needs.prepare.outputs.runner || '["self-hosted","linux","x64","generic"]') }}
+    defaults:
+      run:
+        working-directory: projects/automation
+    steps:
+      - name: Check out non-PR source
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify prepared source SHA
+        if: github.event_name == 'pull_request'
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        working-directory: .
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  clippy:
+    name: Clippy
+    needs: prepare
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ${{ fromJSON(needs.prepare.outputs.runner || '["self-hosted","linux","x64","generic"]') }}
+    defaults:
+      run:
+        working-directory: projects/automation
+    steps:
+      - name: Check out non-PR source
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify prepared source SHA
+        if: github.event_name == 'pull_request'
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        working-directory: .
+      - name: Isolate Cargo output
+        run: printf 'CARGO_TARGET_DIR=%s/cargo-%s-%s-clippy\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - run: cargo clippy --all-targets --all-features --locked -- -D warnings
+
+  test:
+    name: Tests
+    needs: prepare
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ${{ fromJSON(needs.prepare.outputs.runner || '["self-hosted","linux","x64","generic"]') }}
+    defaults:
+      run:
+        working-directory: projects/automation
+    steps:
+      - name: Check out non-PR source
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify prepared source SHA
+        if: github.event_name == 'pull_request'
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        working-directory: .
+      - name: Isolate Cargo output
+        run: printf 'CARGO_TARGET_DIR=%s/cargo-%s-%s-test\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      # The suite drives cargo fmt and cargo clippy through the CLI and its quality-check tests
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - run: cargo test --all-features --locked --no-fail-fast
+        env:
+          WORKSPACE_TOOLS_TEST_SANDBOX: offline-provider-loopback-v1
+
+  docs:
+    name: Documentation
+    needs: prepare
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ${{ fromJSON(needs.prepare.outputs.runner || '["self-hosted","linux","x64","generic"]') }}
+    defaults:
+      run:
+        working-directory: projects/automation
+    steps:
+      - name: Check out non-PR source
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify prepared source SHA
+        if: github.event_name == 'pull_request'
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        working-directory: .
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo doc --no-deps --all-features --locked
+
+  fork-pr:
+    name: Fork PR gates
+    needs: prepare
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/automation
+    steps:
+      - name: Check out fork source once
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify fork checkout SHA
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        working-directory: .
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Run independent fork gates
+        shell: bash
+        run: |
+          set -uo pipefail
+          root="$RUNNER_TEMP/ci-output/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$root/fmt" "$root/clippy" "$root/test" "$root/docs"
+          (cargo fmt --all -- --check >"$root/fmt/result.log" 2>&1) & fmt_pid=$!
+          (CARGO_TARGET_DIR="$root/clippy/target" cargo clippy --all-targets --all-features --locked -- -D warnings >"$root/clippy/result.log" 2>&1) & clippy_pid=$!
+          (CARGO_TARGET_DIR="$root/test/target" WORKSPACE_TOOLS_TEST_SANDBOX=offline-provider-loopback-v1 cargo test --all-features --locked --no-fail-fast >"$root/test/result.log" 2>&1) & test_pid=$!
+          (cargo doc --no-deps --all-features --locked >"$root/docs/result.log" 2>&1) & docs_pid=$!
+          fmt_status=0; wait "$fmt_pid" || fmt_status=$?
+          clippy_status=0; wait "$clippy_pid" || clippy_status=$?
+          test_status=0; wait "$test_pid" || test_status=$?
+          docs_status=0; wait "$docs_pid" || docs_status=$?
+          cat "$root"/*/result.log
+          test "$fmt_status" -eq 0 && test "$clippy_status" -eq 0 && test "$test_status" -eq 0 && test "$docs_status" -eq 0
+
+  required-gate:
+    name: Required CI gate
+    needs: [prepare, fmt, clippy, test, docs, fork-pr]
+    if: ${{ always() }}
+    runs-on: [self-hosted, linux, x64, generic]
+    steps:
+      - name: Require every applicable gate to pass
+        env:
+          PREPARE_RESULT: ${{ needs.prepare.result }}
+          FMT_RESULT: ${{ needs.fmt.result }}
+          CLIPPY_RESULT: ${{ needs.clippy.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          DOCS_RESULT: ${{ needs.docs.result }}
+          FORK_RESULT: ${{ needs.fork-pr.result }}
+          IS_FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          if [[ "$IS_FORK_PR" == true ]]; then
+            [[ "$PREPARE_RESULT" == success && "$FORK_RESULT" == success && "$FMT_RESULT" == skipped && "$CLIPPY_RESULT" == skipped && "$TEST_RESULT" == skipped && "$DOCS_RESULT" == skipped ]]
+          else
+            [[ "$PREPARE_RESULT" == success && "$FMT_RESULT" == success && "$CLIPPY_RESULT" == success && "$TEST_RESULT" == success && "$DOCS_RESULT" == success && "$FORK_RESULT" == skipped ]]
+          fi

@@ -28,7 +28,7 @@ concurrency:
 jobs:
   # Skip all jobs if GitHub Actions are disabled
   check-enabled:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     outputs:
       enabled: ${{ steps.check.outputs.enabled }}
     steps:
@@ -46,7 +46,7 @@ jobs:
   build:
     if: needs.check-enabled.outputs.enabled == 'true'
     needs: check-enabled
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -201,7 +201,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: build
     if: github.ref == 'refs/heads/main'
     steps:

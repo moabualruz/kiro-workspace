@@ -462,7 +462,7 @@ impl RecoveryProceduresManager {
     /// Get recent executions
     pub fn get_recent_executions(&self, limit: usize) -> Vec<&RecoveryExecution> {
         let mut executions: Vec<_> = self.executions.values().collect();
-        executions.sort_by(|a, b| b.started_at.cmp(&a.started_at));
+        executions.sort_by_key(|a| std::cmp::Reverse(a.started_at));
         executions.into_iter().take(limit).collect()
     }
 }

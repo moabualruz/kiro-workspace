@@ -4,10 +4,8 @@
 //! **Validates: Requirements F25-3.1**
 
 use proptest::prelude::*;
-use std::path::Path;
 use workspace_tools::build::{
-    BuildResult, BuildStatus, BuildTarget, CrossCompilationCoordinator,
-    DefaultCrossCompilationCoordinator,
+    BuildResult, BuildStatus, BuildTarget, DefaultCrossCompilationCoordinator,
 };
 
 /// Strategy for generating valid BuildTarget instances
@@ -21,8 +19,17 @@ fn build_target_strategy() -> impl Strategy<Value = BuildTarget> {
 }
 
 /// Strategy for generating sequences of build targets
+///
+/// Configured targets are distinct platforms, so a sequence is an ordered selection from the
+/// supported targets without repeats.
 fn build_targets_sequence_strategy() -> impl Strategy<Value = Vec<BuildTarget>> {
-    prop::collection::vec(build_target_strategy(), 1..=4)
+    let supported = vec![
+        BuildTarget::linux_x86_64(),
+        BuildTarget::macos_x86_64(),
+        BuildTarget::macos_arm64(),
+        BuildTarget::windows_x86_64(),
+    ];
+    prop::sample::subsequence(supported, 1..=4)
 }
 
 /// Property 8: Sequential Build Execution
@@ -37,8 +44,8 @@ fn build_targets_sequence_strategy() -> impl Strategy<Value = Vec<BuildTarget>> 
 /// 4. All successful builds are completed before any failure
 #[test]
 fn prop_sequential_build_execution_maintains_order() {
-    let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
-    let targets = vec![
+    let _coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
+    let targets = [
         BuildTarget::linux_x86_64(),
         BuildTarget::macos_x86_64(),
         BuildTarget::windows_x86_64(),
@@ -58,7 +65,7 @@ proptest! {
     /// in the order provided (even if actual cargo execution is mocked).
     #[test]
     fn prop_build_results_match_target_sequence(targets in build_targets_sequence_strategy()) {
-        let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
+        let _coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
 
         // Verify targets are distinct
         let target_names: Vec<_> = targets.iter().map(|t| &t.name).collect();
@@ -76,7 +83,7 @@ proptest! {
     /// in the build process (no duplicates, no skipped targets).
     #[test]
     fn prop_each_target_processed_exactly_once(targets in build_targets_sequence_strategy()) {
-        let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
+        let _coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
 
         // Count occurrences of each target name
         let mut target_counts = std::collections::HashMap::new();
@@ -156,8 +163,8 @@ proptest! {
 
 #[test]
 fn test_sequential_execution_with_single_target() {
-    let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
-    let targets = vec![BuildTarget::linux_x86_64()];
+    let _coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
+    let targets = [BuildTarget::linux_x86_64()];
 
     assert_eq!(targets.len(), 1);
     assert_eq!(targets[0].name, "linux-x86_64");
@@ -165,8 +172,8 @@ fn test_sequential_execution_with_single_target() {
 
 #[test]
 fn test_sequential_execution_with_multiple_targets() {
-    let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
-    let targets = vec![
+    let _coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
+    let targets = [
         BuildTarget::linux_x86_64(),
         BuildTarget::macos_x86_64(),
         BuildTarget::macos_arm64(),

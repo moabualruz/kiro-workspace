@@ -69,7 +69,7 @@ fn verify_m9_exit_criteria() {
 
     // Check 5: Git repository exists
     assert!(
-        project_root.join(".git").exists(),
+        inside_git_repository(&project_root),
         "Project must be a git repository for release"
     );
 
@@ -234,12 +234,20 @@ fn verify_distribution_readiness() {
     );
 }
 
+/// The project may be a subdirectory of a larger repository (a linked worktree
+/// stores `.git` as a file), so look for `.git` in the project and its ancestors.
+fn inside_git_repository(project_root: &Path) -> bool {
+    std::fs::canonicalize(project_root)
+        .map(|root| root.ancestors().any(|dir| dir.join(".git").exists()))
+        .unwrap_or(false)
+}
+
 /// Verify that all required files are present
 #[test]
 fn verify_required_files_present() {
     let project_root = PathBuf::from(".");
 
-    let required_files = vec!["LICENSE", "README.md", ".gitignore", ".git"];
+    let required_files = vec!["LICENSE", "README.md", ".gitignore"];
 
     for file in required_files {
         let path = project_root.join(file);
@@ -249,6 +257,11 @@ fn verify_required_files_present() {
             file
         );
     }
+
+    assert!(
+        inside_git_repository(&project_root),
+        "Required file/directory must exist: .git"
+    );
 }
 
 /// Verify that no sensitive data is exposed

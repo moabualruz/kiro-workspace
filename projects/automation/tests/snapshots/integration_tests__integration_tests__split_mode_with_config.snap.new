@@ -1,6 +1,0 @@
----
-source: tests/integration_tests.rs
-assertion_line: 961
-expression: "\"Split-mode correctly enabled via config file\""
----
-Split-mode correctly enabled via config file

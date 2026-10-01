@@ -420,6 +420,6 @@ mod tests {
     #[test]
     fn test_default_coverage_measurer_creation() {
         let _measurer = DefaultCoverageMeasurer::new();
-        let _measurer2 = DefaultCoverageMeasurer::default();
+        let _measurer2 = DefaultCoverageMeasurer;
     }
 }

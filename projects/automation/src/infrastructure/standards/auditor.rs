@@ -350,7 +350,7 @@ impl FileBasedAuditor {
         }
 
         // Sort by timestamp
-        self.entries.sort_by(|a, b| a.timestamp.cmp(&b.timestamp));
+        self.entries.sort_by_key(|a| a.timestamp);
 
         Ok(())
     }

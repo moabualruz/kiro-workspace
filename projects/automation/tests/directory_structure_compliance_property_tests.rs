@@ -351,6 +351,11 @@ fn test_all_module_directories_have_mod_rs() {
                 }
             }
 
+            // src/bin holds cargo binary targets, not a module
+            if path.file_name().and_then(|n| n.to_str()) == Some("bin") {
+                continue;
+            }
+
             // Verify mod.rs exists in directory
             let mod_rs = path.join("mod.rs");
             assert!(

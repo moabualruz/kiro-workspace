@@ -25,7 +25,6 @@ impl CompilationCheck {
             .arg("--all-targets")
             .arg("--all-features")
             .arg("--message-format=short")
-            .current_dir("automation")
             .output()
             .map_err(|_| {
                 crate::infrastructure::quality_checks::error::Error::tool_not_found("cargo")

@@ -85,7 +85,7 @@ jobs:
         continue-on-error: true
 
       - name: Run all quality checks via CLI
-        run: cargo run --bin workspace-tools -- quality-checks run --format json
+        run: cargo run --bin wst -- quality-checks run --format json
         working-directory: automation
         continue-on-error: true
 
@@ -266,7 +266,7 @@ quality_checks:
     - cargo clippy --all-targets --all-features -- -D warnings
     - cargo check --all-targets --all-features
     - cargo audit
-    - cargo run --bin workspace-tools -- quality-checks run --format json
+    - cargo run --bin wst -- quality-checks run --format json
   artifacts:
     reports:
       junit: quality-check-results.json
@@ -286,7 +286,7 @@ pipeline {
           sh 'cargo clippy --all-targets --all-features -- -D warnings'
           sh 'cargo check --all-targets --all-features'
           sh 'cargo audit'
-          sh 'cargo run --bin workspace-tools -- quality-checks run --format json > results.json'
+          sh 'cargo run --bin wst -- quality-checks run --format json > results.json'
         }
       }
     }
@@ -319,7 +319,7 @@ jobs:
             cargo clippy --all-targets --all-features -- -D warnings
             cargo check --all-targets --all-features
             cargo audit
-            cargo run --bin workspace-tools -- quality-checks run --format json
+            cargo run --bin wst -- quality-checks run --format json
 
 workflows:
   version: 2

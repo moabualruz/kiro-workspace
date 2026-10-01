@@ -397,6 +397,10 @@ enum Commands {
         command: MigrateCommands,
     },
 
+    /// Run quality checks (formatting, linting, compilation, security audit)
+    #[command(subcommand, name = "quality-checks")]
+    QualityChecks(cli::quality_checks_commands::QualityChecksCommands),
+
     /// Build the automation tool with quality checks
     ///
     /// Executes cargo build with comprehensive monitoring, metrics collection,
@@ -911,6 +915,12 @@ async fn main() -> Result<()> {
             SnapshotCommands::Test { filter } => commands::snapshot::test(filter),
         },
 
+        Commands::QualityChecks(command) => {
+            cli::quality_checks_commands::QualityChecksCommandHandler::new()
+                .handle(command)
+                .await
+        },
+
         Commands::Release(command) => match command {
             ReleaseCommands::CreateTag => commands::release::create_tag().await,
             ReleaseCommands::GenerateNotes => commands::release::generate_notes().await,
@@ -918,5 +928,18 @@ async fn main() -> Result<()> {
             ReleaseCommands::Verify => commands::release::verify_artifacts().await,
             ReleaseCommands::Full { skip } => commands::release::run_full_pipeline(skip).await,
         },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Cli;
+    use clap::CommandFactory;
+
+    /// Duplicate flags or mismatched argument types in the binary's command tree panic
+    /// here instead of when a user runs the affected subcommand.
+    #[test]
+    fn command_definition_is_consistent() {
+        Cli::command().debug_assert();
     }
 }

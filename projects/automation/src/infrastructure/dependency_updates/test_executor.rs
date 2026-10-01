@@ -141,35 +141,21 @@ impl DefaultTestExecutor {
         for line in output.lines() {
             let line_lower = line.to_lowercase();
 
-            // Parse test result summary line
+            // Parse test result summary line; cargo prints one per test binary and doctest run,
+            // so counts accumulate across lines
             // Format: "test result: ok. X passed; Y failed; Z skipped; W measured; V filtered out"
-            if line_lower.contains("test result:") {
-                // Extract passed count
-                if let Some(pos) = line_lower.find("passed") {
-                    let before = &line[..pos];
-                    if let Some(num_str) = before.split_whitespace().last() {
-                        if let Ok(num) = num_str.parse::<usize>() {
-                            passed = num;
-                        }
-                    }
-                }
-
-                // Extract failed count
-                if let Some(pos) = line_lower.find("failed") {
-                    let before = &line[..pos];
-                    if let Some(num_str) = before.split_whitespace().last() {
-                        if let Ok(num) = num_str.parse::<usize>() {
-                            failed = num;
-                        }
-                    }
-                }
-
-                // Extract skipped count
-                if let Some(pos) = line_lower.find("skipped") {
-                    let before = &line[..pos];
-                    if let Some(num_str) = before.split_whitespace().last() {
-                        if let Ok(num) = num_str.parse::<usize>() {
-                            skipped = num;
+            if let Some((_, summary)) = line_lower.split_once("test result:") {
+                // Segments look like " ok. 1 passed" or " 0 failed": number, then keyword
+                for segment in summary.split(';') {
+                    let words: Vec<&str> = segment.split_whitespace().collect();
+                    if let [.., count, keyword] = words.as_slice() {
+                        if let Ok(count) = count.parse::<usize>() {
+                            match *keyword {
+                                "passed" => passed += count,
+                                "failed" => failed += count,
+                                "skipped" | "ignored" => skipped += count,
+                                _ => {},
+                            }
                         }
                     }
                 }
@@ -203,6 +189,9 @@ impl TestExecutor for DefaultTestExecutor {
             .arg("test")
             .arg("--all")
             .current_dir(project_dir)
+            // Own target directory, so a shared inherited one cannot leak fingerprints between
+            // projects that share a package name
+            .env_remove("CARGO_TARGET_DIR")
             .output()
             .map_err(|e| Error::TestFailure(format!("Failed to execute cargo test: {}", e)))?;
 

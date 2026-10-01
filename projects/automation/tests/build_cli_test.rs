@@ -1,31 +1,15 @@
 use assert_cmd::Command;
 use predicates::prelude::*;
 use std::fs;
-use std::path::PathBuf;
 
 /// Helper to create a test command
 fn wst_cmd() -> Command {
-    // Use the binary from the target directory
-    Command::new(
-        std::env::current_exe()
-            .expect("Failed to get current exe")
-            .parent()
-            .expect("Failed to get parent directory")
-            .join("wst"),
-    )
-}
-
-/// Helper to clean up build artifacts
-fn cleanup_build_artifacts() {
-    let _ = fs::remove_dir_all("automation/target");
-    let _ = fs::remove_dir_all("automation/logs");
+    // Cargo builds the binary and exports its exact path to integration tests
+    Command::new(env!("CARGO_BIN_EXE_wst"))
 }
 
 #[test]
 fn test_build_command_basic() {
-    // Clean up before test
-    cleanup_build_artifacts();
-
     let mut cmd = wst_cmd();
     cmd.arg("build");
 
@@ -38,10 +22,8 @@ fn test_build_command_basic() {
 
 #[test]
 fn test_build_command_with_report() {
-    cleanup_build_artifacts();
-
     // Create logs directory
-    fs::create_dir_all("automation/logs").expect("Failed to create logs directory");
+    fs::create_dir_all("logs").expect("Failed to create logs directory");
 
     let mut cmd = wst_cmd();
     cmd.arg("build");
@@ -51,8 +33,6 @@ fn test_build_command_with_report() {
 
 #[test]
 fn test_build_command_with_threshold() {
-    cleanup_build_artifacts();
-
     let mut cmd = wst_cmd();
     cmd.arg("build");
 
@@ -61,8 +41,6 @@ fn test_build_command_with_threshold() {
 
 #[test]
 fn test_build_command_threshold_exceeded() {
-    cleanup_build_artifacts();
-
     let mut cmd = wst_cmd();
     cmd.arg("build");
 
@@ -74,8 +52,6 @@ fn test_build_command_threshold_exceeded() {
 
 #[test]
 fn test_build_command_with_verify_reproducible() {
-    cleanup_build_artifacts();
-
     let mut cmd = wst_cmd();
     cmd.arg("build");
 
@@ -84,9 +60,7 @@ fn test_build_command_with_verify_reproducible() {
 
 #[test]
 fn test_build_command_combined_flags() {
-    cleanup_build_artifacts();
-
-    fs::create_dir_all("automation/logs").expect("Failed to create logs directory");
+    fs::create_dir_all("logs").expect("Failed to create logs directory");
 
     let mut cmd = wst_cmd();
     cmd.arg("build");
@@ -106,35 +80,33 @@ fn test_build_command_help() {
 
 #[test]
 fn test_build_command_creates_logs_directory() {
-    cleanup_build_artifacts();
-
-    // Remove logs directory if it exists
-    let _ = fs::remove_dir_all("automation/logs");
+    // `wst build` writes logs/ relative to its working directory. Run it in an
+    // isolated directory so the checkout's tracked logs/ is never touched.
+    let workdir = tempfile::tempdir().expect("Failed to create temp dir");
 
     let mut cmd = wst_cmd();
-    cmd.arg("build");
+    cmd.arg("build").current_dir(workdir.path());
 
     let _ = cmd.assert();
 
     // Logs directory should be created
     assert!(
-        PathBuf::from("automation/logs").exists(),
+        workdir.path().join("logs").is_dir(),
         "Logs directory should be created"
     );
 }
 
 #[test]
 fn test_build_command_json_report_format() {
-    cleanup_build_artifacts();
-
-    fs::create_dir_all("automation/logs").expect("Failed to create logs directory");
+    let workdir = tempfile::tempdir().expect("Failed to create temp dir");
+    fs::create_dir_all(workdir.path().join("logs")).expect("Failed to create logs directory");
 
     let mut cmd = wst_cmd();
-    cmd.arg("build");
+    cmd.arg("build").current_dir(workdir.path());
 
     let _ = cmd.assert();
 
     // Check if logs directory was created
-    let logs_dir = PathBuf::from("automation/logs");
+    let logs_dir = workdir.path().join("logs");
     assert!(logs_dir.exists(), "Logs directory should exist");
 }

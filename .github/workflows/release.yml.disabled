@@ -12,7 +12,7 @@ on:
 jobs:
   # Skip all jobs if GitHub Actions are disabled
   check-enabled:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     outputs:
       enabled: ${{ steps.check.outputs.enabled }}
     steps:
@@ -30,7 +30,7 @@ jobs:
     if: needs.check-enabled.outputs.enabled == 'true'
     needs: check-enabled
     name: Release Validation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     environment: ${{ github.event.inputs.environment || 'production' }}
 
     steps:
@@ -129,7 +129,7 @@ jobs:
   # Generate changelog and validate release
   prepare-release:
     name: Prepare Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: release-validation
     environment: ${{ github.event.inputs.environment || 'production' }}
     outputs:
@@ -204,7 +204,7 @@ jobs:
           # Linux x86_64
           - os: linux
             arch: x86_64
-            runner: ubuntu-latest
+            runner: [self-hosted, linux, x64, generic]
             target: x86_64-unknown-linux-gnu
           # Linux ARM64
           - os: linux
@@ -281,7 +281,7 @@ jobs:
   # Create GitHub release
   create-release:
     name: Create GitHub Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: [prepare-release, build-release]
     environment: ${{ github.event.inputs.environment || 'production' }}
     if: always() && needs.build-release.result == 'success'
@@ -319,7 +319,7 @@ jobs:
   # Enterprise compliance validation for release
   enterprise-release-validation:
     name: Enterprise Release Validation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: create-release
     environment: ${{ github.event.inputs.environment || 'production' }}
     if: needs.create-release.result == 'success'
@@ -330,6 +330,7 @@ jobs:
 
       - name: Install compliance tools
         run: |
+          command -v apt-get >/dev/null || exit 0
           sudo apt-get update && sudo apt-get install -y jq
           cargo install cargo-audit --locked
 
@@ -428,7 +429,7 @@ jobs:
   # Staged rollout validation
   staged-rollout:
     name: Staged Rollout
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: [create-release, enterprise-release-validation]
     environment: ${{ github.event.inputs.environment || 'production' }}
     if: needs.create-release.result == 'success' && (github.event.inputs.environment == 'staging' || contains(needs.prepare-release.outputs.version, 'rc') || contains(needs.prepare-release.outputs.version, 'beta'))
@@ -470,7 +471,7 @@ jobs:
   # Update package manager manifests
   update-package-managers:
     name: Update Package Managers
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: [create-release, enterprise-release-validation]
     environment: ${{ github.event.inputs.environment || 'production' }}
     if: needs.create-release.result == 'success' && needs.enterprise-release-validation.result == 'success'
@@ -525,7 +526,7 @@ jobs:
   # Publish to package managers
   publish-crates:
     name: Publish Crates
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: [create-release, update-package-managers, enterprise-release-validation]
     environment: ${{ github.event.inputs.environment || 'production' }}
     if: needs.create-release.result == 'success' && needs.enterprise-release-validation.result == 'success' && !contains(needs.prepare-release.outputs.version, '-') && (github.event.inputs.environment == 'production' || github.event.inputs.environment == '')
@@ -556,7 +557,7 @@ jobs:
   # Publish npm package
   publish-npm:
     name: Publish npm Package
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: [create-release, update-package-managers, enterprise-release-validation]
     environment: ${{ github.event.inputs.environment || 'production' }}
     if: needs.create-release.result == 'success' && needs.enterprise-release-validation.result == 'success' && !contains(needs.prepare-release.outputs.version, '-') && (github.event.inputs.environment == 'production' || github.event.inputs.environment == '')
@@ -581,7 +582,7 @@ jobs:
   # Update version in repository
   update-version:
     name: Update Version
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     needs: [create-release, enterprise-release-validation]
     environment: ${{ github.event.inputs.environment || 'production' }}
     if: needs.create-release.result == 'success' && needs.enterprise-release-validation.result == 'success'

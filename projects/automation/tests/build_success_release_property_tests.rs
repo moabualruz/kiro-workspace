@@ -7,11 +7,53 @@
 //! For any restructured project, executing `cargo build --release` SHALL return exit code 0.
 
 use std::fs;
-use std::path::Path;
+use std::path::PathBuf;
 use std::process::Command;
+use std::sync::{Mutex, MutexGuard};
+
+static CARGO_BUILD_LOCK: Mutex<()> = Mutex::new(());
+
+fn cargo_build_guard() -> MutexGuard<'static, ()> {
+    CARGO_BUILD_LOCK
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+fn release_binary_path() -> PathBuf {
+    let target_dir = std::env::var_os("CARGO_TARGET_DIR")
+        .filter(|path| !path.is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target"));
+    target_dir
+        .join("release")
+        .join(if cfg!(windows) { "wst.exe" } else { "wst" })
+}
+
+fn ensure_release_binary() -> (MutexGuard<'static, ()>, PathBuf) {
+    let build_guard = cargo_build_guard();
+    let binary_path = release_binary_path();
+
+    if !binary_path.exists() {
+        let output = Command::new("cargo")
+            .args(["build", "--release"])
+            .output()
+            .expect("Failed to execute cargo build --release");
+
+        assert!(
+            output.status.success(),
+            "cargo build --release failed with exit code: {:?}\nstderr: {}",
+            output.status.code(),
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+
+    (build_guard, binary_path)
+}
 
 #[test]
 fn test_cargo_build_release_succeeds() {
+    let _build_guard = cargo_build_guard();
+
     // This test verifies that `cargo build --release` returns exit code 0
     let output = Command::new("cargo")
         .args(["build", "--release"])
@@ -29,11 +71,7 @@ fn test_cargo_build_release_succeeds() {
 #[test]
 fn test_release_binary_exists() {
     // This test verifies that the release binary was created
-    let binary_path = if cfg!(windows) {
-        Path::new("target/release/wst.exe")
-    } else {
-        Path::new("target/release/wst")
-    };
+    let (_build_guard, binary_path) = ensure_release_binary();
 
     assert!(
         binary_path.exists(),
@@ -45,11 +83,7 @@ fn test_release_binary_exists() {
 #[test]
 fn test_release_binary_is_executable() {
     // This test verifies that the release binary is executable
-    let binary_path = if cfg!(windows) {
-        Path::new("target/release/wst.exe")
-    } else {
-        Path::new("target/release/wst")
-    };
+    let (_build_guard, binary_path) = ensure_release_binary();
 
     assert!(
         binary_path.exists(),
@@ -69,6 +103,8 @@ fn test_release_binary_is_executable() {
 
 #[test]
 fn test_no_build_errors() {
+    let _build_guard = cargo_build_guard();
+
     // This test verifies that there are no build errors
     let output = Command::new("cargo")
         .args(["build", "--release"])
@@ -94,6 +130,8 @@ fn test_no_build_errors() {
 
 #[test]
 fn test_release_build_with_all_features() {
+    let _build_guard = cargo_build_guard();
+
     // This test verifies that the release build succeeds with all features enabled
     let output = Command::new("cargo")
         .args(["build", "--release", "--all-features"])
@@ -111,11 +149,7 @@ fn test_release_build_with_all_features() {
 #[test]
 fn test_release_binary_size_reasonable() {
     // This test verifies that the release binary size is reasonable
-    let binary_path = if cfg!(windows) {
-        Path::new("target/release/wst.exe")
-    } else {
-        Path::new("target/release/wst")
-    };
+    let (_build_guard, binary_path) = ensure_release_binary();
 
     let metadata = fs::metadata(binary_path).expect("Failed to get binary metadata");
 

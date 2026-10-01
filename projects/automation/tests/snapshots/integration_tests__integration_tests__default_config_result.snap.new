@@ -1,6 +1,0 @@
----
-source: tests/integration_tests.rs
-assertion_line: 578
-expression: "\"Default configuration test passed\""
----
-Default configuration test passed

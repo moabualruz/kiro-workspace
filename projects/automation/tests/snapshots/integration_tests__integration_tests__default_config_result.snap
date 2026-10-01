@@ -1,0 +1,5 @@
+---
+source: tests/integration_tests.rs
+expression: "\"Default configuration test passed\""
+---
+Default configuration test passed

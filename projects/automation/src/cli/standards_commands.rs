@@ -40,7 +40,7 @@ pub enum StandardsCommands {
         standard: Option<String>,
 
         /// Start date (YYYY-MM-DD)
-        #[arg(short, long)]
+        #[arg(long)]
         start_date: Option<String>,
 
         /// End date (YYYY-MM-DD)
@@ -48,7 +48,7 @@ pub enum StandardsCommands {
         end_date: Option<String>,
 
         /// Filter by severity (critical, warning, info)
-        #[arg(short, long)]
+        #[arg(long)]
         severity: Option<String>,
     },
 

@@ -1,0 +1,5 @@
+---
+source: tests/integration_tests.rs
+expression: "\"Split-mode with empty categories handled correctly\""
+---
+Split-mode with empty categories handled correctly

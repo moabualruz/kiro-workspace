@@ -14,6 +14,15 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
 
+/// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
+/// variable so it skips them: the outer run already asserts every property, and without
+/// the guard `cargo test` inside a test recurses without bound.
+const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
+
+fn nested_run() -> bool {
+    std::env::var_os(NESTED_ENV).is_some()
+}
+
 /// Property 1: Edition Field Update Consistency
 ///
 /// For any Cargo.toml file, after updating the edition field to the target
@@ -22,6 +31,9 @@ use std::process::Command;
 /// **Validates: Requirements F5-2.1**
 #[test]
 fn test_edition_field_update_consistency() {
+    if nested_run() {
+        return;
+    }
     let cargo_toml_path = PathBuf::from("Cargo.toml");
 
     // Verify the file exists
@@ -60,6 +72,9 @@ fn test_edition_field_update_consistency() {
 /// Valid editions are: 2015, 2018, 2021
 #[test]
 fn test_edition_field_is_valid() {
+    if nested_run() {
+        return;
+    }
     let cargo_toml_path = PathBuf::from("Cargo.toml");
 
     let cargo_content = fs::read_to_string(&cargo_toml_path).expect("Failed to read Cargo.toml");
@@ -86,6 +101,9 @@ fn test_edition_field_is_valid() {
 /// For any Cargo.toml file, the edition field SHALL be a string value.
 #[test]
 fn test_edition_field_is_string() {
+    if nested_run() {
+        return;
+    }
     let cargo_toml_path = PathBuf::from("Cargo.toml");
 
     let cargo_content = fs::read_to_string(&cargo_toml_path).expect("Failed to read Cargo.toml");
@@ -108,6 +126,9 @@ fn test_edition_field_is_string() {
 /// For any Cargo.toml file, the [package] section SHALL exist.
 #[test]
 fn test_package_section_exists() {
+    if nested_run() {
+        return;
+    }
     let cargo_toml_path = PathBuf::from("Cargo.toml");
 
     let cargo_content = fs::read_to_string(&cargo_toml_path).expect("Failed to read Cargo.toml");
@@ -126,6 +147,9 @@ fn test_package_section_exists() {
 /// For any Cargo.toml file, the file SHALL be valid TOML syntax.
 #[test]
 fn test_cargo_toml_is_valid_toml() {
+    if nested_run() {
+        return;
+    }
     let cargo_toml_path = PathBuf::from("Cargo.toml");
 
     let cargo_content = fs::read_to_string(&cargo_toml_path).expect("Failed to read Cargo.toml");
@@ -151,8 +175,12 @@ fn test_cargo_toml_is_valid_toml() {
 /// **Validates: Requirements F5-2.4, F5-3.4**
 #[test]
 fn test_cargo_build_all_succeeds() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that `cargo build --all` returns exit code 0
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["build", "--all"])
         .output()
         .expect("Failed to execute cargo build --all");
@@ -173,8 +201,12 @@ fn test_cargo_build_all_succeeds() {
 /// **Validates: Requirements F5-2.4**
 #[test]
 fn test_no_compilation_errors_after_edition_update() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that there are no compilation errors
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["build", "--all"])
         .output()
         .expect("Failed to execute cargo build --all");
@@ -204,8 +236,12 @@ fn test_no_compilation_errors_after_edition_update() {
 /// **Validates: Requirements F5-2.4**
 #[test]
 fn test_cargo_build_all_with_all_features_succeeds() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that `cargo build --all --all-features` returns exit code 0
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["build", "--all", "--all-features"])
         .output()
         .expect("Failed to execute cargo build --all --all-features");
@@ -238,6 +274,9 @@ fn test_cargo_build_all_with_all_features_succeeds() {
 /// 4. All dependencies are compatible with the target edition
 #[test]
 fn test_all_dependencies_support_target_edition() {
+    if nested_run() {
+        return;
+    }
     let cargo_toml_path = PathBuf::from("Cargo.toml");
 
     // Verify the file exists
@@ -302,9 +341,13 @@ fn test_all_dependencies_support_target_edition() {
 /// **Validates: Requirements F5-3.1, F5-3.2**
 #[test]
 fn test_cargo_check_all_succeeds_with_dependencies() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that `cargo check --all` returns exit code 0
     // This indicates all dependencies are compatible with the target edition
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--all"])
         .output()
         .expect("Failed to execute cargo check --all");
@@ -325,9 +368,13 @@ fn test_cargo_check_all_succeeds_with_dependencies() {
 /// **Validates: Requirements F5-3.1, F5-3.2**
 #[test]
 fn test_no_dependency_resolution_errors() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that `cargo metadata` succeeds, which means
     // the dependency tree can be resolved without conflicts
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["metadata", "--format-version", "1"])
         .output()
         .expect("Failed to execute cargo metadata");
@@ -354,9 +401,13 @@ fn test_no_dependency_resolution_errors() {
 /// **Validates: Requirements F5-3.1, F5-3.2**
 #[test]
 fn test_all_dependencies_are_resolvable() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that `cargo tree` succeeds, which means
     // all dependencies can be resolved
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["tree", "--depth", "1"])
         .output()
         .expect("Failed to execute cargo tree");
@@ -381,9 +432,13 @@ fn test_all_dependencies_are_resolvable() {
 /// **Validates: Requirements F5-3.4**
 #[test]
 fn test_cargo_test_all_succeeds_with_dependencies() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that `cargo test --all` returns exit code 0
     // This indicates all dependencies are compatible and tests pass
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["test", "--all", "--", "--test-threads=1"])
         .output()
         .expect("Failed to execute cargo test --all");
@@ -415,6 +470,9 @@ fn test_cargo_test_all_succeeds_with_dependencies() {
 /// 3. The migration documentation is complete
 #[test]
 fn test_breaking_changes_documentation_completeness() {
+    if nested_run() {
+        return;
+    }
     let cargo_toml_path = PathBuf::from("Cargo.toml");
 
     // Verify the file exists
@@ -459,9 +517,13 @@ fn test_breaking_changes_documentation_completeness() {
 /// **Validates: Requirements F5-1.3**
 #[test]
 fn test_no_deprecated_syntax_patterns() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that `cargo fix --edition` would not find any issues
     // by checking that the build succeeds without warnings about deprecated syntax
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["build", "--all"])
         .output()
         .expect("Failed to execute cargo build --all");
@@ -485,9 +547,13 @@ fn test_no_deprecated_syntax_patterns() {
 /// **Validates: Requirements F5-1.3**
 #[test]
 fn test_edition_migration_documentation_exists() {
+    if nested_run() {
+        return;
+    }
     // Check that the design document exists and contains migration information
     // Try multiple possible paths since tests can run from different directories
     let possible_paths = [
+        PathBuf::from("docs/edition-migration.md"),
         PathBuf::from(".ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
         PathBuf::from("../.ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
         PathBuf::from("../../.ai/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),

@@ -17,11 +17,11 @@
 //! # Examples
 //!
 //! ```no_run
-//! use automation::infrastructure::release::NotesGenerator;
+//! use workspace_tools::infrastructure::release::NotesGenerator;
 //! use std::path::PathBuf;
 //!
 //! let generator = NotesGenerator::new(PathBuf::from("."));
-//! let notes = generator.generate("v1.2.2", "v1.2.3")?;
+//! let notes = generator.generate("1.2.3", Some("v1.2.2"), "v1.2.3")?;
 //! println!("Generated {} features", notes.categories.features.len());
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
@@ -88,11 +88,11 @@ pub struct Change {
 /// # Examples
 ///
 /// ```no_run
-/// use automation::infrastructure::release::NotesGenerator;
+/// use workspace_tools::infrastructure::release::NotesGenerator;
 /// use std::path::PathBuf;
 ///
 /// let generator = NotesGenerator::new(PathBuf::from("."));
-/// let notes = generator.generate("v1.2.2", "v1.2.3")?;
+/// let notes = generator.generate("1.2.3", Some("v1.2.2"), "v1.2.3")?;
 ///
 /// println!("Version: {}", notes.version);
 /// println!("Date: {}", notes.date);
@@ -120,13 +120,13 @@ pub struct ReleaseNotes {
 /// # Examples
 ///
 /// ```no_run
-/// use automation::infrastructure::release::NotesGenerator;
+/// use workspace_tools::infrastructure::release::NotesGenerator;
 /// use std::path::PathBuf;
 ///
 /// let generator = NotesGenerator::new(PathBuf::from("."));
 ///
 /// // Generate notes between two tags
-/// let notes = generator.generate("v1.2.2", "v1.2.3")?;
+/// let notes = generator.generate("1.2.3", Some("v1.2.2"), "v1.2.3")?;
 ///
 /// // Access categorized commits
 /// println!("Breaking changes: {}", notes.categories.breaking_changes.len());

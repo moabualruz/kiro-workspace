@@ -475,7 +475,7 @@ mod property_tests {
             );
 
             // Generate checksums
-            let checksum_file = generator.generate_checksums(&[package.clone()]).unwrap();
+            let checksum_file = generator.generate_checksums(std::slice::from_ref(&package)).unwrap();
 
             // Verify checksums against same packages
             let report = generator

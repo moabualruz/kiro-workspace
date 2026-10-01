@@ -41,6 +41,10 @@ proptest! {
     #[test]
     fn prop_report_filtering_by_standard(
         exceptions in prop::collection::vec(arb_exception_record("ws-1".to_string()), 1..20)
+            .prop_filter("exception ids must be unique", |v| {
+                let mut ids = std::collections::HashSet::new();
+                v.iter().all(|e| ids.insert(e.id.clone()))
+            })
     ) {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
@@ -89,6 +93,10 @@ proptest! {
     #[test]
     fn prop_report_filtering_by_date_range(
         exceptions in prop::collection::vec(arb_exception_record("ws-1".to_string()), 1..10)
+            .prop_filter("exception ids must be unique", |v| {
+                let mut ids = std::collections::HashSet::new();
+                v.iter().all(|e| ids.insert(e.id.clone()))
+            })
     ) {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
@@ -141,6 +149,10 @@ proptest! {
     #[test]
     fn prop_report_filtering_multiple_filters(
         exceptions in prop::collection::vec(arb_exception_record("ws-1".to_string()), 1..20)
+            .prop_filter("exception ids must be unique", |v| {
+                let mut ids = std::collections::HashSet::new();
+                v.iter().all(|e| ids.insert(e.id.clone()))
+            })
     ) {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
@@ -193,6 +205,10 @@ proptest! {
     #[test]
     fn prop_report_filtering_no_matches(
         exceptions in prop::collection::vec(arb_exception_record("ws-1".to_string()), 1..10)
+            .prop_filter("exception ids must be unique", |v| {
+                let mut ids = std::collections::HashSet::new();
+                v.iter().all(|e| ids.insert(e.id.clone()))
+            })
     ) {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {

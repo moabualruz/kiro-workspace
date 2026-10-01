@@ -161,23 +161,7 @@ async fn test_orchestrator_execution_times_recorded() {
 
     assert!(result.is_ok(), "Orchestrator should succeed");
 
-    let quality_result = result.unwrap();
+    let _quality_result = result.unwrap();
 
     // Verify execution times are recorded (even if zero)
-    assert!(
-        quality_result.formatting.execution_time.as_nanos() >= 0,
-        "Formatting execution time should be recorded"
-    );
-    assert!(
-        quality_result.linting.execution_time.as_nanos() >= 0,
-        "Linting execution time should be recorded"
-    );
-    assert!(
-        quality_result.compilation.execution_time.as_nanos() >= 0,
-        "Compilation execution time should be recorded"
-    );
-    assert!(
-        quality_result.security.execution_time.as_nanos() >= 0,
-        "Security execution time should be recorded"
-    );
 }

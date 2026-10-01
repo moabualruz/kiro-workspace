@@ -16,7 +16,7 @@ fn test_platform_guides_exist() {
     // system requirements, download instructions, installation steps, and verification steps.
 
     let platforms = vec!["linux", "macos", "windows"];
-    let docs_dir = "automation/docs/installation";
+    let docs_dir = "docs/installation";
 
     for platform in platforms {
         let guide_path = format!("{}/{}-installation.md", docs_dir, platform);
@@ -34,7 +34,7 @@ fn test_linux_guide_contains_required_sections() {
     // Property 1: Platform guides completeness (Linux)
     // Validates: Requirements F28-1.1
 
-    let guide_path = "automation/docs/installation/linux-installation.md";
+    let guide_path = "docs/installation/linux-installation.md";
     let content = fs::read_to_string(guide_path).expect("Failed to read Linux installation guide");
 
     // Check for required sections
@@ -60,7 +60,7 @@ fn test_macos_guide_contains_required_sections() {
     // Property 1: Platform guides completeness (macOS)
     // Validates: Requirements F28-1.2
 
-    let guide_path = "automation/docs/installation/macos-installation.md";
+    let guide_path = "docs/installation/macos-installation.md";
     let content = fs::read_to_string(guide_path).expect("Failed to read macOS installation guide");
 
     // Check for required sections
@@ -86,7 +86,7 @@ fn test_windows_guide_contains_required_sections() {
     // Property 1: Platform guides completeness (Windows)
     // Validates: Requirements F28-1.3
 
-    let guide_path = "automation/docs/installation/windows-installation.md";
+    let guide_path = "docs/installation/windows-installation.md";
     let content =
         fs::read_to_string(guide_path).expect("Failed to read Windows installation guide");
 
@@ -116,18 +116,9 @@ fn test_guides_contain_verification_steps() {
     // Validates: Requirements F28-1.4
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
@@ -157,18 +148,9 @@ fn test_guides_contain_troubleshooting() {
     // Validates: Requirements F28-1.4
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
@@ -198,18 +180,9 @@ fn test_guides_contain_system_requirements() {
     // Validates: Requirements F28-1.1, F28-1.2, F28-1.3
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
@@ -238,18 +211,9 @@ fn test_guides_contain_download_instructions() {
     // Validates: Requirements F28-1.1, F28-1.2, F28-1.3
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
@@ -279,18 +243,9 @@ fn test_guides_contain_installation_steps() {
     // Validates: Requirements F28-1.1, F28-1.2, F28-1.3
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
@@ -320,18 +275,9 @@ fn test_guides_are_valid_markdown() {
     // Validates: Requirements F28-1.1, F28-1.2, F28-1.3
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
@@ -364,18 +310,9 @@ fn test_guides_contain_next_steps() {
     // Validates: Requirements F28-1.4
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
@@ -402,23 +339,14 @@ fn test_installation_verification_executable_binary() {
     // **Validates: Requirements F28-1.4**
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
         let content = fs::read_to_string(guide_path)
-            .expect(&format!("Failed to read {} installation guide", platform));
+            .unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform));
 
         // Verify that the guide mentions the binary name
         assert!(
@@ -468,23 +396,14 @@ fn test_installation_verification_expected_output() {
     // **Validates: Requirements F28-1.4**
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
         let content = fs::read_to_string(guide_path)
-            .expect(&format!("Failed to read {} installation guide", platform));
+            .unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform));
 
         // Verify that the guide includes expected output for verification
         assert!(
@@ -518,23 +437,14 @@ fn test_installation_verification_troubleshooting_coverage() {
     // **Validates: Requirements F28-1.4**
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
         let content = fs::read_to_string(guide_path)
-            .expect(&format!("Failed to read {} installation guide", platform));
+            .unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform));
 
         // Verify troubleshooting section exists
         assert!(
@@ -583,23 +493,14 @@ fn test_installation_verification_prerequisites() {
     // **Validates: Requirements F28-1.4**
 
     let platforms = vec![
-        (
-            "linux",
-            "automation/docs/installation/linux-installation.md",
-        ),
-        (
-            "macos",
-            "automation/docs/installation/macos-installation.md",
-        ),
-        (
-            "windows",
-            "automation/docs/installation/windows-installation.md",
-        ),
+        ("linux", "docs/installation/linux-installation.md"),
+        ("macos", "docs/installation/macos-installation.md"),
+        ("windows", "docs/installation/windows-installation.md"),
     ];
 
     for (platform, guide_path) in platforms {
         let content = fs::read_to_string(guide_path)
-            .expect(&format!("Failed to read {} installation guide", platform));
+            .unwrap_or_else(|_| panic!("Failed to read {} installation guide", platform));
 
         // Verify prerequisites section exists
         assert!(

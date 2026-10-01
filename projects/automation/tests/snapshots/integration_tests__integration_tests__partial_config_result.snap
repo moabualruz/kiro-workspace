@@ -1,0 +1,5 @@
+---
+source: tests/integration_tests.rs
+expression: "\"Partial configuration test passed\""
+---
+Partial configuration test passed

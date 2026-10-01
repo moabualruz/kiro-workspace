@@ -241,7 +241,7 @@ fn test_build_failure_serialization() {
 #[test]
 fn test_multiple_targets_first_failure_halts() {
     // This test verifies the logic that build_all should stop on first failure
-    let targets = vec![
+    let targets = [
         BuildTarget::linux_x86_64(),
         BuildTarget::macos_x86_64(),
         BuildTarget::windows_x86_64(),

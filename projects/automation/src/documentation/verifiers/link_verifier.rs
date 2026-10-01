@@ -73,15 +73,25 @@ impl LinkVerifier {
             DocumentationError::VerificationError(format!("Failed to read file: {}", e))
         })?;
 
-        // Convert anchor to markdown header format
-        // Anchors are typically lowercase with hyphens, headers are with spaces
-        let header_text = anchor.replace('-', " ");
-
-        // Check for headers with various levels
-        if (1..=6).any(|level| {
-            let header = format!("{} {}", "#".repeat(level), header_text);
-            content.contains(&header)
-        }) {
+        // Markdown processors derive an anchor from a header: lowercase, spaces to hyphens,
+        // other punctuation dropped
+        let wanted = anchor.to_lowercase();
+        let has_header = content.lines().any(|line| {
+            let text = line.trim_start().trim_start_matches('#');
+            let is_header = line.trim_start().starts_with('#') && text.starts_with(' ');
+            let slug: String = text
+                .trim()
+                .to_lowercase()
+                .chars()
+                .filter_map(|c| match c {
+                    ' ' | '-' => Some('-'),
+                    c if c.is_alphanumeric() || c == '_' => Some(c),
+                    _ => None,
+                })
+                .collect();
+            is_header && slug == wanted
+        });
+        if has_header {
             return Ok(true);
         }
 

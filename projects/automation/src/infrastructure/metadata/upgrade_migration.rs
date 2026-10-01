@@ -172,7 +172,7 @@ impl MigrationExecutor {
             .collect();
 
         // Sort by version
-        applicable_migrations.sort_by(|a, b| a.from_version.cmp(&b.from_version));
+        applicable_migrations.sort_by_key(|a| a.from_version);
 
         Ok(applicable_migrations)
     }

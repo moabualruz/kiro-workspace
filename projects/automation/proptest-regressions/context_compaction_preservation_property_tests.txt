@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 3ee91fc63c3c83e98c7f4866398abb370cc444346af3b8c25a76409938411859 # shrinks to mut items = [ContentItem { id: "0", text: "?0A a A, ,", content_type: "file", priority: 0.1, token_count: 10 }]

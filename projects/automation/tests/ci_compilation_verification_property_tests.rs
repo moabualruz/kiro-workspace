@@ -5,6 +5,15 @@
 use proptest::prelude::*;
 use std::process::Command;
 
+/// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
+/// variable so it skips them: the outer run already asserts every property, and without
+/// the guard `cargo test` inside a test recurses without bound.
+const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
+
+fn nested_run() -> bool {
+    std::env::var_os(NESTED_ENV).is_some()
+}
+
 /// Property 3: Compilation Verification
 /// *For any* Rust project that passes `cargo check --all-targets`, the project
 /// should also successfully compile with `cargo build`.
@@ -13,18 +22,23 @@ use std::process::Command;
 /// build success.
 #[test]
 fn prop_check_predicts_build_success() {
+    if nested_run() {
+        return;
+    }
     // First, verify that cargo check passes
     let check_output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--all-targets"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo check");
 
     // If check passes, build should also pass
     if check_output.status.code() == Some(0) {
         let build_output = Command::new("cargo")
+            .env(NESTED_ENV, "1")
             .args(["build", "--all-targets"])
-            .current_dir("automation")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo build");
 
@@ -45,6 +59,9 @@ fn prop_check_predicts_build_success() {
 /// catch compilation errors early.
 #[test]
 fn prop_check_is_faster_than_build() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that cargo check is faster than cargo build
     // by comparing execution times
 
@@ -52,16 +69,18 @@ fn prop_check_is_faster_than_build() {
 
     let check_start = Instant::now();
     let _check_output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--all-targets"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo check");
     let check_duration = check_start.elapsed();
 
     let build_start = Instant::now();
     let _build_output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["build", "--all-targets"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo build");
     let build_duration = build_start.elapsed();
@@ -80,10 +99,14 @@ fn prop_check_is_faster_than_build() {
 /// the project.
 #[test]
 fn prop_all_targets_compile() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that all targets compile successfully
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--all-targets"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo check");
 
@@ -103,13 +126,17 @@ fn prop_all_targets_compile() {
 /// on external state or randomness.
 #[test]
 fn prop_compilation_is_deterministic() {
+    if nested_run() {
+        return;
+    }
     // Run cargo check multiple times and verify consistent results
     let mut results = Vec::new();
 
     for _ in 0..3 {
         let output = Command::new("cargo")
+            .env(NESTED_ENV, "1")
             .args(["check", "--all-targets"])
-            .current_dir("automation")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .expect("Failed to run cargo check");
 
@@ -127,6 +154,7 @@ fn prop_compilation_is_deterministic() {
 }
 
 proptest! {
+    #![proptest_config(ProptestConfig::with_cases(2))] // subject ignores its seed: repeats only re-run cargo
     /// Property: Compilation errors are consistent
     /// *For any* Rust code, compilation errors should be consistent across
     /// multiple runs.
@@ -137,13 +165,16 @@ proptest! {
     fn prop_compilation_errors_are_consistent(
         _seed in any::<u64>()
     ) {
+        if nested_run() {
+            return Ok(());
+        }
         // Run cargo check multiple times and collect error output
         let mut error_outputs = Vec::new();
 
         for _ in 0..2 {
-            let output = Command::new("cargo")
+            let output = Command::new("cargo").env(NESTED_ENV, "1")
                 .args(["check", "--all-targets"])
-                .current_dir("automation")
+                .current_dir(env!("CARGO_MANIFEST_DIR"))
                 .output()
                 .expect("Failed to run cargo check");
 
@@ -166,10 +197,14 @@ proptest! {
 /// This property validates that the compilation check is comprehensive.
 #[test]
 fn prop_compilation_checks_all_features() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that compilation checks all features
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--all-targets", "--all-features"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo check");
 

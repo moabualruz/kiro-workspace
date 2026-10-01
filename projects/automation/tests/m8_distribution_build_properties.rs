@@ -227,7 +227,7 @@ proptest! {
         // Unix-specific checks (Linux and macOS)
         if target.os == OperatingSystem::Linux || target.os == OperatingSystem::MacOS {
             prop_assert!(!binary_name.ends_with(".exe"), "Unix binary should not end with .exe");
-            prop_assert!(target.binary_suffix.is_empty() || &target.binary_suffix == "", "Unix target should have empty suffix");
+            prop_assert!(target.binary_suffix.is_empty() || target.binary_suffix.is_empty(), "Unix target should have empty suffix");
         }
 
         // All targets should have valid rustup targets
@@ -294,14 +294,14 @@ proptest! {
         };
         prop_assert!(arch_matches, "First part of rustup target should match architecture");
 
-        // Last part should contain the OS
-        let os_part = parts[parts.len() - 1];
-        let os_matches = match target.os {
-            OperatingSystem::Linux => os_part.contains("linux"),
-            OperatingSystem::MacOS => os_part.contains("darwin"),
-            OperatingSystem::Windows => os_part.contains("windows") || os_part.contains("pc"),
-        };
-        prop_assert!(os_matches, "Last part of rustup target should match OS");
+        // The OS is a component after the architecture: the vendor and ABI parts surround it
+        // in triples such as x86_64-unknown-linux-gnu and x86_64-pc-windows-msvc
+        let os_matches = parts.iter().skip(1).any(|part| match target.os {
+            OperatingSystem::Linux => part.contains("linux"),
+            OperatingSystem::MacOS => part.contains("darwin"),
+            OperatingSystem::Windows => part.contains("windows"),
+        });
+        prop_assert!(os_matches, "Rustup target should contain the OS");
 
         // Binary name should be deterministic and consistent
         let binary_name = target.binary_name("app");

@@ -180,7 +180,7 @@ impl RuleRegistry {
             .collect();
 
         // Sort by priority (descending)
-        result.sort_by(|a, b| b.priority.cmp(&a.priority));
+        result.sort_by_key(|a| std::cmp::Reverse(a.priority));
 
         Ok(result)
     }
@@ -332,7 +332,7 @@ impl RuleRegistry {
     pub async fn get_all_rules_by_priority(&self) -> GovernanceResult<Vec<Rule>> {
         let rules = self.rules.read().await;
         let mut result: Vec<Rule> = rules.values().cloned().collect();
-        result.sort_by(|a, b| b.priority.cmp(&a.priority));
+        result.sort_by_key(|a| std::cmp::Reverse(a.priority));
         Ok(result)
     }
 

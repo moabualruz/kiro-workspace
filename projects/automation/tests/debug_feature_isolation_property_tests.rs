@@ -40,7 +40,6 @@ fn prop_debug_features_isolated() {
     }
 
     // Verify we reached this point (test passed)
-    assert!(true);
 }
 
 /// Property: Debug-only code is guarded by conditional compilation

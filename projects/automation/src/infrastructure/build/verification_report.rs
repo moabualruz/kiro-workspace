@@ -73,9 +73,16 @@ impl VerificationSummary {
         build_results: &[BuildResult],
         verification_results: &[BinaryVerificationResult],
     ) -> Self {
-        let total_targets = build_results.len();
+        // A target counts once whether it appears in the build results, the verification
+        // results, or both; a target with no successful build counts as a failed build
+        let total_targets = build_results
+            .iter()
+            .map(|r| r.target.name.as_str())
+            .chain(verification_results.iter().map(|r| r.target_name.as_str()))
+            .collect::<std::collections::HashSet<_>>()
+            .len();
         let successful_builds = build_results.iter().filter(|r| r.is_success()).count();
-        let failed_builds = total_targets - successful_builds;
+        let failed_builds = total_targets.saturating_sub(successful_builds);
 
         let verified_binaries = verification_results.iter().filter(|r| r.verified).count();
         let failed_verifications = verification_results.len() - verified_binaries;
@@ -518,8 +525,8 @@ mod tests {
     #[test]
     fn test_default_verification_report_generator_creation() {
         let generator = DefaultVerificationReportGenerator::new();
-        let _generator2 = DefaultVerificationReportGenerator::default();
-        std::mem::drop(generator);
+        let _generator2 = DefaultVerificationReportGenerator;
+        let _ = generator;
     }
 
     #[test]

@@ -215,18 +215,17 @@ fn test_snapshot_format_separates_stdout_stderr() {
 // ============================================================================
 
 #[test]
-#[should_panic(expected = "Failed to find wst binary")]
-fn test_run_command_panics_on_missing_binary() {
-    // This test verifies error handling when binary is not found
-    // In a real test environment, this would be mocked
-    // For now, we document the expected behavior
-
+fn test_run_command_reports_failure_without_panicking() {
+    // run_command resolves the binary through CARGO_BIN_EXE_wst, which cargo
+    // guarantees, so a missing binary cannot occur. A failing command must be
+    // reported through the exit code and stderr instead of a panic.
     let workspace = E2ETestWorkspace::new();
     workspace.init();
 
-    // If wst binary doesn't exist, this should panic
-    // Note: This test might pass if the binary exists
-    let _output = workspace.run_command(&["nonexistent-command"]);
+    let output = workspace.run_command(&["nonexistent-command"]);
+
+    assert_ne!(output.exit_code, 0);
+    assert!(output.stderr.contains("nonexistent-command"));
 }
 
 // ============================================================================

@@ -454,15 +454,3 @@ pub mod prelude {
         WebsiteStructure,
     };
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_default_website_generator_creation() {
-        let generator = DefaultWebsiteGenerator::new();
-        // Just verify it can be created
-        let _ = generator;
-    }
-}

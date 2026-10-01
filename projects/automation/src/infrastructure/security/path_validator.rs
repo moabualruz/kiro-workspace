@@ -226,13 +226,18 @@ impl PathValidator {
         }
 
         // Step 2: Construct the full path
+        // Backslash is treated as a separator on every platform.
         let full_path = if Path::new(path).is_absolute() {
             PathBuf::from(path)
         } else {
-            self.base_directory.join(path)
+            self.base_directory.join(path.replace('\\', "/"))
         };
 
-        // Step 3: Canonicalize the path
+        // Step 3: Reject a symlink that escapes, before canonicalization
+        // resolves it and hides the link from the symlink check.
+        self.resolve_symlinks(&full_path)?;
+
+        // Step 3b: Canonicalize the path
         let canonical_path = self.canonicalize_path(&full_path)?;
 
         // Step 4: Verify path is within boundaries
@@ -426,7 +431,8 @@ impl PathValidator {
                 reason: e.to_string(),
             })?;
 
-            // Canonicalize the target
+            // Canonicalize the target (relative targets resolve from the link's parent)
+            let target = path.parent().map_or(target.clone(), |p| p.join(&target));
             let canonical_target = self.canonicalize_path(&target)?;
 
             // Verify target is within boundaries

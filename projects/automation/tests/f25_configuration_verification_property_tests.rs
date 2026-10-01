@@ -5,8 +5,7 @@
 
 use proptest::prelude::*;
 use workspace_tools::build::{
-    Architecture, BuildEnvironmentConfigurator, BuildTarget, ConfigurationVerifier,
-    DefaultBuildEnvironmentConfigurator, OperatingSystem,
+    BuildEnvironmentConfigurator, BuildTarget, DefaultBuildEnvironmentConfigurator,
 };
 
 /// Strategy for generating valid BuildTarget instances

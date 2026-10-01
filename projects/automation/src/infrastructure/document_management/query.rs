@@ -258,7 +258,7 @@ impl DocumentQueryManager for DefaultDocumentQueryManager {
             .await?;
 
         // Sort by size in descending order (largest first)
-        documents.sort_by(|a, b| b.size.cmp(&a.size));
+        documents.sort_by_key(|a| std::cmp::Reverse(a.size));
 
         Ok(documents)
     }

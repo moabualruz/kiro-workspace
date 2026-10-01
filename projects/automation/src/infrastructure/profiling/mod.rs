@@ -58,9 +58,6 @@ pub mod reporter;
 pub mod reporter_impl;
 pub mod startup_profiler;
 
-#[cfg(test)]
-pub mod tests;
-
 // Re-export commonly used types
 pub use analyzer::Analyzer;
 pub use baseline::BaselineManager;

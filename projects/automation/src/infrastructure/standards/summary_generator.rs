@@ -40,7 +40,7 @@ impl RemediationSummary {
         }
 
         let mut common_remediations: Vec<_> = remediation_counts.into_iter().collect();
-        common_remediations.sort_by(|a, b| b.1.cmp(&a.1));
+        common_remediations.sort_by_key(|a| std::cmp::Reverse(a.1));
         common_remediations.truncate(10); // Keep top 10
 
         Self {
@@ -85,7 +85,7 @@ impl ViolationCountsSummary {
         let stats = ViolationStatistics::from_violations(violations);
 
         let mut violations_by_standard: Vec<_> = stats.violations_by_standard.into_iter().collect();
-        violations_by_standard.sort_by(|a, b| b.1.cmp(&a.1));
+        violations_by_standard.sort_by_key(|a| std::cmp::Reverse(a.1));
 
         let mut violations_by_severity: Vec<_> = stats.violations_by_severity.into_iter().collect();
         violations_by_severity.sort_by(|a, b| {
@@ -178,7 +178,7 @@ impl AffectedFilesSummary {
         let stats = ViolationStatistics::from_violations(violations);
 
         let mut files_with_violations: Vec<_> = stats.violations_by_file.into_iter().collect();
-        files_with_violations.sort_by(|a, b| b.1.cmp(&a.1));
+        files_with_violations.sort_by_key(|a| std::cmp::Reverse(a.1));
 
         let (most_affected_file, most_affected_file_count) = files_with_violations
             .first()

@@ -20,40 +20,40 @@ The Quality Checks Automation feature provides integrated CI/CD quality verifica
 
 Run all quality checks:
 ```bash
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 ```
 
 Run a specific check:
 ```bash
-cargo run --bin workspace-tools -- quality-checks run --check formatting
-cargo run --bin workspace-tools -- quality-checks run --check linting
-cargo run --bin workspace-tools -- quality-checks run --check compilation
-cargo run --bin workspace-tools -- quality-checks run --check security
+cargo run --bin wst -- quality-checks run --check formatting
+cargo run --bin wst -- quality-checks run --check linting
+cargo run --bin wst -- quality-checks run --check compilation
+cargo run --bin wst -- quality-checks run --check security
 ```
 
 Run individual check subcommands:
 ```bash
-cargo run --bin workspace-tools -- quality-checks format
-cargo run --bin workspace-tools -- quality-checks lint
-cargo run --bin workspace-tools -- quality-checks compile
-cargo run --bin workspace-tools -- quality-checks audit
+cargo run --bin wst -- quality-checks format
+cargo run --bin wst -- quality-checks lint
+cargo run --bin wst -- quality-checks compile
+cargo run --bin wst -- quality-checks audit
 ```
 
 ### Output Formats
 
 Default (human-readable text):
 ```bash
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 ```
 
 JSON format (for automation):
 ```bash
-cargo run --bin workspace-tools -- quality-checks run --format json
+cargo run --bin wst -- quality-checks run --format json
 ```
 
 Verbose output with detailed information:
 ```bash
-cargo run --bin workspace-tools -- quality-checks run --verbose
+cargo run --bin wst -- quality-checks run --verbose
 ```
 
 ## Check Types
@@ -70,7 +70,7 @@ Verifies that code follows consistent style guidelines using rustfmt.
 
 **Command:**
 ```bash
-cargo run --bin workspace-tools -- quality-checks format
+cargo run --bin wst -- quality-checks format
 ```
 
 **Configuration:**
@@ -96,7 +96,7 @@ Performs static code quality analysis to detect potential issues and enforce idi
 
 **Command:**
 ```bash
-cargo run --bin workspace-tools -- quality-checks lint
+cargo run --bin wst -- quality-checks lint
 ```
 
 **Configuration:**
@@ -125,7 +125,7 @@ Verifies that code compiles successfully without errors.
 
 **Command:**
 ```bash
-cargo run --bin workspace-tools -- quality-checks compile
+cargo run --bin wst -- quality-checks compile
 ```
 
 **Configuration:**
@@ -152,7 +152,7 @@ Scans dependencies for known vulnerabilities using the official RUSTSEC database
 
 **Command:**
 ```bash
-cargo run --bin workspace-tools -- quality-checks audit
+cargo run --bin wst -- quality-checks audit
 ```
 
 **Configuration:**
@@ -177,7 +177,7 @@ cargo audit --json
 ### Main Command: `quality-checks`
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks [SUBCOMMAND] [OPTIONS]
+cargo run --bin wst -- quality-checks [SUBCOMMAND] [OPTIONS]
 ```
 
 ### Subcommands
@@ -185,7 +185,7 @@ cargo run --bin workspace-tools -- quality-checks [SUBCOMMAND] [OPTIONS]
 #### `run` - Run quality checks
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks run [OPTIONS]
+cargo run --bin wst -- quality-checks run [OPTIONS]
 ```
 
 **Options:**
@@ -196,22 +196,22 @@ cargo run --bin workspace-tools -- quality-checks run [OPTIONS]
 **Examples:**
 ```bash
 # Run all checks
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 
 # Run specific check
-cargo run --bin workspace-tools -- quality-checks run --check linting
+cargo run --bin wst -- quality-checks run --check linting
 
 # JSON output for automation
-cargo run --bin workspace-tools -- quality-checks run --format json
+cargo run --bin wst -- quality-checks run --format json
 
 # Verbose output
-cargo run --bin workspace-tools -- quality-checks run --verbose
+cargo run --bin wst -- quality-checks run --verbose
 ```
 
 #### `format` - Run formatting check only
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks format [OPTIONS]
+cargo run --bin wst -- quality-checks format [OPTIONS]
 ```
 
 **Options:**
@@ -221,7 +221,7 @@ cargo run --bin workspace-tools -- quality-checks format [OPTIONS]
 #### `lint` - Run linting check only
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks lint [OPTIONS]
+cargo run --bin wst -- quality-checks lint [OPTIONS]
 ```
 
 **Options:**
@@ -231,7 +231,7 @@ cargo run --bin workspace-tools -- quality-checks lint [OPTIONS]
 #### `compile` - Run compilation check only
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks compile [OPTIONS]
+cargo run --bin wst -- quality-checks compile [OPTIONS]
 ```
 
 **Options:**
@@ -241,7 +241,7 @@ cargo run --bin workspace-tools -- quality-checks compile [OPTIONS]
 #### `audit` - Run security audit only
 
 ```bash
-cargo run --bin workspace-tools -- quality-checks audit [OPTIONS]
+cargo run --bin wst -- quality-checks audit [OPTIONS]
 ```
 
 **Options:**
@@ -278,7 +278,7 @@ To run quality checks before committing:
 #!/bin/bash
 # .git/hooks/pre-commit
 
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 if [ $? -ne 0 ]; then
     echo "Quality checks failed. Commit aborted."
     exit 1
@@ -367,7 +367,7 @@ ignore = [
 cargo fmt --all
 
 # Then run quality checks again
-cargo run --bin workspace-tools -- quality-checks format
+cargo run --bin wst -- quality-checks format
 ```
 
 ### Linting Check Fails
@@ -424,7 +424,7 @@ cargo audit
 1. Check Rust version: `rustc --version`
 2. Update Rust: `rustup update`
 3. Clear build cache: `cargo clean`
-4. Run checks again: `cargo run --bin workspace-tools -- quality-checks run`
+4. Run checks again: `cargo run --bin wst -- quality-checks run`
 
 ### Performance Issues
 
@@ -442,7 +442,7 @@ cargo audit
 
 Always run quality checks locally before pushing:
 ```bash
-cargo run --bin workspace-tools -- quality-checks run
+cargo run --bin wst -- quality-checks run
 ```
 
 ### 2. Fix Issues Immediately
@@ -463,7 +463,7 @@ cargo update
 
 When checks fail, use verbose output to understand why:
 ```bash
-cargo run --bin workspace-tools -- quality-checks run --verbose
+cargo run --bin wst -- quality-checks run --verbose
 ```
 
 ### 4. Automate with Pre-commit Hooks

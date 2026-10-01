@@ -88,7 +88,7 @@ impl ResponsibilityDomain {
         }
 
         // Check for CLI/User interface (must check before commands)
-        if path_str.contains("cli")
+        if path_str.contains("/cli/")
             || (path_str.contains("interface") && path_str.contains("commands"))
         {
             return ResponsibilityDomain::UserInterface;

@@ -8,10 +8,23 @@
 
 use std::process::Command;
 
+/// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
+/// variable so it skips them: the outer run already asserts every property, and without
+/// the guard `cargo test` inside a test recurses without bound.
+const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
+
+fn nested_run() -> bool {
+    std::env::var_os(NESTED_ENV).is_some()
+}
+
 #[test]
 fn test_cargo_check_all_targets_succeeds() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that `cargo check --all-targets` returns exit code 0
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--all-targets"])
         .output()
         .expect("Failed to execute cargo check");
@@ -26,8 +39,12 @@ fn test_cargo_check_all_targets_succeeds() {
 
 #[test]
 fn test_cargo_check_lib_succeeds() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that the library compiles without errors
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--lib"])
         .output()
         .expect("Failed to execute cargo check --lib");
@@ -42,8 +59,12 @@ fn test_cargo_check_lib_succeeds() {
 
 #[test]
 fn test_cargo_check_bins_succeeds() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that all binaries compile without errors
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--bins"])
         .output()
         .expect("Failed to execute cargo check --bins");
@@ -58,8 +79,12 @@ fn test_cargo_check_bins_succeeds() {
 
 #[test]
 fn test_no_compilation_errors() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that there are no compilation errors
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--all-targets"])
         .output()
         .expect("Failed to execute cargo check");
@@ -83,8 +108,12 @@ fn test_no_compilation_errors() {
 
 #[test]
 fn test_all_modules_compile() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that all modules in the project compile
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["check", "--all-targets", "--all-features"])
         .output()
         .expect("Failed to execute cargo check");

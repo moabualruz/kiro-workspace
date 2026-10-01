@@ -35,11 +35,7 @@ mod tests {
         // Count boilerplate directories
         let boilerplate_count = fs::read_dir(&boilerplates_dir)
             .expect("Failed to read boilerplates directory")
-            .filter_map(|entry| {
-                entry
-                    .ok()
-                    .and_then(|e| if e.path().is_dir() { Some(e) } else { None })
-            })
+            .filter_map(|entry| entry.ok().filter(|e| e.path().is_dir()))
             .count();
 
         // Should have at least one boilerplate

@@ -26,6 +26,22 @@ fn semver_strategy() -> impl Strategy<Value = String> {
         .prop_map(|(major, minor, patch)| format!("{}.{}.{}", major, minor, patch))
 }
 
+/// Cargo.toml cannot hold two dependencies with the same name, so the generated set must not
+/// repeat one.
+fn unique_updates_strategy(
+    size: std::ops::Range<usize>,
+) -> impl Strategy<Value = Vec<(String, String, String)>> {
+    prop::collection::vec(dependency_update_strategy(), size).prop_filter(
+        "dependency names must be unique",
+        |updates| {
+            let mut names = std::collections::HashSet::new();
+            updates
+                .iter()
+                .all(|(name, _, _)| names.insert(name.clone()))
+        },
+    )
+}
+
 /// Strategy for generating dependency updates
 fn dependency_update_strategy() -> impl Strategy<Value = (String, String, String)> {
     (
@@ -80,7 +96,7 @@ edition = "2021"
 proptest! {
     #[test]
     fn prop_update_idempotence(
-        updates in prop::collection::vec(dependency_update_strategy(), 1..5)
+        updates in unique_updates_strategy(1..5)
     ) {
         // Create temporary directory
         let temp_dir = TempDir::new().expect("Failed to create temp dir");
@@ -143,7 +159,7 @@ proptest! {
 proptest! {
     #[test]
     fn prop_update_idempotence_no_changes(
-        updates in prop::collection::vec(dependency_update_strategy(), 1..5)
+        updates in unique_updates_strategy(1..5)
     ) {
         // Create temporary directory
         let temp_dir = TempDir::new().expect("Failed to create temp dir");
@@ -210,7 +226,7 @@ proptest! {
 proptest! {
     #[test]
     fn prop_update_idempotence_multiple_runs(
-        updates in prop::collection::vec(dependency_update_strategy(), 1..3)
+        updates in unique_updates_strategy(1..3)
     ) {
         // Create temporary directory
         let temp_dir = TempDir::new().expect("Failed to create temp dir");
@@ -265,7 +281,7 @@ proptest! {
 proptest! {
     #[test]
     fn prop_update_idempotence_preserves_sections(
-        updates in prop::collection::vec(dependency_update_strategy(), 1..3)
+        updates in unique_updates_strategy(1..3)
     ) {
         // Create temporary directory
         let temp_dir = TempDir::new().expect("Failed to create temp dir");

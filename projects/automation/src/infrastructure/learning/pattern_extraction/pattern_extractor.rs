@@ -191,6 +191,7 @@ impl PatternExtractor {
                 .create_extracted_pattern(
                     PatternType::Naming,
                     &naming_pattern.identifier_name,
+                    code,
                     source_file,
                     language,
                     serde_json::to_value(&naming_pattern)?,
@@ -205,6 +206,7 @@ impl PatternExtractor {
                 .create_extracted_pattern(
                     PatternType::Architectural,
                     &arch_pattern.pattern_name,
+                    code,
                     source_file,
                     language,
                     serde_json::to_value(&arch_pattern)?,
@@ -219,6 +221,7 @@ impl PatternExtractor {
                 .create_extracted_pattern(
                     PatternType::Domain,
                     &domain_pattern.pattern_name,
+                    code,
                     source_file,
                     language,
                     serde_json::to_value(&domain_pattern)?,
@@ -233,6 +236,7 @@ impl PatternExtractor {
                 .create_extracted_pattern(
                     PatternType::CodeStyle,
                     &style_pattern.pattern_name,
+                    code,
                     source_file,
                     language,
                     serde_json::to_value(&style_pattern)?,
@@ -319,6 +323,7 @@ impl PatternExtractor {
         &self,
         pattern_type: PatternType,
         description: &str,
+        code: &str,
         source_file: &str,
         language: &str,
         metadata: serde_json::Value,
@@ -328,12 +333,7 @@ impl PatternExtractor {
             pattern_type,
             description: description.to_string(),
             source_file: source_file.to_string(),
-            source_location: CodeLocation {
-                line: 0,
-                column: 0,
-                end_line: 0,
-                end_column: 0,
-            },
+            source_location: locate_in_source(code, description),
             frequency: 1,
             confidence: 0.0, // Will be calculated based on history
             metadata,
@@ -480,5 +480,60 @@ impl PatternExtractor {
     /// Get current extraction configuration
     pub fn get_config(&self) -> &ExtractionConfig {
         &self.config
+    }
+}
+
+/// 1-based location of the first occurrence of `needle` in `code`; a pattern whose name
+/// does not appear verbatim (architectural or style patterns) spans the whole file.
+fn locate_in_source(code: &str, needle: &str) -> CodeLocation {
+    let position = |offset: usize| {
+        let before = &code[..offset];
+        let line = before.matches('\n').count() + 1;
+        let column = before.rsplit('\n').next().map_or(0, |l| l.chars().count()) + 1;
+        (line, column)
+    };
+    match code.find(needle).filter(|_| !needle.is_empty()) {
+        Some(start) => {
+            let (line, column) = position(start);
+            let (end_line, end_column) = position(start + needle.len());
+            CodeLocation {
+                line,
+                column,
+                end_line,
+                end_column,
+            }
+        },
+        None => {
+            let (end_line, end_column) = position(code.len());
+            CodeLocation {
+                line: 1,
+                column: 1,
+                end_line,
+                end_column,
+            }
+        },
+    }
+}
+
+#[cfg(test)]
+mod locate_tests {
+    use super::locate_in_source;
+
+    #[test]
+    fn finds_identifier_line_and_column() {
+        let loc = locate_in_source("fn a() {}\nfn target() {}\n", "target");
+        assert_eq!(
+            (loc.line, loc.column, loc.end_line, loc.end_column),
+            (2, 4, 2, 10)
+        );
+    }
+
+    #[test]
+    fn missing_name_spans_whole_file() {
+        let loc = locate_in_source("one\ntwo", "absent");
+        assert_eq!(
+            (loc.line, loc.column, loc.end_line, loc.end_column),
+            (1, 1, 2, 4)
+        );
     }
 }

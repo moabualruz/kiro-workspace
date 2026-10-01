@@ -175,7 +175,7 @@ impl AccessControlManager {
         let users = self.users.read().map_err(|e| e.to_string())?;
         let user = users
             .get(&context.user_id)
-            .ok_or_else(|| format!("User {} not found", &context.user_id))?;
+            .ok_or_else(|| format!("User {} not found", context.user_id))?;
 
         let role_permissions = self.role_permissions.read().map_err(|e| e.to_string())?;
 

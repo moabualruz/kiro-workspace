@@ -262,7 +262,7 @@ impl PrivateRefScanner for PrivateRefScannerImpl {
 
             // Sort references by line number in reverse order to maintain line numbers during replacement
             let mut sorted_refs = file_refs.clone();
-            sorted_refs.sort_by(|a, b| b.line.cmp(&a.line));
+            sorted_refs.sort_by_key(|a| std::cmp::Reverse(a.line));
 
             for reference in sorted_refs {
                 let lines: Vec<&str> = modified_content.lines().collect();

@@ -1,12 +1,12 @@
 //! Core context compaction interface and implementation
 
-use std::collections::HashMap;
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
-use crate::infrastructure::llm_integration::error::LLMError;
 use super::cache::{EmbeddingsCache, SummaryCache};
 use super::redaction::RedactionEngine;
+use crate::infrastructure::llm_integration::error::LLMError;
 
 /// Configuration for context compaction
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -116,19 +116,13 @@ impl DefaultContextCompactor {
     }
 
     /// Prioritize content items based on token budget
-    fn prioritize_items(
-        &self,
-        items: Vec<ContentItem>,
-        target_tokens: usize,
-    ) -> Vec<ContentItem> {
+    fn prioritize_items(&self, items: Vec<ContentItem>, target_tokens: usize) -> Vec<ContentItem> {
         let mut sorted_items = items;
-        
+
         // Sort by priority (descending) and then by token count (ascending)
-        sorted_items.sort_by(|a, b| {
-            match b.priority.partial_cmp(&a.priority) {
-                Some(std::cmp::Ordering::Equal) => a.token_count.cmp(&b.token_count),
-                other => other.unwrap_or(std::cmp::Ordering::Equal),
-            }
+        sorted_items.sort_by(|a, b| match b.priority.partial_cmp(&a.priority) {
+            Some(std::cmp::Ordering::Equal) => a.token_count.cmp(&b.token_count),
+            other => other.unwrap_or(std::cmp::Ordering::Equal),
         });
 
         // Select items that fit within token budget

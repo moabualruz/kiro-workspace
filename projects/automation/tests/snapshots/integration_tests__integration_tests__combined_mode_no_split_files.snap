@@ -1,0 +1,5 @@
+---
+source: tests/integration_tests.rs
+expression: "\"Combined mode correctly avoids creating split-mode files\""
+---
+Combined mode correctly avoids creating split-mode files

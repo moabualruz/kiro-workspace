@@ -5,6 +5,15 @@
 use proptest::prelude::*;
 use std::process::Command;
 
+/// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
+/// variable so it skips them: the outer run already asserts every property, and without
+/// the guard `cargo test` inside a test recurses without bound.
+const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
+
+fn nested_run() -> bool {
+    std::env::var_os(NESTED_ENV).is_some()
+}
+
 /// Property 1: Formatting Consistency
 /// *For any* Rust source file, running `cargo fmt --check` twice in succession
 /// should produce the same result (idempotent).
@@ -13,18 +22,23 @@ use std::process::Command;
 /// across runs, ensuring that the CI pipeline will produce consistent results.
 #[test]
 fn prop_formatting_is_idempotent() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that cargo fmt --check produces consistent results
     // by running it twice and ensuring both runs have the same exit status
 
     let output1 = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["fmt", "--check"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo fmt --check (first run)");
 
     let output2 = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["fmt", "--check"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo fmt --check (second run)");
 
@@ -44,12 +58,16 @@ fn prop_formatting_is_idempotent() {
 /// code that doesn't conform to the formatting standards.
 #[test]
 fn prop_formatting_check_detects_violations() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that cargo fmt --check can detect formatting violations
     // by checking that the command fails when there are formatting issues
 
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["fmt", "--check"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo fmt --check");
 
@@ -70,12 +88,16 @@ fn prop_formatting_check_detects_violations() {
 /// across all source files in the project.
 #[test]
 fn prop_all_source_files_formatted_consistently() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that all source files in the project are formatted consistently
     // by running cargo fmt --check and ensuring it passes
 
     let output = Command::new("cargo")
+        .env(NESTED_ENV, "1")
         .args(["fmt", "--check", "--all"])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo fmt --check --all");
 
@@ -89,6 +111,7 @@ fn prop_all_source_files_formatted_consistently() {
 }
 
 proptest! {
+    #![proptest_config(ProptestConfig::with_cases(2))] // subject ignores its seed: repeats only re-run cargo
     /// Property: Formatting rules are deterministic
     /// *For any* valid Rust code, the formatting rules should produce the same
     /// output when applied multiple times.
@@ -99,13 +122,16 @@ proptest! {
     fn prop_formatting_rules_are_deterministic(
         _seed in any::<u64>()
     ) {
+        if nested_run() {
+            return Ok(());
+        }
         // Run cargo fmt --check multiple times and verify consistent results
         let mut results = Vec::new();
 
         for _ in 0..3 {
-            let output = Command::new("cargo")
+            let output = Command::new("cargo").env(NESTED_ENV, "1")
                 .args(["fmt", "--check"])
-                .current_dir("automation")
+                .current_dir(env!("CARGO_MANIFEST_DIR"))
                 .output()
                 .expect("Failed to run cargo fmt --check");
 

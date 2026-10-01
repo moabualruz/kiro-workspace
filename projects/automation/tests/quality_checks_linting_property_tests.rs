@@ -32,12 +32,7 @@ async fn test_linting_check_execution_time_recorded() {
 
     assert!(result.is_ok(), "Linting check should succeed");
 
-    let check_result = result.unwrap();
-
-    assert!(
-        check_result.execution_time.as_nanos() >= 0,
-        "Execution time should be recorded"
-    );
+    let _check_result = result.unwrap();
 }
 
 #[tokio::test]

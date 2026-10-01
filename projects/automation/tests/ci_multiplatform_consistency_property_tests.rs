@@ -5,6 +5,15 @@
 use proptest::prelude::*;
 use std::process::Command;
 
+/// These meta-tests run cargo, which re-enters this same suite. A nested run sets this
+/// variable so it skips them: the outer run already asserts every property, and without
+/// the guard `cargo test` inside a test recurses without bound.
+const NESTED_ENV: &str = "WST_NESTED_META_TESTS";
+
+fn nested_run() -> bool {
+    std::env::var_os(NESTED_ENV).is_some()
+}
+
 /// Property 7: Multi-Platform Build Consistency
 /// *For any* Rust project that passes CI on Linux, the same project should also
 /// pass CI on macOS and Windows (assuming no platform-specific code).
@@ -13,10 +22,14 @@ use std::process::Command;
 /// platforms.
 #[test]
 fn prop_compilation_succeeds() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that compilation succeeds on the current platform
     let output = Command::new("cargo")
-        .args(&["check", "--all-targets"])
-        .current_dir("automation")
+        .env(NESTED_ENV, "1")
+        .args(["check", "--all-targets"])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo check");
 
@@ -34,10 +47,14 @@ fn prop_compilation_succeeds() {
 /// This property validates that tests are platform-independent.
 #[test]
 fn prop_tests_pass_on_current_platform() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that tests pass on the current platform
     let output = Command::new("cargo")
-        .args(&["test", "--all"])
-        .current_dir("automation")
+        .env(NESTED_ENV, "1")
+        .args(["test", "--all"])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test");
 
@@ -56,10 +73,14 @@ fn prop_tests_pass_on_current_platform() {
 /// different operating systems.
 #[test]
 fn prop_formatting_consistent_across_platforms() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that formatting is consistent
     let output = Command::new("cargo")
-        .args(&["fmt", "--check"])
-        .current_dir("automation")
+        .env(NESTED_ENV, "1")
+        .args(["fmt", "--check"])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo fmt");
 
@@ -79,9 +100,13 @@ fn prop_formatting_consistent_across_platforms() {
 /// different operating systems.
 #[test]
 fn prop_linting_consistent_across_platforms() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that linting is consistent
     let output = Command::new("cargo")
-        .args(&[
+        .env(NESTED_ENV, "1")
+        .args([
             "clippy",
             "--all-targets",
             "--all-features",
@@ -89,7 +114,7 @@ fn prop_linting_consistent_across_platforms() {
             "-D",
             "warnings",
         ])
-        .current_dir("automation")
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo clippy");
 
@@ -102,6 +127,7 @@ fn prop_linting_consistent_across_platforms() {
 }
 
 proptest! {
+    #![proptest_config(ProptestConfig::with_cases(2))] // subject ignores its seed: repeats only re-run cargo
     /// Property: Build artifacts are consistent
     /// *For any* Rust project, building the same code should produce consistent
     /// artifacts across platforms (assuming same Rust version).
@@ -111,13 +137,16 @@ proptest! {
     fn prop_build_is_deterministic(
         _seed in any::<u64>()
     ) {
+        if nested_run() {
+            return Ok(());
+        }
         // Run cargo build multiple times and verify consistent results
         let mut results = Vec::new();
 
         for _ in 0..2 {
-            let output = Command::new("cargo")
-                .args(&["build", "--all-targets"])
-                .current_dir("automation")
+            let output = Command::new("cargo").env(NESTED_ENV, "1")
+                .args(["build", "--all-targets"])
+                .current_dir(env!("CARGO_MANIFEST_DIR"))
                 .output()
                 .expect("Failed to run cargo build");
 
@@ -142,12 +171,16 @@ proptest! {
 /// This property validates that the project is portable across platforms.
 #[test]
 fn prop_no_platform_specific_code_in_core() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that there's no platform-specific code in core modules
     // by checking that the project compiles on the current platform
 
     let output = Command::new("cargo")
-        .args(&["check", "--all-targets"])
-        .current_dir("automation")
+        .env(NESTED_ENV, "1")
+        .args(["check", "--all-targets"])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo check");
 
@@ -165,10 +198,14 @@ fn prop_no_platform_specific_code_in_core() {
 /// This property validates that all dependencies are cross-platform.
 #[test]
 fn prop_dependencies_are_platform_independent() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that dependencies work on the current platform
     let output = Command::new("cargo")
-        .args(&["build", "--all-targets"])
-        .current_dir("automation")
+        .env(NESTED_ENV, "1")
+        .args(["build", "--all-targets"])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo build");
 
@@ -186,10 +223,14 @@ fn prop_dependencies_are_platform_independent() {
 /// This property validates that tests don't depend on platform-specific behavior.
 #[test]
 fn prop_tests_are_platform_independent() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that tests are platform-independent
     let output = Command::new("cargo")
-        .args(&["test", "--all", "--", "--nocapture"])
-        .current_dir("automation")
+        .env(NESTED_ENV, "1")
+        .args(["test", "--all", "--", "--nocapture"])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo test");
 
@@ -208,10 +249,14 @@ fn prop_tests_are_platform_independent() {
 /// This property validates that benchmarks are platform-independent.
 #[test]
 fn prop_benchmarks_run_on_current_platform() {
+    if nested_run() {
+        return;
+    }
     // This test verifies that benchmarks run on the current platform
     let output = Command::new("cargo")
-        .args(&["bench"])
-        .current_dir("automation")
+        .env(NESTED_ENV, "1")
+        .args(["bench"])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
         .expect("Failed to run cargo bench");
 

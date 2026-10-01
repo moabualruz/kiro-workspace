@@ -161,6 +161,12 @@ impl BinaryVerifier for DefaultBinaryVerifier {
     ) -> Result<BinaryVerificationResult, BinaryVerificationError> {
         let mut result = BinaryVerificationResult::new(target.name.clone());
 
+        // An empty or unreadable binary still exists; record that before the integrity check
+        if let Ok(metadata) = std::fs::metadata(path) {
+            result.binary_exists = metadata.is_file();
+            result.binary_size = metadata.len();
+        }
+
         // Check file integrity
         match self.verify_file_integrity(path) {
             Ok(size) => {
@@ -348,9 +354,9 @@ mod tests {
     #[test]
     fn test_default_binary_verifier_creation() {
         let verifier = DefaultBinaryVerifier::new();
-        let _verifier2 = DefaultBinaryVerifier::default();
+        let _verifier2 = DefaultBinaryVerifier;
         // Just verify they can be created
-        std::mem::drop(verifier);
+        let _ = verifier;
     }
 
     #[test]

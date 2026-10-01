@@ -110,14 +110,12 @@ fn validate_parameter_value(name: &str, value: &Value, schema: &Value) -> Result
                 ));
             }
         },
-        Some("object") => {
-            if !value.is_object() {
-                return Err(anyhow!(
-                    "Parameter '{}' must be an object, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("object") if !value.is_object() => {
+            return Err(anyhow!(
+                "Parameter '{}' must be an object, got {}",
+                name,
+                value.type_str()
+            ));
         },
         _ => {},
     }
@@ -220,14 +218,12 @@ fn validate_response_field(name: &str, value: &Value, schema: &Value) -> Result<
                 ));
             }
         },
-        Some("object") => {
-            if !value.is_object() {
-                return Err(anyhow!(
-                    "Response field '{}' must be an object, got {}",
-                    name,
-                    value.type_str()
-                ));
-            }
+        Some("object") if !value.is_object() => {
+            return Err(anyhow!(
+                "Response field '{}' must be an object, got {}",
+                name,
+                value.type_str()
+            ));
         },
         _ => {},
     }

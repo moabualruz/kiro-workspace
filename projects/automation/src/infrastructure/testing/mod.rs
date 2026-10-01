@@ -12,7 +12,6 @@ pub mod failure_detection;
 pub mod fs_snapshot_optimized;
 pub mod normalization;
 pub mod property_test_executor;
-pub mod property_tests;
 pub mod snapshot_cache;
 pub mod snapshot_size_reporter;
 pub mod test_automation_orchestrator;

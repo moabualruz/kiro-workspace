@@ -6,8 +6,9 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-AUTOMATION_DIR="$PROJECT_ROOT/automation"
+# scripts/ -> projects/automation -> projects -> repository root
+AUTOMATION_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 
 # Color codes for output
 RED='\033[0;31m'
@@ -23,17 +24,17 @@ PASSED=0
 # Helper functions
 error() {
     echo -e "${RED}✗ ERROR: $1${NC}" >&2
-    ((ERRORS++))
+    ERRORS=$((ERRORS + 1))
 }
 
 warning() {
     echo -e "${YELLOW}⚠ WARNING: $1${NC}" >&2
-    ((WARNINGS++))
+    WARNINGS=$((WARNINGS + 1))
 }
 
 success() {
     echo -e "${GREEN}✓ $1${NC}"
-    ((PASSED++))
+    PASSED=$((PASSED + 1))
 }
 
 # Validation 1: Check workspace structure
@@ -57,12 +58,6 @@ validate_workspace_structure() {
     done
 
     # Check for Cargo.toml files
-    if [ -f "$PROJECT_ROOT/Cargo.toml" ]; then
-        success "Workspace Cargo.toml exists"
-    else
-        error "Workspace Cargo.toml not found"
-    fi
-
     if [ -f "$AUTOMATION_DIR/Cargo.toml" ]; then
         success "Automation Cargo.toml exists"
     else

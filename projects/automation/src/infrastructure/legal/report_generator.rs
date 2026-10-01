@@ -244,7 +244,7 @@ mod tests {
     #[test]
     fn test_report_generator_creation() {
         let generator = ReportGeneratorImpl::new();
-        let default_generator = ReportGeneratorImpl::default();
+        let default_generator = ReportGeneratorImpl;
         // Both should be created successfully
         let _ = generator;
         let _ = default_generator;

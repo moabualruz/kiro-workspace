@@ -136,7 +136,7 @@ fn analyze_dependencies(src_dir: &Path) -> Vec<Dependency> {
         for entry in entries.flatten() {
             let path = entry.path();
 
-            if path.is_file() && path.extension().map_or(false, |ext| ext == "rs") {
+            if path.is_file() && path.extension().is_some_and(|ext| ext == "rs") {
                 if let Some(from_layer) = Layer::from_path(path.to_string_lossy().as_ref()) {
                     let imports = scan_imports(&path);
 
@@ -285,7 +285,7 @@ mod tests {
         // infrastructure, application, or interface layers.
         // This is enforced at compile-time by Rust's module system.
 
-        let src_dir = Path::new("automation/src");
+        let src_dir = Path::new("src");
         if src_dir.exists() {
             let violations = analyze_dependencies(src_dir);
 
@@ -308,7 +308,7 @@ mod tests {
         // application or interface layers.
         // This is enforced at compile-time by Rust's module system.
 
-        let src_dir = Path::new("automation/src");
+        let src_dir = Path::new("src");
         if src_dir.exists() {
             let violations = analyze_dependencies(src_dir);
 
@@ -334,7 +334,7 @@ mod tests {
         // the interface layer.
         // This is enforced at compile-time by Rust's module system.
 
-        let src_dir = Path::new("automation/src");
+        let src_dir = Path::new("src");
         if src_dir.exists() {
             let violations = analyze_dependencies(src_dir);
 
@@ -359,7 +359,7 @@ mod tests {
         // This comprehensive test verifies that all dependencies in the codebase
         // follow the layered architecture hierarchy.
 
-        let src_dir = Path::new("automation/src");
+        let src_dir = Path::new("src");
         if src_dir.exists() {
             let violations = analyze_dependencies(src_dir);
 

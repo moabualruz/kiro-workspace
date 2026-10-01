@@ -11,7 +11,6 @@
 //!
 //! Implements Requirements M9-1, M9-2, M9-3, M9-4
 
-use std::path::PathBuf;
 use tempfile::TempDir;
 use workspace_tools::commands::m9_release;
 
@@ -201,12 +200,21 @@ async fn test_m9_report_contains_all_phases() {
 
 #[tokio::test]
 async fn test_m9_default_project_root() {
-    // Test with None project root (should use current directory)
+    // With no project root the pipeline works in the current directory and writes its
+    // report there. Run it from a scratch project so it never rewrites this crate's files.
+    // No other test in this binary depends on the working directory.
+    let temp_dir = TempDir::new().expect("Failed to create temp directory");
+    let project_root = temp_dir.path().to_path_buf();
+    initialize_test_git_repo(&project_root);
+    std::env::set_current_dir(&project_root).expect("Failed to enter scratch project");
+
     let result = m9_release::execute_m9_release(None).await;
 
-    // This may fail if current directory is not a valid project,
-    // but it should at least attempt to execute
-    let _ = result;
+    assert!(result.is_ok(), "M9 orchestration should complete");
+    assert!(
+        project_root.join("m9-release-report.md").exists(),
+        "Release report should be written to the current directory"
+    );
 }
 
 #[tokio::test]
@@ -222,7 +230,7 @@ async fn test_m9_report_timestamp() {
     let report = result.unwrap();
 
     // Verify timestamp is set
-    assert!(report.timestamp.to_rfc3339().len() > 0);
+    assert!(!report.timestamp.to_rfc3339().is_empty());
 
     // Verify timestamp is in the report file
     let report_path = project_root.join("m9-release-report.md");
@@ -257,7 +265,7 @@ async fn test_m9_phase_durations_recorded() {
 }
 
 // Helper function to initialize a test git repository
-fn initialize_test_git_repo(path: &PathBuf) {
+fn initialize_test_git_repo(path: &std::path::Path) {
     // Create minimal git repository structure
     let git_dir = path.join(".git");
     std::fs::create_dir_all(&git_dir).expect("Failed to create .git directory");

@@ -15,10 +15,10 @@
 //! # Examples
 //!
 //! ```no_run
-//! use automation::infrastructure::release::BinaryBuilder;
+//! use workspace_tools::infrastructure::release::BinaryBuilder;
 //! use std::path::PathBuf;
 //!
-//! let builder = BinaryBuilder::new(PathBuf::from("."))?;
+//! let builder = BinaryBuilder::new(PathBuf::from("."));
 //!
 //! // Build all platforms
 //! let binaries = builder.build_all()?;
@@ -26,7 +26,7 @@
 //!
 //! // Generate checksums
 //! let checksums = builder.generate_checksums(&binaries)?;
-//! println!("Generated checksums for {} binaries", checksums.entries.len());
+//! println!("Generated checksums file: {}", checksums.path.display());
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
@@ -43,7 +43,7 @@ use std::process::Command;
 /// # Examples
 ///
 /// ```no_run
-/// use automation::infrastructure::release::BuildTarget;
+/// use workspace_tools::infrastructure::release::BuildTarget;
 ///
 /// let target = BuildTarget::LinuxX86_64;
 /// println!("Target: {}", target.rust_target());

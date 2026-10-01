@@ -56,7 +56,10 @@ impl super::Validator for DocumentationValidator {
                 );
             } else {
                 // Check if file is empty
-                match std::fs::metadata(&file_path) {
+                // stat succeeds on unreadable files, so also open to prove readability
+                match std::fs::metadata(&file_path)
+                    .and_then(|m| std::fs::File::open(&file_path).map(|_| m))
+                {
                     Ok(metadata) => {
                         if metadata.len() == 0 {
                             violations.push(
@@ -148,7 +151,7 @@ mod tests {
 
         let result = validator.validate(project_root).await.unwrap();
         assert!(!result.passed());
-        assert!(result.violations.len() > 0);
+        assert!(!result.violations.is_empty());
     }
 
     #[tokio::test]
@@ -165,7 +168,7 @@ mod tests {
 
         let result = validator.validate(project_root).await.unwrap();
         assert!(!result.passed());
-        assert!(result.violations.len() > 0);
+        assert!(!result.violations.is_empty());
     }
 
     // Property-based test: Documentation Completeness Verification

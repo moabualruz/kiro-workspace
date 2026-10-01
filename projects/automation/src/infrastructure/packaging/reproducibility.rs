@@ -616,7 +616,7 @@ mod tests {
 
         assert_eq!(results.len(), 1);
         assert!(!results[0].reproducible);
-        assert!(results[0].differences.len() > 0);
+        assert!(!results[0].differences.is_empty());
     }
 
     #[test]

@@ -256,6 +256,5 @@ mod tests {
     async fn test_release_commands_exist() {
         // This test just verifies that the functions are defined
         // Actual testing would require a real git repository
-        assert!(true);
     }
 }

@@ -63,7 +63,6 @@ fn prop_debug_macros_no_overhead_in_release() {
     // If we reach here, all macros compiled successfully
     // In release builds, these macros expand to nothing
     // In debug builds, these macros expand to actual code
-    assert!(true);
 }
 
 /// Property: Debug mode detection is consistent
@@ -99,7 +98,11 @@ fn prop_debug_output_guarded_by_cfg() {
     // In debug builds, debug output should be active
     #[cfg(debug_assertions)]
     {
-        assert!(cfg!(debug_assertions), "Debug assertions should be enabled");
+        let debug_assertions_enabled = cfg!(debug_assertions);
+        assert!(
+            debug_assertions_enabled,
+            "Debug assertions should be enabled"
+        );
     }
 
     // In release builds, debug output should be inactive

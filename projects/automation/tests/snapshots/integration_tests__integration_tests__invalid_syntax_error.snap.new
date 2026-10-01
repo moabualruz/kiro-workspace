@@ -1,6 +1,0 @@
----
-source: tests/integration_tests.rs
-assertion_line: 532
-expression: "format!(\"Configuration error: {}\", error_msg)"
----
-Configuration error: Configuration error: Failed to parse configuration file tests/fixtures/invalid-syntax.yaml: Invalid YAML syntax: did not find expected ',' or ']' at line 7 column 18, while parsing a flow sequence at line 6 column 12

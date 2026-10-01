@@ -32,10 +32,10 @@ fn name_strategy() -> impl Strategy<Value = String> {
     r"[a-zA-Z0-9 \-_]{1,50}".prop_map(|s| s)
 }
 
-/// Property: Event data is immutable after creation
-///
-/// For any WorkspaceCreatedEvent, the event data should not be modifiable
-/// after creation. The event should maintain its original values.
+// Property: Event data is immutable after creation
+//
+// For any WorkspaceCreatedEvent, the event data should not be modifiable
+// after creation. The event should maintain its original values.
 proptest! {
     #[test]
     fn prop_workspace_event_immutability(
@@ -67,10 +67,10 @@ proptest! {
     }
 }
 
-/// Property: Event data is immutable for ProjectCreatedEvent
-///
-/// For any ProjectCreatedEvent, the event data should not be modifiable
-/// after creation. The event should maintain its original values.
+// Property: Event data is immutable for ProjectCreatedEvent
+//
+// For any ProjectCreatedEvent, the event data should not be modifiable
+// after creation. The event should maintain its original values.
 proptest! {
     #[test]
     fn prop_project_event_immutability(
@@ -105,10 +105,10 @@ proptest! {
     }
 }
 
-/// Property: Event data is immutable for TemplateCreatedEvent
-///
-/// For any TemplateCreatedEvent, the event data should not be modifiable
-/// after creation. The event should maintain its original values.
+// Property: Event data is immutable for TemplateCreatedEvent
+//
+// For any TemplateCreatedEvent, the event data should not be modifiable
+// after creation. The event should maintain its original values.
 proptest! {
     #[test]
     fn prop_template_event_immutability(
@@ -143,10 +143,10 @@ proptest! {
     }
 }
 
-/// Property: Event clones preserve immutability
-///
-/// For any WorkspaceCreatedEvent, cloning the event should produce
-/// an identical copy with the same immutable data.
+// Property: Event clones preserve immutability
+//
+// For any WorkspaceCreatedEvent, cloning the event should produce
+// an identical copy with the same immutable data.
 proptest! {
     #[test]
     fn prop_event_clone_preserves_immutability(
@@ -171,10 +171,10 @@ proptest! {
     }
 }
 
-/// Property: Event timestamp is preserved across operations
-///
-/// For any event, the timestamp should remain constant and not be
-/// modified by any operation on the event.
+// Property: Event timestamp is preserved across operations
+//
+// For any event, the timestamp should remain constant and not be
+// modified by any operation on the event.
 proptest! {
     #[test]
     fn prop_event_timestamp_immutable(
@@ -200,10 +200,10 @@ proptest! {
     }
 }
 
-/// Property: Event aggregate ID is consistent
-///
-/// For any event, the aggregate ID should be consistent and match
-/// the event's primary identifier.
+// Property: Event aggregate ID is consistent
+//
+// For any event, the aggregate ID should be consistent and match
+// the event's primary identifier.
 proptest! {
     #[test]
     fn prop_event_aggregate_id_consistent(
@@ -229,10 +229,10 @@ proptest! {
     }
 }
 
-/// Property: Event type is consistent
-///
-/// For any event, the event type should be consistent and not change
-/// across multiple calls.
+// Property: Event type is consistent
+//
+// For any event, the event type should be consistent and not change
+// across multiple calls.
 proptest! {
     #[test]
     fn prop_event_type_consistent(

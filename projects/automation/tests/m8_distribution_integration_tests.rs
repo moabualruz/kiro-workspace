@@ -85,7 +85,7 @@ fn test_distribution_artifacts_organization() {
 #[test]
 fn test_distribution_build_targets() {
     // Define build targets
-    let targets = vec![
+    let targets = [
         ("linux", "x86_64"),
         ("linux", "aarch64"),
         ("macos", "x86_64"),
@@ -117,7 +117,7 @@ fn test_distribution_package_formats() {
 #[test]
 fn test_distribution_documentation_files() {
     // Define documentation files to generate
-    let docs = vec![
+    let docs = [
         "README.md",
         "CLI_REFERENCE.md",
         "ARCHITECTURE.md",
@@ -135,7 +135,7 @@ fn test_distribution_documentation_files() {
 #[test]
 fn test_distribution_guide_files() {
     // Define guide files to generate
-    let guides = vec![
+    let guides = [
         "INSTALL_LINUX.md",
         "INSTALL_MACOS.md",
         "INSTALL_WINDOWS.md",

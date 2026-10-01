@@ -23,7 +23,6 @@ impl SecurityAudit {
         let output = Command::new("cargo")
             .arg("audit")
             .arg("--json")
-            .current_dir("automation")
             .output()
             .map_err(|_| {
                 crate::infrastructure::quality_checks::error::Error::tool_not_found("cargo-audit")

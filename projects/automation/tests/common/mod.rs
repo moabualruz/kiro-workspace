@@ -32,8 +32,7 @@ impl E2ETestWorkspace {
     pub fn init(&self) {
         // Create workspace directories
         fs::create_dir_all(self.root.join(".ai/specs")).expect("Failed to create specs dir");
-        fs::create_dir_all(self.root.join(".ai/steering"))
-            .expect("Failed to create steering dir");
+        fs::create_dir_all(self.root.join(".ai/steering")).expect("Failed to create steering dir");
         fs::create_dir_all(self.root.join("projects")).expect("Failed to create projects dir");
         fs::create_dir_all(self.root.join("templates")).expect("Failed to create templates dir");
         fs::create_dir_all(self.root.join("boilerplates"))
@@ -94,14 +93,8 @@ impl E2ETestWorkspace {
     ///
     /// Panics if the command cannot be executed
     pub fn run_command(&self, args: &[&str]) -> CommandOutput {
-        // Use the binary from the target directory
-        let mut cmd = Command::new(
-            std::env::current_exe()
-                .expect("Failed to get current exe")
-                .parent()
-                .expect("Failed to get parent directory")
-                .join("wst"),
-        );
+        // Cargo builds the binary and exports its exact path to integration tests
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_wst"));
         cmd.args(args).current_dir(&self.root);
 
         let output = cmd.output().expect("Failed to execute command");

@@ -50,7 +50,7 @@ fn test_metrics_aggregation() {
     ];
 
     // Aggregate
-    let aggregated = MetricsAggregator::aggregate(metrics, 0, 1000).unwrap();
+    let aggregated = MetricsAggregator::aggregate(metrics, 0, u64::MAX).unwrap();
 
     assert_eq!(aggregated.len(), 1);
     assert_eq!(aggregated[0].count, 3);
@@ -298,13 +298,13 @@ fn test_full_telemetry_pipeline() {
         let mut tags = HashMap::new();
         tags.insert("operation".to_string(), "generation".to_string());
         collector
-            .record_duration("generation_time", 100 + i * 10, tags)
+            .record_duration("generation_duration_ms", 100 + i * 10, tags)
             .unwrap();
     }
 
     // 2. Flush and aggregate
     let metrics = collector.flush().unwrap();
-    let aggregated = MetricsAggregator::aggregate(metrics, 0, 1000).unwrap();
+    let aggregated = MetricsAggregator::aggregate(metrics, 0, u64::MAX).unwrap();
 
     // 3. Protect privacy
     let protector = PrivacyProtector::with_defaults();

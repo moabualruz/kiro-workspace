@@ -1,7 +1,11 @@
 # Rust
 /target/
 **/*.rs.bk
-Cargo.lock
+
+# Secrets
+.env
+.env.*
+secrets.json
 
 # IDE
 .vscode/
@@ -11,7 +15,9 @@ Cargo.lock
 *~
 
 #logs
-/logs/
+!/logs/
+/logs/*
+!/logs/.gitkeep
 
 # Profiling
 /profiling/baselines/*.json

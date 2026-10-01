@@ -87,7 +87,6 @@ pub struct TestStruct {
     assert!(!report.generated_files.is_empty());
 
     // Verify report contains timing information (generation_time_ms is u64, always >= 0)
-    assert!(report.generation_time_ms > 0 || report.generation_time_ms == 0);
 }
 
 #[test]

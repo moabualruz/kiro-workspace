@@ -433,7 +433,7 @@ mod tests {
         let manager = DefaultArtifactManager::new("automation".to_string());
         let output_dir = Path::new("/tmp/artifacts");
 
-        let targets = vec![
+        let targets = [
             BuildTarget::linux_x86_64(),
             BuildTarget::macos_x86_64(),
             BuildTarget::macos_arm64(),
@@ -533,7 +533,7 @@ mod tests {
         let manager = DefaultArtifactManager::new("automation".to_string());
         let output_dir = Path::new("/tmp/nonexistent_artifacts");
 
-        let targets = vec![
+        let targets = [
             BuildTarget::linux_x86_64(),
             BuildTarget::macos_x86_64(),
             BuildTarget::windows_x86_64(),

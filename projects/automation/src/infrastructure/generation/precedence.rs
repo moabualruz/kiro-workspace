@@ -205,7 +205,7 @@ impl TemplatePrecedenceEngine {
         }
 
         // Sort by priority (highest first)
-        matching.sort_by(|a, b| b.priority.cmp(&a.priority));
+        matching.sort_by_key(|a| std::cmp::Reverse(a.priority));
 
         Ok(matching)
     }
@@ -224,7 +224,7 @@ impl TemplatePrecedenceEngine {
         }
 
         // Sort by priority (highest first)
-        templates.sort_by(|a, b| b.priority.cmp(&a.priority));
+        templates.sort_by_key(|a| std::cmp::Reverse(a.priority));
 
         // Check for explicit override markers
         for template in &templates {

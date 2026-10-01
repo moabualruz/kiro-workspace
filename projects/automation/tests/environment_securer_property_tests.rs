@@ -57,7 +57,7 @@ proptest! {
 
         // If the variable is in the whitelist, it should be in the result
         // If it's not in the whitelist, it should NOT be in the result
-        let is_whitelisted = securer.is_secret_pattern(&var_name) == false
+        let is_whitelisted = !securer.is_secret_pattern(&var_name)
             && (var_name == "PATH"
                 || var_name == "HOME"
                 || var_name == "USER"

@@ -1,0 +1,9 @@
+---
+source: tests/integration_tests.rs
+expression: regeneration_result
+---
+Regeneration test passed
+First run entries: 9
+Second run entries: 9
+Entry counts match: true
+Reports match: true

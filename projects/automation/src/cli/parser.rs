@@ -137,9 +137,10 @@ pub struct CliParser {
     #[arg(global = true, short, long)]
     pub verbose: bool,
 
-    /// Output format (text, json)
-    #[arg(global = true, long, default_value = "text")]
-    pub format: OutputFormat,
+    /// Output format (text, json). Not `--format`: subcommands own that flag and a global
+    /// of the same id makes clap fail to downcast the value.
+    #[arg(global = true, long = "output-format", default_value = "text")]
+    pub output_format: OutputFormat,
 }
 
 /// Output format options
@@ -636,7 +637,7 @@ pub enum DocumentCommands {
         file: String,
 
         /// Document type (requirement, diagram, specification, sample, pattern)
-        #[arg(short, long)]
+        #[arg(short = 't', long)]
         document_type: String,
 
         /// Optional description
@@ -651,7 +652,7 @@ pub enum DocumentCommands {
         project: String,
 
         /// Filter by document type
-        #[arg(short, long)]
+        #[arg(short = 't', long)]
         document_type: Option<String>,
 
         /// Show detailed information
@@ -707,7 +708,7 @@ pub enum DocumentCommands {
         end_date: Option<String>,
 
         /// Event type filter (upload, access, usage, deletion)
-        #[arg(short, long)]
+        #[arg(short = 't', long)]
         event_type: Option<String>,
     },
 }
@@ -759,7 +760,7 @@ pub enum DocumentationM9Commands {
         name: Option<String>,
 
         /// Project version
-        #[arg(short, long)]
+        #[arg(long)]
         version: Option<String>,
 
         /// Project description
@@ -775,7 +776,7 @@ pub enum DocumentationM9Commands {
         repository: Option<String>,
 
         /// Documentation URL
-        #[arg(short, long)]
+        #[arg(short = 'u', long)]
         docs_url: Option<String>,
 
         /// Copyright holder
@@ -813,7 +814,7 @@ pub enum ReleaseM9Commands {
         project: Option<String>,
 
         /// Target version for release
-        #[arg(short, long)]
+        #[arg(long)]
         version: Option<String>,
     },
 }
@@ -903,4 +904,17 @@ pub enum BoilerplateCommands {
         #[arg(long)]
         interactive: bool,
     },
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use clap::CommandFactory;
+
+    /// Clap's own consistency check over the whole command tree: duplicate short or long
+    /// flags and arguments whose value types disagree panic here instead of at parse time.
+    #[test]
+    fn command_definition_is_consistent() {
+        CliParser::command().debug_assert();
+    }
 }

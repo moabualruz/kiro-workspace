@@ -8,8 +8,8 @@
 use crate::documentation::{
     CodeMetadataExtractor, DefaultCodeMetadataExtractor, DefaultDocumentationRenderer,
     DefaultDocumentationVerifier, DocumentationConfig, DocumentationError, DocumentationGenerator,
-    DocumentationRenderer, DocumentationVerifier, ExtractedMetadata, GenerationReport, Result,
-    VerificationReport,
+    DocumentationRenderer, DocumentationVerifier, ExtractedMetadata, GenerationReport, ReadmeInfo,
+    Result, VerificationReport,
 };
 use std::fs;
 use std::path::Path;
@@ -73,7 +73,12 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
         self.ensure_output_dir(&config.output_dir)?;
 
         // Extract metadata from source code
-        let metadata = self.extract_metadata(&config.source_dir)?;
+        // A source tree without a usable Cargo.toml still has the identity the caller configured
+        let fallback = ReadmeInfo::new(
+            config.project_name.clone(),
+            config.project_description.clone(),
+        );
+        let metadata = self.collect_metadata(&config.source_dir, Some(fallback))?;
 
         // Render documentation
         self.render_documentation(&metadata, &config)?;
@@ -107,9 +112,10 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
                 .to_string(),
         );
 
-        // Add verification issues as warnings
+        // A report that is not successful must say why: completeness issues are what fail
+        // verification, so they are errors
         report
-            .warnings
+            .errors
             .extend(verification_report.completeness_issues.clone());
 
         // Add link validation results
@@ -129,25 +135,7 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
     }
 
     fn extract_metadata(&self, source_dir: &Path) -> Result<ExtractedMetadata> {
-        let mut metadata = ExtractedMetadata::new();
-
-        // Extract README information
-        let readme_info = self.extractor.extract_readme_info(source_dir)?;
-        metadata.readme_info = Some(readme_info);
-
-        // Extract CLI commands
-        let cli_commands = self.extractor.extract_cli_commands(source_dir)?;
-        metadata.cli_commands = cli_commands;
-
-        // Extract architecture information
-        let architecture_info = self.extractor.extract_architecture_info(source_dir)?;
-        metadata.architecture_info = Some(architecture_info);
-
-        // Extract API items
-        let api_items = self.extractor.extract_api_items(source_dir)?;
-        metadata.api_items = api_items;
-
-        Ok(metadata)
+        self.collect_metadata(source_dir, None)
     }
 
     fn render_documentation(
@@ -193,6 +181,40 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
     fn verify_documentation(&self, output_dir: &Path) -> Result<VerificationReport> {
         let metadata = ExtractedMetadata::new();
         self.verifier.verify_completeness(&metadata, output_dir)
+    }
+}
+
+impl DefaultDocumentationGenerator {
+    /// Extract every metadata kind; `readme_fallback` stands in for README information when
+    /// the source tree has no readable Cargo.toml (`None` leaves README information absent).
+    fn collect_metadata(
+        &self,
+        source_dir: &Path,
+        readme_fallback: Option<ReadmeInfo>,
+    ) -> Result<ExtractedMetadata> {
+        let mut metadata = ExtractedMetadata::new();
+
+        // README information is optional: without a readable Cargo.toml the caller's
+        // configured identity (if any) stands in and the other metadata still extracts
+        metadata.readme_info = match self.extractor.extract_readme_info(source_dir) {
+            Ok(info) => Some(info),
+            Err(DocumentationError::ExtractionError(_)) => readme_fallback,
+            Err(e) => return Err(e),
+        };
+
+        // Extract CLI commands
+        let cli_commands = self.extractor.extract_cli_commands(source_dir)?;
+        metadata.cli_commands = cli_commands;
+
+        // Extract architecture information
+        let architecture_info = self.extractor.extract_architecture_info(source_dir)?;
+        metadata.architecture_info = Some(architecture_info);
+
+        // Extract API items
+        let api_items = self.extractor.extract_api_items(source_dir)?;
+        metadata.api_items = api_items;
+
+        Ok(metadata)
     }
 }
 

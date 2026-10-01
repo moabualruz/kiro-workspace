@@ -35,11 +35,13 @@ struct ModuleWithDependencies {
 
 impl ModuleWithDependencies {
     /// Check if all dependencies are properly injected
+    #[allow(dead_code)]
     fn all_dependencies_injected(&self) -> bool {
         self.is_injected && !self.dependencies.is_empty()
     }
 
     /// Check if module has no direct instantiation
+    #[allow(dead_code)]
     fn has_no_direct_instantiation(&self) -> bool {
         // A module with injected dependencies should not directly instantiate them
         self.is_injected
@@ -50,7 +52,8 @@ impl ModuleWithDependencies {
 fn arb_module_with_dependencies() -> impl Strategy<Value = ModuleWithDependencies> {
     (
         "[a-zA-Z][a-zA-Z0-9]*",
-        prop::collection::vec("[a-zA-Z][a-zA-Z0-9]*", 1..3),
+        prop::collection::hash_set("[a-zA-Z][a-zA-Z0-9]*", 1..3)
+            .prop_map(|dependencies| dependencies.into_iter().collect()),
         any::<bool>(),
     )
         .prop_map(|(name, dependencies, is_injected)| ModuleWithDependencies {
@@ -332,6 +335,9 @@ fn test_service_container_enforces_injection() {
         .with_code_generator(Arc::new(MockCodeGenerator))
         .with_standards_validator(Arc::new(MockValidator))
         .with_storage_provider(Arc::new(MockStorage))
+        .with_event_bus(std::sync::Arc::new(
+            workspace_tools::application::EventBus::new(),
+        ))
         .build();
     assert!(result.is_ok(), "Container should build with all services");
 
@@ -539,6 +545,9 @@ fn test_service_container_trait_objects_are_shared() {
         .with_code_generator(Arc::new(MockCodeGenerator))
         .with_standards_validator(Arc::new(MockValidator))
         .with_storage_provider(Arc::new(MockStorage))
+        .with_event_bus(std::sync::Arc::new(
+            workspace_tools::application::EventBus::new(),
+        ))
         .build()
         .unwrap();
 
@@ -548,5 +557,4 @@ fn test_service_container_trait_objects_are_shared() {
     let _gen2 = cloned.get_code_generator();
 
     // Both should be able to access the same services
-    assert!(true, "Container trait objects are properly shared");
 }

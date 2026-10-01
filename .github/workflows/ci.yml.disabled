@@ -16,7 +16,7 @@ on:
 jobs:
   # Skip all jobs if GitHub Actions are disabled
   check-enabled:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     outputs:
       enabled: ${{ steps.check.outputs.enabled }}
     steps:
@@ -43,7 +43,7 @@ jobs:
           # Linux x86_64
           - os: linux
             arch: x86_64
-            runner: ubuntu-latest
+            runner: [self-hosted, linux, x64, generic]
           # Linux ARM64
           - os: linux
             arch: arm64
@@ -153,7 +153,7 @@ jobs:
   # Security scanning and dependency analysis
   security-scan:
     name: Security & Dependency Scan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     timeout-minutes: 30
 
     steps:
@@ -233,7 +233,7 @@ jobs:
    # Enterprise compliance and validation
    enterprise-compliance:
      name: Enterprise Compliance & Validation
-     runs-on: ubuntu-latest
+     runs-on: [self-hosted, linux, x64, generic]
      timeout-minutes: 45
 
      steps:
@@ -254,6 +254,7 @@ jobs:
 
        - name: Install compliance tools
          run: |
+           command -v apt-get >/dev/null || exit 0
            sudo apt-get update && sudo apt-get install -y jq
            cargo install cargo-deny --locked
            cargo install cargo-audit --locked
@@ -368,7 +369,7 @@ jobs:
    # Penetration testing and security validation
    penetration-testing:
      name: Penetration Testing & Security Validation
-     runs-on: ubuntu-latest
+     runs-on: [self-hosted, linux, x64, generic]
      timeout-minutes: 45
 
      steps:
@@ -389,6 +390,7 @@ jobs:
 
        - name: Install security testing tools
          run: |
+           command -v apt-get >/dev/null || exit 0
            sudo apt-get update && sudo apt-get install -y jq curl
            cargo install cargo-audit --locked
            cargo install cargo-deny --locked
@@ -484,7 +486,7 @@ jobs:
    # Supply chain security validation
    supply-chain-security:
      name: Supply Chain Security
-     runs-on: ubuntu-latest
+     runs-on: [self-hosted, linux, x64, generic]
      timeout-minutes: 30
 
      steps:
@@ -618,7 +620,7 @@ jobs:
    # Compliance monitoring and automation
    compliance-monitoring:
      name: Compliance Monitoring & Automation
-     runs-on: ubuntu-latest
+     runs-on: [self-hosted, linux, x64, generic]
      timeout-minutes: 30
 
      steps:
@@ -639,6 +641,7 @@ jobs:
 
        - name: Install compliance tools
          run: |
+           command -v apt-get >/dev/null || exit 0
            sudo apt-get update && sudo apt-get install -y jq curl
            cargo install cargo-audit --locked
 
@@ -782,7 +785,7 @@ jobs:
    # Cross-compilation testing
   cross-compile:
     name: Cross-Compile (${{ matrix.target }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     timeout-minutes: 45
 
     strategy:
@@ -805,6 +808,7 @@ jobs:
 
       - name: Install cross-compilation tools
         run: |
+          command -v apt-get >/dev/null || exit 0
           sudo apt-get update
           sudo apt-get install -y gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
 
@@ -835,7 +839,7 @@ jobs:
   # Performance regression testing with Aider benchmark validation
   performance-check:
     name: Performance Check & Regression Detection
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     timeout-minutes: 45
 
     steps:
@@ -926,7 +930,7 @@ jobs:
   # Automation crate testing (legacy)
   test-automation:
     name: Test Automation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, generic]
     timeout-minutes: 30
 
     steps:
@@ -971,7 +975,7 @@ jobs:
    # Automated dependency updates with compatibility testing
    dependency-updates:
      name: Dependency Updates & Compatibility Testing
-     runs-on: ubuntu-latest
+     runs-on: [self-hosted, linux, x64, generic]
      timeout-minutes: 30
      if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
 
@@ -1060,7 +1064,7 @@ jobs:
     # Documentation validation and testing
     docs-validation:
       name: Documentation Validation
-      runs-on: ubuntu-latest
+      runs-on: [self-hosted, linux, x64, generic]
       timeout-minutes: 15
 
       steps:
@@ -1105,7 +1109,7 @@ jobs:
      # Final aggregation job
      ci-success:
       name: CI Success
-      runs-on: ubuntu-latest
+      runs-on: [self-hosted, linux, x64, generic]
       needs: [test-ricecoder, security-scan, enterprise-compliance, cross-compile, performance-check, test-automation, penetration-testing, supply-chain-security, compliance-monitoring, docs-validation]
 
      steps:

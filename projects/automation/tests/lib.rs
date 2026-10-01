@@ -14,6 +14,9 @@
 //! use tests::test_utils::create_test_container;
 //! ```
 
+#[path = "common/mocks/mod.rs"]
 pub mod mocks;
+#[path = "common/properties/mod.rs"]
 pub mod properties;
+#[path = "common/test_utils/mod.rs"]
 pub mod test_utils;
